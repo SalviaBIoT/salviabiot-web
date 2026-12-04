@@ -1,4 +1,5 @@
-import { Mail, ShieldCheck, Sprout } from "lucide-react";
+import { ArrowRight, Mail, ShieldCheck, Sprout } from "lucide-react";
+import { Link } from "react-router-dom";
 import { ETYMOLOGY_ROOTS, SITE_CONFIG } from "../../data/ecosystem";
 import { SectionHeader } from "../common/SectionHeader";
 
@@ -60,17 +61,18 @@ export function ManifestoSection() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${SITE_CONFIG.emails.partnerships}?subject=Postulaci%C3%B3n%20Finca%20Zero%20%E2%80%94%20SalviaBIoT`}
+              <Link
+                to="/pilotos?tipo=Agricultura%20Regenerativa"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#10B981] px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-[#04130D] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#34D399]"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Postular a Finca Zero</span>
-              </a>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
               <a
                 href={`mailto:${SITE_CONFIG.emails.founder}`}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#AD703B]/45 bg-[#AD703B]/12 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase transition-colors hover:border-[#FACC15] hover:bg-[#FACC15]/10"
               >
+                <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Contactar al Fundador</span>
               </a>
             </div>

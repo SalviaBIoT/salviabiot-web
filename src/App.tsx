@@ -1,50 +1,83 @@
-import { useState } from "react";
-import { PlatformDialog } from "./components/common/PlatformDialog";
-import { Footer } from "./components/layout/Footer";
-import { Navbar } from "./components/layout/Navbar";
-import { AIEcosystemModule } from "./components/sections/AIEcosystemModule";
-import { BriefBuilderSection } from "./components/sections/BriefBuilderSection";
-import { DataCycleSection } from "./components/sections/DataCycleSection";
-import { EcosystemOverview } from "./components/sections/EcosystemOverview";
-import { HeroSection } from "./components/sections/HeroSection";
-import { ManifestoSection } from "./components/sections/ManifestoSection";
-import { PlatformGateway } from "./components/sections/PlatformGateway";
-import { StationsModule } from "./components/sections/StationsModule";
+import { lazy, Suspense, useState } from "react";
+import { Route, Routes } from "react-router-dom";
+import { MainLayout } from "./components/layout/MainLayout";
+import { HomePage } from "./pages/HomePage";
+
+const StationsPage = lazy(() => import("./pages/StationsPage"));
+const AIPage = lazy(() => import("./pages/AIPage"));
+const SimulatorPage = lazy(() => import("./pages/SimulatorPage"));
+const ManifestoPage = lazy(() => import("./pages/ManifestoPage"));
+const PilotsPage = lazy(() => import("./pages/PilotsPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+
+function ModuleFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="mx-auto flex min-h-[50vh] max-w-6xl items-center justify-center px-4 py-20"
+    >
+      <div className="inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-[#111922]/90 px-5 py-3 font-mono text-xs text-[#CBD5E1]">
+        <span className="pulse-dot-live inline-block h-2.5 w-2.5 rounded-full" />
+        <span>Cargando módulo SalviaBIoT...</span>
+      </div>
+    </div>
+  );
+}
 
 export function App() {
   const [motionPaused, setMotionPaused] = useState(false);
   const [platformDialogOpen, setPlatformDialogOpen] = useState(false);
 
+  const openPlatform = () => setPlatformDialogOpen(true);
+  const closePlatform = () => setPlatformDialogOpen(false);
+  const toggleMotion = () => setMotionPaused((prev) => !prev);
+
   return (
-    <div data-motion={motionPaused ? "paused" : "running"} className="min-h-dvh">
-      <Navbar onOpenPlatformGateway={() => setPlatformDialogOpen(true)} />
-
-      <main>
-        <HeroSection onOpenPlatformGateway={() => setPlatformDialogOpen(true)} />
-
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <EcosystemOverview />
-          <StationsModule />
-          <AIEcosystemModule
-            motionPaused={motionPaused}
-            onToggleMotion={() => setMotionPaused((prev) => !prev)}
+    <Suspense fallback={<ModuleFallback />}>
+      <Routes>
+        <Route
+          element={
+            <MainLayout
+              motionPaused={motionPaused}
+              platformDialogOpen={platformDialogOpen}
+              onOpenPlatformGateway={openPlatform}
+              onClosePlatformGateway={closePlatform}
+            />
+          }
+        >
+          <Route
+            path="/"
+            element={<HomePage onOpenPlatformGateway={openPlatform} />}
           />
-          <DataCycleSection />
-          <ManifestoSection />
-          <PlatformGateway
-            onOpenPlatformGateway={() => setPlatformDialogOpen(true)}
+          <Route path="/estaciones" element={<StationsPage />} />
+          <Route
+            path="/ia"
+            element={
+              <AIPage
+                motionPaused={motionPaused}
+                onToggleMotion={toggleMotion}
+              />
+            }
           />
-          <BriefBuilderSection />
-        </div>
-      </main>
-
-      <Footer onOpenPlatformGateway={() => setPlatformDialogOpen(true)} />
-
-      <PlatformDialog
-        open={platformDialogOpen}
-        onClose={() => setPlatformDialogOpen(false)}
-      />
-    </div>
+          <Route
+            path="/simulador"
+            element={
+              <SimulatorPage
+                motionPaused={motionPaused}
+                onToggleMotion={toggleMotion}
+              />
+            }
+          />
+          <Route path="/manifiesto" element={<ManifestoPage />} />
+          <Route
+            path="/pilotos"
+            element={<PilotsPage onOpenPlatformGateway={openPlatform} />}
+          />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </Suspense>
   );
 }
 

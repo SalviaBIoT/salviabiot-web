@@ -36,9 +36,9 @@ export interface DataCycleStep {
 }
 
 export const SITE_CONFIG = {
-  version: "v1.2",
+  version: "v2.0",
   domain: "salviabiot.com",
-  platformName: "Platform_SalviaBIoT",
+  platformName: "SalviaBIoT_Platform",
   platformTargetUrl:
     import.meta.env.VITE_PLATFORM_URL ?? "https://app.salviabiot.com",
   platformLive: import.meta.env.VITE_PLATFORM_LIVE === "true",
@@ -131,7 +131,7 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     subtitle: "Una sola placa base, cuatro estaciones especializadas",
     summary:
       "Cuatro módulos ambientales intercambiables (TerraBit, Yaku, Wayra y Apu) sobre una misma base electrónica preparada para campo y montaña.",
-    href: "#estaciones",
+    href: "/estaciones",
     ctaLabel: "Explorar 4 estaciones",
     accentHex: "#AD703B",
     accentBrightHex: "#D4955E",
@@ -143,7 +143,7 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     subtitle: "Memoria ambiental e inteligencia territorial",
     summary:
       "Recibe los datos mediante nuestro sistema de envío inteligente de información, los organiza en la memoria histórica del territorio y detecta cambios críticos a tiempo.",
-    href: "#ia",
+    href: "/ia",
     ctaLabel: "Ver arquitectura Savia",
     accentHex: "#10B981",
     accentBrightHex: "#34D399",
@@ -155,7 +155,7 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     subtitle: "Decisiones divididas en gajos accionables",
     summary:
       "Traduce el análisis de Savia en alertas claras y acciones prácticas por Web, App o WhatsApp para productores y guardabosques.",
-    href: "#ia",
+    href: "/simulador",
     ctaLabel: "Probar Mandarín en vivo",
     accentHex: "#F97316",
     accentBrightHex: "#FB923C",
@@ -374,3 +374,41 @@ export const ETYMOLOGY_ROOTS = [
     tone: "solar" as const,
   },
 ];
+
+export const FIELD_EVIDENCE = {
+  reportCode: "CAMPO-001",
+  nodeLabel: "Nodo TerraBit INTI v4.5",
+  territory: "Pereira · Eje Cafetero, Colombia",
+  summary:
+    "Validación forense en campo con muestreo continuo cada 5 minutos, respaldo local Store-and-Forward y estabilidad energética verificada antes de escalar a pilotos Finca Zero.",
+  metrics: [
+    {
+      id: "samples",
+      label: "MUESTRAS VALIDADAS",
+      value: "1,146",
+      detail: "Registros continuos en campo (CAMPO-001)",
+      accent: "text-[#34D399]",
+    },
+    {
+      id: "cadence",
+      label: "CADENCIA DE MUESTREO",
+      value: "5 min",
+      detail: "Ciclo autónomo con cola FIFO en RTC",
+      accent: "text-[#FACC15]",
+    },
+    {
+      id: "resilience",
+      label: "ARQUITECTURA DE DATOS",
+      value: "Local-First",
+      detail: "Buffer LittleFS/MicroSD sin pérdida offline",
+      accent: "text-[#38BDF8]",
+    },
+    {
+      id: "next-milestone",
+      label: "META EN CURSO",
+      value: "1,000 h",
+      detail: "Prueba de autonomía continua en territorio",
+      accent: "text-[#FB923C]",
+    },
+  ],
+} as const;

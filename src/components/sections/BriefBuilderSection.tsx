@@ -41,13 +41,21 @@ const SCALE_OPTIONS = [
 
 type SendState = "idle" | "sending" | "sent" | "fallback";
 
-export function BriefBuilderSection() {
-  const [projectType, setProjectType] = useState<string>("");
+export interface BriefBuilderSectionProps {
+  initialProjectType?: string;
+  initialDomains?: string[];
+}
+
+export function BriefBuilderSection({
+  initialProjectType = "",
+  initialDomains = [],
+}: BriefBuilderSectionProps = {}) {
+  const [projectType, setProjectType] = useState<string>(initialProjectType);
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
   const [location, setLocation] = useState("");
   const [contact, setContact] = useState("");
-  const [domains, setDomains] = useState<string[]>([]);
+  const [domains, setDomains] = useState<string[]>(initialDomains);
   const [connectivity, setConnectivity] = useState<string>("");
   const [scale, setScale] = useState<string>("");
   const [notes, setNotes] = useState("");
@@ -207,7 +215,7 @@ export function BriefBuilderSection() {
                       onClick={() =>
                         toggleSingle(projectType, type, setProjectType)
                       }
-                      className={`cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
+                      className={`min-h-[44px] cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
                         active
                           ? "border-[#10B981] bg-[#10B981]/15 text-[#34D399]"
                           : "border-white/[0.1] bg-[#0B1117]/70 text-[#CBD5E1] hover:border-white/25"
@@ -304,7 +312,7 @@ export function BriefBuilderSection() {
                       key={item}
                       type="button"
                       onClick={() => toggleDomain(item)}
-                      className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-xs transition-all ${
+                      className={`min-h-[44px] cursor-pointer rounded-xl border px-3.5 py-2 font-mono text-xs transition-all ${
                         active
                           ? "border-[#34D399] bg-[#10B981]/15 text-[#F8FAFC]"
                           : "border-white/[0.1] bg-[#0B1117]/70 text-[#94A3B8] hover:border-white/25"
@@ -332,7 +340,7 @@ export function BriefBuilderSection() {
                       onClick={() =>
                         toggleSingle(connectivity, opt, setConnectivity)
                       }
-                      className={`cursor-pointer rounded-lg border px-3 py-2 text-left text-xs transition-all ${
+                      className={`min-h-[44px] cursor-pointer rounded-lg border px-3 py-2 text-left text-xs transition-all ${
                         connectivity === opt
                           ? "border-[#38BDF8] bg-[#38BDF8]/10 text-[#F8FAFC]"
                           : "border-white/[0.08] bg-[#0B1117]/60 text-[#94A3B8] hover:border-white/20"
@@ -354,7 +362,7 @@ export function BriefBuilderSection() {
                       key={opt}
                       type="button"
                       onClick={() => toggleSingle(scale, opt, setScale)}
-                      className={`cursor-pointer rounded-lg border px-3 py-2 text-left text-xs transition-all ${
+                      className={`min-h-[44px] cursor-pointer rounded-lg border px-3 py-2 text-left text-xs transition-all ${
                         scale === opt
                           ? "border-[#F97316] bg-[#F97316]/10 text-[#F8FAFC]"
                           : "border-white/[0.08] bg-[#0B1117]/60 text-[#94A3B8] hover:border-white/20"
@@ -480,7 +488,7 @@ export function BriefBuilderSection() {
                 type="button"
                 disabled={!hasContent}
                 onClick={handleCopy}
-                className={`inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2 font-mono text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2 font-mono text-xs font-semibold transition-colors ${
                   hasContent
                     ? "cursor-pointer border-white/[0.12] bg-white/[0.03] text-[#CBD5E1] hover:border-white/25 hover:text-white"
                     : "cursor-not-allowed border-white/[0.06] bg-transparent text-[#64748B]"

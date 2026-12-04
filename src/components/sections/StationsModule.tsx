@@ -1,19 +1,35 @@
-import { CheckCircle2, Cpu, MapPin, Shield } from "lucide-react";
+import { ArrowRight, CheckCircle2, Cpu, MapPin, Shield } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { STATIONS, type StationId } from "../../data/ecosystem";
 import { SectionHeader } from "../common/SectionHeader";
 
-export function StationsModule() {
-  const [selectedId, setSelectedId] = useState<StationId>("trb");
+interface StationsModuleProps {
+  selectedId?: StationId;
+  onSelectStation?: (id: StationId) => void;
+}
+
+export function StationsModule({
+  selectedId: controlledId,
+  onSelectStation,
+}: StationsModuleProps) {
+  const [internalId, setInternalId] = useState<StationId>("trb");
+  const currentId = controlledId ?? internalId;
+
+  const handleSelect = (id: StationId) => {
+    setInternalId(id);
+    onSelectStation?.(id);
+  };
+
   const activeStation =
-    STATIONS.find((station) => station.id === selectedId) ?? STATIONS[0];
+    STATIONS.find((station) => station.id === currentId) ?? STATIONS[0];
 
   return (
-    <section id="estaciones" className="scroll-reveal scroll-mt-24 py-12">
+    <section id="estaciones" className="py-8 sm:py-10">
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="flex-1">
           <SectionHeader
-            code="// 02"
+            code="// HARDWARE MODULAR"
             title="Estaciones Modulares de Hardware"
             subtitle="Familia industrial Bloque B sobre una misma placa base inteligente."
             accent="earth"
@@ -42,8 +58,8 @@ export function StationsModule() {
               role="tab"
               aria-selected={isActive}
               aria-controls={`panel-station-${station.id}`}
-              onClick={() => setSelectedId(station.id)}
-              className="group flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all"
+              onClick={() => handleSelect(station.id)}
+              className="group flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all"
               style={{
                 backgroundColor: isActive
                   ? "rgba(22, 32, 43, 0.96)"
@@ -82,6 +98,7 @@ export function StationsModule() {
 
       {/* Ficha Spotlight de la Estación Activa */}
       <div
+        key={activeStation.id}
         id={`panel-station-${activeStation.id}`}
         role="tabpanel"
         aria-labelledby={`tab-station-${activeStation.id}`}
@@ -100,6 +117,7 @@ export function StationsModule() {
                 style={{ borderColor: `${activeStation.accentHex}45` }}
               >
                 <img
+                  key={activeStation.svgPath}
                   src={activeStation.svgPath}
                   alt={`Isotipo hexagonal ${activeStation.code} ${activeStation.name}`}
                   className="h-full w-full object-contain"
@@ -145,6 +163,21 @@ export function StationsModule() {
               <p className="mt-1.5 text-sm text-[#F8FAFC]">
                 {activeStation.application}
               </p>
+            </div>
+
+            <div className="mt-5">
+              <Link
+                to={`/pilotos?estacion=${activeStation.id}`}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2.5 font-mono text-xs font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5"
+                style={{
+                  borderColor: `${activeStation.accentHex}60`,
+                  backgroundColor: `${activeStation.accentHex}1A`,
+                  color: activeStation.accentBrightHex,
+                }}
+              >
+                <span>Solicitar piloto con {activeStation.name}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 

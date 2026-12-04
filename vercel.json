@@ -14,6 +14,9 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/|robots\\.txt$|sitemap\\.xml$|site\\.webmanifest$|brand/|assets/|.*\\.(?:ico|png|svg|jpg|jpeg|webp|woff2?|css|js|json|txt|xml)$).*)",
+      "destination": "/index.html"
+    }
   ]
 }

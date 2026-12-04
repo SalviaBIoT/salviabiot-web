@@ -1,10 +1,9 @@
-import { ChevronDown, ChevronUp, Pause, Play, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, Pause, Play, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import { AI_AGENTS } from "../../data/ecosystem";
 import { MandarinAvatar } from "../common/MandarinAvatar";
 import { SaviaAvatar } from "../common/SaviaAvatar";
 import { SectionHeader } from "../common/SectionHeader";
-import { MandarinSimulator } from "./MandarinSimulator";
 
 interface AIEcosystemModuleProps {
   motionPaused: boolean;
@@ -15,14 +14,12 @@ export function AIEcosystemModule({
   motionPaused,
   onToggleMotion,
 }: AIEcosystemModuleProps) {
-  const [simulatorOpen, setSimulatorOpen] = useState(false);
-
   return (
-    <section id="ia" className="scroll-reveal scroll-mt-24 py-12">
+    <section id="ia" className="py-8 sm:py-10">
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="flex-1">
           <SectionHeader
-            code="// 03"
+            code="// COGNICIÓN & COPILOTO"
             title="Entorno de Inteligencia Artificial · Savia & Mandarín"
             subtitle="Separación clara de capacidades: motor analítico territorial y copiloto conversacional en campo."
             accent="mandarin"
@@ -33,7 +30,7 @@ export function AIEcosystemModule({
         <button
           type="button"
           onClick={onToggleMotion}
-          className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-2 self-start rounded-xl border border-white/15 bg-[#111922] px-4 py-2 font-mono text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#10B981] hover:text-[#F8FAFC] sm:mb-8"
+          className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 self-start rounded-xl border border-white/15 bg-[#111922] px-4 py-2 font-mono text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#10B981] hover:text-[#F8FAFC] sm:mb-8"
         >
           {motionPaused ? (
             <>
@@ -136,7 +133,7 @@ export function AIEcosystemModule({
         </article>
       </div>
 
-      {/* Botón Desplegable Llamativo con Mandarín Llamando a la Acción */}
+      {/* Puente directo al módulo dedicado /simulador */}
       <div className="mt-6 rounded-3xl border border-[#F97316]/40 bg-[linear-gradient(110deg,rgba(249,115,22,0.16)_0%,rgba(17,25,34,0.95)_48%,rgba(16,185,129,0.1)_100%)] p-5 shadow-[0_14px_40px_rgba(249,115,22,0.14)] sm:p-6">
         <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
           <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
@@ -148,41 +145,27 @@ export function AIEcosystemModule({
             <div>
               <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#FB923C] uppercase">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Mandarín te invita a probarlo</span>
+                <span>Laboratorio interactivo dedicado</span>
               </p>
               <h3 className="mt-1 font-display text-lg font-bold text-[#F8FAFC] sm:text-xl">
-                ¿Quieres ver cómo traduzco los datos del terreno en gajos de decisión?
+                ¿Quieres ver cómo Mandarín traduce sensores en gajos de decisión?
               </h3>
               <p className="mt-0.5 text-sm text-[#94A3B8]">
-                Mueve humedad del suelo, temperatura y batería solar en el
-                laboratorio interactivo sin salir de esta página.
+                Abre el simulador a pantalla completa con presets de campo,
+                sliders en tiempo real y cálculo de riego.
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setSimulatorOpen((prev) => !prev)}
-            aria-expanded={simulatorOpen}
-            aria-controls="mandarin-live-lab"
-            className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3 font-mono text-xs font-extrabold tracking-wider text-[#0B1117] uppercase shadow-[0_8px_28px_rgba(249,115,22,0.35)] transition-all hover:-translate-y-0.5 hover:bg-[#FF8C32]"
+          <Link
+            to="/simulador"
+            className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3 font-mono text-xs font-extrabold tracking-wider text-[#0B1117] uppercase shadow-[0_8px_28px_rgba(249,115,22,0.35)] transition-all hover:-translate-y-0.5 hover:bg-[#FF8C32]"
           >
-            <span>
-              {simulatorOpen
-                ? "Ocultar Simulador"
-                : "Abrir Simulador en Vivo"}
-            </span>
-            {simulatorOpen ? (
-              <ChevronUp className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <ChevronDown className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
+            <span>Abrir Laboratorio Mandarín</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
-
-      {/* Despliegue bajo demanda del Simulador Interactivo */}
-      {simulatorOpen && <MandarinSimulator motionPaused={motionPaused} />}
     </section>
   );
 }

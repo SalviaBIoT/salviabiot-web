@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { ECOSYSTEM_PILLARS, type EcosystemPillar } from "../../data/ecosystem";
 import { SectionHeader } from "../common/SectionHeader";
 
@@ -122,15 +123,15 @@ export function EcosystemOverview() {
                 </p>
               </div>
 
-              <div className="mt-5 border-t border-white/[0.08] pt-4">
-                <a
-                  href={pillar.href}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-bold transition-colors hover:underline"
+              <div className="mt-5 border-t border-white/[0.08] pt-2">
+                <Link
+                  to={pillar.href}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-bold transition-colors hover:underline"
                   style={{ color: pillar.accentBrightHex }}
                 >
                   <span>{pillar.ctaLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                </Link>
               </div>
             </article>
           );
