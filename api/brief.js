@@ -399,7 +399,10 @@ export default async function handler(req, res) {
               `¡Hola SalviaBIoT! Acabo de enviar mi ficha de proyecto (${referenceId}) y quisiera ampliar algunos detalles.`,
             )}`
           : "";
-        const bookingUrl = clampText(process.env.BRIEF_BOOKING_URL, 300);
+        const bookingUrl = clampText(
+          process.env.BRIEF_BOOKING_URL || process.env.VITE_BOOKING_URL,
+          300,
+        );
 
         const requesterCtaHtml =
           companyWaUrl || bookingUrl

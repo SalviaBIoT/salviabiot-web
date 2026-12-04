@@ -51,6 +51,7 @@ export const SITE_CONFIG = {
     system: "savia@salviabiot.com",
   },
   whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER ?? "") as string,
+  bookingUrl: (import.meta.env.VITE_BOOKING_URL ?? "") as string,
   githubOrg: "https://github.com/SalviaBIoT",
   socials: [
     {
