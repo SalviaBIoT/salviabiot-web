@@ -253,7 +253,7 @@ export default async function handler(req, res) {
     // 4. Mensaje cálido, estructurado por párrafos y sin emojis en URL (evita '' en wa.me)
     const orgPhrase = organization ? ` de ${organization}` : "";
     const waReplyMessage = [
-      `¡Hola${name ? ` ${name}` : ""}! Qué gusto saludarte.`,
+      `¡Hola${name ? `, ${name}` : ""}! Qué gusto saludarte.`,
       `Soy Daniel Felipe Duque, fundador de SalviaBIoT. Ya recibimos la solicitud${orgPhrase} y estuvimos revisando los detalles de tu territorio.`,
       "Me encantaría escucharte unos minutos para entender mejor el proyecto y mirar juntos cómo podemos apoyarles.",
       "¿Te queda bien conversar por aquí o prefieres que coordinemos una llamada corta?",
@@ -404,25 +404,27 @@ export default async function handler(req, res) {
           300,
         );
 
-        const requesterCtaHtml =
-          companyWaUrl || bookingUrl
-            ? `
-              <div style="margin:0 0 18px 0;">
-                ${
-                  companyWaUrl
-                    ? `<a href="${escapeHtml(companyWaUrl)}" style="display:inline-block;background:#10B981;color:#04130D;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:10px;margin:0 8px 8px 0;">🌱 Escribir por WhatsApp &rarr;</a>`
-                    : ""
-                }
-                ${
-                  bookingUrl
-                    ? `<a href="${escapeHtml(bookingUrl)}" style="display:inline-block;background:#16202B;color:#38BDF8;border:1px solid #38BDF855;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:10px;margin:0 8px 8px 0;">Agendar llamada (15 min)</a>`
-                    : ""
-                }
-              </div>
-            `
-            : "";
+        const replyTeamMailto = `mailto:${toEmail}?subject=${encodeURIComponent(
+          `Re: [${referenceId}] SalviaBIoT${organization ? ` · ${organization}` : ""}`,
+        )}`;
 
-        const greetingName = name ? `¡Hola ${escapeHtml(name)}!` : "¡Hola!";
+        const requesterCtaHtml = `
+          <div style="margin:0 0 18px 0;">
+            ${
+              companyWaUrl
+                ? `<a href="${escapeHtml(companyWaUrl)}" style="display:inline-block;background:#10B981;color:#04130D;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:10px;margin:0 8px 8px 0;">Escribir por WhatsApp &rarr;</a>`
+                : ""
+            }
+            ${
+              bookingUrl
+                ? `<a href="${escapeHtml(bookingUrl)}" style="display:inline-block;background:#10B981;color:#04130D;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:10px;margin:0 8px 8px 0;">Agendar llamada (15 min) &rarr;</a>`
+                : ""
+            }
+            <a href="${escapeHtml(replyTeamMailto)}" style="display:inline-block;background:#16202B;color:#38BDF8;border:1px solid #38BDF855;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:10px;margin:0 8px 8px 0;">Escribir al equipo</a>
+          </div>
+        `;
+
+        const greetingName = name ? `¡Hola, ${escapeHtml(name)}!` : "¡Hola!";
         const projectMention = organization
           ? ` de <strong style="color:#F8FAFC;">${escapeHtml(organization)}</strong>`
           : "";
@@ -484,7 +486,7 @@ export default async function handler(req, res) {
           to: [email],
           reply_to: toEmail,
           subject: autoReplySubject,
-          text: `${name ? `¡Hola ${name}!` : "¡Hola!"} 🌱\n\nSoy Savia, la Inteligencia Ambiental de SalviaBIoT.\nYa recibí la ficha${organization ? ` de ${organization}` : ""} bajo el radicado ${referenceId} y la dejé registrada para nuestro equipo técnico.\n\nRevisaremos los detalles de tu territorio y nos pondremos en contacto contigo en menos de 48 horas hábiles (uno a dos días hábiles). Si deseas sumar fotos, coordenadas o cualquier detalle adicional, solo responde directamente a este correo.\n\nGracias por tu interés, tu tiempo y por confiar en SalviaBIoT para cuidar y potenciar tu territorio. Nos alegra mucho poder acompañarte en este camino. 🌿\n\nCopia de tu ficha:\n${briefText}\n\nSalviaBIoT · https://salviabiot.com`,
+          text: `${name ? `¡Hola, ${name}!` : "¡Hola!"} 🌱\n\nSoy Savia, la Inteligencia Ambiental de SalviaBIoT.\nYa recibí la ficha${organization ? ` de ${organization}` : ""} bajo el radicado ${referenceId} y la dejé registrada para nuestro equipo técnico.\n\nRevisaremos los detalles de tu territorio y nos pondremos en contacto contigo en menos de 48 horas hábiles (uno a dos días hábiles). Si deseas sumar fotos, coordenadas o cualquier detalle adicional, solo responde directamente a este correo.\n\nGracias por tu interés, tu tiempo y por confiar en SalviaBIoT para cuidar y potenciar tu territorio. Nos alegra mucho poder acompañarte en este camino. 🌿\n\nCopia de tu ficha:\n${briefText}\n\nSalviaBIoT · https://salviabiot.com`,
           html: autoReplyHtml,
         });
         autoReplySent = true;
