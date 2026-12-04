@@ -13,9 +13,11 @@ import {
   RotateCcw,
   Send,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { SITE_CONFIG } from "../../data/ecosystem";
+import { SaviaAvatar } from "../common/SaviaAvatar";
 import { SectionHeader } from "../common/SectionHeader";
 
 const PROJECT_TYPES = [
@@ -27,7 +29,7 @@ const PROJECT_TYPES = [
 
 const ALTITUDE_RANGES = [
   "Cálido (< 1.000 msnm)",
-  "Cafetero / Templado (1.000 – 1.800 msnm)",
+  "Templado (1.000 – 1.800 msnm)",
   "Frío / Andino (1.800 – 2.800 msnm)",
   "Páramo / Alta Montaña (> 2.800 msnm)",
   "No conozco la altitud",
@@ -322,6 +324,99 @@ export function BriefBuilderSection({
       />
 
       <div className="bio-panel-savia rounded-3xl p-5 sm:p-8">
+        {sendState === "sent" ? (
+          /* Confirmación protagonista animada con Savia */
+          <div
+            role="status"
+            aria-live="polite"
+            className="savia-celebrate-card relative overflow-hidden rounded-2xl border border-[#10B981]/45 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(16,185,129,0.22)_0%,rgba(11,17,23,0.96)_72%)] p-6 text-center sm:p-10"
+          >
+            <div className="mx-auto flex max-w-2xl flex-col items-center">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#10B981]/50 bg-[#10B981]/15 px-4 py-1.5 font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  Ficha recibida con éxito{referenceId ? ` · ${referenceId}` : ""}
+                </span>
+              </div>
+
+              <div className="my-2">
+                <SaviaAvatar size="lg" state="happy" motionPaused={false} />
+              </div>
+
+              <h3 className="font-display mt-4 text-2xl font-extrabold text-[#F8FAFC] sm:text-3xl">
+                {name.trim()
+                  ? `¡Gracias, ${name.trim()}! Savia ya registró tu territorio`
+                  : "¡Gracias! Savia ya registró tu territorio"}
+              </h3>
+
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+                {sendMessage}
+              </p>
+
+              <p className="mt-2 font-mono text-xs text-[#34D399]">
+                {autoReplySent
+                  ? "Savia ya envió la copia a tu correo · Respuesta en menos de 48 horas hábiles."
+                  : "Nuestro equipo técnico te responderá en menos de 48 horas hábiles."}
+              </p>
+
+              {/* Resumen compacto de la ficha radicada */}
+              <div className="mt-6 w-full rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4 text-left sm:p-5">
+                <div className="mb-2 flex items-center justify-between border-b border-white/[0.08] pb-2 font-mono text-[11px] text-[#34D399]">
+                  <span>RESUMEN RADICADO</span>
+                  {referenceId && <span>{referenceId}</span>}
+                </div>
+                <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-xs leading-relaxed text-[#CBD5E1]">
+                  {briefText}
+                </pre>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleResetAll}
+                  className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3 font-mono text-xs font-bold tracking-wider text-[#04130D] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#34D399]"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  <span>Crear nueva solicitud</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-[#0B1117] px-5 py-3 font-mono text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#10B981]"
+                >
+                  {copied ? (
+                    <>
+                      <Check
+                        className="h-4 w-4 text-[#10B981]"
+                        aria-hidden="true"
+                      />
+                      <span className="text-[#34D399]">¡Ficha copiada!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" aria-hidden="true" />
+                      <span>Copiar Ficha</span>
+                    </>
+                  )}
+                </button>
+
+                {whatsappHref && (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[#10B981]/45 bg-[#10B981]/12 px-5 py-3 font-mono text-xs font-bold text-[#34D399] uppercase transition-colors hover:bg-[#10B981]/20"
+                  >
+                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                    <span>Continuar por WhatsApp</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
         {/* Barra de pasos (Stepper progresivo con salto libre) */}
         <nav
           aria-label="Pasos de la solicitud de piloto"
@@ -435,7 +530,7 @@ export function BriefBuilderSection({
                         setOrganization(e.target.value);
                         resetSendNotice();
                       }}
-                      placeholder="Ej. Finca El Paraíso / UTP"
+                      placeholder="Finca, reserva, universidad o empresa"
                       className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
                     />
                   </div>
@@ -455,7 +550,7 @@ export function BriefBuilderSection({
                         setPlace(e.target.value);
                         resetSendNotice();
                       }}
-                      placeholder="Ej. Fresno, Tolima · Vereda La Linda"
+                      placeholder="Municipio, vereda y departamento"
                       className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
                     />
                   </div>
@@ -634,7 +729,7 @@ export function BriefBuilderSection({
                       setName(e.target.value);
                       resetSendNotice();
                     }}
-                    placeholder="Ej. Orlando Duque"
+                    placeholder="Nombre y Apellido"
                     className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
                   />
                 </div>
@@ -658,7 +753,7 @@ export function BriefBuilderSection({
                         setEmail(e.target.value);
                         resetSendNotice();
                       }}
-                      placeholder="Ej. correo@ejemplo.com"
+                      placeholder="correo@ejemplo.com"
                       className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none ${
                         emailInvalid
                           ? "border-rose-500/80 focus:border-rose-400"
@@ -825,13 +920,11 @@ export function BriefBuilderSection({
                   <span>RESUMEN DE TU SOLICITUD</span>
                 </span>
                 <span className="rounded bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] text-[#34D399]">
-                  {sendState === "sent"
-                    ? "RADICADA"
-                    : hasValidationError
-                      ? "REVISAR DATOS"
-                      : hasContent
-                        ? "LISTA PARA ENVIAR"
-                        : "EN ESPERA"}
+                  {hasValidationError
+                    ? "REVISAR DATOS"
+                    : hasContent
+                      ? "LISTA PARA ENVIAR"
+                      : "EN ESPERA"}
                 </span>
               </div>
 
@@ -878,79 +971,45 @@ export function BriefBuilderSection({
                 </div>
               )}
 
-              {hasContent &&
-                !hasValidationError &&
-                !hasReturnChannel &&
-                sendState !== "sent" && (
-                  <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-[#94A3B8]">
-                    Sugerencia: agrega tu correo o WhatsApp en el{" "}
-                    <button
-                      type="button"
-                      onClick={() => setStep(3)}
-                      className="cursor-pointer font-mono font-semibold text-[#34D399] underline"
-                    >
-                      Paso 3
-                    </button>{" "}
-                    para poder responderte y enviarte tu radicado.
-                  </p>
-                )}
-
-              {sendState === "sent" ? (
-                <div className="space-y-3 rounded-xl border border-[#10B981]/45 bg-[#10B981]/10 p-4">
-                  <div className="flex items-start gap-2.5 text-xs text-[#34D399]">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="font-mono font-bold uppercase">
-                        Solicitud radicada{" "}
-                        {referenceId ? `· ${referenceId}` : ""}
-                      </p>
-                      <p className="mt-1 text-[#CBD5E1]">{sendMessage}</p>
-                      {autoReplySent && (
-                        <p className="mt-1 font-mono text-[11px] text-[#34D399]">
-                          Tiempo estimado de respuesta: menos de 48 horas hábiles.
-                        </p>
-                      )}
-                    </div>
-                  </div>
+              {hasContent && !hasValidationError && !hasReturnChannel && (
+                <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-[#94A3B8]">
+                  Sugerencia: agrega tu correo o WhatsApp en el{" "}
                   <button
                     type="button"
-                    onClick={handleResetAll}
-                    className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0B1117] px-4 py-2 font-mono text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#10B981]"
+                    onClick={() => setStep(3)}
+                    className="cursor-pointer font-mono font-semibold text-[#34D399] underline"
                   >
-                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Crear nueva solicitud</span>
-                  </button>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  disabled={!canSubmit}
-                  onClick={handleAutomatedSend}
-                  className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-bold tracking-wider uppercase transition-all ${
-                    canSubmit
-                      ? "cursor-pointer bg-[#10B981] text-[#04130D] hover:-translate-y-0.5 hover:bg-[#34D399]"
-                      : "cursor-not-allowed bg-white/[0.06] text-[#64748B]"
-                  }`}
-                >
-                  {sendState === "sending" ? (
-                    <>
-                      <Loader2
-                        className="h-4 w-4 animate-spin"
-                        aria-hidden="true"
-                      />
-                      <span>Enviando vía Savia...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>Enviar Solicitud</span>
-                    </>
-                  )}
-                </button>
+                    Paso 3
+                  </button>{" "}
+                  para poder responderte y enviarte tu radicado.
+                </p>
               )}
+
+              <button
+                type="button"
+                disabled={!canSubmit}
+                onClick={handleAutomatedSend}
+                className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-bold tracking-wider uppercase transition-all ${
+                  canSubmit
+                    ? "cursor-pointer bg-[#10B981] text-[#04130D] hover:-translate-y-0.5 hover:bg-[#34D399]"
+                    : "cursor-not-allowed bg-white/[0.06] text-[#64748B]"
+                }`}
+              >
+                {sendState === "sending" ? (
+                  <>
+                    <Loader2
+                      className="h-4 w-4 animate-spin"
+                      aria-hidden="true"
+                    />
+                    <span>Enviando vía Savia...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    <span>Enviar Solicitud</span>
+                  </>
+                )}
+              </button>
 
               {sendState === "fallback" && (
                 <div className="space-y-2 rounded-xl border border-[#FACC15]/30 bg-[#FACC15]/10 p-3 text-xs text-[#FDE68A]">
@@ -1015,6 +1074,8 @@ export function BriefBuilderSection({
             </div>
           </div>
         </div>
+          </>
+        )}
       </div>
     </section>
   );

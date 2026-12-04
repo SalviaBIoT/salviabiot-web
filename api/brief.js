@@ -31,6 +31,13 @@ function normalizeWhatsAppDigits(raw) {
   return digits.length >= 10 ? digits : "";
 }
 
+function parseAltitudeNumber(raw) {
+  const cleaned = String(raw ?? "").replace(/[^\d]/g, "");
+  if (!cleaned) return null;
+  const num = Number.parseInt(cleaned, 10);
+  return Number.isFinite(num) && num >= 0 && num <= 6500 ? num : null;
+}
+
 function generateReferenceId() {
   const now = new Date();
   const y = now.getUTCFullYear();
@@ -100,10 +107,16 @@ async function syncBriefToNotion(record) {
       rich_text: [{ text: { content: record.organization } }],
     };
   }
-  if (record.location) {
+  if (record.place || record.location) {
     properties.Territorio = {
-      rich_text: [{ text: { content: record.location } }],
+      rich_text: [{ text: { content: record.place || record.location } }],
     };
+  }
+  if (record.altitude_range) {
+    properties["Piso Térmico"] = { select: { name: record.altitude_range } };
+  }
+  if (typeof record.altitude_msnm === "number") {
+    properties["Altitud (msnm)"] = { number: record.altitude_msnm };
   }
   if (record.email) {
     properties.Correo = { email: record.email };
@@ -210,7 +223,10 @@ export default async function handler(req, res) {
     const projectType = clampText(body.projectType, 120);
     const name = clampText(body.name, 120);
     const organization = clampText(body.organization, 160);
-    const location = clampText(body.location, 220);
+    const place = clampText(body.place, 160);
+    const altitudeRange = clampText(body.altitudeRange, 80);
+    const altitudeMsnm = parseAltitudeNumber(body.exactAltitude);
+    const location = clampText(body.location || place, 220);
     const email = clampText(body.email || body.contact, 160);
     const rawPhone = clampText(body.phone, 60);
     const waDigits = normalizeWhatsAppDigits(rawPhone);
@@ -252,12 +268,18 @@ export default async function handler(req, res) {
       projectType ? ` ${projectType}` : " Nueva solicitud de piloto / alianza"
     }${organization ? ` · ${organization}` : ""}`;
 
+    const headerCenterTitle = organization || projectType || "Solicitud Territorial";
+    const headerCenterSub = place || (organization && projectType ? projectType : "");
+
     const structuredRecord = {
       reference_id: referenceId,
       created_at: createdAt,
       project_type: projectType || null,
       name: name || null,
       organization: organization || null,
+      place: place || null,
+      altitude_range: altitudeRange || null,
+      altitude_msnm: altitudeMsnm,
       location: location || null,
       email: isEmail ? email : null,
       phone: formattedPhone || null,
@@ -273,6 +295,31 @@ export default async function handler(req, res) {
     const escapedBrief = escapeHtml(briefText);
     const escapedJson = escapeHtml(JSON.stringify(structuredRecord, null, 2));
     const displayName = escapeHtml(name || "el solicitante");
+
+    const headerTableHtml = `
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;border-bottom:1px solid #ffffff14;padding-bottom:16px;">
+        <tr>
+          <td width="130" valign="middle">
+            <img src="${BRAND_WORDMARK_URL}" alt="SalviaBIoT" height="36" style="display:block;height:36px;width:auto;" />
+          </td>
+          <td align="center" valign="middle" style="padding:0 12px;">
+            <p style="margin:0;font-size:13px;font-weight:700;color:#F8FAFC;line-height:1.3;">
+              ${escapeHtml(headerCenterTitle)}
+            </p>
+            ${
+              headerCenterSub
+                ? `<p style="margin:2px 0 0 0;font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#94A3B8;line-height:1.3;">${escapeHtml(headerCenterSub)}</p>`
+                : ""
+            }
+          </td>
+          <td width="145" align="right" valign="middle">
+            <span style="display:inline-block;background:#10B9811A;border:1px solid #10B98155;color:#34D399;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;">
+              ${escapeHtml(referenceId)}
+            </span>
+          </td>
+        </tr>
+      </table>
+    `;
 
     const actionButtonsHtml =
       requesterWaUrl || requesterMailtoUrl
@@ -294,23 +341,12 @@ export default async function handler(req, res) {
 
     const internalHtml = `
       <div style="background:#0B1117;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:24px;border-radius:16px;border:1px solid #10B98140;max-width:660px;">
-        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:18px;border-bottom:1px solid #ffffff14;padding-bottom:14px;">
-          <tr>
-            <td valign="middle">
-              <img src="${BRAND_WORDMARK_URL}" alt="SalviaBIoT" height="36" style="display:block;height:36px;width:auto;" />
-            </td>
-            <td align="right" valign="middle">
-              <span style="display:inline-block;background:#10B9811A;border:1px solid #10B98155;color:#34D399;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;">
-                ${escapeHtml(referenceId)}
-              </span>
-            </td>
-          </tr>
-        </table>
+        ${headerTableHtml}
 
-        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:16px;">
           <tr>
-            <td width="46" valign="middle">
-              <img src="${SAVIA_AVATAR_URL}" alt="Savia" width="38" height="38" style="display:block;width:38px;height:38px;border-radius:50%;border:1px solid #10B98166;background:#111922;" />
+            <td width="58" valign="middle" style="padding-right:10px;">
+              <img src="${SAVIA_AVATAR_URL}" alt="Savia · Inteligencia Ambiental" width="50" height="50" style="display:block;width:50px;height:50px;object-fit:contain;" />
             </td>
             <td valign="middle">
               <p style="font-family:ui-monospace,Menlo,monospace;color:#10B981;font-size:11px;margin:0 0 3px 0;letter-spacing:0.1em;text-transform:uppercase;">
@@ -346,7 +382,7 @@ export default async function handler(req, res) {
       ...(isEmail ? { reply_to: email } : {}),
     });
 
-    // 6. Auto-respuesta personalizada de Savia al solicitante (sin patrones de dirección tipo "24 a 48")
+    // 6. Auto-respuesta personalizada de Savia al solicitante
     let autoReplySent = false;
     if (isEmail) {
       try {
@@ -385,39 +421,38 @@ export default async function handler(req, res) {
         const autoReplySubject = `🌱 Savia recibió tu solicitud · ${referenceId} | SalviaBIoT`;
         const autoReplyHtml = `
           <div style="background:#0B1117;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:28px;border-radius:16px;border:1px solid #10B98140;max-width:620px;">
-            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;border-bottom:1px solid #ffffff14;padding-bottom:16px;">
-              <tr>
-                <td valign="middle">
-                  <img src="${BRAND_WORDMARK_URL}" alt="SalviaBIoT" height="38" style="display:block;height:38px;width:auto;" />
-                </td>
-                <td align="right" valign="middle">
-                  <span style="display:inline-block;background:#10B9811A;border:1px solid #10B98155;color:#34D399;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;">
-                    ${escapeHtml(referenceId)}
-                  </span>
-                </td>
-              </tr>
-            </table>
+            ${headerTableHtml}
 
-            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:18px;background:#111922;border:1px solid #10B98133;border-radius:12px;padding:14px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;background:#111922;border:1px solid #10B98133;border-radius:14px;padding:16px;">
               <tr>
-                <td width="64" valign="top" style="padding-right:12px;">
-                  <img src="${SAVIA_AVATAR_URL}" alt="Savia · Inteligencia Territorial" width="54" height="54" style="display:block;width:54px;height:54px;border-radius:50%;border:2px solid #10B98180;background:#0B1117;" />
+                <td width="76" valign="top" style="padding-right:14px;">
+                  <img src="${SAVIA_AVATAR_URL}" alt="Savia · Inteligencia Ambiental" width="66" height="66" style="display:block;width:66px;height:66px;object-fit:contain;" />
                 </td>
                 <td valign="middle">
-                  <p style="font-family:ui-monospace,Menlo,monospace;color:#34D399;font-size:10px;font-weight:700;margin:0 0 4px 0;letter-spacing:0.12em;text-transform:uppercase;">
+                  <p style="font-family:ui-monospace,Menlo,monospace;color:#34D399;font-size:10px;font-weight:700;margin:0 0 8px 0;letter-spacing:0.12em;text-transform:uppercase;">
                     SAVIA · SABIDURÍA DE LA TIERRA
                   </p>
-                  <p style="margin:0;font-size:14px;line-height:1.55;color:#E2E8F0;">
-                    ${greetingName} 🌱 Soy <strong style="color:#34D399;">Savia</strong>, la inteligencia ambiental de SalviaBIoT. Ya recibí la ficha${projectMention} y la dejé registrada para nuestro equipo técnico.
+                  <p style="margin:0 0 10px 0;font-size:15px;font-weight:700;line-height:1.4;color:#F8FAFC;">
+                    ${greetingName} 🌱
+                  </p>
+                  <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#E2E8F0;">
+                    Soy <strong style="color:#34D399;">Savia</strong>, la <strong style="color:#F8FAFC;">Inteligencia Ambiental</strong> de SalviaBIoT.
+                  </p>
+                  <p style="margin:0;font-size:14px;line-height:1.55;color:#CBD5E1;">
+                    Ya recibí la ficha${projectMention} y la dejé registrada para nuestro equipo técnico.
                   </p>
                 </td>
               </tr>
             </table>
 
-            <p style="margin:0 0 16px 0;font-size:14px;line-height:1.65;color:#CBD5E1;">
+            <p style="margin:0 0 12px 0;font-size:14px;line-height:1.65;color:#CBD5E1;">
               Revisaremos los detalles de tu territorio y nos pondremos en contacto contigo en
               <strong style="color:#F8FAFC;">menos de 48 horas hábiles</strong> (uno a dos días hábiles).
               Si deseas sumar fotos, coordenadas o cualquier detalle adicional, solo responde directamente a este correo.
+            </p>
+
+            <p style="margin:0 0 18px 0;font-size:14px;line-height:1.65;color:#E2E8F0;">
+              Gracias por tu interés, tu tiempo y por confiar en SalviaBIoT para cuidar y potenciar tu territorio. Nos alegra mucho poder acompañarte en este camino. 🌿
             </p>
 
             ${requesterCtaHtml}
@@ -441,7 +476,7 @@ export default async function handler(req, res) {
           to: [email],
           reply_to: toEmail,
           subject: autoReplySubject,
-          text: `${name ? `¡Hola ${name}!` : "¡Hola!"} 🌱 Soy Savia, la inteligencia ambiental de SalviaBIoT.\n\nYa recibí tu solicitud bajo el radicado ${referenceId}. Nuestro equipo técnico revisará tu territorio y te responderá en menos de 48 horas hábiles (uno a dos días hábiles).\n\nCopia de tu ficha:\n${briefText}\n\nSalviaBIoT · https://salviabiot.com`,
+          text: `${name ? `¡Hola ${name}!` : "¡Hola!"} 🌱\n\nSoy Savia, la Inteligencia Ambiental de SalviaBIoT.\nYa recibí la ficha${organization ? ` de ${organization}` : ""} bajo el radicado ${referenceId} y la dejé registrada para nuestro equipo técnico.\n\nRevisaremos los detalles de tu territorio y nos pondremos en contacto contigo en menos de 48 horas hábiles (uno a dos días hábiles). Si deseas sumar fotos, coordenadas o cualquier detalle adicional, solo responde directamente a este correo.\n\nGracias por tu interés, tu tiempo y por confiar en SalviaBIoT para cuidar y potenciar tu territorio. Nos alegra mucho poder acompañarte en este camino. 🌿\n\nCopia de tu ficha:\n${briefText}\n\nSalviaBIoT · https://salviabiot.com`,
           html: autoReplyHtml,
         });
         autoReplySent = true;

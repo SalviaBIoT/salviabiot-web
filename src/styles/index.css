@@ -286,6 +286,21 @@ dialog.cyber-dialog::backdrop {
   }
 }
 
+@keyframes savia-celebrate-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.savia-celebrate-card {
+  animation: savia-celebrate-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Único punto autorizado para #00FF88 */
 .pulse-dot-live {
   background: var(--telemetry-live);
