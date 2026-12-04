@@ -2,13 +2,16 @@ import { ArrowRight, Camera, CheckCircle2, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FIELD_EVIDENCE } from "../../data/ecosystem";
 import { SectionHeader } from "../common/SectionHeader";
+import { FieldTelemetryChart } from "./FieldTelemetryChart";
 
 interface FieldEvidenceSectionProps {
   compact?: boolean;
+  showChart?: boolean;
 }
 
 export function FieldEvidenceSection({
   compact = false,
+  showChart = false,
 }: FieldEvidenceSectionProps) {
   return (
     <section id="evidencia-campo" className="scroll-reveal py-10">
@@ -67,26 +70,27 @@ export function FieldEvidenceSection({
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-[#34D399] uppercase">
                 <Camera className="h-4 w-4" aria-hidden="true" />
-                <span>Documentación Visual de Campo</span>
+                <span>Documentación Visual &amp; Gráfica Real</span>
               </div>
               <h4 className="mt-3 font-display text-lg font-bold text-[#F8FAFC]">
-                Próxima galería territorial · Río y montaña
+                Telemetría verificada + Galería territorial
               </h4>
               <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
                 En SalviaBIoT no usamos fotografías de banco ni métricas
-                inventadas. Este espacio está preparado para integrar el registro
-                fotográfico real de las estaciones en campo y cuenca junto a{" "}
-                <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong>.
+                inventadas. Explora la serie interactiva real de{" "}
+                <strong className="text-[#F8FAFC]">CAMPO-001</strong> y el
+                espacio reservado para la galería de campo y presentaciones junto
+                a <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong>.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-2.5 border-t border-white/[0.08] pt-4">
               {compact ? (
                 <Link
-                  to="/manifiesto"
+                  to="/manifiesto#evidencia-campo"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#10B981]/40 bg-[#10B981]/12 px-4 py-2 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/20"
                 >
-                  <span>Ver Manifiesto &amp; Finca Zero</span>
+                  <span>Explorar gráfica real &amp; galería</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               ) : (
@@ -101,6 +105,9 @@ export function FieldEvidenceSection({
             </div>
           </div>
         </div>
+
+        {/* Gráfica interactiva real CAMPO-001 */}
+        {showChart && <FieldTelemetryChart />}
       </div>
     </section>
   );

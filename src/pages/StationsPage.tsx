@@ -1,5 +1,6 @@
 import { ArrowRight, Cpu, Layers } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
+import { StationConfiguratorModule } from "../components/sections/StationConfiguratorModule";
 import { StationsModule } from "../components/sections/StationsModule";
 import { STATIONS, type StationId } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -49,6 +50,8 @@ export function StationsPage() {
         selectedId={selectedId}
         onSelectStation={handleSelectStation}
       />
+
+      <StationConfiguratorModule selectedStationId={selectedId} />
 
       {/* Puente al siguiente módulo del ecosistema */}
       <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#111922]/75 p-5 sm:flex-row sm:items-center sm:p-6">

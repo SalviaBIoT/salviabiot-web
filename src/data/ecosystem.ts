@@ -378,37 +378,162 @@ export const ETYMOLOGY_ROOTS = [
 export const FIELD_EVIDENCE = {
   reportCode: "CAMPO-001",
   nodeLabel: "Nodo TerraBit INTI v4.5",
-  territory: "Pereira · Eje Cafetero, Colombia",
+  territory: "Pereira · Eje Cafetero, Colombia (~1,395 msnm)",
   summary:
-    "Validación forense en campo con muestreo continuo cada 5 minutos, respaldo local Store-and-Forward y estabilidad energética verificada antes de escalar a pilotos Finca Zero.",
+    "Corrida continua de 97.14 horas en campo con muestreo cada 5 minutos, 0 errores de bus I2C/1-Wire, duty cycle de 2.02% y captura exacta de la marea barométrica ecuatorial S₂.",
   metrics: [
     {
       id: "samples",
-      label: "MUESTRAS VALIDADAS",
-      value: "1,146",
-      detail: "Registros continuos en campo (CAMPO-001)",
+      label: "MUESTRAS EN CAMPO",
+      value: "1,144",
+      detail: "97.14 h continuas · 99.6% disponibilidad",
       accent: "text-[#34D399]",
     },
     {
-      id: "cadence",
-      label: "CADENCIA DE MUESTREO",
-      value: "5 min",
-      detail: "Ciclo autónomo con cola FIFO en RTC",
+      id: "duty",
+      label: "DUTY CYCLE ACTIVO",
+      value: "2.02%",
+      detail: "6.18 s activo / 300 s en Deep Sleep",
       accent: "text-[#FACC15]",
     },
     {
-      id: "resilience",
-      label: "ARQUITECTURA DE DATOS",
-      value: "Local-First",
-      detail: "Buffer LittleFS/MicroSD sin pérdida offline",
+      id: "bus",
+      label: "ERRORES I2C / 1-WIRE",
+      value: "0.00%",
+      detail: "Cero fallos de bus en toda la sesión",
       accent: "text-[#38BDF8]",
     },
     {
       id: "next-milestone",
       label: "META EN CURSO",
       value: "1,000 h",
-      detail: "Prueba de autonomía continua en territorio",
+      detail: "Autonomía continua antes de escalar",
       accent: "text-[#FB923C]",
     },
   ],
 } as const;
+
+export type EnergyProfileId = "INT" | "MYU";
+export type MessengerProfileId = "CHK" | "KTR";
+
+export interface ArchitectureProfileSpec<T extends string> {
+  id: T;
+  name: string;
+  subtitle: string;
+  summary: string;
+  useCase: string;
+  accentHex: string;
+  accentBrightHex: string;
+  badgeNote: string;
+}
+
+export const ENERGY_PROFILES: ArchitectureProfileSpec<EnergyProfileId>[] = [
+  {
+    id: "INT",
+    name: "INTI · Solar Autónomo",
+    subtitle: "Energía fotovoltaica + Deep Sleep",
+    summary:
+      "Panel solar, gestión MPPT y batería recargable para operar semanas o meses sin red eléctrica en fincas y alta montaña.",
+    useCase: "Lotes remotos, páramos, quebradas y estaciones autónomas.",
+    accentHex: "#FACC15",
+    accentBrightHex: "#FDE047",
+    badgeNote: "Insignia vectorial INTI en diseño",
+  },
+  {
+    id: "MYU",
+    name: "MAYU · Alimentación Continua",
+    subtitle: "Energía fija AC/DC regulada",
+    summary:
+      "Suministro eléctrico continuo para nodos maestros, invernaderos, laboratorios o puntos con muestreo de alta frecuencia.",
+    useCase: "Gateways APU, beneficios de café, semilleros y estaciones base.",
+    accentHex: "#38BDF8",
+    accentBrightHex: "#7DD3FC",
+    badgeNote: "Insignia vectorial MAYU en diseño",
+  },
+];
+
+export const MESSENGER_PROFILES: ArchitectureProfileSpec<MessengerProfileId>[] = [
+  {
+    id: "CHK",
+    name: "CHASKI · Radio Local",
+    subtitle: "LoRa sub-GHz / ESP-NOW · Savia Link binario",
+    summary:
+      "Enlace de ultra bajo consumo entre nodos satélite y el concentrador APU sin depender de cobertura celular en parcela.",
+    useCase: "Redes multi-nodo en bosques de niebla, cafetales y cuencas.",
+    accentHex: "#AD703B",
+    accentBrightHex: "#D4955E",
+    badgeNote: "Insignia vectorial CHASKI en diseño",
+  },
+  {
+    id: "KTR",
+    name: "KUNTUR · Enlace Ascendente",
+    subtitle: "Wi-Fi / LTE-M / Satelital · MQTT salviabiot/v1",
+    summary:
+      "Transmisión directa hacia Savia con cola Store-and-Forward local en LittleFS/MicroSD para cero pérdida de datos ante cortes.",
+    useCase: "Nodos directos con señal o concentradores APU hacia la nube.",
+    accentHex: "#10B981",
+    accentBrightHex: "#34D399",
+    badgeNote: "Insignia vectorial KUNTUR en diseño",
+  },
+];
+
+export type GalleryCategory = "campo" | "hardware" | "presentaciones";
+
+export interface FieldGalleryItem {
+  id: string;
+  category: GalleryCategory;
+  categoryLabel: string;
+  title: string;
+  location: string;
+  stage: string;
+  description: string;
+  accentHex: string;
+  imageUrl?: string;
+}
+
+export const FIELD_GALLERY_ITEMS: FieldGalleryItem[] = [
+  {
+    id: "campo-001-inti",
+    category: "campo",
+    categoryLabel: "Despliegues en Campo",
+    title: "Corrida Forense TerraBit INTI v4.5 (CAMPO-001)",
+    location: "Pereira · Eje Cafetero (~1,395 msnm)",
+    stage: "Validado · 1,144 muestras",
+    description:
+      "Primera validación continua de 97.14 h en sustrato real con registro de marea barométrica S₂, inercia térmica radicular y evento de infiltración hídrica.",
+    accentHex: "#10B981",
+  },
+  {
+    id: "campo-rio-cuenca",
+    category: "campo",
+    categoryLabel: "Despliegues en Campo",
+    title: "Sesión Fotográfica en Cuenca y Suelo Vivo",
+    location: "Risaralda · Próxima jornada de campo",
+    stage: "En captura · Fin de semana",
+    description:
+      "Registro visual de la estación TerraBit en entorno ribereño y cobertura vegetal para documentar portabilidad, sellado y lectura en territorio.",
+    accentHex: "#38BDF8",
+  },
+  {
+    id: "hw-banco-calibracion",
+    category: "hardware",
+    categoryLabel: "Hardware & Banco",
+    title: "Placa Base Modular y Calibración Seco / Agua",
+    location: "Taller BIoT · Pereira",
+    stage: "Iteración v4.5 → v4.6",
+    description:
+      "Integración de escudo solar Stevenson, impermeabilización de sondas capacitivas, filtro de mediana + EMA y arquitectura SalviaBIoT_Core.",
+    accentHex: "#AD703B",
+  },
+  {
+    id: "presentaciones-ecosistema",
+    category: "presentaciones",
+    categoryLabel: "Presentaciones & Alianzas",
+    title: "Convocatorias, Semilleros y Espacios de Divulgación",
+    location: "UTP · Social Skin · ATE LAC",
+    stage: "En curaduría visual",
+    description:
+      "Espacio reservado para registros de ponencias, demostraciones de plataforma Savia & Mandarín, ferias tecnológicas y alianzas con productores.",
+    accentHex: "#F97316",
+  },
+];

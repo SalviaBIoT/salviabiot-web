@@ -1,5 +1,6 @@
 import { Sprout } from "lucide-react";
 import { FieldEvidenceSection } from "../components/sections/FieldEvidenceSection";
+import { FieldGallerySection } from "../components/sections/FieldGallerySection";
 import { ManifestoSection } from "../components/sections/ManifestoSection";
 import { usePageMeta } from "../hooks/usePageMeta";
 
@@ -7,7 +8,7 @@ export function ManifestoPage() {
   usePageMeta({
     title: "Territorio, Campo & Manifiesto | SalviaBIoT",
     description:
-      "Soberanía del Dato Ambiental, raíces etimológicas de SalviaBIoT, validación real CAMPO-001 en Eje Cafetero y convocatoria abierta Finca Zero.",
+      "Soberanía del Dato Ambiental, validación real CAMPO-001 con gráfica interactiva, galería de despliegues y convocatoria abierta Finca Zero.",
     path: "/manifiesto",
   });
 
@@ -23,17 +24,19 @@ export function ManifestoPage() {
           <span>Módulo 04 · Propósito, Territorio &amp; Validación</span>
         </span>
         <h1 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">
-          Soberanía del Dato y Reciprocidad Tecnológica
+          Soberanía del Dato, Campo Real y Galería
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#94A3B8] sm:text-base">
           El propósito detrás de SalviaBIoT, el programa abierto{" "}
-          <strong className="text-[#FACC15]">Finca Zero</strong> y la evidencia
-          real recopilada en campo en el Eje Cafetero.
+          <strong className="text-[#FACC15]">Finca Zero</strong>, la telemetría
+          real recopilada en campo ({`CAMPO-001`}) y nuestra bitácora visual de
+          despliegues y presentaciones.
         </p>
       </div>
 
       <ManifestoSection />
-      <FieldEvidenceSection />
+      <FieldEvidenceSection showChart />
+      <FieldGallerySection />
     </div>
   );
 }

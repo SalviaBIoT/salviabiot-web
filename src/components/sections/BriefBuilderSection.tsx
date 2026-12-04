@@ -44,11 +44,13 @@ type SendState = "idle" | "sending" | "sent" | "fallback";
 export interface BriefBuilderSectionProps {
   initialProjectType?: string;
   initialDomains?: string[];
+  initialNotes?: string;
 }
 
 export function BriefBuilderSection({
   initialProjectType = "",
   initialDomains = [],
+  initialNotes = "",
 }: BriefBuilderSectionProps = {}) {
   const [projectType, setProjectType] = useState<string>(initialProjectType);
   const [name, setName] = useState("");
@@ -58,7 +60,7 @@ export function BriefBuilderSection({
   const [domains, setDomains] = useState<string[]>(initialDomains);
   const [connectivity, setConnectivity] = useState<string>("");
   const [scale, setScale] = useState<string>("");
-  const [notes, setNotes] = useState("");
+  const [notes, setNotes] = useState(initialNotes);
   const [copied, setCopied] = useState(false);
   const [sendState, setSendState] = useState<SendState>("idle");
   const [sendMessage, setSendMessage] = useState("");

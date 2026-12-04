@@ -1,0 +1,245 @@
+import {
+  ArrowRight,
+  PlugZap,
+  Radio,
+  SatelliteDish,
+  Sun,
+  Terminal,
+} from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  ENERGY_PROFILES,
+  MESSENGER_PROFILES,
+  STATIONS,
+  type EnergyProfileId,
+  type MessengerProfileId,
+  type StationId,
+} from "../../data/ecosystem";
+import { SectionHeader } from "../common/SectionHeader";
+
+interface StationConfiguratorModuleProps {
+  selectedStationId: StationId;
+}
+
+export function StationConfiguratorModule({
+  selectedStationId,
+}: StationConfiguratorModuleProps) {
+  const [energyId, setEnergyId] = useState<EnergyProfileId>("INT");
+  const [messengerId, setMessengerId] = useState<MessengerProfileId>("CHK");
+
+  const station =
+    STATIONS.find((s) => s.id === selectedStationId) ?? STATIONS[0];
+  const energy =
+    ENERGY_PROFILES.find((e) => e.id === energyId) ?? ENERGY_PROFILES[0];
+  const messenger =
+    MESSENGER_PROFILES.find((m) => m.id === messengerId) ??
+    MESSENGER_PROFILES[0];
+
+  const nodeCode = `${station.code}-${energy.id}-${messenger.id}-01`;
+  const saviaLinkRoute =
+    messenger.id === "CHK"
+      ? `Savia Link Binario (LoRa/ESP-NOW) → Nodo APU → salviabiot/v1/${nodeCode.toLowerCase()}/telemetry`
+      : `Savia Link Directo (MQTT/TLS) → salviabiot/v1/${nodeCode.toLowerCase()}/telemetry`;
+
+  return (
+    <section id="arquitectura-modular" className="py-10">
+      <SectionHeader
+        code="// ESTÁNDAR ADR-EMP-002 · SAVIA LINK"
+        title="Perfiles de Energía y Transmisión Modular"
+        subtitle="Combina el dominio activo con su perfil energético y su canal de comunicación bajo el estándar oficial [DOMINIO]-[ENERGÍA]-[MENSAJERO]-[ID]."
+        accent="yaku"
+      />
+
+      <div className="bio-panel rounded-3xl p-6 sm:p-8">
+        {/* Identificador compuesto en vivo */}
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.1] bg-[#0B1117]/95 p-5 lg:flex-row lg:items-center">
+          <div>
+            <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#64748B] uppercase">
+              IDENTIFICADOR DE NODO GENERADO EN VIVO
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <span style={{ color: station.accentBrightHex }}>
+                {station.code}
+              </span>
+              <span className="text-[#475569]">-</span>
+              <span style={{ color: energy.accentBrightHex }}>{energy.id}</span>
+              <span className="text-[#475569]">-</span>
+              <span style={{ color: messenger.accentBrightHex }}>
+                {messenger.id}
+              </span>
+              <span className="text-[#475569]">-</span>
+              <span className="text-[#F8FAFC]">01</span>
+            </div>
+            <p className="mt-1.5 text-xs text-[#94A3B8]">
+              {station.name} ({station.domain}) · {energy.name} ·{" "}
+              {messenger.name}
+            </p>
+          </div>
+
+          <Link
+            to={`/pilotos?estacion=${station.id}&nodo=${encodeURIComponent(nodeCode)}`}
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#10B981] px-5 py-3 font-mono text-xs font-bold tracking-wider text-[#04130D] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#34D399]"
+          >
+            <span>Cotizar {nodeCode} en Brief</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {/* Selectores de Energía y Mensajero */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          {/* Columna 1: Energía (INTI vs MAYU) */}
+          <div>
+            <p className="font-mono text-xs font-bold tracking-[0.14em] text-[#FACC15] uppercase">
+              1. Perfil de Energía
+            </p>
+            <div className="mt-3 grid gap-3">
+              {ENERGY_PROFILES.map((item) => {
+                const active = item.id === energy.id;
+                const Icon = item.id === "INT" ? Sun : PlugZap;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setEnergyId(item.id)}
+                    className="flex min-h-[44px] cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all"
+                    style={{
+                      backgroundColor: active
+                        ? "rgba(22, 32, 43, 0.96)"
+                        : "rgba(11, 17, 23, 0.72)",
+                      borderColor: active
+                        ? item.accentHex
+                        : "rgba(255, 255, 255, 0.08)",
+                      boxShadow: active
+                        ? `0 0 24px ${item.accentHex}20`
+                        : "none",
+                    }}
+                  >
+                    {/* Espacio modular para futura insignia vectorial */}
+                    <div
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border bg-[#0B1117]"
+                      style={{ borderColor: `${item.accentHex}55` }}
+                    >
+                      <Icon
+                        className="h-5 w-5"
+                        style={{ color: item.accentBrightHex }}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-display text-sm font-bold text-[#F8FAFC]">
+                          {item.name}
+                        </span>
+                        <span
+                          className="rounded border px-2 py-0.5 font-mono text-[10px] font-bold"
+                          style={{
+                            borderColor: `${item.accentHex}50`,
+                            backgroundColor: `${item.accentHex}15`,
+                            color: item.accentBrightHex,
+                          }}
+                        >
+                          {item.id}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 font-mono text-[11px] text-[#94A3B8]">
+                        {item.subtitle}
+                      </p>
+                      <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
+                        {item.summary}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Columna 2: Mensajero / Transmisión (CHASKI vs KUNTUR) */}
+          <div>
+            <p className="font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
+              2. Perfil de Transmisión · Savia Link
+            </p>
+            <div className="mt-3 grid gap-3">
+              {MESSENGER_PROFILES.map((item) => {
+                const active = item.id === messenger.id;
+                const Icon = item.id === "CHK" ? Radio : SatelliteDish;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setMessengerId(item.id)}
+                    className="flex min-h-[44px] cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all"
+                    style={{
+                      backgroundColor: active
+                        ? "rgba(22, 32, 43, 0.96)"
+                        : "rgba(11, 17, 23, 0.72)",
+                      borderColor: active
+                        ? item.accentHex
+                        : "rgba(255, 255, 255, 0.08)",
+                      boxShadow: active
+                        ? `0 0 24px ${item.accentHex}20`
+                        : "none",
+                    }}
+                  >
+                    <div
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border bg-[#0B1117]"
+                      style={{ borderColor: `${item.accentHex}55` }}
+                    >
+                      <Icon
+                        className="h-5 w-5"
+                        style={{ color: item.accentBrightHex }}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-display text-sm font-bold text-[#F8FAFC]">
+                          {item.name}
+                        </span>
+                        <span
+                          className="rounded border px-2 py-0.5 font-mono text-[10px] font-bold"
+                          style={{
+                            borderColor: `${item.accentHex}50`,
+                            backgroundColor: `${item.accentHex}15`,
+                            color: item.accentBrightHex,
+                          }}
+                        >
+                          {item.id}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 font-mono text-[11px] text-[#94A3B8]">
+                        {item.subtitle}
+                      </p>
+                      <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
+                        {item.summary}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Ruta técnica Savia Link */}
+        <div className="mt-6 rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/95 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#34D399]">
+            <span className="inline-flex items-center gap-1.5 font-semibold">
+              <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>RUTA DE TELEMETRÍA · PROTOCOLO SAVIA LINK</span>
+            </span>
+            <span className="text-[#64748B]">
+              Insignias vectoriales dedicadas en desarrollo
+            </span>
+          </div>
+          <p className="mt-2 overflow-x-auto font-mono text-xs text-[#CBD5E1]">
+            {saviaLinkRoute}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

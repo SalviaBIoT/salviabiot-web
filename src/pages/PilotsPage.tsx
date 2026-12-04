@@ -27,8 +27,12 @@ export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
   const [searchParams] = useSearchParams();
   const tipoParam = searchParams.get("tipo") ?? "";
   const estacionParam = (searchParams.get("estacion") ?? "").toLowerCase();
+  const nodoParam = searchParams.get("nodo") ?? "";
   const mappedDomain = STATION_TO_DOMAIN[estacionParam];
   const initialDomains = mappedDomain ? [mappedDomain] : [];
+  const initialNotes = nodoParam
+    ? `Configuración modular sugerida desde /estaciones: ${nodoParam}.`
+    : "";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
@@ -52,9 +56,10 @@ export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
       </div>
 
       <BriefBuilderSection
-        key={`${tipoParam}-${estacionParam}`}
+        key={`${tipoParam}-${estacionParam}-${nodoParam}`}
         initialProjectType={tipoParam}
         initialDomains={initialDomains}
+        initialNotes={initialNotes}
       />
 
       <PlatformGateway onOpenPlatformGateway={onOpenPlatformGateway} />
