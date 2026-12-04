@@ -250,9 +250,14 @@ export default async function handler(req, res) {
       process.env.BRIEF_FROM_EMAIL ||
       "Savia · SalviaBIoT <savia@salviabiot.com>";
 
-    // 4. Mensaje cálido y personalizado de WhatsApp en 1 clic
+    // 4. Mensaje cálido, estructurado por párrafos y sin emojis en URL (evita '' en wa.me)
     const orgPhrase = organization ? ` de ${organization}` : "";
-    const waReplyMessage = `¡Hola${name ? ` ${name}` : ""}! 🌱 Soy Daniel Felipe Duque, fundador de SalviaBIoT. Qué gusto saludarte. Ya recibimos la solicitud${orgPhrase} (radicado ${referenceId}) y estuvimos revisando los detalles de tu territorio. Me encantaría escucharte unos minutos para entender mejor el proyecto y mirar juntos cómo podemos apoyarles. ¿Te queda bien hablar por aquí o prefieres una llamada corta? 🌿`;
+    const waReplyMessage = [
+      `¡Hola${name ? ` ${name}` : ""}! Qué gusto saludarte.`,
+      `Soy Daniel Felipe Duque, fundador de SalviaBIoT. Ya recibimos la solicitud${orgPhrase} y estuvimos revisando los detalles de tu territorio.`,
+      "Me encantaría escucharte unos minutos para entender mejor el proyecto y mirar juntos cómo podemos apoyarles.",
+      "¿Te queda bien conversar por aquí o prefieres que coordinemos una llamada corta?",
+    ].join("\n\n");
 
     const requesterWaUrl = waDigits
       ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waReplyMessage)}`
@@ -391,7 +396,7 @@ export default async function handler(req, res) {
         );
         const companyWaUrl = companyWaDigits
           ? `https://wa.me/${companyWaDigits}?text=${encodeURIComponent(
-              `¡Hola SalviaBIoT! 🌱 Acabo de radicar mi solicitud ${referenceId} y quisiera ampliar algunos detalles.`,
+              `¡Hola SalviaBIoT! Acabo de enviar mi ficha de proyecto (${referenceId}) y quisiera ampliar algunos detalles.`,
             )}`
           : "";
         const bookingUrl = clampText(process.env.BRIEF_BOOKING_URL, 300);

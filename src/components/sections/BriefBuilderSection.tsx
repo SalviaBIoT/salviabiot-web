@@ -213,7 +213,7 @@ export function BriefBuilderSection({
     const cleanNum = SITE_CONFIG.whatsappNumber.replace(/\D/g, "");
     if (!cleanNum || !hasContent) return "";
     const text = referenceId
-      ? `¡Hola SalviaBIoT! 🌱 Acabo de radicar mi solicitud ${referenceId}:\n\n${briefText}`
+      ? `¡Hola SalviaBIoT! Acabo de enviar mi ficha de proyecto (${referenceId}):\n\n${briefText}`
       : briefText;
     return `https://wa.me/${cleanNum}?text=${encodeURIComponent(text)}`;
   }, [hasContent, briefText, referenceId]);
