@@ -9,6 +9,7 @@ import {
   Loader2,
   Mail,
   MessageSquare,
+  Mountain,
   RotateCcw,
   Send,
   ShieldCheck,
@@ -22,6 +23,14 @@ const PROJECT_TYPES = [
   "Conservación / Páramo",
   "Investigación / Semillero",
   "Alianza Institucional",
+] as const;
+
+const ALTITUDE_RANGES = [
+  "Cálido (< 1.000 msnm)",
+  "Cafetero / Templado (1.000 – 1.800 msnm)",
+  "Frío / Andino (1.800 – 2.800 msnm)",
+  "Páramo / Alta Montaña (> 2.800 msnm)",
+  "No conozco la altitud",
 ] as const;
 
 const DOMAIN_OPTIONS = [
@@ -77,7 +86,9 @@ export function BriefBuilderSection({
   const [projectType, setProjectType] = useState<string>(initialProjectType);
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
-  const [location, setLocation] = useState("");
+  const [place, setPlace] = useState("");
+  const [altitudeRange, setAltitudeRange] = useState("");
+  const [exactAltitude, setExactAltitude] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [domains, setDomains] = useState<string[]>(initialDomains);
@@ -124,14 +135,29 @@ export function BriefBuilderSection({
   const phoneInvalid = phoneTrimmed.length > 0 && !normalizedPhone;
   const hasReturnChannel = emailValid || Boolean(normalizedPhone);
 
+  const altitudeSummary = useMemo(() => {
+    const cleanExact = exactAltitude.trim().replace(/[^\d.,]/g, "");
+    const parts: string[] = [];
+    if (altitudeRange) parts.push(altitudeRange);
+    if (cleanExact) parts.push(`${cleanExact} msnm`);
+    return parts.join(" · ");
+  }, [altitudeRange, exactAltitude]);
+
+  const combinedLocation = useMemo(() => {
+    const parts: string[] = [];
+    if (place.trim()) parts.push(place.trim());
+    if (altitudeSummary) parts.push(altitudeSummary);
+    return parts.join(" · ");
+  }, [place, altitudeSummary]);
+
   const briefLines = useMemo(() => {
     const lines: string[] = [];
     if (projectType) lines.push(`• Tipo de proyecto: ${projectType}`);
     if (name.trim()) lines.push(`• Responsable: ${name.trim()}`);
     if (organization.trim())
-      lines.push(`• Organización / Finca: ${organization.trim()}`);
-    if (location.trim())
-      lines.push(`• Territorio / Altitud: ${location.trim()}`);
+      lines.push(`• Finca / Organización: ${organization.trim()}`);
+    if (place.trim()) lines.push(`• Municipio / Vereda: ${place.trim()}`);
+    if (altitudeSummary) lines.push(`• Piso térmico / Altitud: ${altitudeSummary}`);
     if (emailTrimmed) lines.push(`• Correo electrónico: ${emailTrimmed}`);
     if (phoneTrimmed) {
       lines.push(
@@ -148,7 +174,8 @@ export function BriefBuilderSection({
     projectType,
     name,
     organization,
-    location,
+    place,
+    altitudeSummary,
     emailTrimmed,
     phoneTrimmed,
     normalizedPhone,
@@ -165,15 +192,15 @@ export function BriefBuilderSection({
   const briefText = useMemo(() => {
     if (!hasContent) return "";
     return [
-      "[BRIEF_SALVIABIOT_V2]",
+      "[FICHA_PROYECTO_SALVIABIOT]",
       ...briefLines,
-      "— Generado desde salviabiot.com/pilotos",
+      "— Enviada desde salviabiot.com/pilotos",
     ].join("\n");
   }, [hasContent, briefLines]);
 
   const mailtoHref = useMemo(() => {
-    const subject = `[Brief SalviaBIoT]${
-      projectType ? ` ${projectType}` : " Solicitud de Piloto / Alianza"
+    const subject = `[Solicitud Piloto SalviaBIoT]${
+      projectType ? ` ${projectType}` : ""
     }${organization.trim() ? ` · ${organization.trim()}` : ""}`;
     return `mailto:${SITE_CONFIG.emails.partnerships}?subject=${encodeURIComponent(
       subject,
@@ -184,13 +211,13 @@ export function BriefBuilderSection({
     const cleanNum = SITE_CONFIG.whatsappNumber.replace(/\D/g, "");
     if (!cleanNum || !hasContent) return "";
     const text = referenceId
-      ? `Hola SalviaBIoT, acabo de radicar el brief ${referenceId}:\n\n${briefText}`
+      ? `¡Hola SalviaBIoT! 🌱 Acabo de radicar mi solicitud ${referenceId}:\n\n${briefText}`
       : briefText;
     return `https://wa.me/${cleanNum}?text=${encodeURIComponent(text)}`;
   }, [hasContent, briefText, referenceId]);
 
   const stepCompleted: Record<StepId, boolean> = {
-    1: Boolean(projectType || organization.trim() || location.trim()),
+    1: Boolean(projectType || organization.trim() || place.trim() || altitudeSummary),
     2: Boolean(domains.length > 0 || connectivity || scale || notes.trim()),
     3: Boolean(name.trim() || emailValid || normalizedPhone),
   };
@@ -212,7 +239,9 @@ export function BriefBuilderSection({
     setProjectType("");
     setName("");
     setOrganization("");
-    setLocation("");
+    setPlace("");
+    setAltitudeRange("");
+    setExactAltitude("");
     setEmail("");
     setPhone("");
     setDomains([]);
@@ -240,10 +269,15 @@ export function BriefBuilderSection({
           projectType,
           name: name.trim(),
           organization: organization.trim(),
-          location: location.trim(),
+          location: combinedLocation,
+          place: place.trim(),
+          altitudeRange,
+          exactAltitude: exactAltitude.trim(),
           email: emailTrimmed,
           phone: normalizedPhone ? `+${normalizedPhone}` : phoneTrimmed,
-          contact: emailTrimmed || (normalizedPhone ? `+${normalizedPhone}` : phoneTrimmed),
+          contact:
+            emailTrimmed ||
+            (normalizedPhone ? `+${normalizedPhone}` : phoneTrimmed),
           domains,
           connectivity,
           scale,
@@ -260,8 +294,8 @@ export function BriefBuilderSection({
         setAutoReplySent(Boolean(data?.autoReplySent));
         setSendMessage(
           data?.autoReplySent
-            ? `Brief enviado a ${SITE_CONFIG.emails.partnerships}. Savia te envió una confirmación con copia a ${emailTrimmed}.`
-            : `Brief enviado automáticamente por Savia a ${SITE_CONFIG.emails.partnerships}.`,
+            ? `Solicitud enviada a ${SITE_CONFIG.emails.partnerships}. Savia te envió confirmación con copia a ${emailTrimmed}.`
+            : `Solicitud enviada automáticamente por Savia a ${SITE_CONFIG.emails.partnerships}.`,
         );
         return;
       }
@@ -269,12 +303,12 @@ export function BriefBuilderSection({
       setSendState("fallback");
       setSendMessage(
         data?.message ||
-          "El envío automático está pendiente de activar; puedes copiar el brief o enviarlo desde tu correo.",
+          "El envío automático está pendiente de activar; puedes copiar tu ficha o enviarla desde tu correo.",
       );
     } catch {
       setSendState("fallback");
       setSendMessage(
-        "No se pudo conectar con el servidor de envío; copia el brief o usa tu cliente de correo.",
+        "No se pudo conectar con el servidor de envío; copia tu ficha o usa tu cliente de correo.",
       );
     }
   };
@@ -282,15 +316,15 @@ export function BriefBuilderSection({
   return (
     <section id="brief" className="scroll-mt-24 py-8 sm:py-10">
       <SectionHeader
-        code="// GENERADOR DE BRIEF V2"
+        code="// FICHA DE PROYECTO"
         title="Solicitar Piloto o Alianza"
-        subtitle="Completa en 3 pasos cortos solo lo que aplique a tu territorio: Savia genera tu radicado y envía el brief directo a nuestro equipo."
+        subtitle="Cuéntanos en 3 pasos cortos sobre tu finca, cuenca o proyecto: Savia arma tu ficha, genera el radicado y la envía directo a nuestro equipo."
       />
 
       <div className="bio-panel-savia rounded-3xl p-5 sm:p-8">
         {/* Barra de pasos (Stepper progresivo con salto libre) */}
         <nav
-          aria-label="Pasos del generador de brief"
+          aria-label="Pasos de la solicitud de piloto"
           className="mb-6 grid grid-cols-3 gap-2 border-b border-white/[0.08] pb-5"
         >
           {STEPS.map((item) => {
@@ -391,7 +425,7 @@ export function BriefBuilderSection({
                       htmlFor="brief-org"
                       className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase"
                     >
-                      Organización / Finca / Entidad
+                      Finca / Organización / Entidad
                     </label>
                     <input
                       id="brief-org"
@@ -401,28 +435,84 @@ export function BriefBuilderSection({
                         setOrganization(e.target.value);
                         resetSendNotice();
                       }}
-                      placeholder="Ej. Finca La Esperanza / UTP"
+                      placeholder="Ej. Finca El Paraíso / UTP"
                       className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
-                      htmlFor="brief-location"
+                      htmlFor="brief-place"
                       className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase"
                     >
-                      Territorio / Altitud (msnm)
+                      Municipio / Vereda / Departamento
                     </label>
                     <input
-                      id="brief-location"
+                      id="brief-place"
                       type="text"
-                      value={location}
+                      value={place}
                       onChange={(e) => {
-                        setLocation(e.target.value);
+                        setPlace(e.target.value);
                         resetSendNotice();
                       }}
-                      placeholder="Ej. Pereira, Risaralda · 1.800 msnm"
+                      placeholder="Ej. Fresno, Tolima · Vereda La Linda"
                       className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Altitud separada: Pisos térmicos de Colombia + dato exacto opcional */}
+                <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/65 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#FACC15] uppercase">
+                      <Mountain className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Piso térmico / Altitud estimada</span>
+                    </span>
+                    <span className="font-mono text-[10px] text-[#64748B]">
+                      Elige un rango si no sabes el dato exacto
+                    </span>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {ALTITUDE_RANGES.map((range) => {
+                      const active = altitudeRange === range;
+                      return (
+                        <button
+                          key={range}
+                          type="button"
+                          onClick={() =>
+                            toggleSingle(altitudeRange, range, setAltitudeRange)
+                          }
+                          className={`min-h-[44px] cursor-pointer rounded-xl border px-3 py-2 text-left text-xs transition-all ${
+                            active
+                              ? "border-[#FACC15] bg-[#FACC15]/15 text-[#FDE047]"
+                              : "border-white/[0.08] bg-[#0B1117]/80 text-[#CBD5E1] hover:border-white/25"
+                          }`}
+                        >
+                          {range}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-3.5">
+                    <label
+                      htmlFor="brief-exact-altitude"
+                      className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase"
+                    >
+                      Altitud exacta en metros · msnm (opcional)
+                    </label>
+                    <input
+                      id="brief-exact-altitude"
+                      type="text"
+                      inputMode="numeric"
+                      value={exactAltitude}
+                      onChange={(e) => {
+                        setExactAltitude(e.target.value);
+                        resetSendNotice();
+                      }}
+                      placeholder="Ej. 1650"
+                      className="mt-1.5 min-h-[44px] w-full max-w-[220px] rounded-xl border border-white/[0.1] bg-[#0B1117]/95 px-3.5 py-2 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#FACC15] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -520,7 +610,7 @@ export function BriefBuilderSection({
                       setNotes(e.target.value);
                       resetSendNotice();
                     }}
-                    placeholder="Ej. Necesitamos vigilar humedad de suelo en época seca y alertas tempranas para equipo de campo."
+                    placeholder="Ej. Queremos vigilar humedad del suelo en café o aguacate en época seca y recibir alertas tempranas."
                     className="mt-1.5 w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
                   />
                 </div>
@@ -544,7 +634,7 @@ export function BriefBuilderSection({
                       setName(e.target.value);
                       resetSendNotice();
                     }}
-                    placeholder="Ej. Laura Gómez"
+                    placeholder="Ej. Orlando Duque"
                     className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
                   />
                 </div>
@@ -568,7 +658,7 @@ export function BriefBuilderSection({
                         setEmail(e.target.value);
                         resetSendNotice();
                       }}
-                      placeholder="Ej. laura@entidad.org"
+                      placeholder="Ej. correo@ejemplo.com"
                       className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none ${
                         emailInvalid
                           ? "border-rose-500/80 focus:border-rose-400"
@@ -607,14 +697,14 @@ export function BriefBuilderSection({
                             aria-hidden="true"
                           />
                           <span>
-                            Correo válido · Savia enviará confirmación y copia
-                            (24–48 h hábiles).
+                            Correo válido · Savia enviará confirmación y copia de
+                            tu ficha.
                           </span>
                         </>
                       ) : (
                         <span>
-                          Si ingresas tu correo, recibirás radicado y copia
-                          automática.
+                          Si ingresas tu correo, Savia te enviará tu radicado y
+                          copia automática.
                         </span>
                       )}
                     </p>
@@ -732,15 +822,15 @@ export function BriefBuilderSection({
               <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#10B981]">
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>VISTA PREVIA DEL BRIEF</span>
+                  <span>RESUMEN DE TU SOLICITUD</span>
                 </span>
                 <span className="rounded bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] text-[#34D399]">
                   {sendState === "sent"
-                    ? "RADICADO"
+                    ? "RADICADA"
                     : hasValidationError
                       ? "REVISAR DATOS"
                       : hasContent
-                        ? "LISTO PARA ENVIAR"
+                        ? "LISTA PARA ENVIAR"
                         : "EN ESPERA"}
                 </span>
               </div>
@@ -756,7 +846,7 @@ export function BriefBuilderSection({
                     Paso 1.
                   </p>
                   <p className="mt-1.5 text-[11px] text-[#64748B]">
-                    Solo aparecerán en el brief los campos que completes.
+                    Solo aparecerán en tu ficha los campos que completes.
                   </p>
                 </div>
               )}
@@ -788,19 +878,22 @@ export function BriefBuilderSection({
                 </div>
               )}
 
-              {hasContent && !hasValidationError && !hasReturnChannel && sendState !== "sent" && (
-                <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-[#94A3B8]">
-                  Sugerencia: agrega tu correo o WhatsApp en el{" "}
-                  <button
-                    type="button"
-                    onClick={() => setStep(3)}
-                    className="cursor-pointer font-mono font-semibold text-[#34D399] underline"
-                  >
-                    Paso 3
-                  </button>{" "}
-                  para poder responderte y enviarte tu radicado.
-                </p>
-              )}
+              {hasContent &&
+                !hasValidationError &&
+                !hasReturnChannel &&
+                sendState !== "sent" && (
+                  <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-[#94A3B8]">
+                    Sugerencia: agrega tu correo o WhatsApp en el{" "}
+                    <button
+                      type="button"
+                      onClick={() => setStep(3)}
+                      className="cursor-pointer font-mono font-semibold text-[#34D399] underline"
+                    >
+                      Paso 3
+                    </button>{" "}
+                    para poder responderte y enviarte tu radicado.
+                  </p>
+                )}
 
               {sendState === "sent" ? (
                 <div className="space-y-3 rounded-xl border border-[#10B981]/45 bg-[#10B981]/10 p-4">
@@ -811,13 +904,13 @@ export function BriefBuilderSection({
                     />
                     <div>
                       <p className="font-mono font-bold uppercase">
-                        Solicitud recibida{" "}
+                        Solicitud radicada{" "}
                         {referenceId ? `· ${referenceId}` : ""}
                       </p>
                       <p className="mt-1 text-[#CBD5E1]">{sendMessage}</p>
                       {autoReplySent && (
                         <p className="mt-1 font-mono text-[11px] text-[#34D399]">
-                          Tiempo estimado de respuesta: 24–48 h hábiles.
+                          Tiempo estimado de respuesta: menos de 48 horas hábiles.
                         </p>
                       )}
                     </div>
@@ -828,7 +921,7 @@ export function BriefBuilderSection({
                     className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0B1117] px-4 py-2 font-mono text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#10B981]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Crear nuevo brief</span>
+                    <span>Crear nueva solicitud</span>
                   </button>
                 </div>
               ) : (
@@ -853,7 +946,7 @@ export function BriefBuilderSection({
                   ) : (
                     <>
                       <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>Enviar Brief Directo</span>
+                      <span>Enviar Solicitud</span>
                     </>
                   )}
                 </button>
@@ -909,13 +1002,13 @@ export function BriefBuilderSection({
                       aria-hidden="true"
                     />
                     <span className="text-[#34D399]">
-                      ¡Brief copiado al portapapeles!
+                      ¡Ficha copiada al portapapeles!
                     </span>
                   </>
                 ) : (
                   <>
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copiar Brief</span>
+                    <span>Copiar Ficha</span>
                   </>
                 )}
               </button>

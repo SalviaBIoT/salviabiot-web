@@ -308,7 +308,7 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
                   }`
                 }
               >
-                Solicitar Piloto · Brief
+                Solicitar Piloto · Ficha de Proyecto
               </NavLink>
             </li>
           </ul>

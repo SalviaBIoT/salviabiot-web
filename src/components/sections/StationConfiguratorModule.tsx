@@ -81,7 +81,7 @@ export function StationConfiguratorModule({
             to={`/pilotos?estacion=${station.id}&nodo=${encodeURIComponent(nodeCode)}`}
             className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#10B981] px-5 py-3 font-mono text-xs font-bold tracking-wider text-[#04130D] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#34D399]"
           >
-            <span>Cotizar {nodeCode} en Brief</span>
+            <span>Solicitar piloto con {nodeCode}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

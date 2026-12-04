@@ -129,7 +129,7 @@ export function PlatformDialog({ open, onClose }: PlatformDialogProps) {
             className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#10B981] px-4 py-2 font-mono text-xs font-bold text-[#04130D] transition-colors hover:bg-[#34D399]"
           >
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Solicitar acceso vía Brief</span>
+            <span>Solicitar acceso piloto</span>
           </Link>
 
           {SITE_CONFIG.platformLive && (

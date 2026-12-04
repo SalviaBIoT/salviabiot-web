@@ -40,7 +40,7 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
                   Prueba cómo Mandarín traduce lecturas de sensores sin registro,
-                  o genera un brief técnico en 60 segundos para tu finca,
+                  o arma tu ficha de proyecto en 60 segundos para tu finca,
                   reserva o investigación.
                 </p>
               </div>

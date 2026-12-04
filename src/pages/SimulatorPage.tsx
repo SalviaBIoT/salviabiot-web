@@ -69,7 +69,7 @@ export function SimulatorPage({
             ¿Quieres llevar esta telemetría a tu finca, cuenca o reserva?
           </p>
           <p className="mt-0.5 text-xs text-[#94A3B8]">
-            Configura un brief técnico en menos de un minuto para evaluar un
+            Completa una ficha de proyecto en menos de un minuto para evaluar un
             piloto real con estaciones SalviaBIoT.
           </p>
         </div>

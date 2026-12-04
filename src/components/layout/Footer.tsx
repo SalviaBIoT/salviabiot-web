@@ -79,7 +79,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                   to="/pilotos"
                   className="inline-flex min-h-[42px] items-center transition-colors hover:text-[#34D399]"
                 >
-                  Solicitar Piloto · Generador de Brief
+                  Solicitar Piloto · Ficha de Proyecto
                 </Link>
               </li>
               <li>

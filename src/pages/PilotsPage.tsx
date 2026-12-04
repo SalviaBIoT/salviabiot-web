@@ -18,9 +18,9 @@ const STATION_TO_DOMAIN: Record<string, string> = {
 
 export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
   usePageMeta({
-    title: "Pilotos, Alianzas & Generador de Brief | SalviaBIoT",
+    title: "Pilotos, Alianzas & Ficha de Proyecto | SalviaBIoT",
     description:
-      "Estructura y envía un brief técnico directo a SalviaBIoT para pilotos en campo, convocatoria Finca Zero o alianzas institucionales.",
+      "Completa la ficha de tu finca, reserva o proyecto y envíala directo a SalviaBIoT para pilotos en campo, convocatoria Finca Zero o alianzas.",
     path: "/pilotos",
   });
 
@@ -49,9 +49,9 @@ export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
           Diseña tu Piloto Territorial o Alianza
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#94A3B8] sm:text-base">
-          Completa solo los parámetros que apliquen a tu predio, reserva o
-          institución. Savia estructura tu brief y lo envía directo a nuestro
-          equipo sin salir de la web.
+          Completa solo los datos que apliquen a tu predio, reserva o
+          institución. Savia arma tu ficha de proyecto y la envía directo a
+          nuestro equipo sin salir de la web.
         </p>
       </div>
 
