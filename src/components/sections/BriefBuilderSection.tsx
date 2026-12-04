@@ -1,5 +1,6 @@
 import {
   AlertCircle,
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   Check,
@@ -51,6 +52,14 @@ const STEPS = [
 
 type StepId = 1 | 2 | 3;
 type SendState = "idle" | "sending" | "sent" | "fallback";
+
+function normalizeWhatsAppDigits(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length === 10 && digits.startsWith("3")) {
+    return `57${digits}`;
+  }
+  return digits.length >= 10 ? digits : "";
+}
 
 export interface BriefBuilderSectionProps {
   initialProjectType?: string;
@@ -106,6 +115,15 @@ export function BriefBuilderSection({
     resetSendNotice();
   };
 
+  const emailTrimmed = email.trim();
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed);
+  const emailInvalid = emailTrimmed.length > 0 && !emailValid;
+
+  const phoneTrimmed = phone.trim();
+  const normalizedPhone = normalizeWhatsAppDigits(phoneTrimmed);
+  const phoneInvalid = phoneTrimmed.length > 0 && !normalizedPhone;
+  const hasReturnChannel = emailValid || Boolean(normalizedPhone);
+
   const briefLines = useMemo(() => {
     const lines: string[] = [];
     if (projectType) lines.push(`• Tipo de proyecto: ${projectType}`);
@@ -114,8 +132,12 @@ export function BriefBuilderSection({
       lines.push(`• Organización / Finca: ${organization.trim()}`);
     if (location.trim())
       lines.push(`• Territorio / Altitud: ${location.trim()}`);
-    if (email.trim()) lines.push(`• Correo electrónico: ${email.trim()}`);
-    if (phone.trim()) lines.push(`• WhatsApp / Teléfono: ${phone.trim()}`);
+    if (emailTrimmed) lines.push(`• Correo electrónico: ${emailTrimmed}`);
+    if (phoneTrimmed) {
+      lines.push(
+        `• WhatsApp / Teléfono: ${normalizedPhone ? `+${normalizedPhone}` : phoneTrimmed}`,
+      );
+    }
     if (domains.length > 0)
       lines.push(`• Capas de interés: ${domains.join(", ")}`);
     if (connectivity) lines.push(`• Conectividad en zona: ${connectivity}`);
@@ -127,8 +149,9 @@ export function BriefBuilderSection({
     name,
     organization,
     location,
-    email,
-    phone,
+    emailTrimmed,
+    phoneTrimmed,
+    normalizedPhone,
     domains,
     connectivity,
     scale,
@@ -136,7 +159,8 @@ export function BriefBuilderSection({
   ]);
 
   const hasContent = briefLines.length > 0;
-  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const hasValidationError = emailInvalid || phoneInvalid;
+  const canSubmit = hasContent && !hasValidationError && sendState !== "sending";
 
   const briefText = useMemo(() => {
     if (!hasContent) return "";
@@ -159,13 +183,16 @@ export function BriefBuilderSection({
   const whatsappHref = useMemo(() => {
     const cleanNum = SITE_CONFIG.whatsappNumber.replace(/\D/g, "");
     if (!cleanNum || !hasContent) return "";
-    return `https://wa.me/${cleanNum}?text=${encodeURIComponent(briefText)}`;
-  }, [hasContent, briefText]);
+    const text = referenceId
+      ? `Hola SalviaBIoT, acabo de radicar el brief ${referenceId}:\n\n${briefText}`
+      : briefText;
+    return `https://wa.me/${cleanNum}?text=${encodeURIComponent(text)}`;
+  }, [hasContent, briefText, referenceId]);
 
   const stepCompleted: Record<StepId, boolean> = {
     1: Boolean(projectType || organization.trim() || location.trim()),
     2: Boolean(domains.length > 0 || connectivity || scale || notes.trim()),
-    3: Boolean(name.trim() || email.trim() || phone.trim()),
+    3: Boolean(name.trim() || emailValid || normalizedPhone),
   };
 
   const handleCopy = async () => {
@@ -200,7 +227,7 @@ export function BriefBuilderSection({
   };
 
   const handleAutomatedSend = async () => {
-    if (!hasContent || sendState === "sending") return;
+    if (!canSubmit) return;
     setSendState("sending");
     setSendMessage("");
 
@@ -214,9 +241,9 @@ export function BriefBuilderSection({
           name: name.trim(),
           organization: organization.trim(),
           location: location.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          contact: email.trim() || phone.trim(),
+          email: emailTrimmed,
+          phone: normalizedPhone ? `+${normalizedPhone}` : phoneTrimmed,
+          contact: emailTrimmed || (normalizedPhone ? `+${normalizedPhone}` : phoneTrimmed),
           domains,
           connectivity,
           scale,
@@ -233,7 +260,7 @@ export function BriefBuilderSection({
         setAutoReplySent(Boolean(data?.autoReplySent));
         setSendMessage(
           data?.autoReplySent
-            ? `Brief enviado a ${SITE_CONFIG.emails.partnerships}. Savia te envió una confirmación con copia a ${email.trim()}.`
+            ? `Brief enviado a ${SITE_CONFIG.emails.partnerships}. Savia te envió una confirmación con copia a ${emailTrimmed}.`
             : `Brief enviado automáticamente por Savia a ${SITE_CONFIG.emails.partnerships}.`,
         );
         return;
@@ -269,6 +296,7 @@ export function BriefBuilderSection({
           {STEPS.map((item) => {
             const active = step === item.id;
             const completed = stepCompleted[item.id];
+            const hasStepError = item.id === 3 && hasValidationError;
             return (
               <button
                 key={item.id}
@@ -276,23 +304,27 @@ export function BriefBuilderSection({
                 aria-current={active ? "step" : undefined}
                 onClick={() => setStep(item.id)}
                 className={`flex min-h-[54px] cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border px-1.5 py-2 text-center transition-all sm:min-h-[48px] sm:flex-row sm:justify-start sm:gap-2 sm:px-3 sm:text-left ${
-                  active
-                    ? "border-[#10B981] bg-[#10B981]/15 text-[#F8FAFC]"
-                    : completed
-                      ? "border-[#10B981]/35 bg-[#0B1117]/80 text-[#34D399]"
-                      : "border-white/[0.08] bg-[#0B1117]/60 text-[#94A3B8] hover:border-white/25"
+                  hasStepError
+                    ? "border-rose-500/70 bg-rose-500/12 text-rose-200"
+                    : active
+                      ? "border-[#10B981] bg-[#10B981]/15 text-[#F8FAFC]"
+                      : completed
+                        ? "border-[#10B981]/35 bg-[#0B1117]/80 text-[#34D399]"
+                        : "border-white/[0.08] bg-[#0B1117]/60 text-[#94A3B8] hover:border-white/25"
                 }`}
               >
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold ${
-                    active
-                      ? "bg-[#10B981] text-[#04130D]"
-                      : completed
-                        ? "bg-[#10B981]/20 text-[#34D399]"
-                        : "bg-white/[0.08] text-[#94A3B8]"
+                    hasStepError
+                      ? "bg-rose-500/25 text-rose-200"
+                      : active
+                        ? "bg-[#10B981] text-[#04130D]"
+                        : completed
+                          ? "bg-[#10B981]/20 text-[#34D399]"
+                          : "bg-white/[0.08] text-[#94A3B8]"
                   }`}
                 >
-                  {completed && !active ? (
+                  {completed && !active && !hasStepError ? (
                     <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   ) : (
                     item.id
@@ -528,18 +560,63 @@ export function BriefBuilderSection({
                     <input
                       id="brief-email"
                       type="email"
+                      inputMode="email"
+                      aria-invalid={emailInvalid}
+                      aria-describedby="brief-email-help"
                       value={email}
                       onChange={(e) => {
                         setEmail(e.target.value);
                         resetSendNotice();
                       }}
                       placeholder="Ej. laura@entidad.org"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
+                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none ${
+                        emailInvalid
+                          ? "border-rose-500/80 focus:border-rose-400"
+                          : emailValid
+                            ? "border-[#10B981]/70 focus:border-[#34D399]"
+                            : "border-white/[0.1] focus:border-[#10B981]"
+                      }`}
                     />
-                    <p className="mt-1 text-[11px] text-[#64748B]">
-                      {emailValid
-                        ? "Savia te enviará confirmación y copia en 24–48 h hábiles."
-                        : "Si ingresas tu correo, recibirás radicado y copia automática."}
+                    <p
+                      id="brief-email-help"
+                      role={emailInvalid ? "alert" : undefined}
+                      className={`mt-1.5 flex items-start gap-1.5 text-[11px] ${
+                        emailInvalid
+                          ? "text-rose-300"
+                          : emailValid
+                            ? "text-[#34D399]"
+                            : "text-[#64748B]"
+                      }`}
+                    >
+                      {emailInvalid ? (
+                        <>
+                          <AlertTriangle
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Revisa el formato del correo (falta `@` o dominio,
+                            ej. nombre@entidad.org) para que Savia pueda enviarte
+                            el radicado.
+                          </span>
+                        </>
+                      ) : emailValid ? (
+                        <>
+                          <CheckCircle2
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            Correo válido · Savia enviará confirmación y copia
+                            (24–48 h hábiles).
+                          </span>
+                        </>
+                      ) : (
+                        <span>
+                          Si ingresas tu correo, recibirás radicado y copia
+                          automática.
+                        </span>
+                      )}
                     </p>
                   </div>
 
@@ -553,14 +630,40 @@ export function BriefBuilderSection({
                     <input
                       id="brief-phone"
                       type="tel"
+                      inputMode="tel"
+                      aria-invalid={phoneInvalid}
+                      aria-describedby="brief-phone-help"
                       value={phone}
                       onChange={(e) => {
                         setPhone(e.target.value);
                         resetSendNotice();
                       }}
-                      placeholder="Ej. +57 300 000 0000"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
+                      placeholder="Ej. 300 000 0000 o +57 300..."
+                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none ${
+                        phoneInvalid
+                          ? "border-rose-500/80 focus:border-rose-400"
+                          : normalizedPhone
+                            ? "border-[#10B981]/60 focus:border-[#34D399]"
+                            : "border-white/[0.1] focus:border-[#10B981]"
+                      }`}
                     />
+                    <p
+                      id="brief-phone-help"
+                      role={phoneInvalid ? "alert" : undefined}
+                      className={`mt-1.5 text-[11px] ${
+                        phoneInvalid
+                          ? "text-rose-300"
+                          : normalizedPhone
+                            ? "text-[#34D399]"
+                            : "text-[#64748B]"
+                      }`}
+                    >
+                      {phoneInvalid
+                        ? "Ingresa al menos 10 dígitos (ej. 318 441 7779) para habilitar contacto directo."
+                        : normalizedPhone
+                          ? `WhatsApp listo: +${normalizedPhone}`
+                          : "Si es celular en Colombia (10 dígitos), agregamos +57 automáticamente."}
+                    </p>
                   </div>
                 </div>
 
@@ -587,7 +690,9 @@ export function BriefBuilderSection({
               <button
                 type="button"
                 disabled={step === 1}
-                onClick={() => setStep((prev) => (prev > 1 ? ((prev - 1) as StepId) : prev))}
+                onClick={() =>
+                  setStep((prev) => (prev > 1 ? ((prev - 1) as StepId) : prev))
+                }
                 className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 font-mono text-xs font-semibold transition-colors ${
                   step > 1
                     ? "cursor-pointer border-white/15 bg-[#0B1117] text-[#CBD5E1] hover:border-white/30 hover:text-white"
@@ -614,7 +719,7 @@ export function BriefBuilderSection({
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               ) : (
-                <span className="font-mono text-[11px] font-semibold text-[#34D399]">
+                <span className="whitespace-nowrap font-mono text-[11px] font-semibold text-[#34D399]">
                   Listo para enviar →
                 </span>
               )}
@@ -632,9 +737,11 @@ export function BriefBuilderSection({
                 <span className="rounded bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] text-[#34D399]">
                   {sendState === "sent"
                     ? "RADICADO"
-                    : hasContent
-                      ? "LISTO PARA ENVIAR"
-                      : "EN ESPERA"}
+                    : hasValidationError
+                      ? "REVISAR DATOS"
+                      : hasContent
+                        ? "LISTO PARA ENVIAR"
+                        : "EN ESPERA"}
                 </span>
               </div>
 
@@ -656,6 +763,45 @@ export function BriefBuilderSection({
             </div>
 
             <div className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-4">
+              {hasValidationError && (
+                <div className="flex items-start justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+                  <div className="flex items-start gap-2">
+                    <AlertTriangle
+                      className="mt-0.5 h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Corrige el formato de{" "}
+                      {emailInvalid ? "correo electrónico" : "teléfono"} en el
+                      Paso 3 antes de enviar.
+                    </span>
+                  </div>
+                  {step !== 3 && (
+                    <button
+                      type="button"
+                      onClick={() => setStep(3)}
+                      className="shrink-0 cursor-pointer font-mono text-[11px] font-bold text-rose-100 underline"
+                    >
+                      Ir al Paso 3
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {hasContent && !hasValidationError && !hasReturnChannel && sendState !== "sent" && (
+                <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-[#94A3B8]">
+                  Sugerencia: agrega tu correo o WhatsApp en el{" "}
+                  <button
+                    type="button"
+                    onClick={() => setStep(3)}
+                    className="cursor-pointer font-mono font-semibold text-[#34D399] underline"
+                  >
+                    Paso 3
+                  </button>{" "}
+                  para poder responderte y enviarte tu radicado.
+                </p>
+              )}
+
               {sendState === "sent" ? (
                 <div className="space-y-3 rounded-xl border border-[#10B981]/45 bg-[#10B981]/10 p-4">
                   <div className="flex items-start gap-2.5 text-xs text-[#34D399]">
@@ -688,10 +834,10 @@ export function BriefBuilderSection({
               ) : (
                 <button
                   type="button"
-                  disabled={!hasContent || sendState === "sending"}
+                  disabled={!canSubmit}
                   onClick={handleAutomatedSend}
                   className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-bold tracking-wider uppercase transition-all ${
-                    hasContent && sendState !== "sending"
+                    canSubmit
                       ? "cursor-pointer bg-[#10B981] text-[#04130D] hover:-translate-y-0.5 hover:bg-[#34D399]"
                       : "cursor-not-allowed bg-white/[0.06] text-[#64748B]"
                   }`}
