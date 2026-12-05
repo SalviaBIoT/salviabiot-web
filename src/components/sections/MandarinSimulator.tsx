@@ -62,6 +62,11 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
   const [blockIndex, setBlockIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [manualOverride, setManualOverride] = useState<Partial<SensorReading> | null>(null);
+  const [hiddenVars, setHiddenVars] = useState<Record<string, boolean>>({});
+
+  const toggleChartVar = (key: string) => {
+    setHiddenVars((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const [presetIndex, setPresetIndex] = useState(() => {
     const p = searchParams.get("preset");
@@ -336,35 +341,29 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         </div>
       </div>
 
-      {/* Selector compacto: Despliegues Reales Validados (CAMPO-001..004) + Simulador Manual */}
+      {/* Selector limpio: CAMPO-002 Principal + Simulador Manual + Otras validaciones */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-1.5">
-          {CAMPAIGN_DATASETS.map((camp) => {
-            const active = mode === "campo" && camp.id === selectedCampaignId;
-            return (
-              <button
-                key={camp.id}
-                type="button"
-                onClick={() => {
-                  setMode("campo");
-                  setSelectedCampaignId(camp.id);
-                  setBlockIndex(0);
-                  setManualOverride(null);
-                  trackEvent("simulator_campo_replay", { code: camp.code });
-                  triggerPulse();
-                }}
-                aria-pressed={active}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-xs transition-colors ${
-                  active
-                    ? "border-[#10B981] bg-[#10B981]/18 font-bold text-[#34D399]"
-                    : "border-white/15 bg-[#0B1117]/80 text-[#CBD5E1] hover:border-[#10B981]/60"
-                }`}
-              >
-                <Database className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{camp.code}</span>
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setMode("campo");
+              setSelectedCampaignId("campo-002-jul");
+              setBlockIndex(0);
+              setManualOverride(null);
+              trackEvent("simulator_campo_replay", { code: "CAMPO-002" });
+              triggerPulse();
+            }}
+            aria-pressed={mode === "campo" && selectedCampaignId === "campo-002-jul"}
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs transition-colors ${
+              mode === "campo" && selectedCampaignId === "campo-002-jul"
+                ? "border-[#10B981] bg-[#10B981]/18 font-bold text-[#34D399]"
+                : "border-white/15 bg-[#0B1117]/80 text-[#CBD5E1] hover:border-[#10B981]/60"
+            }`}
+          >
+            <Database className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>CAMPO-002 (Principal · 8,65 d)</span>
+          </button>
 
           <button
             type="button"
@@ -376,7 +375,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               triggerPulse();
             }}
             aria-pressed={mode === "manual"}
-            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-1.5 font-mono text-xs transition-colors ${
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs transition-colors ${
               mode === "manual"
                 ? "border-[#F97316] bg-[#F97316]/18 font-bold text-[#FB923C]"
                 : "border-white/15 bg-[#0B1117]/80 text-[#CBD5E1] hover:border-[#F97316]/60"
@@ -385,6 +384,35 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
             <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Simulador Manual</span>
           </button>
+
+          <div className="flex items-center gap-1.5">
+            <label htmlFor="other-campaigns-select" className="sr-only">
+              Otras validaciones en campo
+            </label>
+            <select
+              id="other-campaigns-select"
+              value={mode === "campo" ? selectedCampaignId : ""}
+              onChange={(e) => {
+                if (!e.target.value) return;
+                setMode("campo");
+                setSelectedCampaignId(e.target.value);
+                setBlockIndex(0);
+                setManualOverride(null);
+                trackEvent("simulator_campo_replay", { id: e.target.value });
+                triggerPulse();
+              }}
+              className="min-h-[44px] cursor-pointer rounded-xl border border-white/15 bg-[#0B1117]/90 px-3 py-2 font-mono text-xs text-[#CBD5E1] hover:border-[#10B981]/60"
+            >
+              <option value="" disabled>
+                Otras validaciones...
+              </option>
+              {CAMPAIGN_DATASETS.map((camp) => (
+                <option key={camp.id} value={camp.id}>
+                  {camp.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {manualOverride && (
@@ -515,17 +543,17 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
           }[] = [
             { key: "sueloA", label: "Suelo A", unit: "%", color: "#D4955E" },
             ...(mode === "campo"
-              ? [{ key: "sueloB" as const, label: "Suelo B", unit: "%", color: "#F59E0B" }]
+              ? [{ key: "sueloB" as const, label: "Suelo B", unit: "%", color: "#C084FC" }]
               : []),
-            { key: "tempAire", label: "T. Aire", unit: "°C", color: "#FB923C" },
+            { key: "tempAire", label: "T. Aire", unit: "°C", color: "#FB7185" },
             ...(mode === "campo"
-              ? [{ key: "tempRaiz" as const, label: "T. Raíz", unit: "°C", color: "#10B981" }]
+              ? [{ key: "tempRaiz" as const, label: "T. Raíz", unit: "°C", color: "#34D399" }]
               : []),
             { key: "humAire", label: "HR", unit: "%", color: "#38BDF8" },
             { key: "vpd", label: "VPD", unit: "kPa", color: "#FACC15" },
           ];
           const W = 760;
-          const H = 112;
+          const H = 120;
           const PX = 10;
           const PY = 10;
           const cursorX =
@@ -551,28 +579,39 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               .join(" ");
             const curVal = vals[safeBlockIndex] ?? vals[0] ?? 0;
             const curY = PY + (1 - (curVal - minV) / span) * (H - PY * 2);
-            return { ...c, d, curVal, curY };
+            const visible = !hiddenVars[c.key];
+            return { ...c, d, curVal, curY, visible };
           });
 
           return (
             <div className="mt-2 border-t border-white/[0.08] pt-2.5">
-              <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
-                <span className="inline-flex items-center gap-1 text-[#94A3B8]">
+              <div className="mb-2 flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                <span className="mr-1 inline-flex items-center gap-1 text-[#94A3B8]">
                   <Activity className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
-                  <span>Escala normalizada (0–100 %):</span>
+                  <span>Mostrar/Ocultar:</span>
                 </span>
                 {renderedCurves.map((c) => (
-                  <span key={c.key} className="inline-flex items-center gap-1 text-[#CBD5E1]">
+                  <button
+                    key={c.key}
+                    type="button"
+                    aria-pressed={c.visible}
+                    onClick={() => toggleChartVar(c.key)}
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 transition-all ${
+                      c.visible
+                        ? "border-white/15 bg-[#111922] text-[#CBD5E1]"
+                        : "border-white/[0.06] bg-[#0B1117]/60 text-[#64748B] opacity-55 line-through"
+                    }`}
+                  >
                     <span
-                      className="inline-block h-2 w-2 rounded-full"
+                      className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ backgroundColor: c.color }}
                       aria-hidden="true"
                     />
                     <span>{c.label}:</span>
-                    <strong className="text-[#F8FAFC]">
+                    <strong className={c.visible ? "text-[#F8FAFC]" : "text-[#64748B]"}>
                       {c.curVal.toLocaleString("es-CO", { maximumFractionDigits: 2 })} {c.unit}
                     </strong>
-                  </span>
+                  </button>
                 ))}
               </div>
 
@@ -583,9 +622,11 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                   aria-label={`Gráfica sintetizada de comportamiento multi-variable en ${activeSeries.length} bloques`}
                   className="h-28 w-full select-none"
                 >
-                  {renderedCurves.map((c) => (
-                    <path key={c.key} d={c.d} fill="none" stroke={c.color} strokeWidth="2" strokeOpacity="0.9" />
-                  ))}
+                  {renderedCurves
+                    .filter((c) => c.visible)
+                    .map((c) => (
+                      <path key={c.key} d={c.d} fill="none" stroke={c.color} strokeWidth="2.2" strokeOpacity="0.92" />
+                    ))}
                   <line
                     x1={cursorX}
                     y1={PY}
@@ -595,9 +636,11 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                     strokeWidth="1.5"
                     strokeDasharray="3 3"
                   />
-                  {renderedCurves.map((c) => (
-                    <circle key={`dot-${c.key}`} cx={cursorX} cy={c.curY} r="3.5" fill={c.color} stroke="#090E14" strokeWidth="1" />
-                  ))}
+                  {renderedCurves
+                    .filter((c) => c.visible)
+                    .map((c) => (
+                      <circle key={`dot-${c.key}`} cx={cursorX} cy={c.curY} r="3.5" fill={c.color} stroke="#090E14" strokeWidth="1" />
+                    ))}
                 </svg>
               </div>
             </div>
@@ -606,7 +649,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
       </div>
 
       {/* Panel interactivo */}
-      <div className="mt-5 grid items-start gap-5 lg:grid-cols-12">
+      <div className="mt-5 grid items-stretch gap-5 lg:grid-cols-12">
         <div className="flex flex-col gap-4 lg:col-span-5">
           {/* Controles de sensores */}
           <div className="rounded-2xl border border-[#F97316]/25 bg-[#0B1117]/92 p-4 sm:p-5">
@@ -867,8 +910,8 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
             )}
           </div>
 
-          {/* Acción recomendada por contexto (sin cifras rígidas de caudal) */}
-          <div className="bio-panel-earth rounded-2xl p-4">
+          {/* Acción recomendada por contexto (estira suavemente si hace falta para alinear pie) */}
+          <div className="bio-panel-earth flex-1 rounded-2xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
               <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#D4955E]">
                 <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
@@ -947,21 +990,26 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
             </article>
           ))}
 
-          {/* CTA Contextual hacia Pilotos */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#10B981]/35 bg-[#10B981]/10 px-5 py-4">
-            <p className="text-xs text-[#F8FAFC]">
-              ¿Quieres validar estas alertas en tu predio con un nodo real?
-            </p>
+          {/* CTA Contextual hacia Pilotos (alineado al fondo de la columna) */}
+          <div className="surface-gradient-card mt-auto flex flex-col justify-between gap-3 rounded-2xl border border-[#10B981]/45 bg-[linear-gradient(125deg,rgba(16,185,129,0.16)_0%,rgba(17,25,34,0.92)_100%)] px-5 py-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="font-display text-sm font-bold text-[#F8FAFC]">
+                ¿Quieres validar estas alertas en tu predio con un nodo real?
+              </p>
+              <p className="mt-0.5 text-xs text-[#CBD5E1]">
+                Postúlate a Finca Zero (45–60 días) o solicita diagnóstico técnico en sitio.
+              </p>
+            </div>
             <Link
               to={`/pilotos?estacion=trb&tipo=${encodeURIComponent(
                 effectiveReading.biomeType === "paramo"
                   ? "Conservación / Páramo"
                   : "Agricultura Regenerativa",
               )}`}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#10B981] px-4 py-2 font-mono text-xs font-bold text-[#04130D] transition-colors hover:bg-[#34D399]"
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#10B981] px-5 py-2.5 font-mono text-xs font-bold tracking-wide text-[#04130D] uppercase shadow-[0_8px_24px_rgba(16,185,129,0.25)] transition-all hover:-translate-y-0.5 hover:bg-[#34D399]"
             >
               <span>Solicitar piloto TerraBit</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

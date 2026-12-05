@@ -102,7 +102,7 @@ export const SENSOR_PRESETS: SensorReading[] = [
   {
     biomeType: "paramo",
     stationId: "TRB-INT-CHK-01 · Reserva Altoandina",
-    biomeLabel: "Bosque de Niebla · 2.480 m s. n. m.",
+    biomeLabel: "Alta Montaña · 2.650 m s. n. m.",
     soilMoisturePct: 68,
     airTempC: 13.2,
     relHumidityPct: 91,
@@ -125,13 +125,13 @@ export const SENSOR_PRESETS: SensorReading[] = [
   },
   {
     biomeType: "sequia",
-    stationId: "TRB-INT-CHK-07 · Cuenca Alta",
-    biomeLabel: "Zona en Estrés Térmico · 1.950 m s. n. m.",
-    soilMoisturePct: 18,
-    airTempC: 33.4,
-    relHumidityPct: 32,
-    batteryV: 3.42,
-    hourOfDay: 18,
+    stationId: "TRB-INT-CHK-07 · Valle Cálido",
+    biomeLabel: "Zona Baja / Piso Cálido · 450 m s. n. m.",
+    soilMoisturePct: 22,
+    airTempC: 32.5,
+    relHumidityPct: 42,
+    batteryV: 3.78,
+    hourOfDay: 14,
     rainForecast: false,
     sensorFault: "none",
   },
@@ -181,7 +181,7 @@ function buildIrrigationRecommendation(
   }
 
   const contextLabel =
-    reading.biomeType === "cafe" ? "Cultivo · Caficultura" : "Cuenca / Lote en Estrés";
+    reading.biomeType === "cafe" ? "Cultivo · Caficultura" : "Zona Baja / Valle Cálido";
 
   if (reading.rainForecast) {
     return {
