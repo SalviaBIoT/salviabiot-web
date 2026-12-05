@@ -77,10 +77,12 @@ export function FieldEvidenceSection({
               </h4>
               <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
                 En SalviaBIoT no usamos fotografías de banco ni métricas
-                inventadas. Explora la serie interactiva real de{" "}
-                <strong className="text-[#F8FAFC]">CAMPO-001</strong> y el
-                espacio reservado para la galería de campo y presentaciones junto
-                a <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong>.
+                inventadas. Explora los{" "}
+                <strong className="text-[#F8FAFC]">4 despliegues en campo</strong>{" "}
+                (destacando <strong className="text-[#F8FAFC]">CAMPO-003</strong>{" "}
+                de octubre y <strong className="text-[#F8FAFC]">CAMPO-004</strong>{" "}
+                forense de noviembre) junto a la bitácora visual con{" "}
+                <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong>.
               </p>
             </div>
 

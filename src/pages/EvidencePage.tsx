@@ -71,7 +71,7 @@ export function EvidencePage() {
           </div>
           <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
             <p className="font-mono text-xs text-[#94A3B8] uppercase">
-              MUESTRAS · CAMPO-001 (NOV 2026)
+              MUESTRAS · CAMPO-004 (NOV 2026)
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#FACC15] sm:text-3xl">
               {TERRABIT_DATASET_SUMMARY.campo001Samples.toLocaleString("es-CO")}
@@ -141,28 +141,38 @@ export function EvidencePage() {
 
       {/* Transparencia Forense: 4 hallazgos reales */}
       <section className="rounded-3xl border border-[#FACC15]/30 bg-[#111922]/90 p-6 sm:p-8">
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-[#FACC15] uppercase">
               <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Transparencia Forense · CAMPO-001</span>
+              <span>Transparencia Forense · CAMPO-004 (v4.5)</span>
             </p>
-            <h2 className="font-display mt-1.5 text-2xl font-bold text-[#F8FAFC]">
-              4 hallazgos reales detectados en v4.5 y cómo los corregimos en v4.6
+            <h2 className="font-display mt-1 text-2xl font-bold text-[#F8FAFC]">
+              Hallazgos reales v4.5 → v4.6
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/simulador?modo=campo001"
-              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-[#F97316] px-5 py-3 font-mono text-xs font-bold text-[#0B1117] shadow-lg shadow-[#F97316]/20 transition-colors hover:bg-[#FB923C]"
-            >
-              <span>Reproducir CAMPO-001 en el Simulador Mandarín</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <span className="font-mono text-xs text-[#94A3B8]">
-              Carga los 1.144 registros reales directamente en el motor de reglas.
+          <Link
+            to="/simulador?modo=campo001"
+            className="inline-flex min-h-[54px] shrink-0 items-center gap-3 rounded-xl bg-[#F97316] px-4 py-2.5 text-[#0B1117] shadow-lg shadow-[#F97316]/20 transition-colors hover:bg-[#FB923C]"
+          >
+            <img
+              src="/brand/agents/Mandarin_Personaje_Base_Alfa.png"
+              alt=""
+              width={36}
+              height={36}
+              className="h-9 w-9 shrink-0 rounded-lg bg-[#0B1117]/15 object-contain p-0.5"
+              aria-hidden="true"
+            />
+            <span className="flex flex-col text-left leading-tight">
+              <span className="font-mono text-xs font-extrabold uppercase">
+                Simulador Mandarín
+              </span>
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold">
+                <span>Reproducir CAMPO-004 (1.144 reg.)</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
             </span>
-          </div>
+          </Link>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">

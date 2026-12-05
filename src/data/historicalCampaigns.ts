@@ -23,9 +23,22 @@ export const TERRABIT_DATASET_SUMMARY = {
 
 export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
   {
-    id: "campo-001",
-    code: "CAMPO-001",
-    title: "Despliegue Forense TerraBit INTI v4.5 (Principal)",
+    id: "campo-003-oct",
+    code: "CAMPO-003",
+    title: "Despliegue Estable en Campo · Amplitud Térmica (Octubre 2026)",
+    stageLabel: "Validado en campo · v4 (Destacado)",
+    window: "18–25 oct 2026",
+    durationLabel: "177,03 h (7,37 días)",
+    samples: 687,
+    continuityNote:
+      "Serie estable de referencia con cadencia mediana ~15,2 min (909 s). Solo 1 pausa de 5,03 h el 22 oct (01:22–06:24); resto de la semana continuo.",
+    variables: "Humedad A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
+    csvUrl: "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
+  },
+  {
+    id: "campo-004-nov",
+    code: "CAMPO-004",
+    title: "Despliegue Forense TerraBit INTI v4.5 (Noviembre 2026)",
     stageLabel: "Validado en campo · 5 V",
     window: "11–15 nov 2026",
     durationLabel: "97,14 h continuas",
@@ -36,21 +49,8 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
     csvUrl: "/data/CAMPO-001_TerraBit_INTI_Nov2026.csv",
   },
   {
-    id: "campo-oct-2026",
-    code: "CAMPO-OCT-2026",
-    title: "Despliegue en Campo · Amplitud Térmica (Octubre 2026)",
-    stageLabel: "Validado en campo · v4",
-    window: "18–25 oct 2026",
-    durationLabel: "177,03 h (7,37 días)",
-    samples: 687,
-    continuityNote:
-      "Cadencia mediana ~15,2 min (909 s). Solo 1 pausa de 5,03 h el 22 oct (01:22–06:24); resto de la semana continuo.",
-    variables: "Humedad A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
-    csvUrl: "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
-  },
-  {
-    id: "campo-jul-2026",
-    code: "CAMPO-JUL-2026",
+    id: "campo-002-jul",
+    code: "CAMPO-002",
     title: "Despliegue Continuo en Campo TerraBit INTI (Julio 2026)",
     stageLabel: "Validado en campo · v4",
     window: "20–28 jul 2026",
@@ -62,8 +62,8 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
     csvUrl: "/data/CAMPO-000B_TerraBit_Julio_2026.csv",
   },
   {
-    id: "campo-may-2026",
-    code: "CAMPO-MAY-2026",
+    id: "campo-001-may",
+    code: "CAMPO-001",
     title: "Despliegue Continuo 2 Días TerraBit Modular (Mayo 2026)",
     stageLabel: "Validado en campo · v3",
     window: "09–11 may 2026",

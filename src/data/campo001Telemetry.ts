@@ -15,7 +15,7 @@ export interface CampoTelemetryPoint {
 }
 
 export const CAMPO_001_META = {
-  code: "CAMPO-001",
+  code: "CAMPO-004",
   node: "TerraBit INTI v4.5",
   windowLabel: "11–15 nov 2026 · 97,14 h continuas",
   fieldSamples: 1144,

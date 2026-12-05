@@ -87,7 +87,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
       const hourStr = pt.t.split(" ")[1]?.split(":")[0] ?? "12";
       return {
         biomeType: "cafe",
-        stationId: "TRB-MYU-KTR-01 · CAMPO-001 Real",
+        stationId: "TRB-MYU-KTR-01 · CAMPO-004 Real",
         biomeLabel: "Pereira · Eje Cafetero (~1.395 m s. n. m.)",
         soilMoisturePct: Math.round(pt.sueloA),
         airTempC: pt.tempAire,
@@ -220,7 +220,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
             </h3>
             <p className="mt-1.5 max-w-xl text-sm text-[#CBD5E1]">
               {mode === "campo001"
-                ? "Reproduciendo los 49 bloques reales (2 h) del despliegue CAMPO-001 sobre las reglas de Mandarín."
+                ? "Reproduciendo los 49 bloques reales (2 h) del despliegue CAMPO-004 (Nov 2026) sobre las reglas de Mandarín."
                 : "Datos sintéticos de demostración: ajusta las variables para ver cómo Mandarín explica sus recomendaciones."}
             </p>
           </div>
@@ -293,16 +293,16 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
           }`}
         >
           <Database className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Reproducir CAMPO-001 (Real)</span>
+          <span>Reproducir CAMPO-004 (Real)</span>
         </button>
       </div>
 
-      {/* Barra de reproducción CAMPO-001 si está activo */}
+      {/* Barra de reproducción CAMPO-004 si está activo */}
       {mode === "campo001" && (
         <div className="mt-4 rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
             <span className="font-bold text-[#34D399]">
-              REPRODUCCIÓN CAMPO-001 · Bloque{" "}
+              REPRODUCCIÓN CAMPO-004 · Bloque{" "}
               {CAMPO_001_SERIES[campoIndex]?.t} (n=
               {CAMPO_001_SERIES[campoIndex]?.n})
             </span>
@@ -320,7 +320,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               setCampoIndex(Number(e.target.value));
               triggerPulse();
             }}
-            aria-label="Seleccionar bloque temporal de CAMPO-001 para reproducir en Mandarín"
+            aria-label="Seleccionar bloque temporal de CAMPO-004 para reproducir en Mandarín"
             aria-valuetext={`Bloque ${CAMPO_001_SERIES[campoIndex]?.t}`}
             className="sensor-range mt-2"
           />
@@ -340,7 +340,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                   : "INYECTAR LECTURAS DE SENSORES"}
               </span>
               <span className="text-[#94A3B8]">
-                {mode === "campo001" ? "CAMPO-001" : "SINTÉTICO"}
+                {mode === "campo001" ? "CAMPO-004" : "SINTÉTICO"}
               </span>
             </div>
 

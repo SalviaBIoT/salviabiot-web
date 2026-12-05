@@ -96,12 +96,12 @@ function fmtEs(n: number, decimals = 2): string {
 }
 
 export function FieldTelemetryChart() {
-  const [datasetId, setDatasetId] = useState<string>(CAMPAIGN_DATASETS[0].id);
+  const [datasetId, setDatasetId] = useState<string>("campo-003-oct");
   const [metricKey, setMetricKey] = useState<MetricKey>("sueloA");
   const [showTable, setShowTable] = useState(false);
 
   const activeDataset =
-    CAMPAIGN_DATASETS.find((d) => d.id === datasetId) ?? CAMPAIGN_DATASETS[0];
+    CAMPAIGN_DATASETS.find((d) => d.id === datasetId) ?? CAMPAIGN_DATASETS[2] ?? CAMPAIGN_DATASETS[0];
   const series = activeDataset.series;
 
   const [activeIndex, setActiveIndex] = useState<number>(
@@ -214,7 +214,7 @@ export function FieldTelemetryChart() {
 
         <div
           role="tablist"
-          aria-label="Variable de telemetría real CAMPO-001"
+          aria-label={`Variable de telemetría real ${activeDataset.code}`}
           className="flex flex-wrap gap-1.5"
         >
           {METRICS.map((item) => {
@@ -304,11 +304,11 @@ export function FieldTelemetryChart() {
         <svg
           viewBox={`0 0 ${W} ${H}`}
           role="img"
-          aria-label={`Serie temporal real de ${metric.label} del despliegue CAMPO-001: mínimo ${fmtEs(stats.min)} ${metric.unit}, media ${fmtEs(stats.avg)} ${metric.unit}, máximo ${fmtEs(stats.max)} ${metric.unit}`}
+          aria-label={`Serie temporal real de ${metric.label} del despliegue ${activeDataset.code}: mínimo ${fmtEs(stats.min)} ${metric.unit}, media ${fmtEs(stats.avg)} ${metric.unit}, máximo ${fmtEs(stats.max)} ${metric.unit}`}
           className="h-44 w-full select-none sm:h-56"
         >
           <title>
-            {`${metric.label} — CAMPO-001 (Mín ${fmtEs(stats.min)} / Máx ${fmtEs(stats.max)} ${metric.unit})`}
+            {`${metric.label} — ${activeDataset.code} (Mín ${fmtEs(stats.min)} / Máx ${fmtEs(stats.max)} ${metric.unit})`}
           </title>
           <defs>
             <linearGradient

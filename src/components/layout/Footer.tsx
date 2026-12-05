@@ -9,9 +9,9 @@ interface FooterProps {
 
 export function Footer({ onOpenPlatformGateway }: FooterProps) {
   return (
-    <footer className="mt-16 border-t border-white/[0.08] bg-[#0B1117]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-3">
+    <footer className="mt-12 border-t border-white/[0.08] bg-[#0B1117]">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="grid gap-8 md:grid-cols-3">
           {/* Marca Oficial y Fundador */}
           <div>
             <Link
@@ -29,8 +29,8 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
-              Telemetría biológica e inteligencia ambiental de precisión
-              construida desde {SITE_CONFIG.location}.
+              Inteligencia Ambiental y Monitoreo de Precisión desde{" "}
+              {SITE_CONFIG.location}.
             </p>
             <Link
               to="/equipo"
@@ -44,17 +44,30 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                 Ver equipo, trayectoria y foto →
               </span>
             </Link>
-            <p className="mt-3 text-xs leading-relaxed text-[#94A3B8]">
-              Ecosistema hermano:{" "}
-              <Link
-                to="/equipo#noctua-visual"
-                className="font-semibold text-[#FACC15] underline decoration-[#FACC15]/40 underline-offset-2 hover:text-[#FDE047]"
-              >
-                Noctua Visual Lab
-              </Link>{" "}
-              (documentación territorial, drones y gráficas científicas ·
-              próximo despliegue).
-            </p>
+
+            <a
+              href="https://noctua-visual-lab.lovable.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-3 flex items-center gap-3 rounded-xl border border-[#FACC15]/25 bg-[#111922]/60 px-3.5 py-2.5 text-xs text-[#CBD5E1] transition-colors hover:border-[#FACC15]/60 hover:bg-[#111922]"
+            >
+              <img
+                src="/brand/Noctua_Visual_Lab_Oscuro.png"
+                alt="Noctua Visual Lab"
+                width={104}
+                height={32}
+                loading="lazy"
+                className="h-7 w-auto shrink-0 object-contain"
+              />
+              <div className="min-w-0">
+                <span className="block font-mono text-[10px] font-bold text-[#FACC15] uppercase">
+                  Alianza · Los Ojos del Ecosistema
+                </span>
+                <span className="block truncate text-[11px] text-[#94A3B8] group-hover:text-[#F8FAFC]">
+                  Sensores (SalviaBIoT) + Ojos (Noctua) ↗
+                </span>
+              </div>
+            </a>
           </div>
 
           {/* Enlaces del Ecosistema (2 columnas compactas) */}
@@ -186,7 +199,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
         </div>
 
         {/* Banda dedicada de Redes Sociales Oficiales */}
-        <div className="mt-10 border-t border-white/[0.08] pt-8">
+        <div className="mt-8 border-t border-white/[0.08] pt-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-mono text-xs font-semibold tracking-[0.15em] text-[#10B981] uppercase">
               // Canales &amp; Redes Oficiales
@@ -242,7 +255,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 font-mono text-xs text-[#94A3B8]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-4 font-mono text-xs text-[#94A3B8]">
           <p>
             &copy; {new Date().getFullYear()} SalviaBIoT ·{" "}
             <span lang="en">Biological Internet of Things</span>.

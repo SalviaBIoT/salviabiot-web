@@ -1,10 +1,8 @@
 import {
   ArrowRight,
-  Camera,
   Cpu,
   ExternalLink,
   GraduationCap,
-  Layers,
   Mail,
   Mountain,
   ShieldCheck,
@@ -47,18 +45,14 @@ export function TeamPage() {
         <div className="grid gap-8 md:grid-cols-12 md:items-start">
           {/* Marco de fotografía oficial */}
           <div className="md:col-span-4">
-            <div className="flex aspect-[4/5] flex-col items-center justify-center rounded-2xl border border-dashed border-[#10B981]/40 bg-[#0B1117]/90 p-6 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[#10B981]/45 bg-[#10B981]/12 font-display text-2xl font-extrabold text-[#34D399]">
-                DFD
-              </div>
-              <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#F8FAFC] uppercase">
-                <Camera className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
-                <span>Fotografía de Perfil</span>
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">
-                Espacio listo para la fotografía oficial en campo de Daniel
-                Felipe Duque.
-              </p>
+            <div className="overflow-hidden rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/90">
+              <img
+                src="/brand/daniel-duque.jpg"
+                alt="Daniel Felipe Duque Lizarralde en alta montaña"
+                width={640}
+                height={800}
+                className="aspect-[4/5] w-full object-cover object-top"
+              />
             </div>
 
             <div className="mt-3 rounded-xl border border-white/[0.08] bg-[#0B1117]/80 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
@@ -143,34 +137,49 @@ export function TeamPage() {
       </section>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {/* Ecosistema Hermano: Noctua Visual Lab */}
+        {/* Alianza Estratégica: Noctua Visual Lab */}
         <section
           id="noctua-visual"
-          className="rounded-3xl border border-[#FACC15]/30 bg-[#111922]/90 p-6 sm:p-8"
+          className="flex flex-col justify-between rounded-3xl border border-[#FACC15]/35 bg-[#111922]/90 p-6 sm:p-8"
         >
-          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#FACC15] uppercase">
-            <Mountain className="h-4 w-4" aria-hidden="true" />
-            <span>Ecosistema Hermano · Próximo Despliegue</span>
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#FACC15] uppercase">
+                <Mountain className="h-4 w-4" aria-hidden="true" />
+                <span>Alianza · Ecosistema Hermano</span>
+              </div>
+              <img
+                src="/brand/Noctua_Visual_Lab_Oscuro.png"
+                alt="Noctua Visual Lab"
+                width={156}
+                height={48}
+                loading="lazy"
+                className="h-9 w-auto object-contain"
+              />
+            </div>
+            <h2 className="font-display mt-3 text-xl font-bold text-[#F8FAFC]">
+              Noctua Visual Lab — Los Ojos · SalviaBIoT — Los Sensores
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+              Alianza directa de ecosistemas hermanos: mientras{" "}
+              <strong className="text-[#F8FAFC]">SalviaBIoT</strong> aporta los
+              sensores en tierra, la telemetría continua y el motor analítico,{" "}
+              <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong>{" "}
+              aporta los ojos, la documentación editorial y de dron en RAW,
+              cartografía GIS y visualización científica para revelar lo que
+              sucede en el territorio.
+            </p>
           </div>
-          <h2 className="font-display mt-3 text-xl font-bold text-[#F8FAFC]">
-            Noctua Visual Lab — Los Ojos y la Voz del Dato
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
-            Mientras <strong className="text-[#F8FAFC]">SalviaBIoT</strong>{" "}
-            opera como el sistema nervioso y de telemetría en campo,{" "}
-            <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong>{" "}
-            (dirigido también por Daniel Duque) actúa como laboratorio visual
-            independiente en simbiosis: fotografía editorial y de dron en RAW,
-            cruces cartográficos GIS, gráficas científicas de telemetría y
-            documentación territorial en alta montaña.
-          </p>
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-white/[0.08] bg-[#0B1117]/90 p-3.5 text-xs text-[#CBD5E1]">
-            <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[#FACC15]" aria-hidden="true" />
-            <span>
-              Próximamente en despliegue web propio para conectar la evidencia
-              de SalviaBIoT con visualización territorial 4K y reportes de
-              conservación.
-            </span>
+          <div className="mt-5">
+            <a
+              href="https://noctua-visual-lab.lovable.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#FACC15]/45 bg-[#FACC15]/12 px-4 py-2.5 font-mono text-xs font-bold text-[#FACC15] transition-colors hover:bg-[#FACC15]/20"
+            >
+              <span>Visitar Noctua Visual Lab</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
         </section>
 
