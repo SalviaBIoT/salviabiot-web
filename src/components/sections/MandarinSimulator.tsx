@@ -121,13 +121,26 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
     ) {
       return baseSeries;
     }
-    return baseSeries.map((pt) => ({
-      ...pt,
-      sueloA: Math.max(0, Math.min(100, Math.round(pt.sueloA + (manualOffsets.soilMoisturePct ?? 0)))),
-      tempAire: Math.max(0, Math.min(46, Number((pt.tempAire + (manualOffsets.airTempC ?? 0)).toFixed(1)))),
-      humAire: Math.max(15, Math.min(100, Math.round(pt.humAire + (manualOffsets.relHumidityPct ?? 0)))),
-      batteryV: Math.max(3.2, Math.min(4.2, Number((pt.batteryV + (manualOffsets.batteryV ?? 0)).toFixed(2)))),
-    }));
+    return baseSeries.map((pt) => {
+      const nextSoil = Math.max(0, Math.min(100, Math.round(pt.sueloA + (manualOffsets.soilMoisturePct ?? 0))));
+      const nextTemp = Math.max(0, Math.min(46, Number((pt.tempAire + (manualOffsets.airTempC ?? 0)).toFixed(1))));
+      const nextRh = Math.max(15, Math.min(100, Math.round(pt.humAire + (manualOffsets.relHumidityPct ?? 0))));
+      const nextBatt = Math.max(3.2, Math.min(4.2, Number((pt.batteryV + (manualOffsets.batteryV ?? 0)).toFixed(2))));
+      const svp = 0.61078 * Math.exp((17.27 * nextTemp) / (nextTemp + 237.3));
+      const nextVpd = Number(Math.max(0, svp * (1 - nextRh / 100)).toFixed(2));
+      return {
+        ...pt,
+        sueloA: nextSoil,
+        tempAire: nextTemp,
+        humAire: nextRh,
+        batteryV: nextBatt,
+        vpd:
+          manualOffsets.airTempC !== undefined ||
+          manualOffsets.relHumidityPct !== undefined
+            ? nextVpd
+            : pt.vpd,
+      };
+    });
   }, [baseSeries, manualOffsets]);
 
   const [stepBlocks, setStepBlocks] = useState<number>(1);
@@ -574,7 +587,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                 setManualOverride(null);
                 setIsPlaying((prev) => !prev);
               }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#10B981]/50 bg-[#10B981]/15 px-4 py-1.5 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/25"
+              className="inline-flex min-h-[44px] min-w-[132px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#10B981]/50 bg-[#10B981]/15 px-4 py-1.5 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/25"
             >
               {isPlaying ? (
                 <>
@@ -635,7 +648,6 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               value={safeBlockIndex}
               onChange={(e) => {
                 setIsPlaying(false);
-                setManualOverride(null);
                 setBlockIndex(Number(e.target.value));
                 triggerPulse();
               }}
@@ -676,8 +688,15 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
 
           const renderedCurves = curves.map((c) => {
             const vals = activeSeries.map((pt) => Number(pt[c.key] ?? 0));
-            const minV = Math.min(...vals);
-            const maxV = Math.max(...vals);
+            const bounds: Record<typeof c.key, [number, number]> = {
+              sueloA: [0, 100],
+              sueloB: [0, 100],
+              tempAire: [0, 45],
+              tempRaiz: [0, 45],
+              humAire: [15, 100],
+              vpd: [0, 3.5],
+            };
+            const [minV, maxV] = bounds[c.key];
             const span = maxV - minV || 1;
             const d = vals
               .map((v, i) => {
@@ -685,13 +704,14 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                   activeSeries.length <= 1
                     ? W / 2
                     : PX + (i / (activeSeries.length - 1)) * (W - PX * 2);
-                const norm = (v - minV) / span;
+                const norm = Math.max(0, Math.min(1, (v - minV) / span));
                 const y = PY + (1 - norm) * (H - PY * 2);
                 return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
               })
               .join(" ");
             const curVal = vals[safeBlockIndex] ?? vals[0] ?? 0;
-            const curY = PY + (1 - (curVal - minV) / span) * (H - PY * 2);
+            const curNorm = Math.max(0, Math.min(1, (curVal - minV) / span));
+            const curY = PY + (1 - curNorm) * (H - PY * 2);
             const visible = !hiddenVars[c.key];
             return { ...c, d, curVal, curY, visible };
           });
@@ -1079,8 +1099,8 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
             </article>
           ))}
 
-          {/* Paquete esquema salviabiot/v1 al pie de la columna derecha (oculto por defecto, no imprimible) */}
-          <div className="no-print rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/92 px-4 py-2.5">
+          {/* Paquete esquema salviabiot/v1 centrado entre los gajos y el CTA inferior (oculto por defecto, no imprimible) */}
+          <div className="no-print my-auto rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/92 px-4 py-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#34D399]">
               <button
                 type="button"
@@ -1125,7 +1145,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
           </div>
 
           {/* CTA Contextual hacia Pilotos (alineado al fondo de la columna) */}
-          <div className="surface-gradient-card mt-auto flex flex-col justify-between gap-3 rounded-2xl border border-[#10B981]/45 bg-[linear-gradient(125deg,rgba(16,185,129,0.16)_0%,rgba(17,25,34,0.92)_100%)] px-5 py-4 sm:flex-row sm:items-center">
+          <div className="surface-gradient-card flex flex-col justify-between gap-3 rounded-2xl border border-[#10B981]/45 bg-[linear-gradient(125deg,rgba(16,185,129,0.16)_0%,rgba(17,25,34,0.92)_100%)] px-5 py-4 sm:flex-row sm:items-center">
             <div>
               <p className="font-display text-sm font-bold text-[#F8FAFC]">
                 ¿Quieres validar estas alertas en tu predio con un nodo real?
