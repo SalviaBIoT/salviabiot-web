@@ -70,11 +70,11 @@ export function Navbar({
           aria-label="SalviaBIoT — Inicio"
         >
           <img
-            src="/brand/SalviaBIoT_Wordmark_Compacto_Oscuro.svg"
+            src="/brand/SalviaBIoT_Wordmark_Compacto_Tight.png"
             alt="SalviaBIoT"
             width={136}
-            height={52}
-            className="-my-1 h-12 w-auto object-contain sm:h-[52px]"
+            height={56}
+            className="-my-1 h-11 w-auto object-contain sm:h-12"
           />
         </Link>
 

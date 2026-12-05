@@ -16,40 +16,97 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
           <div>
             <Link
               to="/"
-              className="inline-flex min-h-[44px] items-center rounded-md"
+              className="inline-flex items-center rounded-md"
               aria-label="SalviaBIoT — Inicio"
             >
               <img
-                src="/brand/SalviaBIoT_Wordmark_Compacto_Oscuro.svg"
-                alt="SalviaBIoT"
-                width={210}
-                height={80}
+                src="/brand/SalviaBIoT_Wordmark_Principal_Tight.png"
+                alt="SalviaBIoT — De sensores a decisiones"
+                width={260}
+                height={107}
                 loading="lazy"
-                className="h-16 w-auto object-contain sm:h-20"
+                className="h-16 w-auto object-contain object-left sm:h-[74px]"
               />
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+            <p className="mt-2 text-sm leading-snug text-[#94A3B8]">
               Inteligencia Ambiental y Monitoreo de Precisión desde{" "}
               {SITE_CONFIG.location}.
             </p>
-            <Link
-              to="/equipo"
-              className="group mt-4 block rounded-xl border border-white/[0.08] border-l-2 border-l-[#10B981]/70 bg-[#111922]/70 px-3.5 py-2.5 text-xs text-[#94A3B8] transition-colors hover:border-[#10B981]/50 hover:bg-[#111922]"
-            >
-              <strong className="block font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#34D399]">
-                {SITE_CONFIG.founder}
-              </strong>
-              <span className="mt-0.5 block">{SITE_CONFIG.founderRole}</span>
-              <span className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#34D399]">
-                Ver equipo, trayectoria y foto →
-              </span>
-            </Link>
+
+            {/* Tarjeta del Fundador con foto y redes personales */}
+            <div className="mt-3.5 rounded-xl border border-white/[0.08] border-l-2 border-l-[#10B981]/70 bg-[#111922]/70 p-3 text-xs text-[#94A3B8]">
+              <Link
+                to="/equipo"
+                className="group flex items-center gap-3 transition-colors"
+              >
+                <img
+                  src="/brand/daniel-duque.jpg"
+                  alt="Daniel Felipe Duque Lizarralde"
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  className="h-11 w-11 shrink-0 rounded-xl border border-[#10B981]/40 object-cover object-top"
+                />
+                <div className="min-w-0">
+                  <strong className="block truncate font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#34D399]">
+                    {SITE_CONFIG.founder}
+                  </strong>
+                  <span className="block truncate">{SITE_CONFIG.founderRole}</span>
+                  <span className="mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#34D399]">
+                    Ver perfil y trayectoria →
+                  </span>
+                </div>
+              </Link>
+
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] pt-2">
+                <a
+                  href="https://www.linkedin.com/in/felipeduque-biot/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn personal de Daniel Felipe Duque"
+                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-[10px] text-[#38BDF8] transition-colors hover:border-[#38BDF8]/50"
+                >
+                  <SocialBrandIcon id="linkedin" className="h-3 w-3" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/danieldu.que/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram personal @danieldu.que"
+                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-[10px] text-[#F472B6] transition-colors hover:border-[#E4405F]/50"
+                >
+                  <SocialBrandIcon id="instagram" className="h-3 w-3" />
+                  <span>@danieldu.que</span>
+                </a>
+                <a
+                  href="https://github.com/dfelipeduquel"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub personal @dfelipeduquel"
+                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-[10px] text-[#F8FAFC] transition-colors hover:border-white/35"
+                >
+                  <SocialBrandIcon id="github" className="h-3 w-3" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href="https://www.facebook.com/profile.php?id=100036846699518"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook personal de Daniel Duque"
+                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-[10px] text-[#60A5FA] transition-colors hover:border-[#1877F2]/50"
+                >
+                  <SocialBrandIcon id="facebook" className="h-3 w-3" />
+                  <span>Facebook</span>
+                </a>
+              </div>
+            </div>
 
             <a
               href="https://noctua-visual-lab.lovable.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-3 flex items-center gap-3 rounded-xl border border-[#FACC15]/25 bg-[#111922]/60 px-3.5 py-2.5 text-xs text-[#CBD5E1] transition-colors hover:border-[#FACC15]/60 hover:bg-[#111922]"
+              className="group mt-2.5 flex items-center gap-3 rounded-xl border border-[#FACC15]/25 bg-[#111922]/60 px-3.5 py-2.5 text-xs text-[#CBD5E1] transition-colors hover:border-[#FACC15]/60 hover:bg-[#111922]"
             >
               <img
                 src="/brand/Noctua_Visual_Lab_Oscuro.png"
@@ -61,10 +118,10 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               />
               <div className="min-w-0">
                 <span className="block font-mono text-[10px] font-bold text-[#FACC15] uppercase">
-                  Alianza · Los Ojos del Ecosistema
+                  Alianza · Noctua Visual Lab
                 </span>
                 <span className="block truncate text-[11px] text-[#94A3B8] group-hover:text-[#F8FAFC]">
-                  Sensores (SalviaBIoT) + Ojos (Noctua) ↗
+                  Documentación científica, dron RAW y GIS ↗
                 </span>
               </div>
             </a>

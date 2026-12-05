@@ -219,16 +219,17 @@ export function TeamPage() {
               />
             </div>
             <h2 className="font-display mt-3 text-xl font-bold text-[#F8FAFC]">
-              Noctua Visual Lab — Los Ojos · SalviaBIoT — Los Sensores
+              Noctua Visual Lab — Evidencia Visual y Cartografía de Alto Valor
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
-              Alianza directa de ecosistemas hermanos: mientras{" "}
-              <strong className="text-[#F8FAFC]">SalviaBIoT</strong> aporta los
-              sensores en tierra, la telemetría continua y el motor analítico,{" "}
-              <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong>{" "}
-              aporta los ojos, la documentación editorial y de dron en RAW,
-              cartografía GIS y visualización científica para revelar lo que
-              sucede en el territorio.
+              Dirigido también por Daniel Duque,{" "}
+              <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong> es
+              el activo estratégico que convierte la telemetría ambiental de
+              SalviaBIoT en evidencia visual de alto impacto: fotografía
+              documental de alta montaña, levantamientos con dron en RAW, capas
+              cartográficas GIS y narrativa científica que respalda
+              convocatorias, reportes de conservación y alianzas
+              institucionales.
             </p>
           </div>
           <div className="mt-5">
