@@ -30,7 +30,7 @@ const ID_TO_SLUG: Record<StationId, string> = {
 const STATION_LIMITATIONS: Record<StationId, string[]> = {
   trb: [
     "Los sensores capacitivos entregan humedad relativa del suelo (0–100 %); convertir a contenido volumétrico real requiere calibración gravimétrica por tipo de suelo.",
-    "La prueba validada CAMPO-001 operó a 5 V por Wi-Fi/MQTT (puente Ubidots). La autonomía solar MPPT y conductividad eléctrica (EC) están en diseño.",
+    "La prueba validada CAMPO-004 operó a 5 V por Wi-Fi/MQTT (puente Ubidots). La autonomía solar MPPT y conductividad eléctrica (EC) están en diseño.",
   ],
   yku: [
     "Aún no cuenta con prototipo de campo publicado ni series históricas.",
@@ -158,7 +158,7 @@ export function StationDetailPage() {
               to="/evidencia"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#10B981]/45 bg-[#10B981]/10 px-4 py-2.5 font-mono text-xs font-semibold text-[#34D399] transition-colors hover:bg-[#10B981]/20"
             >
-              <span>Ver evidencia CAMPO-001</span>
+              <span>Ver evidencia CAMPO-004</span>
             </Link>
           )}
           <button

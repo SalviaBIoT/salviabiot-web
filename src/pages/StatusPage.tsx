@@ -29,7 +29,7 @@ const SYSTEM_STATUS: SystemStatusItem[] = [
     version: "v4.5.2 (Apache-2.0)",
     maturity: "validado",
     summary:
-      "Validado en campo (CAMPO-001: 97,14 h, 1.144 muestras, 0 errores de bus I2C/1-Wire, 5 V + Wi-Fi/MQTT + MicroSD).",
+      "Validado en campo (CAMPO-004: 97,14 h, 1.144 muestras, 0 errores de bus I2C/1-Wire, 5 V + Wi-Fi/MQTT + MicroSD).",
     nextStep:
       "Iteración v4.6: escudo Stevenson, eliminación de offset nocturno 3,0 °C, epóxico en sondas y medición real de batería/corriente.",
   },

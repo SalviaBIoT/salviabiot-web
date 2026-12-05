@@ -138,7 +138,7 @@ export function MandarinPilotAdvisor({
   );
 
   return (
-    <div className="rounded-2xl border border-[#F97316]/40 bg-[linear-gradient(125deg,rgba(249,115,22,0.14)_0%,rgba(17,25,34,0.92)_58%,rgba(16,185,129,0.08)_100%)] p-4 sm:p-5">
+    <div className="surface-gradient-card rounded-2xl border border-[#F97316]/40 bg-[linear-gradient(125deg,rgba(249,115,22,0.14)_0%,rgba(17,25,34,0.92)_58%,rgba(16,185,129,0.08)_100%)] p-4 sm:p-5">
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
         <div className="shrink-0">
           <MandarinAvatar size="sm" state="happy" motionPaused={false} />
@@ -164,7 +164,7 @@ export function MandarinPilotAdvisor({
               type="button"
               disabled={alreadyApplied}
               onClick={() => onApplyDomains(rec.suggestedDomains)}
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 font-mono text-xs font-bold transition-all ${
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 font-mono text-xs font-bold transition-all ${
                 alreadyApplied
                   ? "cursor-default border-[#10B981]/40 bg-[#10B981]/15 text-[#34D399]"
                   : "cursor-pointer border-[#F97316]/60 bg-[#F97316] text-[#0B1117] hover:-translate-y-0.5 hover:bg-[#FF8C32]"

@@ -76,7 +76,7 @@ const ROUTES = [
     path: "/estaciones/terrabit",
     title: "Estación TerraBit (TRB) · Tierra y Suelo | SalviaBIoT",
     description:
-      "Nodo edafoclimático validado en campo (CAMPO-001, 97,14 h): humedad de suelo en 2 profundidades, temperatura radicular DS18B20, aire, presión y VPD.",
+      "Nodo edafoclimático validado en campo (CAMPO-004, 97,14 h): humedad de suelo en 2 profundidades, temperatura radicular DS18B20, aire, presión y VPD.",
     jsonLd: [
       makeProductJsonLd(
         "Estación TerraBit (TRB)",
@@ -140,13 +140,13 @@ const ROUTES = [
     path: "/evidencia",
     title: "Centro de Evidencia Abierta · 4 Despliegues en Campo | SalviaBIoT",
     description:
-      "4 despliegues reales en campo (3.273 muestras y 532,33 h acumuladas, incluyendo CAMPO-001 de 97,14 h), transparencia forense y CSV bajo CC BY 4.0.",
+      "4 despliegues reales en campo (3.273 muestras y 532,33 h acumuladas, incluyendo CAMPO-004 de 97,14 h), transparencia forense y CSV bajo CC BY 4.0.",
   },
   {
     path: "/manifiesto",
-    title: "Evidencia CAMPO-001, Territorio & Manifiesto | SalviaBIoT",
+    title: "Evidencia CAMPO-004, Territorio & Manifiesto | SalviaBIoT",
     description:
-      "Serie real CAMPO-001 (97,14 h, 1.144 muestras, 0 errores), convocatoria Finca Zero y principios de Soberanía del Dato.",
+      "Serie real CAMPO-004 (97,14 h, 1.144 muestras, 0 errores), convocatoria Finca Zero y principios de Soberanía del Dato.",
   },
   {
     path: "/pilotos",
@@ -201,9 +201,9 @@ const ROUTES = [
   {
     path: "/en/evidence",
     lang: "en",
-    title: "Open Field Evidence (4 Deployments · CAMPO-001) | SalviaBIoT",
+    title: "Open Field Evidence (4 Deployments · CAMPO-004) | SalviaBIoT",
     description:
-      "4 real field deployments (3,273 samples, 532.33 h accumulated) including CAMPO-001 (97.14 h, 1,144 samples, 0 bus errors) with CC BY 4.0 CSV download.",
+      "4 real field deployments (3,273 samples, 532.33 h accumulated) including CAMPO-004 (97.14 h, 1,144 samples, 0 bus errors) with CC BY 4.0 CSV download.",
   },
   {
     path: "/en/pilots",
@@ -212,13 +212,53 @@ const ROUTES = [
     description:
       "Apply for a 45–60 day Finca Zero field pilot in Colombia's Coffee Region or explore institutional research partnerships.",
   },
+  {
+    path: "/en/intelligence",
+    lang: "en",
+    title: "Environmental Intelligence · Savia & Mandarín | SalviaBIoT",
+    description:
+      "Two-layer Environmental Intelligence architecture: Savia (Local-First SQLite platform with Safety Interlock) and Mandarín (actionable gajos copilot).",
+  },
+  {
+    path: "/en/docs",
+    lang: "en",
+    title: "Documentation, Architecture & Glossary | SalviaBIoT",
+    description:
+      "SalviaBIoT system architecture, ADR-EMP-002 modular naming standard, technical glossary (VPD, EMA, Savia Link), and Andean cultural note.",
+  },
+  {
+    path: "/en/team",
+    lang: "en",
+    title: "Team, Background & Institutional Boundary | SalviaBIoT",
+    description:
+      "SalviaBIoT founder Daniel Felipe Duque Lizarralde (Electronic Engineering UTP, Pereira), visual alliance with Noctua Visual Lab, and academic IP boundary.",
+  },
+  {
+    path: "/en/privacy",
+    lang: "en",
+    title: "Privacy Policy & Data Sovereignty | SalviaBIoT",
+    description:
+      "Personal data processing policy (Colombia Law 1581 of 2012) and environmental Data Sovereignty principles at SalviaBIoT.",
+  },
+  {
+    path: "/en/terms",
+    lang: "en",
+    title: "Terms of Use & Open Licenses | SalviaBIoT",
+    description:
+      "Terms of use for salviabiot.com, scope of engineering maturity labels, open-source licenses (MIT / Apache-2.0 / CC BY 4.0), and trademark notice.",
+  },
 ];
 
 const HREFLANG_PAIRS = [
   ["/", "/en"],
   ["/estaciones", "/en/stations"],
+  ["/inteligencia", "/en/intelligence"],
   ["/evidencia", "/en/evidence"],
   ["/pilotos", "/en/pilots"],
+  ["/docs", "/en/docs"],
+  ["/equipo", "/en/team"],
+  ["/privacidad", "/en/privacy"],
+  ["/terminos", "/en/terms"],
 ];
 
 function escapeAttr(str) {

@@ -86,7 +86,7 @@ export function TeamPage() {
 
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-[#AD703B]/35 bg-[#0B1117]/80 px-4 py-3">
-            <span className="block font-mono text-[11px] font-bold text-[#D4955E] uppercase">
+            <span className="block font-mono text-xs font-bold text-[#D4955E] uppercase">
               01 · Hardware de Campo
             </span>
             <span className="mt-0.5 block text-xs text-[#CBD5E1]">
@@ -94,7 +94,7 @@ export function TeamPage() {
             </span>
           </div>
           <div className="rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/80 px-4 py-3">
-            <span className="block font-mono text-[11px] font-bold text-[#34D399] uppercase">
+            <span className="block font-mono text-xs font-bold text-[#34D399] uppercase">
               02 · Datos &amp; Criterio
             </span>
             <span className="mt-0.5 block text-xs text-[#CBD5E1]">
@@ -102,7 +102,7 @@ export function TeamPage() {
             </span>
           </div>
           <div className="rounded-2xl border border-[#FACC15]/35 bg-[#0B1117]/80 px-4 py-3">
-            <span className="block font-mono text-[11px] font-bold text-[#FACC15] uppercase">
+            <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
               03 · Territorio &amp; Cultura
             </span>
             <span className="mt-0.5 block text-xs text-[#CBD5E1]">
@@ -144,7 +144,7 @@ export function TeamPage() {
                   aria-hidden="true"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1117]/95 via-[#0B1117]/55 to-transparent px-3.5 pt-8 pb-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/45 bg-[#0B1117]/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#34D399] uppercase">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/45 bg-[#0B1117]/85 px-2.5 py-0.5 font-mono text-xs font-bold text-[#34D399] uppercase">
                     Solarpunk · Bio-IoT · Alta Montaña
                   </span>
                 </div>
@@ -152,14 +152,14 @@ export function TeamPage() {
             </div>
 
             <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
-              <span className="block font-mono text-[11px] font-bold text-[#34D399] uppercase">
+              <span className="block font-mono text-xs font-bold text-[#34D399] uppercase">
                 Raíz y Base
               </span>
               Originario de Fresno, Tolima · Radicado en {SITE_CONFIG.location}
             </div>
 
             <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
-              <span className="block font-mono text-[11px] font-bold text-[#FACC15] uppercase">
+              <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
                 Fotografía, Video &amp; Dron
               </span>
               Piloto DJI y realizador audiovisual (Sony S-Log, DaVinci Resolve).
@@ -167,7 +167,7 @@ export function TeamPage() {
             </div>
 
             <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
-              <span className="block font-mono text-[11px] font-bold text-[#D4955E] uppercase">
+              <span className="block font-mono text-xs font-bold text-[#D4955E] uppercase">
                 Cultura &amp; Patrimonio
               </span>
               Exposición <em>Flores en el Glaciar</em> (MinCultura), premios
@@ -249,14 +249,14 @@ export function TeamPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${social.label} personal de Daniel Felipe Duque (${social.handle})`}
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border bg-[#0B1117]/90 px-3.5 py-2 font-mono text-xs font-semibold text-[#F8FAFC] transition-colors hover:bg-[#16202B]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border bg-[#0B1117]/90 px-3.5 py-2 font-mono text-xs font-semibold text-[#F8FAFC] transition-colors hover:bg-[#16202B]"
                     style={{ borderColor: `${social.brandHex}55` }}
                   >
                     <span style={{ color: social.brandBrightHex }}>
                       <SocialBrandIcon id={social.id} className="h-4 w-4" />
                     </span>
                     <span>{social.label}</span>
-                    <span className="text-[11px] text-[#94A3B8]">
+                    <span className="text-xs text-[#94A3B8]">
                       {social.handle}
                     </span>
                   </a>

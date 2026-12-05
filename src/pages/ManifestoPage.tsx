@@ -8,7 +8,7 @@ export function ManifestoPage() {
   usePageMeta({
     title: "Territorio, Campo & Manifiesto | SalviaBIoT",
     description:
-      "Soberanía del Dato Ambiental, validación real CAMPO-001 con gráfica interactiva, galería de despliegues y convocatoria abierta Finca Zero.",
+      "Soberanía del Dato Ambiental, validación real CAMPO-004 con gráfica interactiva, galería de despliegues y convocatoria abierta Finca Zero.",
     path: "/manifiesto",
   });
 
@@ -29,7 +29,7 @@ export function ManifestoPage() {
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#94A3B8] sm:text-base">
           El propósito detrás de SalviaBIoT, el programa abierto{" "}
           <strong className="text-[#FACC15]">Finca Zero</strong>, la telemetría
-          real recopilada en campo ({`CAMPO-001`}) y nuestra bitácora visual de
+          real recopilada en campo ({`CAMPO-004`}) y nuestra bitácora visual de
           despliegues y presentaciones.
         </p>
       </div>

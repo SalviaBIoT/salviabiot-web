@@ -345,7 +345,7 @@ export function BriefBuilderSection({
           <div
             role="status"
             aria-live="polite"
-            className="savia-celebrate-card relative overflow-hidden rounded-2xl border border-[#10B981]/40 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(16,185,129,0.18)_0%,rgba(11,17,23,0.96)_72%)] px-5 py-8 text-center sm:px-10 sm:py-10"
+            className="surface-gradient-card savia-celebrate-card relative overflow-hidden rounded-2xl border border-[#10B981]/40 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(16,185,129,0.18)_0%,rgba(11,17,23,0.96)_72%)] px-5 py-8 text-center sm:px-10 sm:py-10"
           >
             <div className="mx-auto flex max-w-xl flex-col items-center">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/45 bg-[#10B981]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
@@ -470,7 +470,7 @@ export function BriefBuilderSection({
                       <button
                         type="button"
                         onClick={handleCopy}
-                        className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#10B981] hover:text-[#34D399]"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#10B981] hover:text-[#34D399]"
                       >
                         {copied ? (
                           <>
@@ -546,7 +546,14 @@ export function BriefBuilderSection({
           })}
         </nav>
 
-        <div className="grid gap-8 lg:grid-cols-12">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void handleAutomatedSend();
+          }}
+          noValidate
+          className="grid gap-8 lg:grid-cols-12"
+        >
           {/* Columna izquierda: paso activo */}
           <div className="flex flex-col justify-between space-y-6 lg:col-span-7">
             {/* Honeypot invisible anti-spam */}
@@ -603,6 +610,7 @@ export function BriefBuilderSection({
                     <input
                       id="brief-org"
                       type="text"
+                      autoComplete="organization"
                       value={organization}
                       onChange={(e) => {
                         setOrganization(e.target.value);
@@ -813,6 +821,7 @@ export function BriefBuilderSection({
                   <input
                     id="brief-name"
                     type="text"
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
@@ -835,6 +844,7 @@ export function BriefBuilderSection({
                       id="brief-email"
                       type="email"
                       inputMode="email"
+                      autoComplete="email"
                       aria-invalid={emailInvalid}
                       aria-describedby="brief-email-help"
                       value={email}
@@ -905,6 +915,7 @@ export function BriefBuilderSection({
                       id="brief-phone"
                       type="tel"
                       inputMode="tel"
+                      autoComplete="tel"
                       aria-invalid={phoneInvalid}
                       aria-describedby="brief-phone-help"
                       value={phone}
@@ -1102,9 +1113,8 @@ export function BriefBuilderSection({
               )}
 
               <button
-                type="button"
+                type="submit"
                 disabled={!canSubmit}
-                onClick={handleAutomatedSend}
                 className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-bold tracking-wider uppercase transition-all ${
                   canSubmit
                     ? "cursor-pointer bg-[#10B981] text-[#04130D] hover:-translate-y-0.5 hover:bg-[#34D399]"
@@ -1138,7 +1148,7 @@ export function BriefBuilderSection({
                   </div>
                   <a
                     href={mailtoHref}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs font-semibold text-[#FACC15] underline underline-offset-2"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-semibold text-[#FACC15] underline underline-offset-2"
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
@@ -1189,7 +1199,7 @@ export function BriefBuilderSection({
               </button>
             </div>
           </div>
-        </div>
+        </form>
           </>
         )}
       </div>

@@ -83,11 +83,11 @@ export function StationsModule({
               className="group flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all"
               style={{
                 backgroundColor: isActive
-                  ? "rgba(22, 32, 43, 0.96)"
-                  : "rgba(17, 25, 34, 0.68)",
+                  ? "var(--card-bg-active)"
+                  : "var(--card-bg-elevated)",
                 borderColor: isActive
                   ? station.accentHex
-                  : "rgba(255, 255, 255, 0.08)",
+                  : "var(--card-border-subtle)",
                 boxShadow: isActive
                   ? `0 0 28px ${station.accentHex}24`
                   : "none",

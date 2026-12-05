@@ -112,7 +112,7 @@ export const SITE_CONFIG = {
 export const HUD_METRICS = [
   {
     id: "campo",
-    label: "EVIDENCIA CAMPO-001",
+    label: "EVIDENCIA CAMPO-004",
     value: "97,14 h · 1.144",
     unit: "Muestras continuas · 0 errores I2C/1-Wire",
     accent: "text-[#34D399]",
@@ -186,7 +186,7 @@ export const STATIONS: StationModuleSpec[] = [
     name: "TerraBit",
     domain: "Tierra y Suelo",
     maturity: "validado",
-    maturityNote: "Validado en campo (CAMPO-001, nov 2026) a 5 V con Wi-Fi + MQTT",
+    maturityNote: "Validado en campo (4 despliegues; CAMPO-004 nov 2026) a 5 V con Wi-Fi + MQTT",
     svgPath: "/brand/stations/TRB_TerraBit_Oscuro.svg",
     accentHex: "#AD703B",
     accentBrightHex: "#D4955E",
@@ -407,7 +407,7 @@ export const ETYMOLOGY_ROOTS = [
 ];
 
 export const FIELD_EVIDENCE = {
-  reportCode: "CAMPO-001",
+  reportCode: "CAMPO-004",
   nodeLabel: "Nodo TerraBit INTI v4.5",
   windowDates: "11–15 nov 2026 · Alimentación 5 V",
   territory: "Pereira · Eje Cafetero, Colombia (~1.395 m s. n. m.)",
@@ -439,7 +439,7 @@ export const FIELD_EVIDENCE = {
       id: "next-milestone",
       label: "META EN CURSO",
       value: "1.000 h",
-      detail: "CAMPO-002 con sensor de referencia y perfil energético",
+      detail: "CAMPO-005 con sensor de referencia y perfil energético",
       accent: "text-[#FB923C]",
     },
   ],
@@ -467,7 +467,7 @@ export const ENERGY_PROFILES: ArchitectureProfileSpec<EnergyProfileId>[] = [
     name: "INTI · Solar Autónomo",
     subtitle: "Energía fotovoltaica + Deep Sleep",
     maturity: "diseno",
-    maturityNote: "En diseño; CAMPO-001 operó con alimentación continua de 5 V",
+    maturityNote: "En diseño; CAMPO-001..004 operaron con alimentación continua de 5 V",
     summary:
       "Perfil objetivo con panel solar, gestión MPPT y batería recargable para operar semanas sin red eléctrica. Hoy el nodo validado opera a 5 V mientras se mide el presupuesto energético.",
     useCase: "Lotes remotos, páramos, quebradas y estaciones autónomas.",
@@ -480,7 +480,7 @@ export const ENERGY_PROFILES: ArchitectureProfileSpec<EnergyProfileId>[] = [
     name: "MAYU · Alimentación Continua",
     subtitle: "Energía fija AC/DC regulada (5 V)",
     maturity: "validado",
-    maturityNote: "Operación a 5 V validada en CAMPO-001 (97,14 h)",
+    maturityNote: "Operación a 5 V validada en CAMPO-004 (97,14 h)",
     summary:
       "Suministro eléctrico continuo de 5 V para nodos maestros, invernaderos, beneficios o puntos con acceso a red.",
     useCase: "Gateways APU, beneficios de café, semilleros y estaciones base.",
@@ -539,7 +539,7 @@ export const FIELD_GALLERY_ITEMS: FieldGalleryItem[] = [
     id: "campo-001-inti",
     category: "campo",
     categoryLabel: "Despliegues en Campo",
-    title: "Corrida Forense TerraBit INTI v4.5 (CAMPO-001)",
+    title: "Corrida Forense TerraBit INTI v4.5 (CAMPO-004)",
     location: "Pereira · Eje Cafetero (~1.395 m s. n. m.)",
     stage: "Validado · 1.144 muestras",
     description:

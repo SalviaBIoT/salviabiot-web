@@ -147,7 +147,7 @@ export function AIEcosystemModule({
       </div>
 
       {/* Puente directo al módulo dedicado /simulador */}
-      <div className="mt-6 rounded-3xl border border-[#F97316]/40 bg-[linear-gradient(110deg,rgba(249,115,22,0.16)_0%,rgba(17,25,34,0.95)_48%,rgba(16,185,129,0.1)_100%)] p-5 shadow-[0_14px_40px_rgba(249,115,22,0.14)] sm:p-6">
+      <div className="surface-gradient-card mt-6 rounded-3xl border border-[#F97316]/40 bg-[linear-gradient(110deg,rgba(249,115,22,0.16)_0%,rgba(17,25,34,0.95)_48%,rgba(16,185,129,0.1)_100%)] p-5 shadow-[0_14px_40px_rgba(249,115,22,0.14)] sm:p-6">
         <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
           <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
             <MandarinAvatar

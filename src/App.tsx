@@ -31,6 +31,23 @@ const EnEvidencePage = lazy(() =>
 const EnPilotsPage = lazy(() =>
   import("./pages/en/EnglishPages").then((m) => ({ default: m.EnPilotsPage })),
 );
+const EnIntelligencePage = lazy(() =>
+  import("./pages/en/EnglishPages").then((m) => ({
+    default: m.EnIntelligencePage,
+  })),
+);
+const EnDocsPage = lazy(() =>
+  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnDocsPage })),
+);
+const EnTeamPage = lazy(() =>
+  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnTeamPage })),
+);
+const EnPrivacyPage = lazy(() =>
+  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnPrivacyPage })),
+);
+const EnTermsPage = lazy(() =>
+  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnTermsPage })),
+);
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 function ModuleFallback() {
@@ -63,6 +80,12 @@ export function App() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     window.localStorage.setItem("salviabiot_theme", theme);
+    const themeColorMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"]',
+    );
+    if (themeColorMeta) {
+      themeColorMeta.content = theme === "light" ? "#E4E9F0" : "#0B1117";
+    }
   }, [theme]);
 
   const openPlatform = () => setPlatformDialogOpen(true);
@@ -127,8 +150,13 @@ export function App() {
           <Route path="/terminos" element={<TermsPage />} />
           <Route path="/en" element={<EnHomePage />} />
           <Route path="/en/stations" element={<EnStationsPage />} />
+          <Route path="/en/intelligence" element={<EnIntelligencePage />} />
           <Route path="/en/evidence" element={<EnEvidencePage />} />
           <Route path="/en/pilots" element={<EnPilotsPage />} />
+          <Route path="/en/docs" element={<EnDocsPage />} />
+          <Route path="/en/team" element={<EnTeamPage />} />
+          <Route path="/en/privacy" element={<EnPrivacyPage />} />
+          <Route path="/en/terms" element={<EnTermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

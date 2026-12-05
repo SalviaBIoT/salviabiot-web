@@ -53,7 +53,7 @@ export function StationSelectorAndTable() {
       projectType: "Agricultura Regenerativa",
       note:
         power === "solar"
-          ? "La lectura de suelo/microclima de TerraBit está validada; el perfil solar autónomo INTI está en diseño para CAMPO-002."
+          ? "La lectura de suelo/microclima de TerraBit está validada; el perfil solar autónomo INTI está en diseño para CAMPO-005."
           : "Configuración lista para piloto inmediato: TerraBit v4.5 a 5 V por Wi-Fi + MQTT y respaldo MicroSD.",
     };
   };
@@ -220,7 +220,7 @@ export function StationSelectorAndTable() {
                   <td className="py-3.5 text-right">
                     <Link
                       to={`/estaciones/${SLUGS[s.id]}`}
-                      className="inline-flex min-h-[36px] items-center gap-1 font-mono font-semibold text-[#34D399] underline underline-offset-4 hover:text-[#6EE7B7]"
+                      className="inline-flex min-h-[44px] items-center gap-1 font-mono font-semibold text-[#34D399] underline underline-offset-4 hover:text-[#6EE7B7]"
                     >
                       <span>Ver ficha</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

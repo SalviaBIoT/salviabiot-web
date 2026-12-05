@@ -21,9 +21,9 @@ import { usePageMeta } from "../hooks/usePageMeta";
 
 export function EvidencePage() {
   usePageMeta({
-    title: "Centro de Evidencia Abierta · CAMPO-001 y Datasets | SalviaBIoT",
+    title: "Centro de Evidencia Abierta · CAMPO-004 y Datasets | SalviaBIoT",
     description:
-      "Series reales de campo (CAMPO-001 con humedad de suelo A/B, 97,14 h), transparencia forense, CSV descargables bajo CC BY 4.0 y antecedentes académicos.",
+      "Series reales de campo (4 despliegues; CAMPO-004 con humedad de suelo A/B, 97,14 h), transparencia forense, CSV descargables bajo CC BY 4.0 y antecedentes académicos.",
     path: "/evidencia",
   });
 
@@ -136,7 +136,7 @@ export function EvidencePage() {
         </div>
       </section>
 
-      {/* Bloque Principal CAMPO-001 con Gráfica (Selector de 4 despliegues + Suelo A/B + Tabla) */}
+      {/* Bloque Principal CAMPO-004 con Gráfica (Selector de 4 despliegues + Suelo A/B + Tabla) */}
       <FieldEvidenceSection showChart />
 
       {/* Transparencia Forense: 4 hallazgos reales */}
@@ -167,7 +167,7 @@ export function EvidencePage() {
               <span className="font-mono text-xs font-extrabold uppercase">
                 Simulador Mandarín
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold">
                 <span>Reproducir CAMPO-004 (1.144 reg.)</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
@@ -248,7 +248,7 @@ export function EvidencePage() {
                   <a
                     href={camp.csvUrl}
                     download
-                    className="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-xs font-bold text-[#34D399] underline underline-offset-4 hover:text-[#6EE7B7]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-bold text-[#34D399] underline underline-offset-4 hover:text-[#6EE7B7]"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Descargar CSV</span>

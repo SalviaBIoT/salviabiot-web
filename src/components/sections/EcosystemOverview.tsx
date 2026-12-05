@@ -80,21 +80,19 @@ export function EcosystemOverview() {
 
       <div className="grid gap-5 md:grid-cols-3">
         {ECOSYSTEM_PILLARS.map((pillar) => {
-          const cardBg =
+          const panelClass =
             pillar.id === "savia"
-              ? "linear-gradient(145deg, rgba(16,185,129,0.14) 0%, rgba(17,25,34,0.92) 60%, rgba(11,17,23,0.96) 100%)"
+              ? "bio-panel-savia"
               : pillar.id === "mandarin"
-                ? "linear-gradient(145deg, rgba(249,115,22,0.16) 0%, rgba(17,25,34,0.92) 60%, rgba(11,17,23,0.96) 100%)"
-                : "linear-gradient(145deg, rgba(173,112,59,0.14) 0%, rgba(17,25,34,0.92) 60%, rgba(11,17,23,0.96) 100%)";
+                ? "bio-panel-mandarin"
+                : "bio-panel-earth";
 
           return (
             <article
               key={pillar.id}
-              className="flex flex-col justify-between rounded-2xl border p-6 backdrop-blur-md transition-transform duration-200 hover:-translate-y-1"
+              className={`${panelClass} flex flex-col justify-between rounded-2xl border p-6 backdrop-blur-md transition-transform duration-200 hover:-translate-y-1`}
               style={{
-                background: cardBg,
                 borderColor: `${pillar.accentHex}55`,
-                boxShadow: `0 12px 34px rgba(0,0,0,0.45), inset 0 1px 0 ${pillar.accentHex}28`,
               }}
             >
               <div>

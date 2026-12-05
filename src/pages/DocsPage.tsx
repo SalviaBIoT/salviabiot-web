@@ -7,7 +7,7 @@ const GLOSSARY_ITEMS = [
     term: "INTI (INT)",
     origin: "Quechua: sol",
     meaning:
-      "Perfil de alimentación solar autónoma (panel fotovoltaico + MPPT + batería). Actualmente en diseño; CAMPO-001 operó a 5 V continuos.",
+      "Perfil de alimentación solar autónoma (panel fotovoltaico + MPPT + batería). Actualmente en diseño; CAMPO-001..004 operaron a 5 V continuos.",
   },
   {
     term: "MAYU (MYU)",
@@ -97,7 +97,7 @@ export function DocsPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#0B1117] p-4">
+        <div className="keep-dark overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#0B1117] p-4">
           <svg
             viewBox="0 0 920 265"
             className="h-auto w-full min-w-[720px]"
@@ -114,34 +114,34 @@ export function DocsPage() {
             <rect x="15" y="30" width="170" height="124" rx="16" fill="#111922" stroke="#AD703B" strokeWidth="2" />
             <text x="100" y="60" textAnchor="middle" fill="#D4955E" fontSize="12" fontWeight="700" fontFamily="monospace">1. PERCEPCIÓN</text>
             <text x="100" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">TerraBit (TRB)</text>
-            <text x="100" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="11">Suelo · Raíz · VPD · SD</text>
-            <text x="100" y="134" textAnchor="middle" fill="#34D399" fontSize="11" fontWeight="700" fontFamily="monospace">[4 campos validados]</text>
+            <text x="100" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Suelo · Raíz · VPD · SD</text>
+            <text x="100" y="134" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">[4 campos validados]</text>
 
             {/* Nodo 2: Enlace / Apu */}
             <rect x="235" y="30" width="170" height="124" rx="16" fill="#111922" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="5 4" />
             <text x="320" y="60" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="700" fontFamily="monospace">2. TRANSPORTE</text>
             <text x="320" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="15" fontWeight="700">Wi-Fi/MQTT · Apu</text>
-            <text x="320" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="11">Wi-Fi hoy · LoRa en ruta</text>
-            <text x="320" y="134" textAnchor="middle" fill="#7DD3FC" fontSize="11" fontWeight="700" fontFamily="monospace">[Wi-Fi OK / LoRa ruta]</text>
+            <text x="320" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Wi-Fi hoy · LoRa en ruta</text>
+            <text x="320" y="134" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="700" fontFamily="monospace">[Wi-Fi OK / LoRa ruta]</text>
 
             {/* Nodo 3: Savia */}
             <rect x="455" y="30" width="170" height="124" rx="16" fill="#111922" stroke="#10B981" strokeWidth="2" />
             <text x="540" y="60" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">3. MEMORIA</text>
             <text x="540" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Savia (Platform)</text>
-            <text x="540" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="11">Local-First · SQLite WAL</text>
-            <text x="540" y="134" textAnchor="middle" fill="#FACC15" fontSize="11" fontWeight="700" fontFamily="monospace">[Prototipo de banco]</text>
+            <text x="540" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Local-First · SQLite WAL</text>
+            <text x="540" y="134" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">[Prototipo de banco]</text>
 
             {/* Nodo 4: Mandarín */}
             <rect x="675" y="30" width="140" height="124" rx="16" fill="#111922" stroke="#F97316" strokeWidth="2" />
             <text x="745" y="60" textAnchor="middle" fill="#FB923C" fontSize="12" fontWeight="700" fontFamily="monospace">4. TRADUCCIÓN</text>
             <text x="745" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Mandarín</text>
-            <text x="745" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="11">Gajos accionables</text>
-            <text x="745" y="134" textAnchor="middle" fill="#FACC15" fontSize="11" fontWeight="700" fontFamily="monospace">[Simulador / Banco]</text>
+            <text x="745" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Gajos accionables</text>
+            <text x="745" y="134" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">[Simulador / Banco]</text>
 
             {/* Nodo 5: Persona */}
             <rect x="845" y="50" width="62" height="84" rx="12" fill="#16202B" stroke="#FACC15" strokeWidth="1.5" />
             <text x="876" y="88" textAnchor="middle" fill="#F8FAFC" fontSize="12" fontWeight="700">Campo</text>
-            <text x="876" y="108" textAnchor="middle" fill="#FACC15" fontSize="11">Acción</text>
+            <text x="876" y="108" textAnchor="middle" fill="#FACC15" fontSize="12">Acción</text>
 
             {/* Conector inferior hacia Alianza Noctua Visual Lab */}
             <line x1="540" y1="154" x2="540" y2="188" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
@@ -151,7 +151,7 @@ export function DocsPage() {
             <text x="540" y="212" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">
               ALIANZA VISUAL · NOCTUA VISUAL LAB (LOS OJOS DEL DATO)
             </text>
-            <text x="540" y="232" textAnchor="middle" fill="#CBD5E1" fontSize="11">
+            <text x="540" y="232" textAnchor="middle" fill="#CBD5E1" fontSize="12">
               Documentación de campo y dron RAW · Capas GIS · Gráficas científicas · Narrativa territorial
             </text>
           </svg>

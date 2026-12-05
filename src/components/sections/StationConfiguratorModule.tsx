@@ -46,9 +46,9 @@ export function StationConfiguratorModule({
   return (
     <section id="arquitectura-modular" className="py-10">
       <SectionHeader
-        code="// ESTÃNDAR ADR-EMP-002 · SAVIA LINK"
+        code="// ESTÁNDAR ADR-EMP-002 · SAVIA LINK"
         title="Perfiles de Energía y Transmisión Modular"
-        subtitle="Combina el dominio activo con su perfil energético y su canal de comunicación bajo el estándar oficial [DOMINIO]-[ENERGÃA]-[MENSAJERO]-[ID]."
+        subtitle="Combina el dominio activo con su perfil energético y su canal de comunicación bajo el estándar oficial [DOMINIO]-[ENERGÍA]-[MENSAJERO]-[ID]."
         accent="yaku"
       />
 
@@ -107,11 +107,11 @@ export function StationConfiguratorModule({
                     className="flex min-h-[44px] cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all"
                     style={{
                       backgroundColor: active
-                        ? "rgba(22, 32, 43, 0.96)"
-                        : "rgba(11, 17, 23, 0.72)",
+                        ? "var(--card-bg-active)"
+                        : "var(--card-bg)",
                       borderColor: active
                         ? item.accentHex
-                        : "rgba(255, 255, 255, 0.08)",
+                        : "var(--card-border-subtle)",
                       boxShadow: active
                         ? `0 0 24px ${item.accentHex}20`
                         : "none",
@@ -178,11 +178,11 @@ export function StationConfiguratorModule({
                     className="flex min-h-[44px] cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all"
                     style={{
                       backgroundColor: active
-                        ? "rgba(22, 32, 43, 0.96)"
-                        : "rgba(11, 17, 23, 0.72)",
+                        ? "var(--card-bg-active)"
+                        : "var(--card-bg)",
                       borderColor: active
                         ? item.accentHex
-                        : "rgba(255, 255, 255, 0.08)",
+                        : "var(--card-border-subtle)",
                       boxShadow: active
                         ? `0 0 24px ${item.accentHex}20`
                         : "none",

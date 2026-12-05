@@ -11,6 +11,8 @@ const BASE_URL = "https://salviabiot.com";
 export function usePageMeta({ title, description, path }: PageMetaOptions) {
   useEffect(() => {
     document.title = title;
+    document.documentElement.lang =
+      path === "/en" || path.startsWith("/en/") ? "en" : "es";
 
     const descMeta = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',

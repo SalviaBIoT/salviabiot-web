@@ -92,7 +92,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         soilMoisturePct: Math.round(pt.sueloA),
         airTempC: pt.tempAire,
         relHumidityPct: Math.round(pt.humAire),
-        batteryV: 4.1, // Alimentación 5 V en CAMPO-001
+        batteryV: 4.1, // Alimentación 5 V en CAMPO-004
         hourOfDay: Number.parseInt(hourStr, 10) || 12,
         rainForecast: false,
         sensorFault: "none",
@@ -215,9 +215,9 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               </span>
             </div>
 
-            <h3 className="mt-3 font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
+            <h2 className="mt-3 font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
               De datos de sensores a gajos de decisión
-            </h3>
+            </h2>
             <p className="mt-1.5 max-w-xl text-sm text-[#CBD5E1]">
               {mode === "campo001"
                 ? "Reproduciendo los 49 bloques reales (2 h) del despliegue CAMPO-004 (Nov 2026) sobre las reglas de Mandarín."
@@ -512,7 +512,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                         e.target.value as SensorFaultMode,
                       )
                     }
-                    className="mt-1 min-h-[36px] w-full rounded-lg border border-white/15 bg-[#111922] px-2 font-mono text-xs text-[#F8FAFC]"
+                    className="mt-1 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#111922] px-2 font-mono text-xs text-[#F8FAFC]"
                   >
                     <option value="none">Sin falla</option>
                     <option value="frozen">Sonda congelada</option>
@@ -651,9 +651,9 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                 )}
               </div>
 
-              <h4 className="mt-3 font-display text-base font-bold text-[#F8FAFC]">
+              <h3 className="mt-3 font-display text-base font-bold text-[#F8FAFC]">
                 {slice.title}
-              </h4>
+              </h3>
               <p className="mt-1.5 text-sm text-[#CBD5E1]">{slice.summary}</p>
               <p className="mt-1.5 font-mono text-xs text-[#94A3B8]">
                 {slice.rationale}
@@ -675,7 +675,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                   ? "Conservación / Páramo"
                   : "Agricultura Regenerativa",
               )}`}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#10B981] px-4 py-2 font-mono text-xs font-bold text-[#04130D] transition-colors hover:bg-[#34D399]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#10B981] px-4 py-2 font-mono text-xs font-bold text-[#04130D] transition-colors hover:bg-[#34D399]"
             >
               <span>Solicitar piloto TerraBit</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -15,6 +15,10 @@
           "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
         },
         {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
         }
@@ -65,7 +69,12 @@
     { "source": "/terminos", "destination": "/terminos/index.html" },
     { "source": "/en", "destination": "/en/index.html" },
     { "source": "/en/stations", "destination": "/en/stations/index.html" },
+    { "source": "/en/intelligence", "destination": "/en/intelligence/index.html" },
     { "source": "/en/evidence", "destination": "/en/evidence/index.html" },
-    { "source": "/en/pilots", "destination": "/en/pilots/index.html" }
+    { "source": "/en/pilots", "destination": "/en/pilots/index.html" },
+    { "source": "/en/docs", "destination": "/en/docs/index.html" },
+    { "source": "/en/team", "destination": "/en/team/index.html" },
+    { "source": "/en/privacy", "destination": "/en/privacy/index.html" },
+    { "source": "/en/terms", "destination": "/en/terms/index.html" }
   ]
 }

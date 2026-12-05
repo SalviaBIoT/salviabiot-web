@@ -93,7 +93,7 @@ export function FieldGallerySection() {
               </div>
             ) : (
               <div
-                className="relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-3 border-b border-white/[0.06] px-6 text-center"
+                className="keep-dark relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-3 border-b border-white/[0.06] px-6 text-center"
                 style={{
                   background: `radial-gradient(circle at 50% 40%, ${item.accentHex}1A 0%, rgba(11,17,23,0.96) 72%)`,
                 }}

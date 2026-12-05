@@ -70,7 +70,7 @@ export function StationsCompactStrip() {
               </p>
             </div>
 
-            <div className="mt-4 flex min-h-[40px] items-center gap-1.5 border-t border-white/[0.08] pt-2 font-mono text-xs font-semibold transition-colors group-hover:underline"
+            <div className="mt-4 flex min-h-[44px] items-center gap-1.5 border-t border-white/[0.08] pt-2 font-mono text-xs font-semibold transition-colors group-hover:underline"
               style={{ color: station.accentBrightHex }}
             >
               <span>Inspeccionar módulo</span>

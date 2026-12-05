@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { SITE_CONFIG } from "../../data/ecosystem";
+import { isEnglishPath } from "../../lib/i18nRoutes";
 import { SocialBrandIcon } from "../common/SocialBrandIcon";
 
 interface FooterProps {
@@ -8,6 +9,9 @@ interface FooterProps {
 }
 
 export function Footer({ onOpenPlatformGateway }: FooterProps) {
+  const { pathname } = useLocation();
+  const isEn = isEnglishPath(pathname);
+
   return (
     <footer className="mt-12 border-t border-white/[0.08] bg-[#0B1117]">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -15,9 +19,9 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
           {/* Marca Oficial y Fundador */}
           <div>
             <Link
-              to="/"
+              to={isEn ? "/en" : "/"}
               className="inline-flex items-center rounded-md"
-              aria-label="SalviaBIoT — Inicio"
+              aria-label={isEn ? "SalviaBIoT — Home" : "SalviaBIoT — Inicio"}
             >
               <img
                 src="/brand/SalviaBIoT_Wordmark_Principal_Tight.png"
@@ -52,7 +56,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                     {SITE_CONFIG.founder}
                   </strong>
                   <span className="block truncate">{SITE_CONFIG.founderRole}</span>
-                  <span className="mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#34D399]">
+                  <span className="mt-0.5 inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#34D399]">
                     Ver perfil y trayectoria →
                   </span>
                 </div>
@@ -64,9 +68,9 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn personal de Daniel Felipe Duque"
-                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-[10px] text-[#38BDF8] transition-colors hover:border-[#38BDF8]/50"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2.5 font-mono text-xs text-[#38BDF8] transition-colors hover:border-[#38BDF8]/50"
                 >
-                  <SocialBrandIcon id="linkedin" className="h-3 w-3" />
+                  <SocialBrandIcon id="linkedin" className="h-3.5 w-3.5" />
                   <span>LinkedIn</span>
                 </a>
                 <a
@@ -74,9 +78,9 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram personal @danieldu.que"
-                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-[10px] text-[#F472B6] transition-colors hover:border-[#E4405F]/50"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2.5 font-mono text-xs text-[#F472B6] transition-colors hover:border-[#E4405F]/50"
                 >
-                  <SocialBrandIcon id="instagram" className="h-3 w-3" />
+                  <SocialBrandIcon id="instagram" className="h-3.5 w-3.5" />
                   <span>@danieldu.que</span>
                 </a>
                 <a
@@ -84,9 +88,9 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub personal @dfelipeduquel"
-                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-[10px] text-[#F8FAFC] transition-colors hover:border-white/35"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2.5 font-mono text-xs text-[#F8FAFC] transition-colors hover:border-white/35"
                 >
-                  <SocialBrandIcon id="github" className="h-3 w-3" />
+                  <SocialBrandIcon id="github" className="h-3.5 w-3.5" />
                   <span>GitHub</span>
                 </a>
               </div>
@@ -107,10 +111,10 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                 className="h-7 w-auto shrink-0 object-contain"
               />
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] font-bold text-[#FACC15] uppercase">
+                <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
                   Alianza · Noctua Visual Lab
                 </span>
-                <span className="block truncate text-[11px] text-[#94A3B8] group-hover:text-[#F8FAFC]">
+                <span className="block truncate text-xs text-[#94A3B8] group-hover:text-[#F8FAFC]">
                   Documentación científica, dron RAW y GIS ↗
                 </span>
               </div>
@@ -120,86 +124,90 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
           {/* Enlaces del Ecosistema (2 columnas compactas) */}
           <div>
             <h2 className="font-mono text-xs font-semibold tracking-[0.15em] text-[#10B981] uppercase">
-              // Módulos del Ecosistema
+              {isEn ? "// Ecosystem Modules" : "// Módulos del Ecosistema"}
             </h2>
             <ul className="mt-2 grid grid-cols-1 gap-x-5 gap-y-0.5 text-sm text-[#94A3B8] sm:grid-cols-2">
               <li>
                 <Link
-                  to="/estaciones"
-                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#D4955E]"
+                  to={isEn ? "/en/stations" : "/estaciones"}
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#D4955E]"
                 >
-                  Estaciones (TRB · YKU · WYR · APU)
+                  {isEn
+                    ? "Stations (TRB · YKU · WYR · APU)"
+                    : "Estaciones (TRB · YKU · WYR · APU)"}
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/inteligencia"
-                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#34D399]"
+                  to={isEn ? "/en/intelligence" : "/inteligencia"}
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#34D399]"
                 >
-                  Inteligencia (Savia &amp; Mandarín)
+                  {isEn
+                    ? "Intelligence (Savia & Mandarín)"
+                    : "Inteligencia (Savia & Mandarín)"}
                 </Link>
               </li>
               <li>
                 <Link
                   to="/simulador"
-                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#FB923C]"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#FB923C]"
                 >
-                  Simulador Mandarín
+                  {isEn ? "Mandarín Simulator · ES" : "Simulador Mandarín"}
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/evidencia"
-                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#38BDF8]"
+                  to={isEn ? "/en/evidence" : "/evidencia"}
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#38BDF8]"
                 >
-                  Evidencia (4 despliegues)
+                  {isEn ? "Evidence (4 deployments)" : "Evidencia (4 despliegues)"}
                 </Link>
               </li>
               <li>
                 <Link
                   to="/manifiesto"
-                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#38BDF8]"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#38BDF8]"
                 >
-                  Manifiesto &amp; Datos
+                  {isEn ? "Manifesto & Data · ES" : "Manifiesto & Datos"}
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/pilotos"
-                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#34D399]"
+                  to={isEn ? "/en/pilots" : "/pilotos"}
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#34D399]"
                 >
-                  Pilotos &amp; Finca Zero
+                  {isEn ? "Pilots & Finca Zero" : "Pilotos & Finca Zero"}
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/docs"
-                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#FACC15]"
+                  to={isEn ? "/en/docs" : "/docs"}
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#FACC15]"
                 >
-                  Docs &amp; Arquitectura
+                  {isEn ? "Docs & Architecture" : "Docs & Arquitectura"}
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/equipo"
-                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#F8FAFC]"
+                  to={isEn ? "/en/team" : "/equipo"}
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F8FAFC]"
                 >
-                  Equipo &amp; Frontera UTP
+                  {isEn ? "Team & UTP Boundary" : "Equipo & Frontera UTP"}
                 </Link>
               </li>
               <li>
                 <Link
                   to="/estado"
-                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#34D399]"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#34D399]"
                 >
-                  Estado del Ecosistema
+                  {isEn ? "Ecosystem Status · ES" : "Estado del Ecosistema"}
                 </Link>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={onOpenPlatformGateway}
-                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 text-left transition-colors hover:text-[#34D399]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-left transition-colors hover:text-[#34D399]"
                 >
                   <span>{SITE_CONFIG.platformName}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -309,16 +317,16 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              to="/privacidad"
+              to={isEn ? "/en/privacy" : "/privacidad"}
               className="inline-flex min-h-[44px] items-center underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#34D399]"
             >
-              Privacidad (Ley 1581)
+              {isEn ? "Privacy (Law 1581)" : "Privacidad (Ley 1581)"}
             </Link>
             <Link
-              to="/terminos"
+              to={isEn ? "/en/terms" : "/terminos"}
               className="inline-flex min-h-[44px] items-center underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#34D399]"
             >
-              Términos y Licencias
+              {isEn ? "Terms & Licenses" : "Términos y Licencias"}
             </Link>
             <span>
               {SITE_CONFIG.domain} · {SITE_CONFIG.version} · Pereira, Colombia

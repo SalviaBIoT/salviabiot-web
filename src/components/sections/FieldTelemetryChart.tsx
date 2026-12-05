@@ -182,7 +182,7 @@ export function FieldTelemetryChart() {
                 setActiveIndex(ds.series.length - 1);
               }}
               aria-pressed={isSelected}
-              className={`min-h-[38px] cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
+              className={`min-h-[44px] cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
                 isSelected
                   ? "border-[#10B981] bg-[#10B981]/18 font-bold text-[#34D399]"
                   : "border-white/10 bg-[#111922] text-[#CBD5E1] hover:border-white/25"
@@ -226,15 +226,15 @@ export function FieldTelemetryChart() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setMetricKey(item.key)}
-                className="min-h-[40px] cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition-all"
+                className="min-h-[44px] cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition-all"
                 style={{
                   borderColor: active
                     ? item.color
-                    : "rgba(255, 255, 255, 0.1)",
+                    : "var(--card-border-subtle)",
                   backgroundColor: active
                     ? `${item.color}1C`
-                    : "rgba(17, 25, 34, 0.75)",
-                  color: active ? item.color : "#94A3B8",
+                    : "var(--card-bg-elevated)",
+                  color: active ? item.color : undefined,
                 }}
               >
                 {item.shortLabel}
@@ -300,7 +300,7 @@ export function FieldTelemetryChart() {
       </div>
 
       {/* Gráfica SVG interactiva */}
-      <div className="mt-4 overflow-hidden rounded-xl border border-white/[0.06] bg-[#090E14] p-2 sm:p-3">
+      <div className="keep-dark mt-4 overflow-hidden rounded-xl border border-white/[0.06] bg-[#090E14] p-2 sm:p-3">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           role="img"
@@ -429,7 +429,7 @@ export function FieldTelemetryChart() {
           <button
             type="button"
             onClick={() => setShowTable((prev) => !prev)}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-[#0B1117] px-3 py-1.5 font-mono text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#34D399]/60"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-[#0B1117] px-3 py-1.5 font-mono text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#34D399]/60"
           >
             <Table2 className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
             <span>{showTable ? "Ocultar tabla" : "Ver tabla de datos"}</span>
@@ -441,7 +441,7 @@ export function FieldTelemetryChart() {
             onClick={() =>
               trackEvent("evidence_csv_download", { code: activeDataset.code })
             }
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#10B981]/45 bg-[#10B981]/12 px-3 py-1.5 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/20"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#10B981]/45 bg-[#10B981]/12 px-3 py-1.5 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/20"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>CSV (CC BY 4.0)</span>
@@ -452,7 +452,7 @@ export function FieldTelemetryChart() {
               href={activeDataset.readmeUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/15 bg-[#0B1117] px-3 py-1.5 font-mono text-xs text-[#CBD5E1] transition-colors hover:text-[#F8FAFC]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/15 bg-[#0B1117] px-3 py-1.5 font-mono text-xs text-[#CBD5E1] transition-colors hover:text-[#F8FAFC]"
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Método</span>

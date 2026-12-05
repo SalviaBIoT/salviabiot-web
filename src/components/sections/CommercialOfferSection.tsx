@@ -1,5 +1,4 @@
 import { CheckCircle2, HelpCircle, Layers, Sprout } from "lucide-react";
-import { MaturityBadge } from "../common/MaturityBadge";
 import { SectionHeader } from "../common/SectionHeader";
 
 const OFFER_MODALITIES = [
@@ -7,8 +6,8 @@ const OFFER_MODALITIES = [
     id: "finca-zero",
     badge: "NIVEL 0 · ALIADO FUNDADOR",
     title: "Programa Finca Zero",
-    maturity: "validado" as const,
-    maturityNote: "Cupos limitados en Eje Cafetero (45–60 días)",
+    availabilityLabel: "Cupos abiertos · Eje Cafetero",
+    availabilityClass: "border-[#10B981]/45 bg-[#10B981]/14 text-[#34D399]",
     summary:
       "Piloto técnico sin costo de licencia durante 45–60 días (meta: 1.000 h continuas) en predios del Eje Cafetero (< 45 min de Pereira) con punto de 5 V / Wi-Fi o recolección en SD.",
     includes: [
@@ -21,8 +20,8 @@ const OFFER_MODALITIES = [
     id: "piloto-cofinanciado",
     badge: "NIVEL 1 · PILOTO TEMPRANO",
     title: "Piloto Cofinanciado TerraBit",
-    maturity: "validado" as const,
-    maturityNote: "Disponible bajo diagnóstico técnico en sitio",
+    availabilityLabel: "Disponible bajo diagnóstico",
+    availabilityClass: "border-[#10B981]/45 bg-[#10B981]/14 text-[#34D399]",
     summary:
       "Para fincas cafeteras o reservas que desean validar 1–2 nodos dedicados con esquema comercial a medida (anualidad o mensualidad según alcance).",
     includes: [
@@ -35,8 +34,8 @@ const OFFER_MODALITIES = [
     id: "institucional",
     badge: "NIVEL 2 · INVESTIGACIÓN Y ALIANZAS",
     title: "Alianza Institucional / Académica",
-    maturity: "banco" as const,
-    maturityNote: "Cotización y convenio según proyecto",
+    availabilityLabel: "Bajo convenio / cotización",
+    availabilityClass: "border-[#FACC15]/45 bg-[#FACC15]/12 text-[#FACC15]",
     summary:
       "Articulación con universidades, centros de investigación, acueductos veredales o programas de conservación para campañas de monitoreo documentadas.",
     includes: [
@@ -49,13 +48,13 @@ const OFFER_MODALITIES = [
     id: "territorial",
     badge: "NIVEL 3 · EN DESARROLLO 2027",
     title: "Red Territorial Multi-Nodo",
-    maturity: "diseno" as const,
-    maturityNote: "Apu, Wayra y Yaku en diseño",
+    availabilityLabel: "Pre-registro 2027",
+    availabilityClass: "border-[#38BDF8]/45 bg-[#38BDF8]/12 text-[#7DD3FC]",
     summary:
       "Despliegues de múltiples nodos satélite (suelo, agua y atmósfera) enlazados por concentradores Apu hacia SalviaBIoT_Platform.",
     includes: [
       "Pre-registro y diagnóstico de cobertura en parcela",
-      "Prioridad en pruebas de campo CAMPO-002+",
+      "Prioridad en pruebas de campo CAMPO-005+",
       "Cotización sujeta a validación de alcance LoRa/LTE-M",
     ],
   },
@@ -126,10 +125,11 @@ export function CommercialOfferSection() {
                     <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{mod.badge}</span>
                   </span>
-                  <MaturityBadge
-                    level={mod.maturity}
-                    note={mod.maturityNote}
-                  />
+                  <span
+                    className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold tracking-wide ${mod.availabilityClass}`}
+                  >
+                    {mod.availabilityLabel}
+                  </span>
                 </div>
                 <h3 className="mt-2 font-display text-xl font-bold text-[#F8FAFC]">
                   {mod.title}
