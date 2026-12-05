@@ -186,13 +186,15 @@ export function EnEvidencePage() {
           <span>Open Data · CC BY 4.0</span>
         </span>
         <h1 className="font-display mt-2 text-3xl font-extrabold text-[#F8FAFC] sm:text-4xl">
-          CAMPO-001 Field Validation (Nov 2026)
+          4 Field Deployments · CAMPO-001 &amp; 2026 Series
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
-          TerraBit INTI v4.5 operated continuously for 97.14 hours in Pereira,
-          Colombia (~1,395 m a.s.l.) on 5 V supply with a ~306.18 s cycle (300 s
-          deep sleep + 6.18 s active), achieving 1,144 field samples, 0 bus
-          errors, and ~99.6% availability.
+          TerraBit accumulated 3,273 real field samples across 4 deployments
+          (532.33 hours from May to Nov 2026). In its flagship forensic run
+          (CAMPO-001, Nov 2026), TerraBit INTI v4.5 operated continuously for
+          97.14 hours in Pereira, Colombia (~1,395 m a.s.l.) on 5 V supply with
+          a ~306.18 s cycle (300 s deep sleep + 6.18 s active), achieving 1,144
+          field samples, 0 bus errors, and ~99.6% availability.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">

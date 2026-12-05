@@ -138,9 +138,9 @@ const ROUTES = [
   },
   {
     path: "/evidencia",
-    title: "Centro de Evidencia Abierta · CAMPO-001 y Datasets | SalviaBIoT",
+    title: "Centro de Evidencia Abierta · 4 Despliegues en Campo | SalviaBIoT",
     description:
-      "Series reales de campo (CAMPO-001 con humedad de suelo A/B, 97,14 h), transparencia forense, CSV descargables bajo CC BY 4.0 y antecedentes académicos.",
+      "4 despliegues reales en campo (3.273 muestras y 532,33 h acumuladas, incluyendo CAMPO-001 de 97,14 h), transparencia forense y CSV bajo CC BY 4.0.",
   },
   {
     path: "/manifiesto",
@@ -201,9 +201,9 @@ const ROUTES = [
   {
     path: "/en/evidence",
     lang: "en",
-    title: "Open Field Evidence (CAMPO-001) | SalviaBIoT",
+    title: "Open Field Evidence (4 Deployments · CAMPO-001) | SalviaBIoT",
     description:
-      "97.14-hour continuous field test in Pereira, Colombia (1,144 samples, 0 bus errors, 2.02% duty cycle) with CC BY 4.0 CSV download.",
+      "4 real field deployments (3,273 samples, 532.33 h accumulated) including CAMPO-001 (97.14 h, 1,144 samples, 0 bus errors) with CC BY 4.0 CSV download.",
   },
   {
     path: "/en/pilots",

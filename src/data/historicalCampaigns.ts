@@ -15,6 +15,9 @@ export const TERRABIT_DATASET_SUMMARY = {
   curatedFieldAndBenchSamples: 5498,
   totalRecordedIncludingLongBench: 22933,
   campo001Samples: 1144,
+  fieldDeploymentsCount: 4,
+  fieldSamplesTotal: 3273,
+  fieldHoursTotal: "532,33 h",
   campaignsCount: 5,
 } as const;
 
@@ -22,7 +25,7 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
   {
     id: "campo-001",
     code: "CAMPO-001",
-    title: "Corrida Forense TerraBit INTI v4.5 (Principal)",
+    title: "Despliegue Forense TerraBit INTI v4.5 (Principal)",
     stageLabel: "Validado en campo · 5 V",
     window: "11–15 nov 2026",
     durationLabel: "97,14 h continuas",
@@ -33,10 +36,23 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
     csvUrl: "/data/CAMPO-001_TerraBit_INTI_Nov2026.csv",
   },
   {
-    id: "campo-000b",
-    code: "HIST-JUL-2026",
-    title: "Serie Extendida TerraBit INTI (Julio 2026)",
-    stageLabel: "Prototipo v4 · Evolución",
+    id: "campo-oct-2026",
+    code: "CAMPO-OCT-2026",
+    title: "Despliegue en Campo · Amplitud Térmica (Octubre 2026)",
+    stageLabel: "Validado en campo · v4",
+    window: "18–25 oct 2026",
+    durationLabel: "177,03 h (7,37 días)",
+    samples: 687,
+    continuityNote:
+      "Cadencia mediana ~15,2 min (909 s). Solo 1 pausa de 5,03 h el 22 oct (01:22–06:24); resto de la semana continuo.",
+    variables: "Humedad A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
+    csvUrl: "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
+  },
+  {
+    id: "campo-jul-2026",
+    code: "CAMPO-JUL-2026",
+    title: "Despliegue Continuo en Campo TerraBit INTI (Julio 2026)",
+    stageLabel: "Validado en campo · v4",
     window: "20–28 jul 2026",
     durationLabel: "207,66 h (8,65 días)",
     samples: 834,
@@ -46,30 +62,17 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
     csvUrl: "/data/CAMPO-000B_TerraBit_Julio_2026.csv",
   },
   {
-    id: "campo-000a",
-    code: "HIST-MAY-2026",
-    title: "Corrida Continua 2 Días TerraBit Modular (Mayo 2026)",
-    stageLabel: "Prototipo v3 · Evolución",
+    id: "campo-may-2026",
+    code: "CAMPO-MAY-2026",
+    title: "Despliegue Continuo 2 Días TerraBit Modular (Mayo 2026)",
+    stageLabel: "Validado en campo · v3",
     window: "09–11 may 2026",
     durationLabel: "50,50 h continuas",
     samples: 608,
     continuityNote:
-      "0 brechas > 15 min y 0 saltos negativos. Primera validación continua de doble sonda de suelo + DS18B20.",
+      "0 brechas > 15 min y 0 saltos negativos. Primera validación continua en campo de doble sonda de suelo + DS18B20.",
     variables: "Suelo A/B, Temp. Aire, HR, Presión, Temp. Raíz",
     csvUrl: "/data/CAMPO-000A_TerraBit_Mayo_2026.csv",
-  },
-  {
-    id: "hist-oct-2026",
-    code: "HIST-OCT-2026",
-    title: "Prueba de Amplitud Térmica (Octubre 2026)",
-    stageLabel: "Prototipo v4 · Evolución",
-    window: "18–25 oct 2026",
-    durationLabel: "177,03 h (7,37 días)",
-    samples: 687,
-    continuityNote:
-      "Cadencia mediana ~15,2 min (909 s). Solo 1 pausa de 5,03 h el 22 oct (01:22–06:24); resto de la semana continuo.",
-    variables: "Humedad A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
-    csvUrl: "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
   },
 ];
 

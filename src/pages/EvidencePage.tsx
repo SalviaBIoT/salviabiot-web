@@ -59,13 +59,13 @@ export function EvidencePage() {
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
             <p className="font-mono text-xs text-[#94A3B8] uppercase">
-              CAMPO-001 CONTINUO
+              {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} DESPLIEGUES EN CAMPO
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#34D399]">
-              {TERRABIT_DATASET_SUMMARY.campo001Samples.toLocaleString("es-CO")}
+              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              Muestras en campo · 97,14 h (nov 2026)
+              Muestras reales · {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} (may–nov 2026)
             </p>
           </div>
           <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
@@ -78,7 +78,7 @@ export function EvidencePage() {
               )}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              Muestras limpias (may–nov 2026)
+              Campo + banco limpio (may–nov 2026)
             </p>
           </div>
           <div className="col-span-2 rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4 sm:col-span-1">
@@ -184,15 +184,15 @@ export function EvidencePage() {
         </div>
       </section>
 
-      {/* Evolución de Campañas TerraBit (May-Nov 2026) */}
+      {/* 4 Despliegues Reales en Campo TerraBit (May-Nov 2026) */}
       <section className="rounded-3xl border border-white/[0.08] bg-[#111922]/90 p-6 sm:p-8">
         <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
-          Historial Trazable de Sesiones TerraBit (2026)
+          4 Despliegues Reales en Campo · TerraBit (2026)
         </h2>
         <p className="mt-1.5 text-sm text-[#CBD5E1]">
-          Separamos explícitamente la sesión continua principal (CAMPO-001) de
-          las corridas previas de desarrollo para no ocultar brechas ni
-          sobreestimar continuidad.
+          Nuestros 4 despliegues reales en campo acumulan 3.273 muestras y 532,33 h
+          (22,2 días) entre mayo y noviembre de 2026. Publicamos cada serie con
+          su ventana, cadencia y brechas reales sin maquillar.
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
