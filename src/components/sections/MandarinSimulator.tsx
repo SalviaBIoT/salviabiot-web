@@ -341,9 +341,30 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         </div>
       </div>
 
-      {/* Selector limpio: CAMPO-002 Principal + Simulador Manual + Otras validaciones */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+      {/* Selector principal: Simulador Manual destacado a la izquierda + CAMPO-002 + Otras validaciones */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setMode("manual");
+              setBlockIndex(0);
+              setManualOverride(null);
+              setIsPlaying(false);
+              triggerPulse();
+            }}
+            aria-pressed={mode === "manual"}
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 font-mono text-xs font-bold transition-all ${
+              mode === "manual"
+                ? "border-[#F97316] bg-[linear-gradient(125deg,rgba(249,115,22,0.28)_0%,rgba(250,204,21,0.14)_100%)] text-[#F8FAFC] shadow-[0_0_20px_rgba(249,115,22,0.22)]"
+                : "border-[#F97316]/45 bg-[#111922] text-[#FB923C] hover:border-[#F97316] hover:bg-[#F97316]/12"
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FACC15]" aria-hidden="true" />
+            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Simulador Manual</span>
+          </button>
+
           <button
             type="button"
             onClick={() => {
@@ -363,26 +384,6 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
           >
             <Database className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>CAMPO-002 (Principal · 8,65 d)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMode("manual");
-              setBlockIndex(0);
-              setManualOverride(null);
-              setIsPlaying(false);
-              triggerPulse();
-            }}
-            aria-pressed={mode === "manual"}
-            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs transition-colors ${
-              mode === "manual"
-                ? "border-[#F97316] bg-[#F97316]/18 font-bold text-[#FB923C]"
-                : "border-white/15 bg-[#0B1117]/80 text-[#CBD5E1] hover:border-[#F97316]/60"
-            }`}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Simulador Manual</span>
           </button>
 
           <div className="flex items-center gap-1.5">
@@ -406,7 +407,10 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               <option value="" disabled>
                 Otras validaciones...
               </option>
-              {CAMPAIGN_DATASETS.map((camp) => (
+              {[
+                ...CAMPAIGN_DATASETS.filter((c) => c.id === "campo-002-jul"),
+                ...CAMPAIGN_DATASETS.filter((c) => c.id !== "campo-002-jul"),
+              ].map((camp) => (
                 <option key={camp.id} value={camp.id}>
                   {camp.label}
                 </option>
@@ -427,27 +431,25 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         )}
       </div>
 
-      {/* Controles compactos de Simulador Manual (Estación / Bioma + Altura) */}
+      {/* Controles centrados de Simulador Manual (3 Pisos Térmicos + Altitud) */}
       {mode === "manual" && (
-        <div className="mt-3 grid gap-2 rounded-2xl border border-[#F97316]/30 bg-[#0B1117]/90 p-3 sm:grid-cols-12 sm:items-center">
-          <div className="flex flex-wrap gap-1.5 sm:col-span-8">
-            {SENSOR_PRESETS.map((preset, idx) => (
-              <button
-                key={preset.biomeType}
-                type="button"
-                onClick={() => handleSelectPreset(idx)}
-                aria-pressed={idx === presetIndex}
-                className={`min-h-[44px] cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono text-xs transition-colors ${
-                  idx === presetIndex
-                    ? "border-[#F97316] bg-[#F97316]/18 font-bold text-[#F8FAFC]"
-                    : "border-white/10 bg-[#111922] text-[#CBD5E1]"
-                }`}
-              >
-                {preset.stationId.split("·")[1]?.trim() ?? preset.stationId}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-2 sm:col-span-4">
+        <div className="mt-3 grid gap-2.5 rounded-2xl border border-[#F97316]/30 bg-[#0B1117]/90 p-3 sm:grid-cols-4 sm:items-center">
+          {SENSOR_PRESETS.map((preset, idx) => (
+            <button
+              key={preset.biomeType}
+              type="button"
+              onClick={() => handleSelectPreset(idx)}
+              aria-pressed={idx === presetIndex}
+              className={`flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border px-3 py-2 text-center font-mono text-xs transition-colors ${
+                idx === presetIndex
+                  ? "border-[#F97316] bg-[#F97316]/18 font-bold text-[#F8FAFC]"
+                  : "border-white/10 bg-[#111922] text-[#CBD5E1] hover:border-[#F97316]/45"
+              }`}
+            >
+              {preset.stationId.split("·")[1]?.trim() ?? preset.stationId}
+            </button>
+          ))}
+          <div className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#111922] px-3 py-1.5">
             <label htmlFor="manual-altitude" className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[#FACC15]">
               <Mountain className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Altitud (m):</span>
@@ -475,7 +477,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                   }
                 }
               }}
-              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#111922] px-2.5 font-mono text-xs text-[#F8FAFC]"
+              className="w-16 bg-transparent text-center font-mono text-xs font-bold text-[#F8FAFC] outline-none"
             />
           </div>
         </div>
@@ -483,15 +485,15 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
 
       {/* Reproductor compacto + Gráfica Sintetizada Multi-Variable (Escala Unificada 0–100 %) */}
       <div className="mt-3 rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-mono text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
             <button
               type="button"
               onClick={() => {
                 setManualOverride(null);
                 setIsPlaying((prev) => !prev);
               }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#10B981]/45 bg-[#10B981]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/25"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#10B981]/45 bg-[#10B981]/15 px-3.5 py-1.5 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/25"
             >
               {isPlaying ? (
                 <>
@@ -501,19 +503,23 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               ) : (
                 <>
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Auto</span>
+                  <span>Automático</span>
                 </>
               )}
             </button>
             <span className="font-bold text-[#F8FAFC]">
-              {mode === "campo" ? activeCampaign.code : "Manual"} · {activeSeries[safeBlockIndex]?.t}
+              {mode === "campo" ? activeCampaign.code : "Simulación 24 h"} · Bloque {activeSeries[safeBlockIndex]?.t}
             </span>
             <span className="text-[#94A3B8]">
               ({safeBlockIndex + 1}/{activeSeries.length})
             </span>
           </div>
 
-          <div className="flex flex-1 items-center gap-2 sm:max-w-xs">
+          <div className="flex flex-1 flex-col gap-0.5 sm:max-w-sm">
+            <div className="flex items-center justify-between font-mono text-xs text-[#94A3B8]">
+              <span>Línea de tiempo (bloques de 2 h)</span>
+              <span>Desliza o reproduce</span>
+            </div>
             <input
               type="range"
               min={0}
@@ -648,11 +654,120 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         })()}
       </div>
 
-      {/* Panel interactivo */}
-      <div className="mt-5 grid items-stretch gap-5 lg:grid-cols-12">
+      {/* Banda superior primordial: Acción por Contexto + Lluvia/Falla + Paquete */}
+      <div className="mt-4 grid gap-4 lg:grid-cols-12 lg:items-stretch">
+        <div className="bio-panel-earth flex flex-col justify-between rounded-2xl p-4 lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#D4955E]">
+              <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>ACCIÓN POR CONTEXTO · {diagnosis.irrigation.contextLabel}</span>
+            </span>
+            <span
+              className={`rounded border px-2 py-0.5 font-mono text-xs font-bold tracking-wider uppercase ${
+                SEVERITY_STYLES[diagnosis.irrigation.severity]
+              }`}
+            >
+              {diagnosis.irrigation.mode}
+            </span>
+          </div>
+
+          <p className="mt-2.5 font-display text-base font-bold text-[#F8FAFC]">
+            {diagnosis.irrigation.actionSummary}
+          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[#FACC15]">
+              <Clock className="h-3.5 w-3.5 text-[#AD703B]" aria-hidden="true" />
+              <span>{diagnosis.irrigation.windowLabel}</span>
+            </span>
+            <span className="text-[#CBD5E1]">{diagnosis.irrigation.note}</span>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between gap-2.5 lg:col-span-5">
+          {/* Simular lluvia prevista + Inyectar falla arriba */}
+          <div className="grid gap-2 rounded-2xl border border-white/[0.08] bg-[#0B1117]/92 p-3 sm:grid-cols-2">
+            <label className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-[#111922]/80 px-3 py-2 text-xs text-[#CBD5E1]">
+              <input
+                type="checkbox"
+                checked={Boolean(effectiveReading.rainForecast)}
+                onChange={(e) =>
+                  updateField("rainForecast", e.target.checked)
+                }
+                className="h-4 w-4 shrink-0 accent-[#38BDF8]"
+              />
+              <CloudRain className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+              <span>Lluvia prevista</span>
+            </label>
+
+            <div className="flex items-center gap-2">
+              <label htmlFor="sensor-fault" className="sr-only">
+                Inyectar falla de sensor
+              </label>
+              <select
+                id="sensor-fault"
+                value={effectiveReading.sensorFault ?? "none"}
+                onChange={(e) =>
+                  updateField(
+                    "sensorFault",
+                    e.target.value as SensorFaultMode,
+                  )
+                }
+                className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#111922] px-2.5 font-mono text-xs text-[#F8FAFC]"
+              >
+                <option value="none">Falla: Ninguna</option>
+                <option value="frozen">Falla: Sonda congelada</option>
+                <option value="offline">Falla: Sensor desconectado</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Paquete esquema salviabiot/v1 a la derecha (oculto por defecto, no imprimible) */}
+          <div className="no-print rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/92 px-3.5 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#34D399]">
+              <button
+                type="button"
+                aria-expanded={packetOpen}
+                onClick={() => setPacketOpen((prev) => !prev)}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-left font-semibold hover:text-[#6EE7B7]"
+              >
+                <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>PAQUETE SALVIABIOT/V1</span>
+                <span className="text-[#94A3B8]">
+                  ({packetOpen ? "Ocultar" : "Ver"})
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyJson}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 text-xs text-[#CBD5E1] hover:text-[#34D399]"
+              >
+                {copiedJson ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>JSON copiado</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Copiar JSON</span>
+                  </>
+                )}
+              </button>
+            </div>
+            {packetOpen && (
+              <pre className="tabular-nums mt-2 overflow-x-auto border-t border-white/[0.08] pt-2 font-mono text-xs leading-relaxed text-[#CBD5E1]">
+                <code>{diagnosis.formattedPacket}</code>
+              </pre>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Panel interactivo: Sliders a la izquierda · Diagnóstico + Gajos + CTA a la derecha */}
+      <div className="mt-4 grid items-stretch gap-5 lg:grid-cols-12">
         <div className="flex flex-col gap-4 lg:col-span-5">
           {/* Controles de sensores */}
-          <div className="rounded-2xl border border-[#F97316]/25 bg-[#0B1117]/92 p-4 sm:p-5">
+          <div className="flex-1 rounded-2xl border border-[#F97316]/25 bg-[#0B1117]/92 p-4 sm:p-5">
             <div className="mb-4 flex items-center justify-between border-b border-white/[0.08] pb-2.5 font-mono text-xs text-[#FB923C]">
               <span className="inline-flex items-center gap-1.5 font-semibold">
                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -804,138 +919,28 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                 />
               </div>
 
-              {/* Controles de contexto: Hora, Lluvia e Inyección de Falla */}
-              <div className="grid grid-cols-2 gap-2.5 border-t border-white/[0.08] pt-3">
-                <div>
-                  <label
-                    htmlFor="sensor-hour"
-                    className="block font-mono text-xs text-[#CBD5E1]"
-                  >
-                    Hora ({effectiveReading.hourOfDay ?? 14}:00)
-                  </label>
-                  <input
-                    id="sensor-hour"
-                    type="range"
-                    min={0}
-                    max={23}
-                    step={1}
-                    value={effectiveReading.hourOfDay ?? 14}
-                    onChange={(e) =>
-                      updateField("hourOfDay", Number(e.target.value))
-                    }
-                    className="sensor-range mt-1.5"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="sensor-fault"
-                    className="block font-mono text-xs text-[#CBD5E1]"
-                  >
-                    Inyectar falla
-                  </label>
-                  <select
-                    id="sensor-fault"
-                    value={effectiveReading.sensorFault ?? "none"}
-                    onChange={(e) =>
-                      updateField(
-                        "sensorFault",
-                        e.target.value as SensorFaultMode,
-                      )
-                    }
-                    className="mt-1 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#111922] px-2 font-mono text-xs text-[#F8FAFC]"
-                  >
-                    <option value="none">Sin falla</option>
-                    <option value="frozen">Sonda congelada</option>
-                    <option value="offline">Sensor desconectado</option>
-                  </select>
-                </div>
-              </div>
-
-              <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.08] bg-[#111922]/80 px-3 py-2 text-xs text-[#CBD5E1]">
+              {/* Hora del día */}
+              <div className="border-t border-white/[0.08] pt-3">
+                <label
+                  htmlFor="sensor-hour"
+                  className="block font-mono text-xs text-[#CBD5E1]"
+                >
+                  Hora del día ({effectiveReading.hourOfDay ?? 14}:00)
+                </label>
                 <input
-                  type="checkbox"
-                  checked={Boolean(effectiveReading.rainForecast)}
+                  id="sensor-hour"
+                  type="range"
+                  min={0}
+                  max={23}
+                  step={1}
+                  value={effectiveReading.hourOfDay ?? 14}
                   onChange={(e) =>
-                    updateField("rainForecast", e.target.checked)
+                    updateField("hourOfDay", Number(e.target.value))
                   }
-                  className="h-4 w-4 accent-[#38BDF8]"
+                  className="sensor-range mt-1.5"
                 />
-                <CloudRain
-                  className="h-3.5 w-3.5 text-[#38BDF8]"
-                  aria-hidden="true"
-                />
-                <span>Simular lluvia prevista en las próximas horas</span>
-              </label>
+              </div>
             </div>
-          </div>
-
-          {/* Paquete esquema salviabiot/v1 (oculto por defecto, no imprimible, desplegable) */}
-          <div className="no-print rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/92 px-4 py-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#34D399]">
-              <button
-                type="button"
-                aria-expanded={packetOpen}
-                onClick={() => setPacketOpen((prev) => !prev)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-left font-semibold hover:text-[#6EE7B7]"
-              >
-                <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>PAQUETE SALVIABIOT/V1</span>
-                <span className="text-[#94A3B8]">
-                  ({packetOpen ? "Ocultar" : "Ver"})
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={handleCopyJson}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 text-xs text-[#CBD5E1] hover:text-[#34D399]"
-              >
-                {copiedJson ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>JSON copiado</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copiar JSON</span>
-                  </>
-                )}
-              </button>
-            </div>
-            {packetOpen && (
-              <pre className="tabular-nums mt-2 overflow-x-auto border-t border-white/[0.08] pt-2.5 font-mono text-xs leading-relaxed text-[#CBD5E1]">
-                <code>{diagnosis.formattedPacket}</code>
-              </pre>
-            )}
-          </div>
-
-          {/* Acción recomendada por contexto (estira suavemente si hace falta para alinear pie) */}
-          <div className="bio-panel-earth flex-1 rounded-2xl p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#D4955E]">
-                <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>ACCIÓN POR CONTEXTO · {diagnosis.irrigation.contextLabel}</span>
-              </span>
-              <span
-                className={`rounded border px-2 py-0.5 font-mono text-xs font-bold tracking-wider uppercase ${
-                  SEVERITY_STYLES[diagnosis.irrigation.severity]
-                }`}
-              >
-                {diagnosis.irrigation.mode}
-              </span>
-            </div>
-
-            <p className="mt-3 font-display text-sm font-bold text-[#F8FAFC]">
-              {diagnosis.irrigation.actionSummary}
-            </p>
-            <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs text-[#FACC15]">
-              <Clock className="h-3.5 w-3.5 text-[#AD703B]" aria-hidden="true" />
-              <span>{diagnosis.irrigation.windowLabel}</span>
-            </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1]">
-              {diagnosis.irrigation.note}
-            </p>
           </div>
         </div>
 

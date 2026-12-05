@@ -16,7 +16,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
     <footer className="mt-12 border-t border-white/[0.08] bg-[#0B1117]">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 md:grid-cols-3">
-          {/* Marca Oficial y Fundador */}
+          {/* Marca Oficial + Contacto Oficial (Columna 1) */}
           <div>
             <Link
               to={isEn ? "/en" : "/"}
@@ -37,88 +37,40 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               {SITE_CONFIG.location}.
             </p>
 
-            {/* Tarjeta del Fundador compacta con redes en 1 fila */}
-            <div className="mt-3 rounded-xl border border-white/[0.08] border-l-2 border-l-[#10B981]/70 bg-[#111922]/70 p-2.5 text-xs text-[#94A3B8]">
-              <Link
-                to="/equipo"
-                className="group flex items-center gap-2.5 transition-colors"
-              >
-                <img
-                  src="/brand/daniel-duque.jpg"
-                  alt="Daniel Felipe Duque Lizarralde"
-                  width={40}
-                  height={40}
-                  loading="lazy"
-                  className="h-10 w-10 shrink-0 rounded-xl border border-[#10B981]/40 object-cover object-top"
-                />
-                <div className="min-w-0">
-                  <strong className="block truncate font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#34D399]">
-                    {SITE_CONFIG.founder}
-                  </strong>
-                  <span className="block truncate text-xs">{SITE_CONFIG.founderRole}</span>
-                  <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#34D399]">
-                    Ver perfil →
-                  </span>
-                </div>
-              </Link>
-
-              <div className="mt-2 grid grid-cols-3 gap-1.5 border-t border-white/[0.06] pt-2">
-                <a
-                  href="https://www.linkedin.com/in/felipeduque-biot/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn personal de Daniel Felipe Duque"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-1.5 font-mono text-xs text-[#38BDF8] transition-colors hover:border-[#38BDF8]/50"
-                >
-                  <SocialBrandIcon id="linkedin" className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">LinkedIn</span>
-                </a>
-                <a
-                  href="https://www.instagram.com/danieldu.que/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram personal @danieldu.que"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-1.5 font-mono text-xs text-[#F472B6] transition-colors hover:border-[#E4405F]/50"
-                >
-                  <SocialBrandIcon id="instagram" className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">@danieldu.que</span>
-                </a>
-                <a
-                  href="https://github.com/dfelipeduquel"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub personal @dfelipeduquel"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-1.5 font-mono text-xs text-[#F8FAFC] transition-colors hover:border-white/35"
-                >
-                  <SocialBrandIcon id="github" className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">GitHub</span>
-                </a>
-              </div>
+            <div className="mt-5 border-t border-white/[0.08] pt-4">
+              <h2 className="font-mono text-xs font-semibold tracking-[0.15em] text-[#10B981] uppercase">
+                {isEn ? "// Official Contact" : "// Contacto Oficial"}
+              </h2>
+              <ul className="mt-2 space-y-0.5 font-mono text-xs text-[#94A3B8]">
+                <li>
+                  <a
+                    href={`mailto:${SITE_CONFIG.emails.founder}`}
+                    className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+                    <span>{SITE_CONFIG.emails.founder}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${SITE_CONFIG.emails.partnerships}`}
+                    className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                    <span>{SITE_CONFIG.emails.partnerships}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${SITE_CONFIG.emails.system}`}
+                    className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
+                    <span>{SITE_CONFIG.emails.system}</span>
+                  </a>
+                </li>
+              </ul>
             </div>
-
-            <a
-              href="https://noctua-visual-lab.lovable.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-3 flex items-center gap-3.5 rounded-xl border border-[#FACC15]/40 bg-[#111922]/85 px-3.5 py-3 text-xs text-[#CBD5E1] shadow-[0_8px_24px_rgba(250,204,21,0.08)] transition-colors hover:border-[#FACC15]/75 hover:bg-[#16202B]"
-            >
-              <img
-                src="/brand/Noctua_Visual_Lab_Oscuro.png"
-                alt="Noctua Visual Lab"
-                width={116}
-                height={36}
-                loading="lazy"
-                className="h-8 w-auto shrink-0 object-contain"
-              />
-              <div className="min-w-0 flex-1">
-                <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
-                  Alianza · Noctua Visual Lab
-                </span>
-                <span className="mt-0.5 block leading-snug text-xs text-[#CBD5E1] group-hover:text-[#F8FAFC]">
-                  Documentación científica, dron RAW, GIS y narrativa territorial ↗
-                </span>
-              </div>
-            </a>
           </div>
 
           {/* Enlaces del Ecosistema (2 columnas compactas) */}
@@ -216,40 +168,91 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
             </ul>
           </div>
 
-          {/* Canales Oficiales */}
-          <div>
-            <h2 className="font-mono text-xs font-semibold tracking-[0.15em] text-[#10B981] uppercase">
-              // Contacto Oficial
-            </h2>
-            <ul className="mt-2 space-y-0.5 font-mono text-xs text-[#94A3B8]">
-              <li>
+          {/* Fundador + Alianza Noctua Visual Lab (Columna 3 derecha) */}
+          <div className="flex flex-col justify-between gap-3">
+            <div className="rounded-xl border border-white/[0.08] border-l-2 border-l-[#10B981]/70 bg-[#111922]/70 p-3 text-xs text-[#94A3B8]">
+              <Link
+                to={isEn ? "/en/team" : "/equipo"}
+                className="group flex items-center gap-2.5 transition-colors"
+              >
+                <img
+                  src="/brand/daniel-duque.jpg"
+                  alt="Daniel Felipe Duque Lizarralde"
+                  width={42}
+                  height={42}
+                  loading="lazy"
+                  className="h-10 w-10 shrink-0 rounded-xl border border-[#10B981]/40 object-cover object-top"
+                />
+                <div className="min-w-0">
+                  <strong className="block truncate font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#34D399]">
+                    {SITE_CONFIG.founder}
+                  </strong>
+                  <span className="block truncate text-xs">{SITE_CONFIG.founderRole}</span>
+                  <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#34D399]">
+                    {isEn ? "View profile →" : "Ver perfil →"}
+                  </span>
+                </div>
+              </Link>
+
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] pt-2">
                 <a
-                  href={`mailto:${SITE_CONFIG.emails.founder}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
+                  href="https://www.linkedin.com/in/felipeduque-biot/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn personal de Daniel Felipe Duque"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-xs text-[#38BDF8] transition-colors hover:border-[#38BDF8]/50"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
-                  <span>{SITE_CONFIG.emails.founder}</span>
+                  <SocialBrandIcon id="linkedin" className="h-3.5 w-3.5 shrink-0" />
+                  <span>LinkedIn</span>
                 </a>
-              </li>
-              <li>
                 <a
-                  href={`mailto:${SITE_CONFIG.emails.partnerships}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
+                  href="https://www.instagram.com/danieldu.que/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram personal @danieldu.que"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-xs text-[#F472B6] transition-colors hover:border-[#E4405F]/50"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
-                  <span>{SITE_CONFIG.emails.partnerships}</span>
+                  <SocialBrandIcon id="instagram" className="h-3.5 w-3.5 shrink-0" />
+                  <span>@danieldu.que</span>
                 </a>
-              </li>
-              <li>
                 <a
-                  href={`mailto:${SITE_CONFIG.emails.system}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
+                  href="https://github.com/dfelipeduquel"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub personal @dfelipeduquel"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-xs text-[#F8FAFC] transition-colors hover:border-white/35"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
-                  <span>{SITE_CONFIG.emails.system}</span>
+                  <SocialBrandIcon id="github" className="h-3.5 w-3.5 shrink-0" />
+                  <span>GitHub</span>
                 </a>
-              </li>
-            </ul>
+              </div>
+            </div>
+
+            <a
+              href="https://noctua-visual-lab.lovable.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-3.5 rounded-xl border border-[#FACC15]/40 bg-[#111922]/85 px-3.5 py-3 text-xs text-[#CBD5E1] shadow-[0_8px_24px_rgba(250,204,21,0.08)] transition-colors hover:border-[#FACC15]/75 hover:bg-[#16202B]"
+            >
+              <img
+                src="/brand/Noctua_Visual_Lab_Oscuro.png"
+                alt="Noctua Visual Lab"
+                width={116}
+                height={36}
+                loading="lazy"
+                className="h-8 w-auto shrink-0 object-contain"
+              />
+              <div className="min-w-0 flex-1">
+                <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
+                  Alianza · Noctua Visual Lab
+                </span>
+                <span className="mt-0.5 block leading-snug text-xs text-[#CBD5E1] group-hover:text-[#F8FAFC]">
+                  {isEn
+                    ? "Scientific field docs, RAW drone, GIS & visual storytelling ↗"
+                    : "Documentación científica, dron RAW, GIS y narrativa territorial ↗"}
+                </span>
+              </div>
+            </a>
           </div>
         </div>
 
