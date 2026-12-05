@@ -391,7 +391,11 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                     Temperatura del aire
                   </label>
                   <span className="tabular-nums font-mono font-bold text-[#FB923C]">
-                    {effectiveReading.airTempC.toFixed(1)} °C
+                    {effectiveReading.airTempC.toLocaleString("es-CO", {
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1,
+                  })}{" "}
+                  °C
                   </span>
                 </div>
                 <input
@@ -455,7 +459,11 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                     Batería simulada (perfil INTI)
                   </label>
                   <span className="tabular-nums font-mono font-bold text-[#FACC15]">
-                    {effectiveReading.batteryV.toFixed(2)} V
+                    {effectiveReading.batteryV.toLocaleString("es-CO", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}{" "}
+                  V
                   </span>
                 </div>
                 <input

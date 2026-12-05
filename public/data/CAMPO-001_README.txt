@@ -1,16 +1,21 @@
-SALVIABIOT — DATASET ABIERTO CAMPO-001 (CC BY 4.0)
-====================================================
+SALVIABIOT — DATASET ABIERTO CAMPO-004 (archivo histórico CAMPO-001 · CC BY 4.0)
+====================================================================================
 Archivo:     CAMPO-001_TerraBit_INTI_Nov2026.csv
 Licencia:    Creative Commons Atribución 4.0 Internacional (CC BY 4.0)
-             Atribución requerida: "SalviaBIoT (salviabiot.com) — CAMPO-001"
+             Atribución requerida: "SalviaBIoT (salviabiot.com) — CAMPO-004"
 Nodo:        TerraBit INTI v4.5 (ESP32 DevKit v1)
 Ubicación:   Pereira, Risaralda, Colombia (~1.395 m s. n. m.)
-Ventana:     2026-11-11 21:50:24 a 2026-11-15 23:22:35 (1.146 filas totales)
-             - Filas 1–2: pre-despliegue en banco (21:50 y 21:55)
-             - Filas 3–1146: 1.144 muestras continuas en campo (97,14 h efectivas)
-Alimentación: 5 V continuos (bandera Voltaje = -1.00 por diseño en v4.5)
+Ventana:     2026-11-11 21:50:24 a 2026-11-15 23:22:35 (97,54 h ventana total · 1.146 filas CSV)
+             - Filas 1–2: arranque en frío / pre-despliegue en banco (21:50 y 21:55, excluidas)
+             - Filas 3–1146: 1.144 muestras continuas en campo (97,14 h netas)
+Alimentación: 5 V continuos (centinela Voltaje = -1.00 sin medición de batería en banco 5 V)
 Cadencia:    300 s de reposo profundo + ~6,18 s activo = ciclo real ~306,18 s
-             (duty cycle 2,02 %; disponibilidad efectiva ~99,6 % sobre ciclos esperados)
+             (duty cycle 2,02 %; 1.144 / 1.147 ciclos esperados ≈ 99,6 % disponibilidad)
+
+ALCANCE DE VALIDACIÓN Y SATURACIÓN DE SUELO
+-------------------------------------------
+- En esta corrida, HumedadA presentó 500/1.146 filas (43,6 %) en 100 % y HumedadB 377/1.146 (32,9 %) en 100 % (saturación/clipping del índice relativo 0–100 %).
+- Por ello, CAMPO-004 valida estabilidad de firmware, energía 5 V y bus I2C/1-Wire, pero NO humedad volumétrica calibrada (objetivo de v4.6 / CAMPO-005).
 
 COLUMNAS
 --------

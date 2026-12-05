@@ -314,6 +314,11 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
           <p>
             &copy; {new Date().getFullYear()} SalviaBIoT ·{" "}
             <span lang="en">Biological Internet of Things</span>.
+            {isEn && (
+              <span className="ml-2 text-[#CBD5E1]">
+                (Summary English edition · Full technical archive in Spanish)
+              </span>
+            )}
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <Link

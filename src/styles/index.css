@@ -33,6 +33,13 @@
   --card-bg-active: rgba(22, 32, 43, 0.96);
   --card-border-subtle: rgba(255, 255, 255, 0.08);
 
+  --accent-earth: #D4955E;
+  --accent-savia: #34D399;
+  --accent-mandarin: #FB923C;
+  --accent-yaku: #38BDF8;
+  --accent-wayra: #CBD5E1;
+  --accent-inti: #FDE047;
+
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-emerald: rgba(16, 185, 129, 0.28);
   --border-emerald-strong: rgba(16, 185, 129, 0.52);
@@ -129,10 +136,12 @@ body {
   font-feature-settings: "tnum" 1;
 }
 
-/* Sliders nativos estilizados para el simulador de Mandarín */
+/* Sliders nativos estilizados para el simulador de Mandarín (área táctil >=44px) */
 .sensor-range {
   width: 100%;
-  height: 6px;
+  min-height: 44px;
+  padding: 16px 0;
+  background: transparent;
   cursor: pointer;
   accent-color: var(--mandarin-primary);
 }
@@ -412,6 +421,12 @@ html[data-theme="light"] {
   --card-bg-elevated: #F8FAFC;
   --card-bg-active: #F1F5F9;
   --card-border-subtle: #CBD5E1;
+  --accent-earth: #92400E;
+  --accent-savia: #047857;
+  --accent-mandarin: #C2410C;
+  --accent-yaku: #0369A1;
+  --accent-wayra: #334155;
+  --accent-inti: #854D0E;
   --text-main: #0F172A;
   --text-secondary: #1E293B;
   --text-muted: #475569;
@@ -464,20 +479,20 @@ html[data-theme="light"] main :where([class*="text-[#94A3B8]"]):not(.keep-dark):
   color: #475569;
 }
 
-html[data-theme="light"] main :where([class*="text-[#34D399]"]):not(.keep-dark):not(.keep-dark *) {
+html[data-theme="light"] main :where([class*="text-[#34D399]"], [class*="text-[#10B981]"]):not(.keep-dark):not(.keep-dark *) {
   color: #047857;
 }
 
-html[data-theme="light"] main :where([class*="text-[#FB923C]"]):not(.keep-dark):not(.keep-dark *) {
+html[data-theme="light"] main :where([class*="text-[#FB923C]"], [class*="text-[#F97316]"]):not(.keep-dark):not(.keep-dark *) {
   color: #C2410C;
 }
 
-html[data-theme="light"] main :where([class*="text-[#FACC15]"], [class*="text-[#FDE047]"]):not(.keep-dark):not(.keep-dark *) {
-  color: #92400E;
+html[data-theme="light"] main :where([class*="text-[#FACC15]"], [class*="text-[#FDE047]"], [class*="text-[#FDE68A]"]):not(.keep-dark):not(.keep-dark *) {
+  color: #854D0E;
 }
 
-html[data-theme="light"] main :where([class*="text-[#D4955E]"]):not(.keep-dark):not(.keep-dark *) {
-  color: #7C2D12;
+html[data-theme="light"] main :where([class*="text-[#D4955E]"], [class*="text-[#AD703B]"], [class*="text-[#E5B88E]"]):not(.keep-dark):not(.keep-dark *) {
+  color: #92400E;
 }
 
 html[data-theme="light"] main :where([class*="text-[#38BDF8]"], [class*="text-[#7DD3FC]"]):not(.keep-dark):not(.keep-dark *) {

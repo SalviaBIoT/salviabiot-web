@@ -51,7 +51,7 @@ const SYSTEM_STATUS: SystemStatusItem[] = [
     summary:
       "Arquitectura modular definida sobre placa base común. Aún sin prototipos de campo publicados.",
     nextStep:
-      "Validación de CAMPO-002 (1.000 h) con TerraBit v4.6 antes de pasar a fabricación de lote piloto.",
+      "Validación de CAMPO-005 (1.000 h) con TerraBit v4.6 antes de pasar a fabricación de lote piloto.",
   },
 ];
 
@@ -81,6 +81,9 @@ export function StatusPage() {
           Aquí documentamos sin adornos qué componentes están operativos hoy,
           cuáles funcionan en arquitectura Local-First para pilotos y cuáles
           siguen en desarrollo.
+        </p>
+        <p className="mt-3 font-mono text-xs text-[#94A3B8]">
+          Última actualización verificada: 5 de diciembre de 2026
         </p>
       </header>
 

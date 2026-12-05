@@ -346,6 +346,59 @@ export function TeamPage() {
           </div>
         </section>
       </div>
+
+      {/* Roles y colaboraciones abiertas (N-10) */}
+      <section className="rounded-3xl border border-[#10B981]/30 bg-[#111922]/90 p-6 sm:p-8">
+        <p className="font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase">
+          // Crecimiento del Equipo
+        </p>
+        <h2 className="font-display mt-2 text-2xl font-bold text-[#F8FAFC]">
+          Roles y Colaboraciones Abiertas
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#CBD5E1]">
+          Buscamos sumar talento y aliados estratégicos en el Eje Cafetero y
+          Colombia para escalar de piloto validado a red territorial:
+        </p>
+
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <article className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+              Agronomía &amp; Suelos
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1]">
+              Validación en caficultura de altura, calibración gravimétrica y
+              protocolos de umbral VPD/riego junto a fincas Finca Zero.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+              Firmware &amp; Energía Solar
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1]">
+              Presupuesto energético MPPT, pruebas de 1.000 h (CAMPO-005) y
+              maduración del enlace sub-GHz LoRa / Savia Link.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+              Comunidad &amp; Territorio
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1]">
+              Articulación con productores, acueductos veredales, reservas
+              altoandinas y programas de divulgación científica.
+            </p>
+          </article>
+        </div>
+
+        <div className="mt-5">
+          <Link
+            to="/pilotos?tipo=Alianza%20Institucional"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#10B981] px-5 py-2.5 font-mono text-xs font-bold text-[#04130D] transition-colors hover:bg-[#34D399]"
+          >
+            <span>Proponer colaboración o alianza</span>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

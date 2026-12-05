@@ -234,7 +234,7 @@ export function FieldTelemetryChart() {
                   backgroundColor: active
                     ? `${item.color}1C`
                     : "var(--card-bg-elevated)",
-                  color: active ? item.color : undefined,
+                  color: active ? "var(--text-main)" : undefined,
                 }}
               >
                 {item.shortLabel}
@@ -251,8 +251,7 @@ export function FieldTelemetryChart() {
             BLOQUE SELECCIONADO
           </span>
           <strong
-            className="tabular-nums mt-0.5 block font-mono text-lg font-extrabold"
-            style={{ color: metric.color }}
+            className="tabular-nums mt-0.5 block font-mono text-lg font-extrabold text-[#F8FAFC]"
           >
             {fmtEs(activePoint[metric.key], metric.key === "humAire" ? 1 : 2)}{" "}
             {metric.unit}

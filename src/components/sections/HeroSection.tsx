@@ -1,6 +1,6 @@
 import { ArrowRight, Cpu, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import { HUD_METRICS, SITE_CONFIG } from "../../data/ecosystem";
+import { HUD_METRICS } from "../../data/ecosystem";
 
 interface HeroSectionProps {
   onOpenPlatformGateway: () => void;
@@ -105,7 +105,7 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
               to="/pilotos"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#10B981] px-7 py-3 font-display text-sm font-bold tracking-tight text-[#04130D] shadow-[0_12px_32px_rgba(16,185,129,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#34D399]"
             >
-              <span>Solicitar piloto</span>
+              <span>Solicitar piloto Finca Zero</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
@@ -115,7 +115,7 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
             >
               <Sparkles className="h-4 w-4 text-[#FB923C]" aria-hidden="true" />
               <span>
-                Probar Simulador <span className="text-[#FB923C]">Mandarín</span>
+                Probar asistente <span className="text-[#FB923C]">Mandarín</span>
               </span>
             </Link>
           </div>
@@ -133,7 +133,7 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
               onClick={onOpenPlatformGateway}
               className="inline-flex min-h-[44px] cursor-pointer items-center font-mono text-xs text-[#CBD5E1] underline decoration-white/25 underline-offset-4 drop-shadow-[0_1px_6px_rgba(11,17,23,0.9)] transition-colors hover:text-[#34D399] hover:decoration-[#34D399]"
             >
-              Acceso piloto Local-First ({SITE_CONFIG.platformName}) &rarr;
+              Acceso a Plataforma Piloto &rarr;
             </button>
           </div>
         </div>

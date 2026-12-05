@@ -151,7 +151,7 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     href: "/estaciones",
     ctaLabel: "Explorar 4 estaciones",
     accentHex: "#AD703B",
-    accentBrightHex: "#D4955E",
+    accentBrightHex: "var(--accent-earth)",
   },
   {
     id: "savia",
@@ -163,7 +163,7 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     href: "/inteligencia",
     ctaLabel: "Ver arquitectura Savia",
     accentHex: "#10B981",
-    accentBrightHex: "#34D399",
+    accentBrightHex: "var(--accent-savia)",
   },
   {
     id: "mandarin",
@@ -175,7 +175,7 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     href: "/simulador",
     ctaLabel: "Probar Mandarín en vivo",
     accentHex: "#F97316",
-    accentBrightHex: "#FB923C",
+    accentBrightHex: "var(--accent-mandarin)",
   },
 ];
 
@@ -189,7 +189,7 @@ export const STATIONS: StationModuleSpec[] = [
     maturityNote: "Validado en campo (4 despliegues; CAMPO-004 nov 2026) a 5 V con Wi-Fi + MQTT",
     svgPath: "/brand/stations/TRB_TerraBit_Oscuro.svg",
     accentHex: "#AD703B",
-    accentBrightHex: "#D4955E",
+    accentBrightHex: "var(--accent-earth)",
     summary:
       "Nodo edafoclimático diseñado para medir humedad relativa del suelo a dos profundidades, temperatura radicular y microclima con VPD calculado en el borde.",
     variables: [
@@ -214,7 +214,7 @@ export const STATIONS: StationModuleSpec[] = [
     maturityNote: "En diseño; sin hardware ni series de campo publicadas",
     svgPath: "/brand/stations/YKU_Yaku_Oscuro.svg",
     accentHex: "#0284C7",
-    accentBrightHex: "#38BDF8",
+    accentBrightHex: "var(--accent-yaku)",
     summary:
       "Centinela hidrológico en diseño para vigilar nivel, temperatura y estabilidad fisicoquímica básica de fuentes de agua (indicador de apoyo; no sustituye laboratorio).",
     variables: [
@@ -239,7 +239,7 @@ export const STATIONS: StationModuleSpec[] = [
     maturityNote: "En diseño; cálculo de VPD validado en simulador y TerraBit",
     svgPath: "/brand/stations/WYR_Wayra_Oscuro.svg",
     accentHex: "#94A3B8",
-    accentBrightHex: "#CBD5E1",
+    accentBrightHex: "var(--accent-wayra)",
     summary:
       "Estación microclimática en diseño para caracterizar demanda evaporativa (VPD), lluvia y CO₂ ambiental como contexto del dosel (no equivale a créditos de carbono).",
     variables: [
@@ -264,7 +264,7 @@ export const STATIONS: StationModuleSpec[] = [
     maturityNote: "En diseño / Hoja de ruta; sin pruebas de alcance LoRa publicadas",
     svgPath: "/brand/stations/APU_Apu_Oscuro.svg",
     accentHex: "#10B981",
-    accentBrightHex: "#34D399",
+    accentBrightHex: "var(--accent-savia)",
     summary:
       "Concentrador territorial en diseño para articular nodos satélite en zonas sin cobertura celular y respaldar lecturas en campo.",
     variables: [
@@ -472,7 +472,7 @@ export const ENERGY_PROFILES: ArchitectureProfileSpec<EnergyProfileId>[] = [
       "Perfil objetivo con panel solar, gestión MPPT y batería recargable para operar semanas sin red eléctrica. Hoy el nodo validado opera a 5 V mientras se mide el presupuesto energético.",
     useCase: "Lotes remotos, páramos, quebradas y estaciones autónomas.",
     accentHex: "#FACC15",
-    accentBrightHex: "#FDE047",
+    accentBrightHex: "var(--accent-inti)",
     badgeNote: "Perfil en diseño · Insignia INTI",
   },
   {
@@ -485,7 +485,7 @@ export const ENERGY_PROFILES: ArchitectureProfileSpec<EnergyProfileId>[] = [
       "Suministro eléctrico continuo de 5 V para nodos maestros, invernaderos, beneficios o puntos con acceso a red.",
     useCase: "Gateways APU, beneficios de café, semilleros y estaciones base.",
     accentHex: "#38BDF8",
-    accentBrightHex: "#7DD3FC",
+    accentBrightHex: "var(--accent-yaku)",
     badgeNote: "Operación 5 V validada",
   },
 ];
@@ -501,7 +501,7 @@ export const MESSENGER_PROFILES: ArchitectureProfileSpec<MessengerProfileId>[] =
       "Enlace de bajo consumo proyectado entre nodos satélite y el concentrador APU sin depender de cobertura celular en parcela.",
     useCase: "Redes multi-nodo en bosques de niebla, cafetales y cuencas.",
     accentHex: "#AD703B",
-    accentBrightHex: "#D4955E",
+    accentBrightHex: "var(--accent-earth)",
     badgeNote: "En hoja de ruta · Insignia CHASKI",
   },
   {
@@ -515,7 +515,7 @@ export const MESSENGER_PROFILES: ArchitectureProfileSpec<MessengerProfileId>[] =
       "Transmisión por Wi-Fi/MQTT (actualmente vía puente Ubidots mientras madura el broker propio salviabiot/v1), con respaldo íntegro en MicroSD y cola FIFO de 30 lecturas en RTC SRAM.",
     useCase: "Nodos directos con Wi-Fi o concentradores APU hacia la nube.",
     accentHex: "#10B981",
-    accentBrightHex: "#34D399",
+    accentBrightHex: "var(--accent-savia)",
     badgeNote: "Wi-Fi/MQTT validado · LTE-M en ruta",
   },
 ];

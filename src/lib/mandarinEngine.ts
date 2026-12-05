@@ -87,6 +87,13 @@ export const SENSOR_PRESETS: SensorReading[] = [
 /**
  * Calcula el Déficit de Presión de Vapor (VPD en kPa) con la ecuación de Tetens.
  */
+function fmtEs(n: number, decimals = 1): string {
+  return n.toLocaleString("es-CO", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+}
+
 export function calculateVpdKpa(tempC: number, relHumidityPct: number): number {
   const svp = 0.61078 * Math.exp((17.27 * tempC) / (tempC + 237.3));
   const vpd = svp * (1 - relHumidityPct / 100);
@@ -232,9 +239,9 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       id: "hidrico",
       label: "GAJO 01 · BALANCE HÍDRICO",
       severity: "optimal",
-      title: "Retención de agua en rango óptimo",
+      title: "Retención de agua en rango de demostración",
       summary: `Saturación relativa estable en ${reading.soilMoisturePct} %, favoreciendo oxigenación radicular.`,
-      rationale: `Por qué: ${reading.soilMoisturePct} % dentro del rango óptimo (40 %–80 %).`,
+      rationale: `Por qué: ${reading.soilMoisturePct} % dentro del rango de demostración (40 %–80 %; en turberas puede superar 80 %).`,
       action: "Mantener monitoreo pasivo y conservar registro histórico.",
     });
   } else {
@@ -256,8 +263,8 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 02 · MICROCLIMA",
       severity: "critical",
       title: "Riesgo de helada o frío extremo",
-      summary: `Temperatura en ${reading.airTempC.toFixed(1)} °C con humedad relativa del ${reading.relHumidityPct} %.`,
-      rationale: `Por qué: Temp. aire (${reading.airTempC.toFixed(1)} °C) ≤ umbral de helada (5,0 °C).`,
+      summary: `Temperatura en ${fmtEs(reading.airTempC, 1)} °C con humedad relativa del ${reading.relHumidityPct} %.`,
+      rationale: `Por qué: Temp. aire (${fmtEs(reading.airTempC, 1)} °C) ≤ umbral de helada (5,0 °C).`,
       action: "Emitir alerta temprana y activar protección de brotes.",
     });
   } else if (vpdKpa >= 1.8 || reading.airTempC >= 31) {
@@ -266,8 +273,8 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 02 · MICROCLIMA",
       severity: "critical",
       title: "Estrés térmico y aire seco",
-      summary: `Aire a ${reading.airTempC.toFixed(1)} °C con alta demanda evaporativa (VPD ${vpdKpa} kPa).`,
-      rationale: `Por qué: VPD (${vpdKpa} kPa) ≥ 1,8 kPa o Temp ≥ 31 °C.`,
+      summary: `Aire a ${fmtEs(reading.airTempC, 1)} °C con alta demanda evaporativa (VPD ${fmtEs(vpdKpa, 2)} kPa).`,
+      rationale: `Por qué: VPD (${fmtEs(vpdKpa, 2)} kPa) ≥ 1,8 kPa o Temp ≥ 31 °C.`,
       action: "Evitar labores de poda/fertilización en horas pico.",
     });
   } else if (vpdKpa >= 1.3) {
@@ -276,8 +283,8 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 02 · MICROCLIMA",
       severity: "warning",
       title: "Evapotranspiración acelerada",
-      summary: `Temperatura de ${reading.airTempC.toFixed(1)} °C y humedad del ${reading.relHumidityPct} % (VPD ${vpdKpa} kPa).`,
-      rationale: `Por qué: VPD (${vpdKpa} kPa) entre 1,3 y 1,8 kPa.`,
+      summary: `Temperatura de ${fmtEs(reading.airTempC, 1)} °C y humedad del ${reading.relHumidityPct} % (VPD ${fmtEs(vpdKpa, 2)} kPa).`,
+      rationale: `Por qué: VPD (${fmtEs(vpdKpa, 2)} kPa) entre 1,3 y 1,8 kPa.`,
       action: "Vigilar evolución vespertina antes de decidir riego.",
     });
   } else if (reading.relHumidityPct >= 90 && reading.biomeType === "cafe") {
@@ -286,7 +293,7 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 02 · MICROCLIMA",
       severity: "warning",
       title: "Alta humedad nocturna en cultivo",
-      summary: `Humedad ambiental del ${reading.relHumidityPct} % a ${reading.airTempC.toFixed(1)} °C.`,
+      summary: `Humedad ambiental del ${reading.relHumidityPct} % a ${fmtEs(reading.airTempC, 1)} °C.`,
       rationale: `Por qué: HR (${reading.relHumidityPct} %) ≥ 90 % en lote cafetero.`,
       action: "Inspeccionar ventilación del lote y vigilar hojas jóvenes.",
     });
@@ -296,8 +303,8 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 02 · MICROCLIMA",
       severity: "optimal",
       title: "Microclima en equilibrio saludable",
-      summary: `Temperatura de ${reading.airTempC.toFixed(1)} °C y humedad del ${reading.relHumidityPct} % (VPD ${vpdKpa} kPa).`,
-      rationale: `Por qué: VPD (${vpdKpa} kPa) y temperatura dentro de banda confortable.`,
+      summary: `Temperatura de ${fmtEs(reading.airTempC, 1)} °C y humedad del ${reading.relHumidityPct} % (VPD ${fmtEs(vpdKpa, 2)} kPa).`,
+      rationale: `Por qué: VPD (${fmtEs(vpdKpa, 2)} kPa) y temperatura dentro de banda confortable.`,
       action: "Sin novedades atmosféricas.",
     });
   }
@@ -309,8 +316,8 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 03 · ENERGÍA DEL NODO",
       severity: "critical",
       title: "Batería crítica (perfil INTI en diseño)",
-      summary: `Voltaje simulado en ${reading.batteryV.toFixed(2)} V. El nodo prioriza respaldo en MicroSD y Deep Sleep.`,
-      rationale: `Por qué: Voltaje (${reading.batteryV.toFixed(2)} V) < umbral crítico 3,45 V.`,
+      summary: `Voltaje simulado en ${fmtEs(reading.batteryV, 2)} V. El nodo prioriza respaldo en MicroSD y Deep Sleep.`,
+      rationale: `Por qué: Voltaje (${fmtEs(reading.batteryV, 2)} V) < umbral crítico 3,45 V.`,
       action: "Revisar panel solar o relevo de batería en sitio.",
     });
   } else if (reading.batteryV < 3.72) {
@@ -319,8 +326,8 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 03 · ENERGÍA DEL NODO",
       severity: "warning",
       title: "Modo ahorro energético",
-      summary: `Voltaje en ${reading.batteryV.toFixed(2)} V. Se recomienda espaciar transmisiones Wi-Fi.`,
-      rationale: `Por qué: Voltaje (${reading.batteryV.toFixed(2)} V) entre 3,45 V y 3,72 V.`,
+      summary: `Voltaje en ${fmtEs(reading.batteryV, 2)} V. Se recomienda espaciar transmisiones Wi-Fi.`,
+      rationale: `Por qué: Voltaje (${fmtEs(reading.batteryV, 2)} V) entre 3,45 V y 3,72 V.`,
       action: "Monitorear tendencia de carga en los próximos días.",
     });
   } else {
@@ -329,8 +336,8 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 03 · ENERGÍA DEL NODO",
       severity: "info",
       title: "Alimentación nominal",
-      summary: `Voltaje saludable en ${reading.batteryV.toFixed(2)} V con almacenamiento local íntegro.`,
-      rationale: `Por qué: Voltaje (${reading.batteryV.toFixed(2)} V) ≥ 3,72 V.`,
+      summary: `Voltaje saludable en ${fmtEs(reading.batteryV, 2)} V con almacenamiento local íntegro.`,
+      rationale: `Por qué: Voltaje (${fmtEs(reading.batteryV, 2)} V) ≥ 3,72 V.`,
       action: "Sin intervención técnica requerida.",
     });
   }

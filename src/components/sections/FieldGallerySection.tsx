@@ -127,7 +127,7 @@ export function FieldGallerySection() {
             <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                  <span style={{ color: item.accentHex }} className="font-bold">
+                  <span style={{ color: "var(--accent-savia)" }} className="font-bold">
                     {item.categoryLabel}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[#94A3B8]">

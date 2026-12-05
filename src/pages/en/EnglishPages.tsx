@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { CAMPO_001_META } from "../../data/campo001Telemetry";
 import { SITE_CONFIG } from "../../data/ecosystem";
 import { usePageMeta } from "../../hooks/usePageMeta";
+import { EnBriefBuilderSection } from "../../components/sections/EnBriefBuilderSection";
 
 export function EnHomePage() {
   usePageMeta({
@@ -192,12 +193,16 @@ export function EnEvidencePage() {
           4 Field Deployments · CAMPO-001..004
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
-          TerraBit accumulated 3,273 real field samples across 4 deployments
-          (532.33 hours from May to Nov 2026). In its flagship forensic run
-          (CAMPO-004, Nov 2026), TerraBit INTI v4.5 operated continuously for
-          97.14 hours in Pereira, Colombia (~1,395 m a.s.l.) on 5 V supply with
-          a ~306.18 s cycle (300 s deep sleep + 6.18 s active), achieving 1,144
-          field samples, 0 bus errors, and ~99.6% availability.
+          TerraBit accumulated 3,273 valid field samples (3,275 raw CSV rows,
+          excluding 2 cold-start bench rows) across 4 deployments (532.33 net
+          hours from May to Nov 2026). In its flagship forensic run (CAMPO-004,
+          Nov 2026), TerraBit INTI v4.5 ran for 97.14 net hours (97.54 h total
+          window) in Pereira, Colombia (~1,395 m a.s.l.) on 5 V supply with a
+          ~306.18 s cycle (300 s deep sleep + 6.18 s active), achieving 1,144
+          valid samples (1,146 CSV rows; 1,144/1,147 expected cycles ≈ 99.6%),
+          0 bus errors. Note: 43.6% of Soil A (500/1,146) and 32.9% of Soil B
+          (377/1,146) hit 100% saturation—so CAMPO-004 validates firmware,
+          power, and I2C/1-Wire stability rather than calibrated soil moisture.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -290,10 +295,12 @@ export function EnPilotsPage() {
             className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/15 bg-[#0B1117] px-5 py-3 font-mono text-xs font-semibold text-[#F8FAFC]"
           >
             <Sparkles className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
-            <span>Open 3-Step Project Brief (ES)</span>
+            <span>View Full Spanish Modalities</span>
           </Link>
         </div>
       </header>
+
+      <EnBriefBuilderSection />
     </div>
   );
 }

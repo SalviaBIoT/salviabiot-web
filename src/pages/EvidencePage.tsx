@@ -59,30 +59,29 @@ export function EvidencePage() {
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-4">
             <p className="font-mono text-xs font-semibold text-[#94A3B8] uppercase">
-              HORAS EN CAMPO ({TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} DESPLIEGUES)
+              MUESTRAS EN CAMPO ({TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} DESPLIEGUES)
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#34D399] sm:text-3xl">
-              {TERRABIT_DATASET_SUMMARY.fieldHoursTotal}
+              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")}{" "}
-              muestras reales · 22,2 días (may–nov 2026)
+              {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} netas · 22,2 días (may–nov 2026)
             </p>
           </div>
           <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
             <p className="font-mono text-xs text-[#94A3B8] uppercase">
-              MUESTRAS · CAMPO-004 (NOV 2026)
+              MUESTRAS VÁLIDAS · CAMPO-004
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#FACC15] sm:text-3xl">
               {TERRABIT_DATASET_SUMMARY.campo001Samples.toLocaleString("es-CO")}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              97,14 h continuas · ~99,6 % disponibilidad · 0 errores
+              97,14 h netas · ~99,6 % disponibilidad · 0 errores I2C
             </p>
           </div>
           <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
             <p className="font-mono text-xs text-[#94A3B8] uppercase">
-              REGISTROS TOTALES HISTÓRICOS
+              REGISTROS TOTALES (CAMPO + BANCO)
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#38BDF8] sm:text-3xl">
               {TERRABIT_DATASET_SUMMARY.totalRecordedIncludingLongBench.toLocaleString(
@@ -94,18 +93,18 @@ export function EvidencePage() {
               {TERRABIT_DATASET_SUMMARY.curatedFieldAndBenchSamples.toLocaleString(
                 "es-CO",
               )}{" "}
-              muestras validadas y pruebas largas de laboratorio
+              muestras curadas + pruebas largas de laboratorio
             </p>
           </div>
         </div>
       </header>
 
-      {/* Hito Académico Destacado: InBeersa UTP (arriba para visibilidad manteniendo frontera PI) */}
+      {/* Investigación académica paralela: InBeersa UTP (en 2da posición) */}
       <section className="rounded-3xl border border-[#FACC15]/35 bg-[#0B1117]/95 p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold text-[#FACC15] uppercase">
           <GraduationCap className="h-4 w-4" aria-hidden="true" />
           <span>
-            Hito de Estabilidad Paralelo · {INBEERSA_ACADEMIC_EVIDENCE.institution}
+            Investigación Académica Paralela · {INBEERSA_ACADEMIC_EVIDENCE.institution}
           </span>
         </div>
         <h2 className="font-display mt-2 text-2xl font-bold text-[#F8FAFC]">
@@ -200,6 +199,31 @@ export function EvidencePage() {
             </article>
           ))}
         </div>
+
+        {/* Nota metodológica CSV vs Web + Saturación 100 % */}
+        <div className="mt-6 rounded-2xl border border-[#FACC15]/30 bg-[#0B1117]/90 p-5 text-xs leading-relaxed text-[#CBD5E1]">
+          <p className="font-mono font-bold text-[#FACC15] uppercase">
+            Nota Metodológica &amp; Alcance Científico (CSV vs Web · CAMPO-004)
+          </p>
+          <ul className="mt-2 space-y-1.5">
+            <li>
+              • <strong className="text-[#F8FAFC]">Criterio de conteo:</strong> los 4 CSV suman{" "}
+              <strong className="text-[#F8FAFC]">3.275 filas crudas</strong> (1.146 en CAMPO-004, ventana de 97,54 h). Excluimos{" "}
+              <strong className="text-[#F8FAFC]">2 registros iniciales de arranque en frío</strong> en banco, quedando{" "}
+              <strong className="text-[#F8FAFC]">3.273 muestras válidas</strong> (1.144 en CAMPO-004; 97,14 h netas; 1.144 / 1.147 ciclos esperados ≈ 99,6 %).
+            </li>
+            <li>
+              • <strong className="text-[#F8FAFC]">Saturación del índice relativo (43,6 % / 32,9 %):</strong> en CAMPO-004,{" "}
+              <strong className="text-[#F8FAFC]">43,6 % de Suelo A (500/1.146)</strong> y{" "}
+              <strong className="text-[#F8FAFC]">32,9 % de Suelo B (377/1.146)</strong> marcaron exactamente 100 %. Por ello, CAMPO-004 valida{" "}
+              <strong className="text-[#34D399]">estabilidad de firmware, energía y bus I²C/1-Wire</strong>, no humedad volumétrica calibrada (meta de v4.6 / CAMPO-005).
+            </li>
+            <li>
+              • <strong className="text-[#F8FAFC]">Centinela de voltaje:</strong> en las 3 campañas recientes a 5 V continuos, la columna{" "}
+              <code className="font-mono text-[#FACC15]">Voltaje = -1.00</code> indica canal de batería no medido por diseño.
+            </li>
+          </ul>
+        </div>
       </section>
 
       {/* 4 Despliegues Reales en Campo TerraBit (May-Nov 2026) */}
@@ -260,12 +284,12 @@ export function EvidencePage() {
         </div>
       </section>
 
-      {/* Protocolo CAMPO-002 */}
+      {/* Protocolo CAMPO-005 */}
       <section className="rounded-3xl border border-[#38BDF8]/30 bg-[#111922]/90 p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-2">
           <FlaskConical className="h-4 w-4 text-[#7DD3FC]" aria-hidden="true" />
           <span className="font-mono text-xs font-bold tracking-wider text-[#7DD3FC] uppercase">
-            Próximo Hito · Protocolo CAMPO-002
+            Próximo Hito · Protocolo CAMPO-005
           </span>
           <MaturityBadge level="diseno" note="Meta: 1.000 h continuas" />
         </div>

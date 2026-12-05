@@ -223,6 +223,16 @@ export function StationConfiguratorModule({
                       <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
                         {item.summary}
                       </p>
+                      {item.id === "KTR" && (
+                        <div className="mt-2.5 flex flex-wrap gap-1.5 font-mono text-xs">
+                          <span className="rounded-md border border-[#10B981]/40 bg-[#10B981]/12 px-2 py-0.5 font-semibold text-[#34D399]">
+                            Wi-Fi + MQTT: Validado
+                          </span>
+                          <span className="rounded-md border border-white/15 bg-white/[0.05] px-2 py-0.5 text-[#CBD5E1]">
+                            LTE-M / Satelital: Hoja de ruta
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </button>
                 );

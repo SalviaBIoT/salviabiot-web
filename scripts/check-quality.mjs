@@ -79,6 +79,12 @@ if (!fs.existsSync(DIST)) {
     }
 
     const html = fs.readFileSync(fullHtml, "utf-8");
+    if (html.includes("Esta coordenada no existe en el ecosistema")) {
+      errors.push(`Soft-404 detected in prerendered ${relHtml}`);
+    }
+    if (!/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(html)) {
+      errors.push(`Missing <h1> in prerendered ${relHtml}`);
+    }
     const expectedCanon = `https://salviabiot.com${routePath}`;
     if (!html.includes(`<link rel="canonical" href="${expectedCanon}"`)) {
       errors.push(`Canonical mismatch in ${relHtml} (expected ${expectedCanon})`);

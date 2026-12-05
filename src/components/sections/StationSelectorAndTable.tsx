@@ -200,6 +200,7 @@ export function StationSelectorAndTable() {
                 <th className="py-3 pr-4">Estado</th>
                 <th className="py-3 pr-4">Dominio</th>
                 <th className="py-3 pr-4">Variables Clave</th>
+                <th className="py-3 pr-4">Esquema / Inversión</th>
                 <th className="py-3 text-right">Ficha</th>
               </tr>
             </thead>
@@ -217,6 +218,11 @@ export function StationSelectorAndTable() {
                   </td>
                   <td className="py-3.5 pr-4">{s.domain}</td>
                   <td className="py-3.5 pr-4">{s.variables[0]}</td>
+                  <td className="py-3.5 pr-4 font-mono text-xs">
+                    {s.id === "trb"
+                      ? "Finca Zero sin costo · Bajo cotización"
+                      : "En diseño · Pre-registro 2027"}
+                  </td>
                   <td className="py-3.5 text-right">
                     <Link
                       to={`/estaciones/${SLUGS[s.id]}`}

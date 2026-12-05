@@ -75,6 +75,7 @@ export function StationsModule({
               id={`tab-station-${station.id}`}
               type="button"
               role="tab"
+              aria-label={`${station.name} — ${station.domain}`}
               aria-selected={isActive}
               aria-controls={`panel-station-${station.id}`}
               tabIndex={isActive ? 0 : -1}
@@ -101,6 +102,7 @@ export function StationsModule({
               />
               <div className="min-w-0">
                 <span
+                  aria-hidden="true"
                   className="block font-mono text-xs font-bold tracking-wider"
                   style={{
                     color: isActive ? station.accentBrightHex : "#94A3B8",

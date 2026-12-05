@@ -42,7 +42,9 @@ export function FieldEvidenceSection({
             </h3>
 
             <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-              {FIELD_EVIDENCE.summary}
+              {compact
+                ? "Validación continua a 5 V en Pereira (~1.395 m s. n. m.): 97,14 h netas, 1.144 muestras válidas y 0 errores de bus I2C/1-Wire."
+                : FIELD_EVIDENCE.summary}
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-3">
