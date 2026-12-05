@@ -63,31 +63,36 @@ export function SimulatorPage({
       <MandarinSimulator motionPaused={motionPaused} />
 
       {/* Puente a Pilotos y a IA */}
-      <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#10B981]/30 bg-[#111922]/85 p-5 sm:flex-row sm:items-center sm:p-6">
-        <div>
-          <p className="font-display text-base font-bold text-[#F8FAFC]">
+      <div className="surface-gradient-card mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#10B981]/45 bg-[linear-gradient(135deg,rgba(16,185,129,0.14)_0%,rgba(17,25,34,0.92)_55%,rgba(249,115,22,0.1)_100%)] p-6 shadow-[0_18px_48px_rgba(0,0,0,0.45)] sm:flex-row sm:items-center sm:p-7">
+        <div className="max-w-xl">
+          <span className="inline-block font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
+            // Siguiente paso &middot; Despliegue en campo
+          </span>
+          <p className="mt-1.5 font-display text-lg font-bold text-[#F8FAFC]">
             ¿Quieres llevar esta telemetría a tu finca, cuenca o reserva?
           </p>
-          <p className="mt-0.5 text-xs text-[#94A3B8]">
+          <p className="mt-1 text-xs leading-relaxed text-[#CBD5E1]">
             Completa una ficha de proyecto en menos de un minuto para evaluar un
-            piloto real con estaciones SalviaBIoT.
+            piloto real con estaciones SalviaBIoT y reglas Mandarín calibradas a
+            tu territorio.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/inteligencia"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#0B1117] px-4 py-2 font-mono text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#34D399] hover:text-[#34D399]"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[#F97316]/55 bg-[#F97316]/12 px-4 py-2.5 font-mono text-xs font-bold text-[#FB923C] transition-all hover:-translate-y-0.5 hover:border-[#FB923C] hover:bg-[#F97316]/20"
           >
             <span>Ver arquitectura Savia &amp; Mandarín</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
 
           <Link
             to="/pilotos?estacion=trb"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#10B981] px-5 py-2 font-mono text-xs font-bold text-[#04130D] transition-colors hover:bg-[#34D399]"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#10B981] px-6 py-2.5 font-mono text-xs font-bold tracking-wide text-[#04130D] uppercase shadow-[0_10px_28px_rgba(16,185,129,0.3)] transition-all hover:-translate-y-0.5 hover:bg-[#34D399]"
           >
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Solicitar Piloto</span>
+            <span>Solicitar Piloto Finca Zero</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>

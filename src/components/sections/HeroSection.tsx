@@ -79,8 +79,12 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
           </div>
 
           {/* Insignia de Identidad: Inteligencia Ambiental */}
-          <p className="mt-2 font-mono text-xs font-bold tracking-[0.16em] text-[#34D399] uppercase">
-            Inteligencia Ambiental · Monitoreo Hecho en Colombia
+          <p className="mt-2 font-mono text-xs font-bold tracking-[0.16em] uppercase">
+            <span className="text-[#FACC15]">Inteligencia Ambiental</span>{" "}
+            <span className="text-[#64748B]" aria-hidden="true">
+              &middot;
+            </span>{" "}
+            <span className="text-[#F8FAFC]">Monitoreo Hecho en Colombia</span>
           </p>
 
           {/* Único H1 de la Home: Lema Central */}
@@ -89,18 +93,27 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
             tabIndex={-1}
             className="font-display mt-2 text-3xl font-extrabold tracking-[-0.03em] text-[#F8FAFC] drop-shadow-[0_2px_18px_rgba(11,17,23,0.85)] outline-none sm:text-5xl lg:text-[3.2rem]"
           >
-            De Sensores a{" "}
-            <span className="brand-title-accent">Decisiones</span>
+            De <span className="text-[#34D399]">Sensores</span> a{" "}
+            <span className="text-[#FACC15]">Decisiones</span>
           </h1>
 
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-            Monitoreo ambiental de suelo, agua y microclima para caficultores,
-            guardianes de cuenca e investigadores. Datos en tus manos y alertas
-            claras en campo.
+            Monitoreo ambiental de precisión en suelo, agua y microclima. Datos
+            en tus manos y alertas claras en campo.
           </p>
 
-          {/* CTA Primario: Pilotos + Secundario: Simulador */}
+          {/* CTA Primario: Simulador Mandarín + Secundario: Pilotos */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              to="/simulador"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#F97316]/60 bg-[#111922]/85 px-7 py-3 font-display text-sm font-bold tracking-tight text-[#F8FAFC] shadow-[0_12px_32px_rgba(249,115,22,0.18)] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-[#FB923C] hover:bg-[#F97316]/15"
+            >
+              <Sparkles className="h-4 w-4 text-[#FB923C]" aria-hidden="true" />
+              <span>
+                Probar asistente <span className="text-[#FB923C]">Mandarín</span>
+              </span>
+            </Link>
+
             <Link
               to="/pilotos"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#10B981] px-7 py-3 font-display text-sm font-bold tracking-tight text-[#04130D] shadow-[0_12px_32px_rgba(16,185,129,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#34D399]"
@@ -108,30 +121,20 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
               <span>Solicitar piloto Finca Zero</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-
-            <Link
-              to="/simulador"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#F97316]/45 bg-[#111922]/80 px-7 py-3 font-display text-sm font-semibold tracking-tight text-[#F8FAFC] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-[#F97316]/80 hover:bg-[#16202B]/95"
-            >
-              <Sparkles className="h-4 w-4 text-[#FB923C]" aria-hidden="true" />
-              <span>
-                Probar asistente <span className="text-[#FB923C]">Mandarín</span>
-              </span>
-            </Link>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5">
             <Link
               to="/estaciones"
-              className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs text-[#FACC15] underline decoration-[#FACC15]/35 underline-offset-4 transition-colors hover:text-[#FDE047]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#FACC15]/25 bg-[#111922]/60 px-4 py-1.5 font-mono text-xs text-[#FACC15] transition-colors hover:border-[#34D399]/60 hover:bg-[#10B981]/10 hover:text-[#34D399]"
             >
               <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Explorar estaciones (TRB · YKU · WYR · APU)</span>
+              <span>Explorar estaciones (TRB &middot; YKU &middot; WYR &middot; APU)</span>
             </Link>
             <button
               type="button"
               onClick={onOpenPlatformGateway}
-              className="inline-flex min-h-[44px] cursor-pointer items-center font-mono text-xs text-[#CBD5E1] underline decoration-white/25 underline-offset-4 drop-shadow-[0_1px_6px_rgba(11,17,23,0.9)] transition-colors hover:text-[#34D399] hover:decoration-[#34D399]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-white/15 bg-[#111922]/60 px-4 py-1.5 font-mono text-xs text-[#CBD5E1] drop-shadow-[0_1px_6px_rgba(11,17,23,0.9)] transition-colors hover:border-[#34D399]/60 hover:bg-[#10B981]/10 hover:text-[#34D399]"
             >
               Acceso a Plataforma Piloto &rarr;
             </button>

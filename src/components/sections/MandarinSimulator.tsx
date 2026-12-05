@@ -484,16 +484,16 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
       )}
 
       {/* Reproductor compacto + Gráfica Sintetizada Multi-Variable (Escala Unificada 0–100 %) */}
-      <div className="mt-3 rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+      <div className="mt-3 rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-3.5 sm:p-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
             <button
               type="button"
               onClick={() => {
                 setManualOverride(null);
                 setIsPlaying((prev) => !prev);
               }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#10B981]/45 bg-[#10B981]/15 px-3.5 py-1.5 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/25"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#10B981]/50 bg-[#10B981]/15 px-4 py-1.5 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/25"
             >
               {isPlaying ? (
                 <>
@@ -507,17 +507,27 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                 </>
               )}
             </button>
-            <span className="font-bold text-[#F8FAFC]">
-              {mode === "campo" ? activeCampaign.code : "Simulación 24 h"} · Bloque {activeSeries[safeBlockIndex]?.t}
-            </span>
-            <span className="text-[#94A3B8]">
-              ({safeBlockIndex + 1}/{activeSeries.length})
-            </span>
+            <div className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/10 bg-[#111922]/85 px-3 py-1.5">
+              <span className="font-bold text-[#F8FAFC]">
+                {mode === "campo" ? activeCampaign.code : "Simulación 24 h"}
+              </span>
+              <span className="text-[#64748B]" aria-hidden="true">
+                &middot;
+              </span>
+              <span className="text-[#34D399]">
+                Bloque {activeSeries[safeBlockIndex]?.t}
+              </span>
+              <span className="tabular-nums text-[#94A3B8]">
+                ({safeBlockIndex + 1}/{activeSeries.length})
+              </span>
+            </div>
           </div>
 
-          <div className="flex flex-1 flex-col gap-0.5 sm:max-w-sm">
-            <div className="flex items-center justify-between font-mono text-xs text-[#94A3B8]">
-              <span>Línea de tiempo (bloques de 2 h)</span>
+          <div className="flex flex-1 flex-col gap-1 rounded-xl border border-white/[0.08] bg-[#111922]/75 px-3.5 py-2 lg:max-w-md">
+            <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#94A3B8]">
+              <span className="font-semibold text-[#CBD5E1]">
+                Línea de tiempo (bloques de 2 h)
+              </span>
               <span>Desliza o reproduce</span>
             </div>
             <input
@@ -654,119 +664,38 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         })()}
       </div>
 
-      {/* Banda superior primordial: Acción por Contexto + Lluvia/Falla + Paquete */}
-      <div className="mt-4 grid gap-4 lg:grid-cols-12 lg:items-stretch">
-        <div className="bio-panel-earth flex flex-col justify-between rounded-2xl p-4 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#D4955E]">
-              <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>ACCIÓN POR CONTEXTO · {diagnosis.irrigation.contextLabel}</span>
-            </span>
-            <span
-              className={`rounded border px-2 py-0.5 font-mono text-xs font-bold tracking-wider uppercase ${
-                SEVERITY_STYLES[diagnosis.irrigation.severity]
-              }`}
-            >
-              {diagnosis.irrigation.mode}
-            </span>
-          </div>
-
-          <p className="mt-2.5 font-display text-base font-bold text-[#F8FAFC]">
-            {diagnosis.irrigation.actionSummary}
-          </p>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[#FACC15]">
-              <Clock className="h-3.5 w-3.5 text-[#AD703B]" aria-hidden="true" />
-              <span>{diagnosis.irrigation.windowLabel}</span>
-            </span>
-            <span className="text-[#CBD5E1]">{diagnosis.irrigation.note}</span>
-          </div>
-        </div>
-
-        <div className="flex flex-col justify-between gap-2.5 lg:col-span-5">
-          {/* Simular lluvia prevista + Inyectar falla arriba */}
-          <div className="grid gap-2 rounded-2xl border border-white/[0.08] bg-[#0B1117]/92 p-3 sm:grid-cols-2">
-            <label className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-[#111922]/80 px-3 py-2 text-xs text-[#CBD5E1]">
-              <input
-                type="checkbox"
-                checked={Boolean(effectiveReading.rainForecast)}
-                onChange={(e) =>
-                  updateField("rainForecast", e.target.checked)
-                }
-                className="h-4 w-4 shrink-0 accent-[#38BDF8]"
-              />
-              <CloudRain className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
-              <span>Lluvia prevista</span>
-            </label>
-
-            <div className="flex items-center gap-2">
-              <label htmlFor="sensor-fault" className="sr-only">
-                Inyectar falla de sensor
-              </label>
-              <select
-                id="sensor-fault"
-                value={effectiveReading.sensorFault ?? "none"}
-                onChange={(e) =>
-                  updateField(
-                    "sensorFault",
-                    e.target.value as SensorFaultMode,
-                  )
-                }
-                className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#111922] px-2.5 font-mono text-xs text-[#F8FAFC]"
-              >
-                <option value="none">Falla: Ninguna</option>
-                <option value="frozen">Falla: Sonda congelada</option>
-                <option value="offline">Falla: Sensor desconectado</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Paquete esquema salviabiot/v1 a la derecha (oculto por defecto, no imprimible) */}
-          <div className="no-print rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/92 px-3.5 py-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#34D399]">
-              <button
-                type="button"
-                aria-expanded={packetOpen}
-                onClick={() => setPacketOpen((prev) => !prev)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-left font-semibold hover:text-[#6EE7B7]"
-              >
-                <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>PAQUETE SALVIABIOT/V1</span>
-                <span className="text-[#94A3B8]">
-                  ({packetOpen ? "Ocultar" : "Ver"})
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={handleCopyJson}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 text-xs text-[#CBD5E1] hover:text-[#34D399]"
-              >
-                {copiedJson ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>JSON copiado</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copiar JSON</span>
-                  </>
-                )}
-              </button>
-            </div>
-            {packetOpen && (
-              <pre className="tabular-nums mt-2 overflow-x-auto border-t border-white/[0.08] pt-2 font-mono text-xs leading-relaxed text-[#CBD5E1]">
-                <code>{diagnosis.formattedPacket}</code>
-              </pre>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Panel interactivo: Sliders a la izquierda · Diagnóstico + Gajos + CTA a la derecha */}
+      {/* Panel interactivo en 2 columnas: Izquierda (Acción por Contexto + Sensores) · Derecha (Diagnóstico + 3 Gajos + Paquete + CTA) */}
       <div className="mt-4 grid items-stretch gap-5 lg:grid-cols-12">
         <div className="flex flex-col gap-4 lg:col-span-5">
-          {/* Controles de sensores */}
+          {/* 1. Acción por Contexto arriba */}
+          <div className="bio-panel-earth flex flex-col justify-between rounded-2xl p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#D4955E]">
+                <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>ACCIÓN POR CONTEXTO &middot; {diagnosis.irrigation.contextLabel}</span>
+              </span>
+              <span
+                className={`rounded border px-2 py-0.5 font-mono text-xs font-bold tracking-wider uppercase ${
+                  SEVERITY_STYLES[diagnosis.irrigation.severity]
+                }`}
+              >
+                {diagnosis.irrigation.mode}
+              </span>
+            </div>
+
+            <p className="mt-2.5 font-display text-base font-bold text-[#F8FAFC]">
+              {diagnosis.irrigation.actionSummary}
+            </p>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[#FACC15]">
+                <Clock className="h-3.5 w-3.5 text-[#AD703B]" aria-hidden="true" />
+                <span>{diagnosis.irrigation.windowLabel}</span>
+              </span>
+              <span className="text-[#CBD5E1]">{diagnosis.irrigation.note}</span>
+            </div>
+          </div>
+
+          {/* 2. Controles de sensores debajo (con Lluvia prevista y Falla integrados) */}
           <div className="flex-1 rounded-2xl border border-[#F97316]/25 bg-[#0B1117]/92 p-4 sm:p-5">
             <div className="mb-4 flex items-center justify-between border-b border-white/[0.08] pb-2.5 font-mono text-xs text-[#FB923C]">
               <span className="inline-flex items-center gap-1.5 font-semibold">
@@ -940,11 +869,48 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                   className="sensor-range mt-1.5"
                 />
               </div>
+
+              {/* Simular lluvia prevista + Inyectar falla dentro del panel de sensores */}
+              <div className="grid gap-2.5 border-t border-white/[0.08] pt-3 sm:grid-cols-2">
+                <label className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-[#111922]/85 px-3 py-2 text-xs text-[#CBD5E1] transition-colors hover:border-[#38BDF8]/40">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(effectiveReading.rainForecast)}
+                    onChange={(e) =>
+                      updateField("rainForecast", e.target.checked)
+                    }
+                    className="h-4 w-4 shrink-0 accent-[#38BDF8]"
+                  />
+                  <CloudRain className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+                  <span>Lluvia prevista</span>
+                </label>
+
+                <div className="flex items-center">
+                  <label htmlFor="sensor-fault" className="sr-only">
+                    Inyectar falla de sensor
+                  </label>
+                  <select
+                    id="sensor-fault"
+                    value={effectiveReading.sensorFault ?? "none"}
+                    onChange={(e) =>
+                      updateField(
+                        "sensorFault",
+                        e.target.value as SensorFaultMode,
+                      )
+                    }
+                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#111922] px-2.5 font-mono text-xs text-[#F8FAFC]"
+                  >
+                    <option value="none">Falla: Ninguna</option>
+                    <option value="frozen">Falla: Sonda congelada</option>
+                    <option value="offline">Falla: Sensor desconectado</option>
+                  </select>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Columna derecha: Diagnóstico + 3 Gajos */}
+        {/* Columna derecha: Diagnóstico + 3 Gajos + Paquete SalviaBIoT/v1 + CTA */}
         <div
           aria-live="polite"
           className="flex flex-col gap-4 lg:col-span-7"
@@ -994,6 +960,46 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               </p>
             </article>
           ))}
+
+          {/* Paquete esquema salviabiot/v1 al pie de la columna derecha (oculto por defecto, no imprimible) */}
+          <div className="no-print rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/92 px-4 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#34D399]">
+              <button
+                type="button"
+                aria-expanded={packetOpen}
+                onClick={() => setPacketOpen((prev) => !prev)}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-left font-semibold hover:text-[#6EE7B7]"
+              >
+                <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>PAQUETE SALVIABIOT/V1</span>
+                <span className="text-[#94A3B8]">
+                  ({packetOpen ? "Ocultar" : "Ver"})
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyJson}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 text-xs text-[#CBD5E1] hover:text-[#34D399]"
+              >
+                {copiedJson ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>JSON copiado</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Copiar JSON</span>
+                  </>
+                )}
+              </button>
+            </div>
+            {packetOpen && (
+              <pre className="tabular-nums mt-2 overflow-x-auto border-t border-white/[0.08] pt-2 font-mono text-xs leading-relaxed text-[#CBD5E1]">
+                <code>{diagnosis.formattedPacket}</code>
+              </pre>
+            )}
+          </div>
 
           {/* CTA Contextual hacia Pilotos (alineado al fondo de la columna) */}
           <div className="surface-gradient-card mt-auto flex flex-col justify-between gap-3 rounded-2xl border border-[#10B981]/45 bg-[linear-gradient(125deg,rgba(16,185,129,0.16)_0%,rgba(17,25,34,0.92)_100%)] px-5 py-4 sm:flex-row sm:items-center">

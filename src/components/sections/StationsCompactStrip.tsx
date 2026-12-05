@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { STATIONS } from "../../data/ecosystem";
+import { MaturityBadge } from "../common/MaturityBadge";
 import { SectionHeader } from "../common/SectionHeader";
 
 export function StationsCompactStrip() {
@@ -65,6 +66,12 @@ export function StationsCompactStrip() {
               >
                 {station.domain}
               </p>
+              <div className="mt-2.5">
+                <MaturityBadge
+                  level={station.maturity}
+                  note={station.maturityNote}
+                />
+              </div>
               <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[#94A3B8]">
                 {station.summary}
               </p>

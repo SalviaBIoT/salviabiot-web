@@ -37,11 +37,11 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               {SITE_CONFIG.location}.
             </p>
 
-            <div className="mt-5 border-t border-white/[0.08] pt-4">
+            <div className="mt-3 border-t border-white/[0.08] pt-3">
               <h2 className="font-mono text-xs font-semibold tracking-[0.15em] text-[#10B981] uppercase">
                 {isEn ? "// Official Contact" : "// Contacto Oficial"}
               </h2>
-              <ul className="mt-2 space-y-0.5 font-mono text-xs text-[#94A3B8]">
+              <ul className="mt-1 space-y-0 font-mono text-xs text-[#94A3B8]">
                 <li>
                   <a
                     href={`mailto:${SITE_CONFIG.emails.founder}`}
@@ -169,7 +169,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
           </div>
 
           {/* Fundador + Alianza Noctua Visual Lab (Columna 3 derecha) */}
-          <div className="flex flex-col justify-between gap-3">
+          <div className="flex flex-col justify-start gap-2">
             <div className="rounded-xl border border-white/[0.08] border-l-2 border-l-[#10B981]/70 bg-[#111922]/70 p-3 text-xs text-[#94A3B8]">
               <Link
                 to={isEn ? "/en/team" : "/equipo"}

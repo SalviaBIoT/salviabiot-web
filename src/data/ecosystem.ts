@@ -112,9 +112,9 @@ export const SITE_CONFIG = {
 export const HUD_METRICS = [
   {
     id: "campo",
-    label: "EVIDENCIA CAMPO-004",
-    value: "97,14 h · 1.144",
-    unit: "Muestras continuas · 0 errores I2C/1-Wire",
+    label: "EVIDENCIA EN CAMPO",
+    value: "532,33 h · 3.273",
+    unit: "Muestras reales · 4 despliegues validados",
     accent: "text-[#34D399]",
   },
   {
