@@ -78,13 +78,17 @@ export function SimulatorPage({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-1 flex-wrap items-center justify-center gap-3">
           <Link
             to="/inteligencia"
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[#F97316]/55 bg-[#F97316]/12 px-4 py-2.5 font-mono text-xs font-bold text-[#FB923C] transition-all hover:-translate-y-0.5 hover:border-[#FB923C] hover:bg-[#F97316]/20"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white bg-[#F8FAFC] px-5 py-2.5 font-mono text-xs font-bold text-[#0B1117] shadow-[0_10px_28px_rgba(248,250,252,0.14)] transition-all hover:-translate-y-0.5 hover:bg-white"
           >
-            <span>Ver arquitectura Savia &amp; Mandarín</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              Ver arquitectura{" "}
+              <span className="text-[#059669]">Savia</span> &amp;{" "}
+              <span className="text-[#EA580C]">Mandarín</span>
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 text-[#0B1117]" aria-hidden="true" />
           </Link>
 
           <Link

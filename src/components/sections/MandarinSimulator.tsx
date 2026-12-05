@@ -103,16 +103,17 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
     return buildPresetSeries(SENSOR_PRESETS[presetIndex] ?? SENSOR_PRESETS[0]);
   }, [mode, activeCampaign, presetIndex]);
 
+  const [stepBlocks, setStepBlocks] = useState<number>(1);
   const safeBlockIndex = Math.min(blockIndex, Math.max(activeSeries.length - 1, 0));
 
   useEffect(() => {
     if (!isPlaying) return;
     const id = window.setInterval(() => {
       setManualOverride(null);
-      setBlockIndex((prev) => (prev + 1) % activeSeries.length);
+      setBlockIndex((prev) => (prev + stepBlocks) % activeSeries.length);
     }, 380);
     return () => window.clearInterval(id);
-  }, [isPlaying, activeSeries.length]);
+  }, [isPlaying, activeSeries.length, stepBlocks]);
 
   const [reading, setReading] = useState<SensorReading>(() => {
     const base = SENSOR_PRESETS[presetIndex] ?? SENSOR_PRESETS[0];
@@ -311,20 +312,20 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full flex-wrap items-center justify-start gap-3 lg:w-auto lg:justify-end">
           <button
             type="button"
             onClick={handleShareScenario}
-            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-[#0B1117]/90 px-3.5 py-2 font-mono text-xs text-[#CBD5E1] transition-colors hover:border-[#F97316]/60 hover:text-[#F8FAFC]"
+            className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[#F97316]/55 bg-[#F97316]/16 px-5 py-2.5 font-mono text-xs font-bold text-[#FB923C] shadow-[0_6px_20px_rgba(249,115,22,0.16)] transition-all hover:-translate-y-0.5 hover:border-[#FB923C] hover:bg-[#F97316]/28 hover:text-[#F8FAFC]"
           >
             {copiedLink ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                <Check className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
                 <span className="text-[#34D399]">Enlace copiado</span>
               </>
             ) : (
               <>
-                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <Share2 className="h-4 w-4" aria-hidden="true" />
                 <span>Compartir escenario</span>
               </>
             )}
@@ -333,9 +334,9 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-[#0B1117]/90 px-3.5 py-2 font-mono text-xs text-[#CBD5E1] transition-colors hover:border-[#10B981]/55 hover:text-[#34D399]"
+            className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[#10B981]/55 bg-[#10B981]/16 px-5 py-2.5 font-mono text-xs font-bold text-[#34D399] shadow-[0_6px_20px_rgba(16,185,129,0.16)] transition-all hover:-translate-y-0.5 hover:border-[#34D399] hover:bg-[#10B981]/28 hover:text-[#F8FAFC]"
           >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
             <span>Restablecer</span>
           </button>
         </div>
@@ -486,7 +487,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
       {/* Reproductor compacto + Gráfica Sintetizada Multi-Variable (Escala Unificada 0–100 %) */}
       <div className="mt-3 rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-3.5 sm:p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
             <button
               type="button"
               onClick={() => {
@@ -507,6 +508,25 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                 </>
               )}
             </button>
+
+            <div className="flex items-center">
+              <label htmlFor="timeline-step" className="sr-only">
+                Intervalo de avance automático
+              </label>
+              <select
+                id="timeline-step"
+                value={stepBlocks}
+                onChange={(e) => setStepBlocks(Number(e.target.value))}
+                className="min-h-[44px] cursor-pointer rounded-xl border border-white/15 bg-[#111922] px-3 font-mono text-xs text-[#CBD5E1] transition-colors hover:border-[#10B981]/50"
+              >
+                <option value={1}>Salto: 2 h</option>
+                <option value={2}>Salto: 4 h</option>
+                <option value={3}>Salto: 6 h</option>
+                <option value={6}>Salto: 12 h</option>
+                <option value={12}>Salto: 24 h (1 día)</option>
+              </select>
+            </div>
+
             <div className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/10 bg-[#111922]/85 px-3 py-1.5">
               <span className="font-bold text-[#F8FAFC]">
                 {mode === "campo" ? activeCampaign.code : "Simulación 24 h"}
@@ -515,7 +535,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                 &middot;
               </span>
               <span className="text-[#34D399]">
-                Bloque {activeSeries[safeBlockIndex]?.t}
+                {activeSeries[safeBlockIndex]?.t}
               </span>
               <span className="tabular-nums text-[#94A3B8]">
                 ({safeBlockIndex + 1}/{activeSeries.length})
@@ -523,13 +543,10 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col gap-1 rounded-xl border border-white/[0.08] bg-[#111922]/75 px-3.5 py-2 lg:max-w-md">
-            <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#94A3B8]">
-              <span className="font-semibold text-[#CBD5E1]">
-                Línea de tiempo (bloques de 2 h)
-              </span>
-              <span>Desliza o reproduce</span>
-            </div>
+          <div className="flex flex-1 items-center gap-3 rounded-xl border border-white/[0.08] bg-[#111922]/75 px-3.5 py-1.5 lg:max-w-md">
+            <span className="shrink-0 font-mono text-xs font-semibold text-[#CBD5E1]">
+              Línea de tiempo
+            </span>
             <input
               type="range"
               min={0}
@@ -544,7 +561,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               }}
               aria-label="Seleccionar bloque temporal para reproducir en Mandarín"
               aria-valuetext={`Bloque ${activeSeries[safeBlockIndex]?.t}`}
-              className="sensor-range"
+              className="sensor-range flex-1"
             />
           </div>
         </div>
@@ -600,32 +617,38 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
           });
 
           return (
-            <div className="mt-2 border-t border-white/[0.08] pt-2.5">
-              <div className="mb-2 flex flex-wrap items-center gap-1.5 font-mono text-xs">
-                <span className="mr-1 inline-flex items-center gap-1 text-[#94A3B8]">
+            <div className="mt-2.5 border-t border-white/[0.08] pt-2.5">
+              <div className="mb-1.5 flex items-center justify-between font-mono text-xs text-[#94A3B8]">
+                <span className="inline-flex items-center gap-1.5">
                   <Activity className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
-                  <span>Mostrar/Ocultar:</span>
+                  <span>Mostrar / ocultar variables en gráfica:</span>
                 </span>
+              </div>
+              <div
+                className={`mb-2 grid grid-cols-2 gap-1.5 font-mono text-xs sm:grid-cols-3 ${
+                  renderedCurves.length > 4 ? "lg:grid-cols-6" : "lg:grid-cols-4"
+                }`}
+              >
                 {renderedCurves.map((c) => (
                   <button
                     key={c.key}
                     type="button"
                     aria-pressed={c.visible}
                     onClick={() => toggleChartVar(c.key)}
-                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 transition-all ${
+                    className={`inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1 rounded-lg border px-2 py-1 transition-all ${
                       c.visible
                         ? "border-white/15 bg-[#111922] text-[#CBD5E1]"
                         : "border-white/[0.06] bg-[#0B1117]/60 text-[#64748B] opacity-55 line-through"
                     }`}
                   >
                     <span
-                      className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
+                      className="inline-block h-2 w-2 shrink-0 rounded-full"
                       style={{ backgroundColor: c.color }}
                       aria-hidden="true"
                     />
-                    <span>{c.label}:</span>
-                    <strong className={c.visible ? "text-[#F8FAFC]" : "text-[#64748B]"}>
-                      {c.curVal.toLocaleString("es-CO", { maximumFractionDigits: 2 })} {c.unit}
+                    <span className="truncate">{c.label}:</span>
+                    <strong className={`shrink-0 ${c.visible ? "text-[#F8FAFC]" : "text-[#64748B]"}`}>
+                      {c.curVal.toLocaleString("es-CO", { maximumFractionDigits: 1 })} {c.unit}
                     </strong>
                   </button>
                 ))}
@@ -870,25 +893,40 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                 />
               </div>
 
-              {/* Simular lluvia prevista + Inyectar falla dentro del panel de sensores */}
-              <div className="grid gap-2.5 border-t border-white/[0.08] pt-3 sm:grid-cols-2">
-                <label className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-[#111922]/85 px-3 py-2 text-xs text-[#CBD5E1] transition-colors hover:border-[#38BDF8]/40">
+              {/* Simular lluvia prevista + Inyectar falla en 2 filas dentro del panel de sensores */}
+              <div className="flex flex-col gap-2.5 border-t border-white/[0.08] pt-3.5">
+                <label className="flex min-h-[52px] cursor-pointer items-start gap-3 rounded-xl border border-[#38BDF8]/25 bg-[#111922]/90 px-3.5 py-2.5 transition-colors hover:border-[#38BDF8]/55">
                   <input
                     type="checkbox"
                     checked={Boolean(effectiveReading.rainForecast)}
                     onChange={(e) =>
                       updateField("rainForecast", e.target.checked)
                     }
-                    className="h-4 w-4 shrink-0 accent-[#38BDF8]"
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#38BDF8]"
                   />
-                  <CloudRain className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
-                  <span>Lluvia prevista</span>
+                  <div className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1.5 font-mono text-xs font-bold text-[#F8FAFC]">
+                      <CloudRain className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+                      <span>Simular lluvia prevista</span>
+                    </span>
+                    <span className="mt-0.5 block text-xs text-[#94A3B8]">
+                      Pospone el riego preventivo ante pronóstico próximo de precipitación.
+                    </span>
+                  </div>
                 </label>
 
-                <div className="flex items-center">
-                  <label htmlFor="sensor-fault" className="sr-only">
-                    Inyectar falla de sensor
-                  </label>
+                <div className="flex flex-col gap-2 rounded-xl border border-amber-400/25 bg-[#111922]/90 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0 flex-1">
+                    <label
+                      htmlFor="sensor-fault"
+                      className="block font-mono text-xs font-bold text-[#F8FAFC]"
+                    >
+                      Inyectar falla de sensor
+                    </label>
+                    <p className="mt-0.5 text-xs text-[#94A3B8]">
+                      Prueba tolerancia ante sonda congelada o desconectada.
+                    </p>
+                  </div>
                   <select
                     id="sensor-fault"
                     value={effectiveReading.sensorFault ?? "none"}
@@ -898,7 +936,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                         e.target.value as SensorFaultMode,
                       )
                     }
-                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#111922] px-2.5 font-mono text-xs text-[#F8FAFC]"
+                    className="min-h-[44px] w-full shrink-0 rounded-xl border border-white/15 bg-[#0B1117] px-3 font-mono text-xs text-[#F8FAFC] sm:w-52"
                   >
                     <option value="none">Falla: Ninguna</option>
                     <option value="frozen">Falla: Sonda congelada</option>
@@ -962,18 +1000,23 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
           ))}
 
           {/* Paquete esquema salviabiot/v1 al pie de la columna derecha (oculto por defecto, no imprimible) */}
-          <div className="no-print rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/92 px-4 py-2">
+          <div className="no-print rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/92 px-4 py-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#34D399]">
               <button
                 type="button"
                 aria-expanded={packetOpen}
                 onClick={() => setPacketOpen((prev) => !prev)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-left font-semibold hover:text-[#6EE7B7]"
+                className="inline-flex min-h-[44px] cursor-pointer flex-col items-start justify-center text-left hover:text-[#6EE7B7]"
               >
-                <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>PAQUETE SALVIABIOT/V1</span>
-                <span className="text-[#94A3B8]">
-                  ({packetOpen ? "Ocultar" : "Ver"})
+                <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>PAQUETE SALVIABIOT/V1</span>
+                  <span className="text-[#94A3B8]">
+                    ({packetOpen ? "Ocultar" : "Ver"})
+                  </span>
+                </span>
+                <span className="text-xs font-normal text-[#94A3B8]">
+                  Datos JSON de salida que transmite la estación en este instante.
                 </span>
               </button>
               <button
