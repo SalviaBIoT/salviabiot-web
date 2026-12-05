@@ -4,6 +4,8 @@ import {
   ArrowRight,
   BatteryCharging,
   Check,
+  ChevronDown,
+  ChevronUp,
   Clock,
   CloudRain,
   Copy,
@@ -74,6 +76,13 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
     return idx >= 0 ? idx : 0;
   });
   const [customAltitude, setCustomAltitude] = useState<string>("1620");
+  const [showAltitudeInput, setShowAltitudeInput] = useState<boolean>(false);
+  const [manualOffsets, setManualOffsets] = useState<{
+    soilMoisturePct?: number;
+    airTempC?: number;
+    relHumidityPct?: number;
+    batteryV?: number;
+  }>({});
 
   const activeCampaign = useMemo(
     () =>
@@ -82,7 +91,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
     [selectedCampaignId],
   );
 
-  const activeSeries: SimulatorSeriesPoint[] = useMemo(() => {
+  const baseSeries: SimulatorSeriesPoint[] = useMemo(() => {
     if (mode === "campo") {
       return activeCampaign.series.map((pt) => {
         const hourStr = pt.t.split(" ")[1]?.split(":")[0] ?? "12";
@@ -103,13 +112,38 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
     return buildPresetSeries(SENSOR_PRESETS[presetIndex] ?? SENSOR_PRESETS[0]);
   }, [mode, activeCampaign, presetIndex]);
 
+  const activeSeries: SimulatorSeriesPoint[] = useMemo(() => {
+    if (
+      manualOffsets.soilMoisturePct === undefined &&
+      manualOffsets.airTempC === undefined &&
+      manualOffsets.relHumidityPct === undefined &&
+      manualOffsets.batteryV === undefined
+    ) {
+      return baseSeries;
+    }
+    return baseSeries.map((pt) => ({
+      ...pt,
+      sueloA: Math.max(0, Math.min(100, Math.round(pt.sueloA + (manualOffsets.soilMoisturePct ?? 0)))),
+      tempAire: Math.max(0, Math.min(46, Number((pt.tempAire + (manualOffsets.airTempC ?? 0)).toFixed(1)))),
+      humAire: Math.max(15, Math.min(100, Math.round(pt.humAire + (manualOffsets.relHumidityPct ?? 0)))),
+      batteryV: Math.max(3.2, Math.min(4.2, Number((pt.batteryV + (manualOffsets.batteryV ?? 0)).toFixed(2)))),
+    }));
+  }, [baseSeries, manualOffsets]);
+
   const [stepBlocks, setStepBlocks] = useState<number>(1);
   const safeBlockIndex = Math.min(blockIndex, Math.max(activeSeries.length - 1, 0));
 
   useEffect(() => {
     if (!isPlaying) return;
     const id = window.setInterval(() => {
-      setManualOverride(null);
+      setManualOverride((prev) =>
+        prev
+          ? {
+              rainForecast: prev.rainForecast,
+              sensorFault: prev.sensorFault,
+            }
+          : null,
+      );
       setBlockIndex((prev) => (prev + stepBlocks) % activeSeries.length);
     }, 380);
     return () => window.clearInterval(id);
@@ -143,20 +177,21 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         biomeType: "cafe",
         stationId: `TRB-MYU-KTR-01 · ${activeCampaign.code} Real`,
         biomeLabel: "Pereira · Eje Cafetero (~1.395 m s. n. m.)",
-        soilMoisturePct: manualOverride?.soilMoisturePct ?? Math.round(pt.sueloA),
-        airTempC: manualOverride?.airTempC ?? pt.tempAire,
-        relHumidityPct: manualOverride?.relHumidityPct ?? Math.round(pt.humAire),
-        batteryV: manualOverride?.batteryV ?? 4.1,
+        soilMoisturePct: Math.round(pt.sueloA),
+        airTempC: pt.tempAire,
+        relHumidityPct: Math.round(pt.humAire),
+        batteryV: pt.batteryV,
         hourOfDay: manualOverride?.hourOfDay ?? pt.hourOfDay,
         rainForecast: manualOverride?.rainForecast ?? false,
         sensorFault: manualOverride?.sensorFault ?? "none",
       };
     }
     const base = SENSOR_PRESETS[presetIndex] ?? SENSOR_PRESETS[0];
-    const altLabel = customAltitude.trim()
-      ? `${base.biomeLabel.split("·")[0]?.trim() ?? "Manual"} · ${customAltitude.trim()} m s. n. m.`
-      : base.biomeLabel;
-    if (!manualOverride && pt) {
+    const altLabel =
+      showAltitudeInput && customAltitude.trim()
+        ? `${base.biomeLabel.split("·")[0]?.trim() ?? "Manual"} · ${customAltitude.trim()} m s. n. m.`
+        : base.biomeLabel;
+    if (pt) {
       return {
         ...base,
         biomeLabel: altLabel,
@@ -164,9 +199,9 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         airTempC: pt.tempAire,
         relHumidityPct: pt.humAire,
         batteryV: pt.batteryV,
-        hourOfDay: pt.hourOfDay,
-        sensorFault: reading.sensorFault ?? "none",
-        rainForecast: reading.rainForecast,
+        hourOfDay: manualOverride?.hourOfDay ?? pt.hourOfDay,
+        sensorFault: manualOverride?.sensorFault ?? reading.sensorFault ?? "none",
+        rainForecast: manualOverride?.rainForecast ?? reading.rainForecast,
       };
     }
     return {
@@ -174,7 +209,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
       ...manualOverride,
       biomeLabel: altLabel,
     };
-  }, [mode, activeSeries, safeBlockIndex, activeCampaign.code, manualOverride, presetIndex, customAltitude, reading]);
+  }, [mode, activeSeries, safeBlockIndex, activeCampaign.code, manualOverride, presetIndex, customAltitude, showAltitudeInput, reading]);
 
   const diagnosis = useMemo(
     () => analyzeWithMandarin(effectiveReading),
@@ -202,6 +237,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
     setPresetIndex(index);
     setBlockIndex(0);
     setManualOverride(null);
+    setManualOffsets({});
     setIsPlaying(false);
     const preset = SENSOR_PRESETS[index] ?? SENSOR_PRESETS[0];
     const altMatch = preset.biomeLabel.match(/(\d[\d.]*)\s*m/);
@@ -213,6 +249,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
   function handleReset() {
     setBlockIndex(0);
     setManualOverride(null);
+    setManualOffsets({});
     setIsPlaying(false);
     setReading({ ...SENSOR_PRESETS[presetIndex] });
     triggerPulse();
@@ -223,6 +260,16 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
     value: SensorReading[K],
   ) {
     setIsPlaying(false);
+    const basePt = baseSeries[safeBlockIndex];
+    if (key === "soilMoisturePct" && basePt) {
+      setManualOffsets((prev) => ({ ...prev, soilMoisturePct: Number(value) - basePt.sueloA }));
+    } else if (key === "airTempC" && basePt) {
+      setManualOffsets((prev) => ({ ...prev, airTempC: Number(value) - basePt.tempAire }));
+    } else if (key === "relHumidityPct" && basePt) {
+      setManualOffsets((prev) => ({ ...prev, relHumidityPct: Number(value) - basePt.humAire }));
+    } else if (key === "batteryV" && basePt) {
+      setManualOffsets((prev) => ({ ...prev, batteryV: Number(value) - basePt.batteryV }));
+    }
     setManualOverride((prev) => ({ ...(prev ?? {}), [key]: value }));
     if (mode === "manual") {
       setReading((prev) => ({ ...prev, [key]: value }));
@@ -302,7 +349,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
             </div>
 
             <h2 className="mt-3 font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
-              De datos de sensores a gajos de decisión
+              De sensores a decisiones
             </h2>
             <p className="mt-1.5 max-w-xl text-sm text-[#CBD5E1]">
               {mode === "campo"
@@ -351,6 +398,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               setMode("manual");
               setBlockIndex(0);
               setManualOverride(null);
+              setManualOffsets({});
               setIsPlaying(false);
               triggerPulse();
             }}
@@ -373,6 +421,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               setSelectedCampaignId("campo-002-jul");
               setBlockIndex(0);
               setManualOverride(null);
+              setManualOffsets({});
               trackEvent("simulator_campo_replay", { code: "CAMPO-002" });
               triggerPulse();
             }}
@@ -400,6 +449,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
                 setSelectedCampaignId(e.target.value);
                 setBlockIndex(0);
                 setManualOverride(null);
+                setManualOffsets({});
                 trackEvent("simulator_campo_replay", { id: e.target.value });
                 triggerPulse();
               }}
@@ -420,10 +470,17 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
           </div>
         </div>
 
-        {manualOverride && (
+        {(manualOverride ||
+          manualOffsets.soilMoisturePct !== undefined ||
+          manualOffsets.airTempC !== undefined ||
+          manualOffsets.relHumidityPct !== undefined ||
+          manualOffsets.batteryV !== undefined) && (
           <button
             type="button"
-            onClick={() => setManualOverride(null)}
+            onClick={() => {
+              setManualOverride(null);
+              setManualOffsets({});
+            }}
             className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#FACC15]/45 bg-[#FACC15]/12 px-3 py-1.5 font-mono text-xs font-semibold text-[#FACC15]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -432,7 +489,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         )}
       </div>
 
-      {/* Controles centrados de Simulador Manual (3 Pisos Térmicos + Altitud) */}
+      {/* Controles centrados de Simulador Manual (3 Pisos Térmicos + Altitud opcional desplegable) */}
       {mode === "manual" && (
         <div className="mt-3 grid gap-2.5 rounded-2xl border border-[#F97316]/30 bg-[#0B1117]/90 p-3 sm:grid-cols-4 sm:items-center">
           {SENSOR_PRESETS.map((preset, idx) => (
@@ -450,37 +507,59 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               {preset.stationId.split("·")[1]?.trim() ?? preset.stationId}
             </button>
           ))}
-          <div className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#111922] px-3 py-1.5">
-            <label htmlFor="manual-altitude" className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[#FACC15]">
-              <Mountain className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Altitud (m):</span>
-            </label>
-            <input
-              id="manual-altitude"
-              type="text"
-              inputMode="numeric"
-              value={customAltitude}
-              onChange={(e) => {
-                const digits = e.target.value.replace(/[^\d]/g, "");
-                setCustomAltitude(digits);
-                const alt = Number.parseInt(digits, 10);
-                if (Number.isFinite(alt) && alt > 0) {
-                  const targetBiome =
-                    alt >= 2200 ? "paramo" : alt >= 1100 ? "cafe" : "sequia";
-                  const nextIdx = SENSOR_PRESETS.findIndex(
-                    (p) => p.biomeType === targetBiome,
-                  );
-                  if (nextIdx >= 0 && nextIdx !== presetIndex) {
-                    setPresetIndex(nextIdx);
-                    setManualOverride(null);
-                    setReading({ ...SENSOR_PRESETS[nextIdx] });
-                    triggerPulse();
+          {!showAltitudeInput ? (
+            <button
+              type="button"
+              onClick={() => setShowAltitudeInput(true)}
+              aria-expanded={false}
+              className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#111922] px-3 py-2 font-mono text-xs text-[#FACC15] transition-colors hover:border-[#FACC15]/55 hover:bg-[#FACC15]/10"
+            >
+              <Mountain className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Altitud opcional</span>
+              <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          ) : (
+            <div className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border border-[#FACC15]/45 bg-[#111922] px-3 py-1.5">
+              <label htmlFor="manual-altitude" className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[#FACC15]">
+                <Mountain className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Alt (m):</span>
+              </label>
+              <input
+                id="manual-altitude"
+                type="text"
+                inputMode="numeric"
+                value={customAltitude}
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/[^\d]/g, "");
+                  setCustomAltitude(digits);
+                  const alt = Number.parseInt(digits, 10);
+                  if (Number.isFinite(alt) && alt > 0) {
+                    const targetBiome =
+                      alt >= 2200 ? "paramo" : alt >= 1100 ? "cafe" : "sequia";
+                    const nextIdx = SENSOR_PRESETS.findIndex(
+                      (p) => p.biomeType === targetBiome,
+                    );
+                    if (nextIdx >= 0 && nextIdx !== presetIndex) {
+                      setPresetIndex(nextIdx);
+                      setManualOverride(null);
+                      setManualOffsets({});
+                      setReading({ ...SENSOR_PRESETS[nextIdx] });
+                      triggerPulse();
+                    }
                   }
-                }
-              }}
-              className="w-16 bg-transparent text-center font-mono text-xs font-bold text-[#F8FAFC] outline-none"
-            />
-          </div>
+                }}
+                className="w-16 bg-transparent text-center font-mono text-xs font-bold text-[#F8FAFC] outline-none"
+              />
+              <button
+                type="button"
+                aria-label="Ocultar entrada de altitud"
+                onClick={() => setShowAltitudeInput(false)}
+                className="inline-flex min-h-[44px] min-w-[28px] cursor-pointer items-center justify-center text-[#94A3B8] hover:text-[#FACC15]"
+              >
+                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       )}
 

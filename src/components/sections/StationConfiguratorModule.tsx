@@ -88,13 +88,13 @@ export function StationConfiguratorModule({
         </div>
 
         {/* Selectores de Energía y Mensajero */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:items-stretch">
           {/* Columna 1: Energía (INTI vs MAYU) */}
-          <div>
+          <div className="flex flex-col">
             <p className="font-mono text-xs font-bold tracking-[0.14em] text-[#FACC15] uppercase">
               1. Perfil de Energía
             </p>
-            <div className="mt-3 grid gap-3">
+            <div className="mt-3 grid flex-1 gap-3 lg:grid-rows-2">
               {ENERGY_PROFILES.map((item) => {
                 const active = item.id === energy.id;
                 const Icon = item.id === "INT" ? Sun : PlugZap;
@@ -104,7 +104,7 @@ export function StationConfiguratorModule({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setEnergyId(item.id)}
-                    className="flex min-h-[44px] cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all"
+                    className="flex h-full min-h-[44px] cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all"
                     style={{
                       backgroundColor: active
                         ? "var(--card-bg-active)"
@@ -129,25 +129,25 @@ export function StationConfiguratorModule({
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-display text-sm font-bold text-[#F8FAFC]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate font-display text-sm font-bold text-[#F8FAFC]">
                           {item.name}
                         </span>
-                        <div className="flex items-center gap-1.5">
-                          <MaturityBadge level={item.maturity} note={item.maturityNote} />
-                          <span
-                            className="rounded border px-2 py-0.5 font-mono text-xs font-bold"
-                            style={{
-                              borderColor: `${item.accentHex}50`,
-                              backgroundColor: `${item.accentHex}15`,
-                              color: item.accentBrightHex,
-                            }}
-                          >
-                            {item.id}
-                          </span>
-                        </div>
+                        <span
+                          className="shrink-0 rounded border px-2 py-0.5 font-mono text-xs font-bold"
+                          style={{
+                            borderColor: `${item.accentHex}50`,
+                            backgroundColor: `${item.accentHex}15`,
+                            color: item.accentBrightHex,
+                          }}
+                        >
+                          {item.id}
+                        </span>
                       </div>
-                      <p className="mt-0.5 font-mono text-xs text-[#94A3B8]">
+                      <div className="mt-1.5">
+                        <MaturityBadge level={item.maturity} note={item.maturityNote} />
+                      </div>
+                      <p className="mt-2 font-mono text-xs text-[#94A3B8]">
                         {item.subtitle}
                       </p>
                       <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
@@ -161,11 +161,11 @@ export function StationConfiguratorModule({
           </div>
 
           {/* Columna 2: Mensajero / Transmisión (CHASKI vs KUNTUR) */}
-          <div>
+          <div className="flex flex-col">
             <p className="font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
               2. Perfil de Transmisión · Savia Link
             </p>
-            <div className="mt-3 grid gap-3">
+            <div className="mt-3 grid flex-1 gap-3 lg:grid-rows-2">
               {MESSENGER_PROFILES.map((item) => {
                 const active = item.id === messenger.id;
                 const Icon = item.id === "CHK" ? Radio : SatelliteDish;
@@ -175,7 +175,7 @@ export function StationConfiguratorModule({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setMessengerId(item.id)}
-                    className="flex min-h-[44px] cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all"
+                    className="flex h-full min-h-[44px] cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all"
                     style={{
                       backgroundColor: active
                         ? "var(--card-bg-active)"
@@ -199,25 +199,25 @@ export function StationConfiguratorModule({
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-display text-sm font-bold text-[#F8FAFC]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate font-display text-sm font-bold text-[#F8FAFC]">
                           {item.name}
                         </span>
-                        <div className="flex items-center gap-1.5">
-                          <MaturityBadge level={item.maturity} note={item.maturityNote} />
-                          <span
-                            className="rounded border px-2 py-0.5 font-mono text-xs font-bold"
-                            style={{
-                              borderColor: `${item.accentHex}50`,
-                              backgroundColor: `${item.accentHex}15`,
-                              color: item.accentBrightHex,
-                            }}
-                          >
-                            {item.id}
-                          </span>
-                        </div>
+                        <span
+                          className="shrink-0 rounded border px-2 py-0.5 font-mono text-xs font-bold"
+                          style={{
+                            borderColor: `${item.accentHex}50`,
+                            backgroundColor: `${item.accentHex}15`,
+                            color: item.accentBrightHex,
+                          }}
+                        >
+                          {item.id}
+                        </span>
                       </div>
-                      <p className="mt-0.5 font-mono text-xs text-[#94A3B8]">
+                      <div className="mt-1.5">
+                        <MaturityBadge level={item.maturity} note={item.maturityNote} />
+                      </div>
+                      <p className="mt-2 font-mono text-xs text-[#94A3B8]">
                         {item.subtitle}
                       </p>
                       <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">

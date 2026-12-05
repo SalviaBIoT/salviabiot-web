@@ -193,7 +193,7 @@ export function StationSelectorAndTable() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] border-collapse text-left text-xs">
+          <table className="w-full min-w-[760px] border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-white/[0.1] font-mono text-[#94A3B8] uppercase">
                 <th className="py-3 pr-4">Estación</th>
@@ -201,32 +201,36 @@ export function StationSelectorAndTable() {
                 <th className="py-3 pr-4">Dominio</th>
                 <th className="py-3 pr-4">Variables Clave</th>
                 <th className="py-3 pr-4">Esquema / Inversión</th>
-                <th className="py-3 text-right">Ficha</th>
+                <th className="py-3 text-right">Ficha Técnica</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.06]">
               {STATIONS.map((s) => (
-                <tr key={s.id} className="align-top text-[#CBD5E1]">
-                  <td className="py-3.5 pr-4 font-display text-sm font-bold text-[#F8FAFC]">
+                <tr key={s.id} className="align-middle text-[#CBD5E1] transition-colors hover:bg-white/[0.02]">
+                  <td className="whitespace-nowrap py-4 pr-4 font-display text-sm font-bold text-[#F8FAFC]">
                     {s.name}{" "}
                     <span className="font-mono text-xs text-[#94A3B8]">
                       ({s.code})
                     </span>
                   </td>
-                  <td className="py-3.5 pr-4">
-                    <MaturityBadge level={s.maturity} note={s.maturityNote} />
+                  <td className="whitespace-nowrap py-4 pr-4">
+                    <MaturityBadge
+                      level={s.maturity}
+                      note={s.maturityNote}
+                      className="whitespace-nowrap"
+                    />
                   </td>
-                  <td className="py-3.5 pr-4">{s.domain}</td>
-                  <td className="py-3.5 pr-4">{s.variables[0]}</td>
-                  <td className="py-3.5 pr-4 font-mono text-xs">
+                  <td className="py-4 pr-4">{s.domain}</td>
+                  <td className="py-4 pr-4">{s.variables[0]}</td>
+                  <td className="py-4 pr-4 font-mono text-xs">
                     {s.id === "trb"
                       ? "Finca Zero sin costo · Bajo cotización"
                       : "En diseño · Pre-registro 2027"}
                   </td>
-                  <td className="py-3.5 text-right">
+                  <td className="whitespace-nowrap py-4 text-right">
                     <Link
                       to={`/estaciones/${SLUGS[s.id]}`}
-                      className="inline-flex min-h-[44px] items-center gap-1 font-mono font-semibold text-[#34D399] underline underline-offset-4 hover:text-[#6EE7B7]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#10B981]/45 bg-[#10B981]/12 px-3.5 py-2 font-mono text-xs font-bold text-[#34D399] transition-colors hover:border-[#34D399] hover:bg-[#10B981]/22 hover:text-[#F8FAFC]"
                     >
                       <span>Ver ficha</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
