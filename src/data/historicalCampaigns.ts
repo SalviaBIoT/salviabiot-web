@@ -1,0 +1,119 @@
+export interface HistoricalCampaign {
+  id: string;
+  code: string;
+  title: string;
+  stageLabel: string;
+  window: string;
+  durationLabel: string;
+  samples: number;
+  continuityNote: string;
+  variables: string;
+  csvUrl?: string;
+}
+
+export const TERRABIT_DATASET_SUMMARY = {
+  curatedFieldAndBenchSamples: 5498,
+  totalRecordedIncludingLongBench: 22933,
+  campo001Samples: 1144,
+  campaignsCount: 5,
+} as const;
+
+export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
+  {
+    id: "campo-001",
+    code: "CAMPO-001",
+    title: "Corrida Forense TerraBit INTI v4.5 (Principal)",
+    stageLabel: "Validado en campo · 5 V",
+    window: "11–15 nov 2026",
+    durationLabel: "97,14 h continuas",
+    samples: 1144,
+    continuityNote:
+      "1 única brecha de instalación (18,95 min al sembrar sondas) y 1 ciclo perdido en 4 días (~99,6 % disponibilidad). 0 errores de bus I2C/1-Wire.",
+    variables: "Suelo A/B, Temp. Raíz, Temp. Aire, HR, Presión, VPD",
+    csvUrl: "/data/CAMPO-001_TerraBit_INTI_Nov2026.csv",
+  },
+  {
+    id: "campo-000b",
+    code: "HIST-JUL-2026",
+    title: "Serie Extendida TerraBit INTI (Julio 2026)",
+    stageLabel: "Prototipo v4 · Evolución",
+    window: "20–28 jul 2026",
+    durationLabel: "207,66 h (8,65 días)",
+    samples: 834,
+    continuityNote:
+      "Muestreo cada ~15 min sin saltos negativos ni cortes mayores (brecha máxima de 24 min). Alimentación fija 5 V.",
+    variables: "Humedad A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
+    csvUrl: "/data/CAMPO-000B_TerraBit_Julio_2026.csv",
+  },
+  {
+    id: "campo-000a",
+    code: "HIST-MAY-2026",
+    title: "Corrida Continua 2 Días TerraBit Modular (Mayo 2026)",
+    stageLabel: "Prototipo v3 · Evolución",
+    window: "09–11 may 2026",
+    durationLabel: "50,50 h continuas",
+    samples: 608,
+    continuityNote:
+      "0 brechas > 15 min y 0 saltos negativos. Primera validación continua de doble sonda de suelo + DS18B20.",
+    variables: "Suelo A/B, Temp. Aire, HR, Presión, Temp. Raíz",
+    csvUrl: "/data/CAMPO-000A_TerraBit_Mayo_2026.csv",
+  },
+  {
+    id: "hist-oct-2026",
+    code: "HIST-OCT-2026",
+    title: "Prueba de Amplitud Térmica (Octubre 2026)",
+    stageLabel: "Prototipo v4 · Evolución",
+    window: "18–25 oct 2026",
+    durationLabel: "177,03 h (7,37 días)",
+    samples: 687,
+    continuityNote:
+      "Serie con ventanas intermitentes (brecha máxima 5,03 h) usada para calibrar amplitud térmica antes de CAMPO-001.",
+    variables: "Humedad A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
+  },
+];
+
+export const FORENSIC_FINDINGS_CAMPO001 = [
+  {
+    id: "F1",
+    title: "Comportamiento bimodal en Sonda A",
+    detail:
+      "Al invertir el filtro EMA (α = 0,2), la señal cruda de HumedadA mostró 23 saltos entre ~76 % y 100 % por condensación en el conector JST sin encapsulado epóxico.",
+    fix: "Impermeabilización epóxica + sobremuestreo de 16 lecturas con filtro de mediana + registro de rawA/rawB en v4.6.",
+  },
+  {
+    id: "F2",
+    title: "Pico solar diario a las 10:33–10:37 AM",
+    detail:
+      "Incidencia solar directa sobre la carcasa elevó el aire medido hasta 45,64 °C (VPD 6,87 kPa), distorsionando la lectura diurna.",
+    fix: "Escudo de radiación solar tipo Stevenson ventilado y aislamiento del AHT20 en v4.6.",
+  },
+  {
+    id: "F3",
+    title: "Sesgo del offset térmico nocturno (3,0 °C)",
+    detail:
+      "El offset de -3,0 °C pensado para operación continua ya no aplica en Deep Sleep (98 % dormido), enfriando artificialmente la noche ~2,5 °C.",
+    fix: "Eliminar OFFSET_TEMP_CARCASA = 3,0 en régimen Deep Sleep en sensors.cpp.",
+  },
+  {
+    id: "F4",
+    title: "Saturación de Sonda B tras infiltración",
+    detail:
+      "Tras un evento real de infiltración el 14/11 11:50 (-0,68 °C en raíz), HumedadB quedó entre 94,2 % y 100 %, perdiendo rango dinámico.",
+    fix: "Recalibración en sustrato real saturado vs. aire seco para ampliar el rango útil.",
+  },
+] as const;
+
+export const INBEERSA_ACADEMIC_EVIDENCE = {
+  code: "REP-HW-001",
+  institution: "Semillero Kilby · Universidad Tecnológica de Pereira (UTP)",
+  title: "Estación InBeersa v2.3.1 (Melipona eburnea / Abejas Angelitas)",
+  window: "12–15 nov 2026 · 81,13 h continuas",
+  disclaimer:
+    "Investigación académica paralela del fundador en Semillero Kilby (UTP). Se mantiene física y jurídicamente separada de los productos comerciales de SalviaBIoT.",
+  metrics: [
+    { label: "ESTABILIDAD CONTINUA", value: "81,13 h", detail: "0 reinicios · 0 brownouts" },
+    { label: "COMPLETITUD DIARIA", value: "100 %", detail: "993/993 registros JSON válidos" },
+    { label: "ARCHIVOS BIOACÚSTICOS", value: "500 WAV", detail: "320.556 B exactos · 0 corruptos" },
+    { label: "ERROR VPD VS TETENS", value: "≤ 0,005 kPa", detail: "Validado sobre 993 lecturas" },
+  ],
+} as const;

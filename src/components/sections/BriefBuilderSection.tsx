@@ -15,11 +15,12 @@ import {
   Mountain,
   RotateCcw,
   Send,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { SITE_CONFIG } from "../../data/ecosystem";
+import { trackEvent } from "../../lib/analytics";
 import { SaviaAvatar } from "../common/SaviaAvatar";
 import { SectionHeader } from "../common/SectionHeader";
 import { MandarinPilotAdvisor } from "./MandarinPilotAdvisor";
@@ -102,6 +103,7 @@ export function BriefBuilderSection({
   const [scale, setScale] = useState<string>("");
   const [notes, setNotes] = useState(initialNotes);
   const [companyWebsite, setCompanyWebsite] = useState("");
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const [copied, setCopied] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -194,7 +196,8 @@ export function BriefBuilderSection({
 
   const hasContent = briefLines.length > 0;
   const hasValidationError = emailInvalid || phoneInvalid;
-  const canSubmit = hasContent && !hasValidationError && sendState !== "sending";
+  const canSubmit =
+    hasContent && !hasValidationError && privacyAccepted && sendState !== "sending";
 
   const briefText = useMemo(() => {
     if (!hasContent) return "";
@@ -256,6 +259,7 @@ export function BriefBuilderSection({
     setScale("");
     setNotes("");
     setCompanyWebsite("");
+    setPrivacyAccepted(false);
     setSendState("idle");
     setSendMessage("");
     setReferenceId(null);
@@ -291,12 +295,18 @@ export function BriefBuilderSection({
           scale,
           notes: notes.trim(),
           companyWebsite,
+          privacyConsent: privacyAccepted,
+          consentTimestamp: privacyAccepted ? new Date().toISOString() : null,
           elapsedMs: Date.now() - mountedAtRef.current,
         }),
       });
 
       const data = await resp.json().catch(() => ({}));
       if (resp.ok && data?.ok) {
+        trackEvent("pilot_brief_submit", {
+          projectType: projectType || "unspecified",
+          domainsCount: domains.length,
+        });
         setSendState("sent");
         setReferenceId(data?.referenceId ?? null);
         setAutoReplySent(Boolean(data?.autoReplySent));
@@ -338,7 +348,7 @@ export function BriefBuilderSection({
             className="savia-celebrate-card relative overflow-hidden rounded-2xl border border-[#10B981]/40 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(16,185,129,0.18)_0%,rgba(11,17,23,0.96)_72%)] px-5 py-8 text-center sm:px-10 sm:py-10"
           >
             <div className="mx-auto flex max-w-xl flex-col items-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/45 bg-[#10B981]/12 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#34D399] uppercase">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/45 bg-[#10B981]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
                   Ficha radicada{referenceId ? ` · ${referenceId}` : ""}
@@ -454,13 +464,13 @@ export function BriefBuilderSection({
                 {summaryOpen && (
                   <div className="mt-3 rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4 text-left sm:p-5">
                     <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
-                      <span className="font-mono text-[11px] font-semibold text-[#34D399]">
+                      <span className="font-mono text-xs font-semibold text-[#34D399]">
                         RESUMEN RADICADO{referenceId ? ` · ${referenceId}` : ""}
                       </span>
                       <button
                         type="button"
                         onClick={handleCopy}
-                        className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] font-semibold text-[#CBD5E1] transition-colors hover:border-[#10B981] hover:text-[#34D399]"
+                        className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#10B981] hover:text-[#34D399]"
                       >
                         {copied ? (
                           <>
@@ -511,7 +521,7 @@ export function BriefBuilderSection({
                 }`}
               >
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold ${
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
                     hasStepError
                       ? "bg-rose-500/25 text-rose-200"
                       : active
@@ -527,7 +537,7 @@ export function BriefBuilderSection({
                     item.id
                   )}
                 </span>
-                <span className="font-mono text-[11px] font-semibold sm:truncate sm:text-xs">
+                <span className="font-mono text-xs font-semibold sm:truncate sm:text-xs">
                   <span className="sm:hidden">{item.short}</span>
                   <span className="hidden sm:inline">{item.title}</span>
                 </span>
@@ -540,7 +550,7 @@ export function BriefBuilderSection({
           {/* Columna izquierda: paso activo */}
           <div className="flex flex-col justify-between space-y-6 lg:col-span-7">
             {/* Honeypot invisible anti-spam */}
-            <div className="visually-hidden" aria-hidden="true">
+            <div className="hidden" aria-hidden="true">
               <label htmlFor="brief-company-website">Sitio web</label>
               <input
                 id="brief-company-website"
@@ -586,7 +596,7 @@ export function BriefBuilderSection({
                   <div>
                     <label
                       htmlFor="brief-org"
-                      className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase"
+                      className="block font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase"
                     >
                       Finca / Organización / Entidad
                     </label>
@@ -599,14 +609,14 @@ export function BriefBuilderSection({
                         resetSendNotice();
                       }}
                       placeholder="Finca, reserva, universidad o empresa"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:border-[#10B981] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="brief-place"
-                      className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase"
+                      className="block font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase"
                     >
                       Municipio / Vereda / Departamento
                     </label>
@@ -619,7 +629,7 @@ export function BriefBuilderSection({
                         resetSendNotice();
                       }}
                       placeholder="Municipio, vereda y departamento"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:border-[#10B981] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -627,11 +637,11 @@ export function BriefBuilderSection({
                 {/* Altitud separada: Pisos térmicos de Colombia + dato exacto opcional */}
                 <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/65 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#FACC15] uppercase">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-[#FACC15] uppercase">
                       <Mountain className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Piso térmico / Altitud estimada</span>
                     </span>
-                    <span className="font-mono text-[10px] text-[#64748B]">
+                    <span className="font-mono text-xs text-[#94A3B8]">
                       Elige un rango si no sabes el dato exacto
                     </span>
                   </div>
@@ -661,7 +671,7 @@ export function BriefBuilderSection({
                   <div className="mt-3.5">
                     <label
                       htmlFor="brief-exact-altitude"
-                      className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase"
+                      className="block font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase"
                     >
                       Altitud exacta en metros · msnm (opcional)
                     </label>
@@ -675,7 +685,7 @@ export function BriefBuilderSection({
                         resetSendNotice();
                       }}
                       placeholder="Ej. 1650"
-                      className="mt-1.5 min-h-[44px] w-full max-w-[220px] rounded-xl border border-white/[0.1] bg-[#0B1117]/95 px-3.5 py-2 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#FACC15] focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full max-w-[220px] rounded-xl border border-white/[0.1] bg-[#0B1117]/95 px-3.5 py-2 text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:border-[#FACC15] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -723,7 +733,7 @@ export function BriefBuilderSection({
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <span className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase">
+                    <span className="block font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
                       Conectividad en sitio
                     </span>
                     <div className="mt-2 flex flex-col gap-1.5">
@@ -747,7 +757,7 @@ export function BriefBuilderSection({
                   </div>
 
                   <div>
-                    <span className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase">
+                    <span className="block font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
                       Escala estimada
                     </span>
                     <div className="mt-2 flex flex-col gap-1.5">
@@ -772,7 +782,7 @@ export function BriefBuilderSection({
                 <div>
                   <label
                     htmlFor="brief-notes"
-                    className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase"
+                    className="block font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase"
                   >
                     Contexto adicional o reto principal (opcional)
                   </label>
@@ -785,7 +795,7 @@ export function BriefBuilderSection({
                       resetSendNotice();
                     }}
                     placeholder="Ej. Queremos vigilar humedad del suelo en café o aguacate en época seca y recibir alertas tempranas."
-                    className="mt-1.5 w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:border-[#10B981] focus:outline-none"
                   />
                 </div>
               </div>
@@ -796,7 +806,7 @@ export function BriefBuilderSection({
                 <div>
                   <label
                     htmlFor="brief-name"
-                    className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase"
+                    className="block font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase"
                   >
                     Nombre completo
                   </label>
@@ -809,7 +819,7 @@ export function BriefBuilderSection({
                       resetSendNotice();
                     }}
                     placeholder="Nombre y Apellido"
-                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#10B981] focus:outline-none"
+                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.1] bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:border-[#10B981] focus:outline-none"
                   />
                 </div>
 
@@ -817,7 +827,7 @@ export function BriefBuilderSection({
                   <div>
                     <label
                       htmlFor="brief-email"
-                      className="block font-mono text-[11px] font-semibold tracking-wider text-[#34D399] uppercase"
+                      className="block font-mono text-xs font-semibold tracking-wider text-[#34D399] uppercase"
                     >
                       Correo electrónico (para radicado Savia)
                     </label>
@@ -833,7 +843,7 @@ export function BriefBuilderSection({
                         resetSendNotice();
                       }}
                       placeholder="correo@ejemplo.com"
-                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none ${
+                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none ${
                         emailInvalid
                           ? "border-rose-500/80 focus:border-rose-400"
                           : emailValid
@@ -844,12 +854,12 @@ export function BriefBuilderSection({
                     <p
                       id="brief-email-help"
                       role={emailInvalid ? "alert" : undefined}
-                      className={`mt-1.5 flex items-start gap-1.5 text-[11px] ${
+                      className={`mt-1.5 flex items-start gap-1.5 text-xs ${
                         emailInvalid
                           ? "text-rose-300"
                           : emailValid
                             ? "text-[#34D399]"
-                            : "text-[#64748B]"
+                            : "text-[#94A3B8]"
                       }`}
                     >
                       {emailInvalid ? (
@@ -887,7 +897,7 @@ export function BriefBuilderSection({
                   <div>
                     <label
                       htmlFor="brief-phone"
-                      className="block font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase"
+                      className="block font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase"
                     >
                       WhatsApp / Teléfono (opcional)
                     </label>
@@ -903,7 +913,7 @@ export function BriefBuilderSection({
                         resetSendNotice();
                       }}
                       placeholder="Ej. 300 000 0000 o +57 300..."
-                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none ${
+                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-[#0B1117]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none ${
                         phoneInvalid
                           ? "border-rose-500/80 focus:border-rose-400"
                           : normalizedPhone
@@ -914,12 +924,12 @@ export function BriefBuilderSection({
                     <p
                       id="brief-phone-help"
                       role={phoneInvalid ? "alert" : undefined}
-                      className={`mt-1.5 text-[11px] ${
+                      className={`mt-1.5 text-xs ${
                         phoneInvalid
                           ? "text-rose-300"
                           : normalizedPhone
                             ? "text-[#34D399]"
-                            : "text-[#64748B]"
+                            : "text-[#94A3B8]"
                       }`}
                     >
                       {phoneInvalid
@@ -931,21 +941,34 @@ export function BriefBuilderSection({
                   </div>
                 </div>
 
-                {/* Aviso transparente de tratamiento de datos (Ley 1581 CO) */}
-                <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#0B1117]/80 p-3.5 text-xs text-[#94A3B8]">
-                  <ShieldCheck
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]"
-                    aria-hidden="true"
+                {/* Autorización expresa Ley 1581 CO */}
+                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/[0.12] bg-[#0B1117]/90 p-3.5 text-xs leading-relaxed text-[#CBD5E1] transition-colors hover:border-[#10B981]/50">
+                  <input
+                    type="checkbox"
+                    checked={privacyAccepted}
+                    onChange={(e) => {
+                      setPrivacyAccepted(e.target.checked);
+                      resetSendNotice();
+                    }}
+                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#10B981]"
                   />
                   <span>
-                    <strong className="text-[#CBD5E1]">
-                      Uso exclusivo del contacto (Ley 1581 CO):
+                    <strong className="text-[#F8FAFC]">
+                      Autorización de tratamiento de datos (Ley 1581 CO):
                     </strong>{" "}
-                    tus datos se emplean únicamente para evaluar y responder esta
-                    solicitud de piloto o alianza. Sin listas de correo ni
-                    terceros.
+                    Autorizo a Daniel Felipe Duque Lizarralde (SalviaBIoT) a
+                    tratar los datos registrados en este formulario únicamente para
+                    evaluar y responder esta solicitud de piloto o alianza,
+                    conforme a la{" "}
+                    <Link
+                      to="/privacidad"
+                      className="font-mono font-semibold text-[#34D399] underline underline-offset-2"
+                    >
+                      Política de Privacidad
+                    </Link>
+                    .
                   </span>
-                </div>
+                </label>
               </div>
             )}
 
@@ -967,7 +990,7 @@ export function BriefBuilderSection({
                 <span>Anterior</span>
               </button>
 
-              <span className="whitespace-nowrap font-mono text-[11px] text-[#64748B]">
+              <span className="whitespace-nowrap font-mono text-xs text-[#94A3B8]">
                 Paso {step} de 3
               </span>
 
@@ -983,7 +1006,7 @@ export function BriefBuilderSection({
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               ) : (
-                <span className="whitespace-nowrap font-mono text-[11px] font-semibold text-[#34D399]">
+                <span className="whitespace-nowrap font-mono text-xs font-semibold text-[#34D399]">
                   Listo para enviar →
                 </span>
               )}
@@ -998,7 +1021,7 @@ export function BriefBuilderSection({
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>RESUMEN DE TU SOLICITUD</span>
                 </span>
-                <span className="rounded bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] text-[#34D399]">
+                <span className="rounded bg-[#10B981]/15 px-2 py-0.5 font-mono text-xs text-[#34D399]">
                   {hasValidationError
                     ? "REVISAR DATOS"
                     : hasContent
@@ -1017,7 +1040,7 @@ export function BriefBuilderSection({
                     Empieza seleccionando una opción o escribiendo un dato en el
                     Paso 1.
                   </p>
-                  <p className="mt-1.5 text-[11px] text-[#64748B]">
+                  <p className="mt-1.5 text-xs text-[#94A3B8]">
                     Solo aparecerán en tu ficha los campos que completes.
                   </p>
                 </div>
@@ -1042,7 +1065,7 @@ export function BriefBuilderSection({
                     <button
                       type="button"
                       onClick={() => setStep(3)}
-                      className="shrink-0 cursor-pointer font-mono text-[11px] font-bold text-rose-100 underline"
+                      className="shrink-0 cursor-pointer font-mono text-xs font-bold text-rose-100 underline"
                     >
                       Ir al Paso 3
                     </button>
@@ -1051,7 +1074,7 @@ export function BriefBuilderSection({
               )}
 
               {hasContent && !hasValidationError && !hasReturnChannel && (
-                <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-[#94A3B8]">
+                <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs text-[#94A3B8]">
                   Sugerencia: agrega tu correo o WhatsApp en el{" "}
                   <button
                     type="button"
@@ -1064,6 +1087,20 @@ export function BriefBuilderSection({
                 </p>
               )}
 
+              {hasContent && !hasValidationError && !privacyAccepted && (
+                <p className="rounded-xl border border-[#FACC15]/30 bg-[#FACC15]/10 px-3 py-2 text-xs text-[#FDE68A]">
+                  Marca la autorización de tratamiento de datos en el{" "}
+                  <button
+                    type="button"
+                    onClick={() => setStep(3)}
+                    className="cursor-pointer font-mono font-semibold text-[#FACC15] underline"
+                  >
+                    Paso 3
+                  </button>{" "}
+                  para habilitar el envío.
+                </p>
+              )}
+
               <button
                 type="button"
                 disabled={!canSubmit}
@@ -1071,7 +1108,7 @@ export function BriefBuilderSection({
                 className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-bold tracking-wider uppercase transition-all ${
                   canSubmit
                     ? "cursor-pointer bg-[#10B981] text-[#04130D] hover:-translate-y-0.5 hover:bg-[#34D399]"
-                    : "cursor-not-allowed bg-white/[0.06] text-[#64748B]"
+                    : "cursor-not-allowed bg-white/[0.06] text-[#94A3B8]"
                 }`}
               >
                 {sendState === "sending" ? (
@@ -1101,7 +1138,7 @@ export function BriefBuilderSection({
                   </div>
                   <a
                     href={mailtoHref}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-[11px] font-semibold text-[#FACC15] underline underline-offset-2"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs font-semibold text-[#FACC15] underline underline-offset-2"
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
@@ -1130,7 +1167,7 @@ export function BriefBuilderSection({
                 className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2 font-mono text-xs font-semibold transition-colors ${
                   hasContent
                     ? "cursor-pointer border-white/[0.12] bg-white/[0.03] text-[#CBD5E1] hover:border-white/25 hover:text-white"
-                    : "cursor-not-allowed border-white/[0.06] bg-transparent text-[#64748B]"
+                    : "cursor-not-allowed border-white/[0.06] bg-transparent text-[#94A3B8]"
                 }`}
               >
                 {copied ? (

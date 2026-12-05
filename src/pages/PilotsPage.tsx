@@ -1,6 +1,7 @@
 import { Send } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { BriefBuilderSection } from "../components/sections/BriefBuilderSection";
+import { CommercialOfferSection } from "../components/sections/CommercialOfferSection";
 import { PlatformGateway } from "../components/sections/PlatformGateway";
 import { usePageMeta } from "../hooks/usePageMeta";
 
@@ -41,7 +42,7 @@ export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
         tabIndex={-1}
         className="mb-4 rounded-3xl border border-[#10B981]/35 bg-[#111922]/85 p-6 outline-none sm:p-8"
       >
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#10B981]/12 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#34D399] uppercase">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#10B981]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
           <Send className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Módulo 05 · Pilotos, Alianzas &amp; Plataforma</span>
         </span>
@@ -54,6 +55,8 @@ export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
           nuestro equipo sin salir de la web.
         </p>
       </div>
+
+      <CommercialOfferSection />
 
       <BriefBuilderSection
         key={`${tipoParam}-${estacionParam}-${nodoParam}`}

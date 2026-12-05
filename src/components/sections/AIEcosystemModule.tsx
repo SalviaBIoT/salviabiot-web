@@ -2,6 +2,7 @@ import { ArrowRight, Pause, Play, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AI_AGENTS } from "../../data/ecosystem";
 import { MandarinAvatar } from "../common/MandarinAvatar";
+import { MaturityBadge } from "../common/MaturityBadge";
 import { SaviaAvatar } from "../common/SaviaAvatar";
 import { SectionHeader } from "../common/SectionHeader";
 
@@ -19,9 +20,9 @@ export function AIEcosystemModule({
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="flex-1">
           <SectionHeader
-            code="// COGNICIÓN & COPILOTO"
-            title="Entorno de Inteligencia Artificial · Savia & Mandarín"
-            subtitle="Separación clara de capacidades: motor analítico territorial y copiloto conversacional en campo."
+            code="// INTELIGENCIA AMBIENTAL"
+            title="Savia & Mandarín · De Datos a Criterio"
+            subtitle="Separación clara de capacidades: memoria ambiental Local-First y copiloto traductor en gajos."
             accent="mandarin"
           />
         </div>
@@ -58,9 +59,15 @@ export function AIEcosystemModule({
             />
 
             <div className="text-center sm:text-left">
-              <span className="inline-block rounded-full border border-[#10B981]/35 bg-[#10B981]/12 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#34D399] uppercase">
-                Sabiduría de la Tierra
-              </span>
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                <span className="inline-block rounded-full border border-[#10B981]/35 bg-[#10B981]/12 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#34D399] uppercase">
+                  Sabiduría de la Tierra
+                </span>
+                <MaturityBadge
+                  level={AI_AGENTS.savia.maturity}
+                  note={AI_AGENTS.savia.maturityNote}
+                />
+              </div>
               <h3 className="mt-3 font-display text-2xl font-extrabold text-[#F8FAFC] sm:text-3xl">
                 {AI_AGENTS.savia.name}
               </h3>
@@ -79,7 +86,7 @@ export function AIEcosystemModule({
                 key={spec.label}
                 className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 p-3.5"
               >
-                <dt className="font-mono text-[11px] font-bold tracking-wider text-[#10B981] uppercase">
+                <dt className="font-mono text-xs font-bold tracking-wider text-[#10B981] uppercase">
                   {spec.label}
                 </dt>
                 <dd className="mt-1 text-xs leading-relaxed text-[#CBD5E1]">
@@ -100,9 +107,15 @@ export function AIEcosystemModule({
             />
 
             <div className="text-center sm:text-left">
-              <span className="inline-block rounded-full border border-[#F97316]/40 bg-[#F97316]/12 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#FB923C] uppercase">
-                Subagente Traductor
-              </span>
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                <span className="inline-block rounded-full border border-[#F97316]/40 bg-[#F97316]/12 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#FB923C] uppercase">
+                  Subagente Traductor
+                </span>
+                <MaturityBadge
+                  level={AI_AGENTS.mandarin.maturity}
+                  note={AI_AGENTS.mandarin.maturityNote}
+                />
+              </div>
               <h3 className="mt-3 font-display text-2xl font-extrabold text-[#F8FAFC] sm:text-3xl">
                 {AI_AGENTS.mandarin.name}
               </h3>
@@ -121,7 +134,7 @@ export function AIEcosystemModule({
                 key={spec.label}
                 className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 p-3.5"
               >
-                <dt className="font-mono text-[11px] font-bold tracking-wider text-[#F97316] uppercase">
+                <dt className="font-mono text-xs font-bold tracking-wider text-[#F97316] uppercase">
                   {spec.label}
                 </dt>
                 <dd className="mt-1 text-xs leading-relaxed text-[#CBD5E1]">
@@ -143,7 +156,7 @@ export function AIEcosystemModule({
               motionPaused={motionPaused}
             />
             <div>
-              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#FB923C] uppercase">
+              <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-[0.14em] text-[#FB923C] uppercase">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Laboratorio interactivo dedicado</span>
               </p>

@@ -24,11 +24,11 @@ export function ManifestoSection() {
           {/* Columna izquierda: Soberanía + Convocatoria Finca Zero */}
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-md border border-[#AD703B]/40 bg-[#AD703B]/15 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#E5B88E] uppercase">
+              <span className="inline-flex items-center gap-2 rounded-md border border-[#AD703B]/40 bg-[#AD703B]/15 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#E5B88E] uppercase">
                 <Sprout className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reciprocidad Tecnológica</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/35 bg-[#10B981]/10 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#34D399] uppercase">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/35 bg-[#10B981]/10 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#34D399] uppercase">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Soberanía del Dato Ambiental</span>
               </span>
@@ -43,20 +43,20 @@ export function ManifestoSection() {
               Creemos en la <strong className="text-[#F8FAFC]">Soberanía del Dato Ambiental</strong>: cada
               serie temporal de suelo, cuenca o bosque pertenece al territorio y
               a quienes lo custodian. <strong className="text-[#F8FAFC]">SalviaBIoT</strong>{" "}
-              articula hardware abierto, memoria histórica trazable y copilotos
+              articula firmware público (Apache-2.0; diseño de hardware en iteración), memoria histórica trazable y copilotos
               empáticos para cerrar la brecha entre ciencia y campo.
             </p>
 
             {/* Bloque destacado Convocatoria Finca Zero */}
             <div className="mt-5 rounded-2xl border border-[#FACC15]/35 bg-[#0B1117]/90 p-4 sm:p-5">
               <p className="font-mono text-xs font-bold tracking-[0.14em] text-[#FACC15] uppercase">
-                Convocatoria Abierta · Programa «Finca Zero»
+                Convocatoria Abierta · Programa Finca Zero
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5E1]">
                 Buscamos predios caficultores, reservas altoandinas y proyectos
-                de conservación en Colombia para desplegar nodos modulares{" "}
-                <strong className="text-[#F8FAFC]">TRB · YKU · WYR · APU</strong>{" "}
-                y validar el monitoreo de carbono y CO₂ en campo.
+                de conservación en Colombia para validar en campo nodos{" "}
+                <strong className="text-[#F8FAFC]">TerraBit</strong> (validado) y avanzar hacia{" "}
+                <strong className="text-[#F8FAFC]">Yaku, Wayra y Apu</strong> (en diseño).
               </p>
             </div>
 
@@ -89,7 +89,7 @@ export function ManifestoSection() {
               >
                 <div className="flex items-center justify-between font-mono text-xs font-semibold">
                   <span>{root.word}</span>
-                  <span className="text-[10px] tracking-wider text-[#64748B] uppercase">
+                  <span className="text-xs tracking-wider text-[#94A3B8] uppercase">
                     {root.origin}
                   </span>
                 </div>

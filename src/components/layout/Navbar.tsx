@@ -1,13 +1,20 @@
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { SITE_CONFIG } from "../../data/ecosystem";
+import { SocialBrandIcon } from "../common/SocialBrandIcon";
 
 interface NavbarProps {
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
   onOpenPlatformGateway: () => void;
 }
 
-export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
+export function Navbar({
+  theme,
+  onToggleTheme,
+  onOpenPlatformGateway,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [socialsOpen, setSocialsOpen] = useState(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
@@ -56,16 +63,18 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
       </a>
 
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
-        {/* Wordmark Compacto Oficial */}
+        {/* Wordmark Compacto SVG */}
         <Link
           to="/"
           className="inline-flex min-h-[44px] shrink-0 items-center rounded-md py-0.5 transition-transform duration-200 hover:scale-[1.02]"
           aria-label="SalviaBIoT — Inicio"
         >
           <img
-            src="/brand/SalviaBIoT_Wordmark_Compacto_Oscuro_Transparente.png"
+            src="/brand/SalviaBIoT_Wordmark_Compacto_Oscuro.svg"
             alt="SalviaBIoT"
-            className="-my-2 h-13 w-auto object-contain sm:h-[58px]"
+            width={136}
+            height={52}
+            className="-my-1 h-12 w-auto object-contain sm:h-[52px]"
           />
         </Link>
 
@@ -82,7 +91,8 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
             </li>
             <li>
               <NavLink
-                to="/ia"
+                to="/inteligencia"
+                aria-label="Inteligencia Ambiental: Savia y Mandarín"
                 className={({ isActive }) =>
                   `group inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2.5 text-sm font-medium transition-colors hover:bg-white/[0.05] ${
                     isActive
@@ -91,15 +101,8 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
                   }`
                 }
               >
-                <span className="transition-colors group-hover:text-[#F8FAFC]">
-                  IA
-                </span>
                 <span className="transition-colors group-hover:text-[#34D399]">
-                  Savia
-                </span>
-                <span className="text-[#94A3B8]">&amp;</span>
-                <span className="transition-colors group-hover:text-[#FB923C]">
-                  Mandarín
+                  Inteligencia
                 </span>
               </NavLink>
             </li>
@@ -113,18 +116,26 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
             </li>
             <li>
               <NavLink
-                to="/manifiesto"
+                to="/evidencia"
                 className={navLinkClass("text-[#38BDF8]")}
               >
-                Manifiesto
+                Evidencia
               </NavLink>
             </li>
             <li>
               <NavLink
                 to="/pilotos"
-                className={navLinkClass("text-[#34D399]")}
+                className={navLinkClass("text-[#4ADE80]")}
               >
                 Pilotos
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/docs"
+                className={navLinkClass("text-[#FACC15]")}
+              >
+                Docs
               </NavLink>
             </li>
 
@@ -152,10 +163,10 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
 
               {socialsOpen && (
                 <div className="absolute right-0 mt-2 w-60 rounded-2xl border border-white/[0.12] bg-[#0B1117]/95 p-2 shadow-2xl backdrop-blur-xl">
-                  <div className="px-2.5 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#10B981] uppercase">
+                  <div className="px-2.5 py-1.5 font-mono text-xs font-semibold tracking-wider text-[#10B981] uppercase">
                     // Canales Oficiales
                   </div>
-                  <ul className="mt-1 space-y-0.5">
+                  <ul className="mt-1 space-y-1">
                     {SITE_CONFIG.socials.map((social) => (
                       <li key={social.id}>
                         <a
@@ -163,18 +174,34 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
                           target="_blank"
                           rel="noreferrer"
                           onClick={() => setSocialsOpen(false)}
-                          className="flex min-h-[44px] items-center justify-between rounded-xl px-2.5 py-2 text-xs transition-colors hover:bg-white/[0.06]"
+                          className="group flex min-h-[44px] items-center justify-between gap-2.5 rounded-xl border border-transparent px-2.5 py-2 text-xs transition-all hover:bg-white/[0.06]"
+                          style={{
+                            borderColor: `${social.brandHex}30`,
+                          }}
                         >
-                          <div>
-                            <span className="block font-medium text-[#F8FAFC]">
-                              {social.label}
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <span
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border"
+                              style={{
+                                backgroundColor: `${social.brandHex}22`,
+                                borderColor: `${social.brandHex}55`,
+                                color: social.brandBrightHex,
+                              }}
+                            >
+                              <SocialBrandIcon id={social.id} className="h-4 w-4" />
                             </span>
-                            <span className="font-mono text-[11px] text-[#94A3B8]">
-                              {social.handle}
-                            </span>
+                            <div className="min-w-0">
+                              <span className="block font-semibold text-[#F8FAFC]">
+                                {social.label}
+                              </span>
+                              <span className="block truncate font-mono text-xs text-[#94A3B8]">
+                                {social.handle}
+                              </span>
+                            </div>
                           </div>
                           <ArrowUpRight
-                            className="h-3.5 w-3.5 text-[#10B981]"
+                            className="h-3.5 w-3.5 shrink-0"
+                            style={{ color: social.brandBrightHex }}
                             aria-hidden="true"
                           />
                         </a>
@@ -187,8 +214,38 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
           </ul>
         </nav>
 
-        {/* Acciones Derecha: en < sm ocultamos el CTA largo para mantener el header móvil limpio en 1 línea */}
+        {/* Acciones Derecha: Idioma + Modo Campo + Plataforma */}
         <div className="flex items-center gap-2">
+          <Link
+            to={pathname.startsWith("/en") ? "/" : "/en"}
+            className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#111922] px-2.5 font-mono text-xs font-bold text-[#CBD5E1] transition-colors hover:border-[#34D399]/60 hover:text-[#34D399]"
+            aria-label={
+              pathname.startsWith("/en")
+                ? "Cambiar a Español"
+                : "Switch to English"
+            }
+          >
+            {pathname.startsWith("/en") ? "ES" : "EN"}
+          </Link>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={
+              theme === "dark"
+                ? "Activar Modo Campo (tema claro)"
+                : "Activar Modo Obsidiana (tema oscuro)"
+            }
+            title={theme === "dark" ? "Modo Campo (Claro)" : "Obsidiana (Oscuro)"}
+            className="inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-[#111922] text-[#FACC15] transition-colors hover:border-[#FACC15]/60"
+          >
+            {theme === "dark" ? (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+            )}
+          </button>
+
           <button
             type="button"
             onClick={onOpenPlatformGateway}
@@ -254,7 +311,8 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
             </li>
             <li>
               <NavLink
-                to="/ia"
+                to="/inteligencia"
+                aria-label="Inteligencia Ambiental: Savia y Mandarín"
                 className={({ isActive }) =>
                   `flex min-h-[44px] items-center gap-1 rounded-xl px-3.5 transition-colors ${
                     isActive
@@ -263,10 +321,11 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
                   }`
                 }
               >
-                <span>IA</span>
+                <span>Inteligencia Ambiental (</span>
                 <span className="text-[#34D399]">Savia</span>
-                <span>&amp;</span>
+                <span> &amp; </span>
                 <span className="text-[#FB923C]">Mandarín</span>
+                <span>)</span>
               </NavLink>
             </li>
             <li>
@@ -285,7 +344,7 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
             </li>
             <li>
               <NavLink
-                to="/manifiesto"
+                to="/evidencia"
                 className={({ isActive }) =>
                   `flex min-h-[44px] items-center rounded-xl px-3.5 transition-colors ${
                     isActive
@@ -294,7 +353,7 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
                   }`
                 }
               >
-                Territorio, Campo &amp; Manifiesto
+                Evidencia Abierta (CAMPO-001 &amp; Datos)
               </NavLink>
             </li>
             <li>
@@ -309,6 +368,20 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
                 }
               >
                 Solicitar Piloto · Ficha de Proyecto
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/docs"
+                className={({ isActive }) =>
+                  `flex min-h-[44px] items-center rounded-xl px-3.5 transition-colors ${
+                    isActive
+                      ? "bg-[#FACC15]/15 text-[#FACC15]"
+                      : "hover:bg-white/[0.05] hover:text-[#FACC15]"
+                  }`
+                }
+              >
+                Documentación, Arquitectura &amp; Glosario
               </NavLink>
             </li>
           </ul>
@@ -329,7 +402,7 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
           </div>
 
           <div className="mt-4 border-t border-white/[0.08] pt-3">
-            <p className="px-2 font-mono text-[10px] font-semibold tracking-wider text-[#10B981] uppercase">
+            <p className="px-2 font-mono text-xs font-semibold tracking-wider text-[#10B981] uppercase">
               // Redes Oficiales
             </p>
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -340,10 +413,26 @@ export function Navbar({ onOpenPlatformGateway }: NavbarProps) {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] items-center justify-between rounded-xl border border-white/[0.08] bg-[#0B1117]/75 px-3 py-2 text-xs text-[#CBD5E1] transition-colors hover:border-[#10B981]/50 hover:text-[#34D399]"
+                  className="flex min-h-[44px] items-center justify-between rounded-xl border bg-[#0B1117]/80 px-3 py-2 text-xs text-[#F8FAFC] transition-colors hover:bg-white/[0.06]"
+                  style={{ borderColor: `${social.brandHex}45` }}
                 >
-                  <span>{social.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2">
+                    <span
+                      className="flex h-6 w-6 items-center justify-center rounded-md"
+                      style={{
+                        backgroundColor: `${social.brandHex}25`,
+                        color: social.brandBrightHex,
+                      }}
+                    >
+                      <SocialBrandIcon id={social.id} className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="font-medium">{social.label}</span>
+                  </span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5"
+                    style={{ color: social.brandBrightHex }}
+                    aria-hidden="true"
+                  />
                 </a>
               ))}
             </div>

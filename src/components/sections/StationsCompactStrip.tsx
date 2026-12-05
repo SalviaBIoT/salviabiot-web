@@ -39,7 +39,7 @@ export function StationsCompactStrip() {
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span
-                  className="rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold tracking-wider uppercase"
+                  className="rounded-md border px-2 py-0.5 font-mono text-xs font-bold tracking-wider uppercase"
                   style={{
                     borderColor: `${station.accentHex}45`,
                     backgroundColor: `${station.accentHex}15`,

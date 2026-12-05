@@ -19,7 +19,7 @@ export function ManifestoPage() {
         tabIndex={-1}
         className="mb-4 rounded-3xl border border-[#AD703B]/35 bg-[#111922]/85 p-6 outline-none sm:p-8"
       >
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#AD703B]/45 bg-[#AD703B]/15 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#E5B88E] uppercase">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#AD703B]/45 bg-[#AD703B]/15 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#E5B88E] uppercase">
           <Sprout className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Módulo 04 · Propósito, Territorio &amp; Validación</span>
         </span>

@@ -108,7 +108,7 @@ export function FieldGallerySection() {
                   <CategoryIcon category={item.category} />
                 </div>
                 <span
-                  className="rounded-full border px-3 py-1 font-mono text-[10px] font-bold tracking-wider uppercase"
+                  className="rounded-full border px-3 py-1 font-mono text-xs font-bold tracking-wider uppercase"
                   style={{
                     borderColor: `${item.accentHex}45`,
                     backgroundColor: `${item.accentHex}15`,
@@ -117,7 +117,7 @@ export function FieldGallerySection() {
                 >
                   {item.stage}
                 </span>
-                <p className="max-w-xs font-mono text-[11px] text-[#64748B]">
+                <p className="max-w-xs font-mono text-xs text-[#94A3B8]">
                   Registro fotográfico real en preparación · Noctua Visual Lab
                 </p>
               </div>
@@ -126,7 +126,7 @@ export function FieldGallerySection() {
             {/* Metadatos del registro */}
             <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                   <span style={{ color: item.accentHex }} className="font-bold">
                     {item.categoryLabel}
                   </span>

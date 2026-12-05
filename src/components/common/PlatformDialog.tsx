@@ -49,7 +49,7 @@ export function PlatformDialog({ open, onClose }: PlatformDialogProps) {
               />
             </div>
             <div>
-              <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#10B981] uppercase">
+              <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#10B981] uppercase">
                 PLATAFORMA CENTRAL
               </p>
               <h2
@@ -87,7 +87,7 @@ export function PlatformDialog({ open, onClose }: PlatformDialogProps) {
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>ESTADO DE ACCESO</span>
               </span>
-              <span className="rounded bg-[#10B981]/15 px-2 py-0.5 text-[10px] text-[#34D399]">
+              <span className="rounded bg-[#10B981]/15 px-2 py-0.5 text-xs text-[#34D399]">
                 {SITE_CONFIG.platformLive ? "EN LÍNEA" : "PILOTO PRIVADO"}
               </span>
             </div>

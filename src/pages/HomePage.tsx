@@ -36,7 +36,7 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
                   // SIGUIENTE PASO
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-extrabold text-[#F8FAFC] sm:text-3xl">
-                  Explora la telemetría en vivo o diseña tu piloto territorial
+                  Explora el simulador interactivo o diseña tu piloto territorial
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
                   Prueba cómo Mandarín traduce lecturas de sensores sin registro,

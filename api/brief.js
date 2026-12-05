@@ -240,6 +240,8 @@ export default async function handler(req, res) {
     const connectivity = clampText(body.connectivity, 120);
     const scale = clampText(body.scale, 120);
     const notes = clampText(body.notes, 1500);
+    const privacyConsent = Boolean(body.privacyConsent);
+    const consentTimestamp = clampText(body.consentTimestamp, 40) || createdAt;
 
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     const referenceId = generateReferenceId();
@@ -293,6 +295,8 @@ export default async function handler(req, res) {
       connectivity: connectivity || null,
       scale: scale || null,
       notes: notes || null,
+      privacy_consent: privacyConsent,
+      consent_timestamp: privacyConsent ? consentTimestamp : null,
       status: "nuevo",
     };
 

@@ -27,7 +27,7 @@ export function SimulatorPage({
         className="flex flex-col justify-between gap-4 rounded-3xl border border-[#F97316]/35 bg-[#111922]/85 p-6 outline-none sm:flex-row sm:items-end sm:p-8"
       >
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/45 bg-[#F97316]/12 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#FB923C] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/45 bg-[#F97316]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#FB923C] uppercase">
             <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Módulo 03 · Laboratorio Demo (Datos Sintéticos)</span>
           </span>
@@ -37,7 +37,7 @@ export function SimulatorPage({
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#94A3B8] sm:text-base">
             Entorno de pruebas aislado con lecturas sintéticas de demostración.
             Modifica humedad del suelo, clima y batería solar para ver cómo
-            Mandarín genera alertas y planes de riego en vivo.
+            Mandarín calcula diagnósticos en gajos y recomendaciones de riego al instante.
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export function SimulatorPage({
 
         <div className="flex flex-wrap gap-2.5">
           <Link
-            to="/ia"
+            to="/inteligencia"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#0B1117] px-4 py-2 font-mono text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#34D399] hover:text-[#34D399]"
           >
             <span>Ver arquitectura Savia &amp; Mandarín</span>

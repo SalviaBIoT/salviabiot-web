@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SITE_CONFIG } from "../../data/ecosystem";
+import { SocialBrandIcon } from "../common/SocialBrandIcon";
 
 interface FooterProps {
   onOpenPlatformGateway: () => void;
@@ -19,8 +20,11 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               aria-label="SalviaBIoT — Inicio"
             >
               <img
-                src="/brand/SalviaBIoT_Wordmark_Compacto_Oscuro_Transparente.png"
+                src="/brand/SalviaBIoT_Wordmark_Compacto_Oscuro.svg"
                 alt="SalviaBIoT"
+                width={126}
+                height={48}
+                loading="lazy"
                 className="-my-1 h-12 w-auto object-contain"
               />
             </Link>
@@ -45,48 +49,80 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               <li>
                 <Link
                   to="/estaciones"
-                  className="inline-flex min-h-[42px] items-center transition-colors hover:text-[#D4955E]"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#D4955E]"
                 >
                   Estaciones Modulares (TRB · YKU · WYR · APU)
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/ia"
-                  className="inline-flex min-h-[42px] items-center transition-colors hover:text-[#34D399]"
+                  to="/inteligencia"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#34D399]"
                 >
-                  IA Savia &amp; Copiloto Mandarín
+                  Inteligencia Ambiental (Savia &amp; Mandarín)
                 </Link>
               </li>
               <li>
                 <Link
                   to="/simulador"
-                  className="inline-flex min-h-[42px] items-center transition-colors hover:text-[#FB923C]"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#FB923C]"
                 >
                   Laboratorio Interactivo Mandarín
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/manifiesto"
-                  className="inline-flex min-h-[42px] items-center transition-colors hover:text-[#38BDF8]"
+                  to="/evidencia"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#38BDF8]"
                 >
-                  Territorio, Campo &amp; Manifiesto
+                  Evidencia Abierta (CAMPO-001 &amp; CSV)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/manifiesto"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#38BDF8]"
+                >
+                  Manifiesto &amp; Soberanía del Dato
                 </Link>
               </li>
               <li>
                 <Link
                   to="/pilotos"
-                  className="inline-flex min-h-[42px] items-center transition-colors hover:text-[#34D399]"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#34D399]"
                 >
                   Solicitar Piloto · Ficha de Proyecto
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/docs"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#FACC15]"
+                >
+                  Documentación, Arquitectura &amp; Glosario
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/equipo"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F8FAFC]"
+                >
+                  Equipo, Trayectoria &amp; Frontera UTP
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/estado"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#34D399]"
+                >
+                  Estado del Ecosistema
                 </Link>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={onOpenPlatformGateway}
-                  className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 text-left transition-colors hover:text-[#34D399]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-left transition-colors hover:text-[#34D399]"
                 >
                   <span>{SITE_CONFIG.platformName}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -104,7 +140,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.emails.founder}`}
-                  className="inline-flex min-h-[42px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
+                  className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
                 >
                   <Mail className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
                   <span>{SITE_CONFIG.emails.founder}</span>
@@ -113,7 +149,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.emails.partnerships}`}
-                  className="inline-flex min-h-[42px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
+                  className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
                 >
                   <Mail className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
                   <span>{SITE_CONFIG.emails.partnerships}</span>
@@ -122,7 +158,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.emails.system}`}
-                  className="inline-flex min-h-[42px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
+                  className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
                 >
                   <Mail className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
                   <span>{SITE_CONFIG.emails.system}</span>
@@ -138,7 +174,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
             <h2 className="font-mono text-xs font-semibold tracking-[0.15em] text-[#10B981] uppercase">
               // Canales &amp; Redes Oficiales
             </h2>
-            <span className="font-mono text-[11px] text-[#64748B]">
+            <span className="font-mono text-xs text-[#94A3B8]">
               Conecta con el ecosistema en tiempo real
             </span>
           </div>
@@ -151,33 +187,66 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${social.label} oficial de SalviaBIoT (${social.handle})`}
-                className="group flex min-h-[64px] flex-col justify-between rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3.5 transition-all hover:-translate-y-0.5 hover:border-[#10B981]/50 hover:bg-[#10B981]/[0.06]"
+                className="group relative flex min-h-[82px] flex-col justify-between overflow-hidden rounded-2xl border bg-[#111922]/80 p-3.5 transition-all hover:-translate-y-1"
+                style={{
+                  borderColor: `${social.brandHex}45`,
+                  boxShadow: `inset 0 2px 0 ${social.brandHex}, 0 8px 20px rgba(0,0,0,0.28)`,
+                }}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#34D399]">
-                    {social.label}
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border"
+                    style={{
+                      backgroundColor: `${social.brandHex}24`,
+                      borderColor: `${social.brandHex}60`,
+                      color: social.brandBrightHex,
+                    }}
+                  >
+                    <SocialBrandIcon id={social.id} className="h-4 w-4" />
                   </span>
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 text-[#64748B] transition-colors group-hover:text-[#34D399]"
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    style={{ color: social.brandBrightHex }}
                     aria-hidden="true"
                   />
                 </div>
-                <span className="mt-1.5 truncate font-mono text-[11px] text-[#94A3B8]">
-                  {social.handle}
-                </span>
+                <div className="mt-3">
+                  <span
+                    className="block text-sm font-bold text-[#F8FAFC]"
+                  >
+                    {social.label}
+                  </span>
+                  <span className="block truncate font-mono text-xs text-[#94A3B8]">
+                    {social.handle}
+                  </span>
+                </div>
               </a>
             ))}
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 font-mono text-[11px] text-[#64748B]">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 font-mono text-xs text-[#94A3B8]">
           <p>
             &copy; {new Date().getFullYear()} SalviaBIoT ·{" "}
             <span lang="en">Biological Internet of Things</span>.
           </p>
-          <p>
-            {SITE_CONFIG.domain} · {SITE_CONFIG.version} · Pereira, Colombia
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              to="/privacidad"
+              className="inline-flex min-h-[44px] items-center underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#34D399]"
+            >
+              Privacidad (Ley 1581)
+            </Link>
+            <Link
+              to="/terminos"
+              className="inline-flex min-h-[44px] items-center underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#34D399]"
+            >
+              Términos y Licencias
+            </Link>
+            <span>
+              {SITE_CONFIG.domain} · {SITE_CONFIG.version} · Pereira, Colombia
+            </span>
+          </div>
         </div>
       </div>
     </footer>

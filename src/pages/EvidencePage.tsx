@@ -1,0 +1,271 @@
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  Database,
+  Download,
+  FlaskConical,
+  GraduationCap,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import { MaturityBadge } from "../components/common/MaturityBadge";
+import { FieldEvidenceSection } from "../components/sections/FieldEvidenceSection";
+import { FieldGallerySection } from "../components/sections/FieldGallerySection";
+import {
+  FORENSIC_FINDINGS_CAMPO001,
+  HISTORICAL_CAMPAIGNS,
+  INBEERSA_ACADEMIC_EVIDENCE,
+  TERRABIT_DATASET_SUMMARY,
+} from "../data/historicalCampaigns";
+import { usePageMeta } from "../hooks/usePageMeta";
+
+export function EvidencePage() {
+  usePageMeta({
+    title: "Centro de Evidencia Abierta · CAMPO-001 y Datasets | SalviaBIoT",
+    description:
+      "Series reales de campo (CAMPO-001 con humedad de suelo A/B, 97,14 h), transparencia forense, CSV descargables bajo CC BY 4.0 y antecedentes académicos.",
+    path: "/evidencia",
+  });
+
+  return (
+    <div
+      id="contenido-principal"
+      tabIndex={-1}
+      className="mx-auto max-w-6xl space-y-10 px-4 py-8 outline-none sm:px-6 sm:py-10"
+    >
+      {/* Cabecera */}
+      <header className="rounded-3xl border border-[#10B981]/35 bg-[#111922]/90 p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#10B981]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
+            <Database className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Evidencia Abierta · CC BY 4.0</span>
+          </span>
+          <MaturityBadge
+            level="validado"
+            note="Datos reales verificables y descargables"
+          />
+        </div>
+
+        <h1 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          Datos Reales de Campo, Fallos y Evolución
+        </h1>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+          Publicamos nuestras series reales sin maquillar: incluyendo humedad de
+          suelo A/B, hallazgos forenses reales de la versión v4.5 y los CSV
+          originales para que cualquier técnico o investigador pueda auditarlos.
+        </p>
+
+        {/* Resumen honesto de muestras acumuladas */}
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
+            <p className="font-mono text-xs text-[#94A3B8] uppercase">
+              CAMPO-001 CONTINUO
+            </p>
+            <p className="mt-1 font-mono text-2xl font-extrabold text-[#34D399]">
+              {TERRABIT_DATASET_SUMMARY.campo001Samples.toLocaleString("es-CO")}
+            </p>
+            <p className="text-xs text-[#CBD5E1]">
+              Muestras en campo · 97,14 h (nov 2026)
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
+            <p className="font-mono text-xs text-[#94A3B8] uppercase">
+              CAMPAÑAS CURADAS
+            </p>
+            <p className="mt-1 font-mono text-2xl font-extrabold text-[#FACC15]">
+              {TERRABIT_DATASET_SUMMARY.curatedFieldAndBenchSamples.toLocaleString(
+                "es-CO",
+              )}
+            </p>
+            <p className="text-xs text-[#CBD5E1]">
+              Muestras limpias (may–nov 2026)
+            </p>
+          </div>
+          <div className="col-span-2 rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4 sm:col-span-1">
+            <p className="font-mono text-xs text-[#94A3B8] uppercase">
+              HISTÓRICO TOTAL REGISTROS
+            </p>
+            <p className="mt-1 font-mono text-2xl font-extrabold text-[#38BDF8]">
+              {TERRABIT_DATASET_SUMMARY.totalRecordedIncludingLongBench.toLocaleString(
+                "es-CO",
+              )}
+            </p>
+            <p className="text-xs text-[#CBD5E1]">
+              Incluyendo pruebas largas de banco
+            </p>
+          </div>
+        </div>
+      </header>
+
+      {/* Bloque Principal CAMPO-001 con Gráfica (incluye Suelo A/B y Tabla) */}
+      <FieldEvidenceSection showChart />
+
+      {/* Transparencia Forense: 4 hallazgos reales */}
+      <section className="rounded-3xl border border-[#FACC15]/30 bg-[#111922]/90 p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-[#FACC15] uppercase">
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Transparencia Forense · CAMPO-001</span>
+            </p>
+            <h2 className="font-display mt-1 text-2xl font-bold text-[#F8FAFC]">
+              4 hallazgos reales detectados en v4.5 y cómo los corregimos en v4.6
+            </h2>
+          </div>
+          <Link
+            to="/simulador?modo=campo001"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F97316] px-4 py-2 font-mono text-xs font-bold text-[#0B1117] transition-colors hover:bg-[#FB923C]"
+          >
+            <span>Reproducir CAMPO-001 en Mandarín</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {FORENSIC_FINDINGS_CAMPO001.map((item) => (
+            <article
+              key={item.id}
+              className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-5"
+            >
+              <span className="font-mono text-xs font-bold text-[#FACC15]">
+                HALLAZGO {item.id}
+              </span>
+              <h3 className="mt-1 font-display text-base font-bold text-[#F8FAFC]">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
+                {item.detail}
+              </p>
+              <p className="mt-3 flex items-start gap-1.5 text-xs text-[#34D399]">
+                <CheckCircle2
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{item.fix}</span>
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Evolución de Campañas TerraBit (May-Nov 2026) */}
+      <section className="rounded-3xl border border-white/[0.08] bg-[#111922]/90 p-6 sm:p-8">
+        <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
+          Historial Trazable de Sesiones TerraBit (2026)
+        </h2>
+        <p className="mt-1.5 text-sm text-[#CBD5E1]">
+          Separamos explícitamente la sesión continua principal (CAMPO-001) de
+          las corridas previas de desarrollo para no ocultar brechas ni
+          sobreestimar continuidad.
+        </p>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {HISTORICAL_CAMPAIGNS.map((camp) => (
+            <article
+              key={camp.id}
+              className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-5"
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-bold text-[#34D399]">
+                    {camp.code} · {camp.window}
+                  </span>
+                  <span className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 font-mono text-xs text-[#CBD5E1]">
+                    {camp.stageLabel}
+                  </span>
+                </div>
+                <h3 className="mt-2 font-display text-lg font-bold text-[#F8FAFC]">
+                  {camp.title}
+                </h3>
+                <p className="mt-1 font-mono text-xs text-[#FACC15]">
+                  {camp.samples.toLocaleString("es-CO")} muestras ·{" "}
+                  {camp.durationLabel}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
+                  {camp.continuityNote}
+                </p>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3">
+                <span className="font-mono text-xs text-[#94A3B8]">
+                  {camp.variables}
+                </span>
+                {camp.csvUrl && (
+                  <a
+                    href={camp.csvUrl}
+                    download
+                    className="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-xs font-bold text-[#34D399] underline underline-offset-4 hover:text-[#6EE7B7]"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Descargar CSV</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Protocolo CAMPO-002 */}
+      <section className="rounded-3xl border border-[#38BDF8]/30 bg-[#111922]/90 p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <FlaskConical className="h-4 w-4 text-[#7DD3FC]" aria-hidden="true" />
+          <span className="font-mono text-xs font-bold tracking-wider text-[#7DD3FC] uppercase">
+            Próximo Hito · Protocolo CAMPO-002
+          </span>
+          <MaturityBadge level="diseno" note="Meta: 1.000 h continuas" />
+        </div>
+        <h2 className="font-display mt-2 text-2xl font-bold text-[#F8FAFC]">
+          Validación de 1.000 horas con sensor de referencia
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#CBD5E1]">
+          Objetivo del siguiente despliegue: 3 nodos TerraBit v4.6 en paralelo
+          durante ≥ 1.000 h (~42 días), calibración gravimétrica semanal de suelo,
+          comparación contra sensor comercial calibrado y estación meteorológica
+          cercana, más perfilado real de consumo eléctrico (reposo + activo).
+        </p>
+      </section>
+
+      {/* Galería Territorial (lista para fotos reales del río) */}
+      <FieldGallerySection />
+
+      {/* Bloque Académico Separado: InBeersa UTP */}
+      <section className="rounded-3xl border border-white/[0.12] bg-[#0B1117]/95 p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold text-[#CBD5E1] uppercase">
+          <GraduationCap className="h-4 w-4 text-[#FACC15]" aria-hidden="true" />
+          <span>
+            Investigación Académica Paralela · {INBEERSA_ACADEMIC_EVIDENCE.institution}
+          </span>
+        </div>
+        <h2 className="font-display mt-2 text-2xl font-bold text-[#F8FAFC]">
+          {INBEERSA_ACADEMIC_EVIDENCE.title}
+        </h2>
+        <p className="mt-1 font-mono text-xs text-[#94A3B8]">
+          Reporte {INBEERSA_ACADEMIC_EVIDENCE.code} · {INBEERSA_ACADEMIC_EVIDENCE.window}
+        </p>
+        <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#CBD5E1]">
+          {INBEERSA_ACADEMIC_EVIDENCE.disclaimer}
+        </p>
+
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {INBEERSA_ACADEMIC_EVIDENCE.metrics.map((m) => (
+            <div
+              key={m.label}
+              className="rounded-2xl border border-white/[0.08] bg-[#111922] p-4"
+            >
+              <p className="font-mono text-xs text-[#94A3B8] uppercase">
+                {m.label}
+              </p>
+              <p className="mt-1 font-mono text-xl font-extrabold text-[#FACC15]">
+                {m.value}
+              </p>
+              <p className="mt-1 text-xs text-[#CBD5E1]">{m.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default EvidencePage;

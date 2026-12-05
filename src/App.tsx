@@ -1,13 +1,36 @@
-import { lazy, Suspense, useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { MainLayout } from "./components/layout/MainLayout";
 import { HomePage } from "./pages/HomePage";
 
 const StationsPage = lazy(() => import("./pages/StationsPage"));
+const StationDetailPage = lazy(() => import("./pages/StationDetailPage"));
 const AIPage = lazy(() => import("./pages/AIPage"));
 const SimulatorPage = lazy(() => import("./pages/SimulatorPage"));
+const EvidencePage = lazy(() => import("./pages/EvidencePage"));
 const ManifestoPage = lazy(() => import("./pages/ManifestoPage"));
 const PilotsPage = lazy(() => import("./pages/PilotsPage"));
+const DocsPage = lazy(() => import("./pages/DocsPage"));
+const TeamPage = lazy(() => import("./pages/TeamPage"));
+const StatusPage = lazy(() => import("./pages/StatusPage"));
+const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+const TermsPage = lazy(() => import("./pages/TermsPage"));
+const EnHomePage = lazy(() =>
+  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnHomePage })),
+);
+const EnStationsPage = lazy(() =>
+  import("./pages/en/EnglishPages").then((m) => ({
+    default: m.EnStationsPage,
+  })),
+);
+const EnEvidencePage = lazy(() =>
+  import("./pages/en/EnglishPages").then((m) => ({
+    default: m.EnEvidencePage,
+  })),
+);
+const EnPilotsPage = lazy(() =>
+  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnPilotsPage })),
+);
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 function ModuleFallback() {
@@ -28,10 +51,25 @@ function ModuleFallback() {
 export function App() {
   const [motionPaused, setMotionPaused] = useState(false);
   const [platformDialogOpen, setPlatformDialogOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    if (typeof window !== "undefined") {
+      return window.localStorage.getItem("salviabiot_theme") === "light"
+        ? "light"
+        : "dark";
+    }
+    return "dark";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    window.localStorage.setItem("salviabiot_theme", theme);
+  }, [theme]);
 
   const openPlatform = () => setPlatformDialogOpen(true);
   const closePlatform = () => setPlatformDialogOpen(false);
   const toggleMotion = () => setMotionPaused((prev) => !prev);
+  const toggleTheme = () =>
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
 
   return (
     <Suspense fallback={<ModuleFallback />}>
@@ -40,6 +78,8 @@ export function App() {
           element={
             <MainLayout
               motionPaused={motionPaused}
+              theme={theme}
+              onToggleTheme={toggleTheme}
               platformDialogOpen={platformDialogOpen}
               onOpenPlatformGateway={openPlatform}
               onClosePlatformGateway={closePlatform}
@@ -52,7 +92,11 @@ export function App() {
           />
           <Route path="/estaciones" element={<StationsPage />} />
           <Route
-            path="/ia"
+            path="/estaciones/:stationSlug"
+            element={<StationDetailPage />}
+          />
+          <Route
+            path="/inteligencia"
             element={
               <AIPage
                 motionPaused={motionPaused}
@@ -60,6 +104,7 @@ export function App() {
               />
             }
           />
+          <Route path="/ia" element={<Navigate to="/inteligencia" replace />} />
           <Route
             path="/simulador"
             element={
@@ -69,11 +114,21 @@ export function App() {
               />
             }
           />
+          <Route path="/evidencia" element={<EvidencePage />} />
           <Route path="/manifiesto" element={<ManifestoPage />} />
           <Route
             path="/pilotos"
             element={<PilotsPage onOpenPlatformGateway={openPlatform} />}
           />
+          <Route path="/docs" element={<DocsPage />} />
+          <Route path="/equipo" element={<TeamPage />} />
+          <Route path="/estado" element={<StatusPage />} />
+          <Route path="/privacidad" element={<PrivacyPage />} />
+          <Route path="/terminos" element={<TermsPage />} />
+          <Route path="/en" element={<EnHomePage />} />
+          <Route path="/en/stations" element={<EnStationsPage />} />
+          <Route path="/en/evidence" element={<EnEvidencePage />} />
+          <Route path="/en/pilots" element={<EnPilotsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

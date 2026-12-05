@@ -1,7 +1,8 @@
 import { ArrowRight, CheckCircle2, Cpu, MapPin, Shield } from "lucide-react";
-import { useState } from "react";
+import { type KeyboardEvent, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { STATIONS, type StationId } from "../../data/ecosystem";
+import { MaturityBadge } from "../common/MaturityBadge";
 import { SectionHeader } from "../common/SectionHeader";
 
 interface StationsModuleProps {
@@ -14,11 +15,26 @@ export function StationsModule({
   onSelectStation,
 }: StationsModuleProps) {
   const [internalId, setInternalId] = useState<StationId>("trb");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const currentId = controlledId ?? internalId;
 
   const handleSelect = (id: StationId) => {
     setInternalId(id);
     onSelectStation?.(id);
+  };
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let nextIdx: number | null = null;
+    if (event.key === "ArrowRight") nextIdx = (idx + 1) % STATIONS.length;
+    else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + STATIONS.length) % STATIONS.length;
+    else if (event.key === "Home") nextIdx = 0;
+    else if (event.key === "End") nextIdx = STATIONS.length - 1;
+
+    if (nextIdx !== null) {
+      event.preventDefault();
+      handleSelect(STATIONS[nextIdx].id);
+      tabRefs.current[nextIdx]?.focus();
+    }
   };
 
   const activeStation =
@@ -48,17 +64,22 @@ export function StationsModule({
         aria-label="Estaciones modulares SalviaBIoT"
         className="grid grid-cols-2 gap-3 sm:grid-cols-4"
       >
-        {STATIONS.map((station) => {
+        {STATIONS.map((station, idx) => {
           const isActive = station.id === activeStation.id;
           return (
             <button
               key={station.id}
+              ref={(el) => {
+                tabRefs.current[idx] = el;
+              }}
               id={`tab-station-${station.id}`}
               type="button"
               role="tab"
               aria-selected={isActive}
               aria-controls={`panel-station-${station.id}`}
+              tabIndex={isActive ? 0 : -1}
               onClick={() => handleSelect(station.id)}
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
               className="group flex min-h-[64px] cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all"
               style={{
                 backgroundColor: isActive
@@ -80,7 +101,7 @@ export function StationsModule({
               />
               <div className="min-w-0">
                 <span
-                  className="block font-mono text-[11px] font-bold tracking-wider"
+                  className="block font-mono text-xs font-bold tracking-wider"
                   style={{
                     color: isActive ? station.accentBrightHex : "#94A3B8",
                   }}
@@ -125,16 +146,22 @@ export function StationsModule({
               </div>
 
               <div>
-                <span
-                  className="inline-flex items-center rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider uppercase"
-                  style={{
-                    borderColor: `${activeStation.accentHex}50`,
-                    backgroundColor: `${activeStation.accentHex}1A`,
-                    color: activeStation.accentBrightHex,
-                  }}
-                >
-                  {activeStation.code} · {activeStation.biomeBadge}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className="inline-flex items-center rounded-md border px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider uppercase"
+                    style={{
+                      borderColor: `${activeStation.accentHex}50`,
+                      backgroundColor: `${activeStation.accentHex}1A`,
+                      color: activeStation.accentBrightHex,
+                    }}
+                  >
+                    {activeStation.code} · {activeStation.biomeBadge}
+                  </span>
+                  <MaturityBadge
+                    level={activeStation.maturity}
+                    note={activeStation.maturityNote}
+                  />
+                </div>
                 <h3 className="mt-2 font-display text-2xl font-extrabold text-[#F8FAFC] sm:text-3xl">
                   {activeStation.name}
                 </h3>
@@ -152,7 +179,7 @@ export function StationsModule({
             </p>
 
             <div className="mt-5 rounded-xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase">
+              <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
                 <MapPin
                   className="h-3.5 w-3.5"
                   style={{ color: activeStation.accentBrightHex }}

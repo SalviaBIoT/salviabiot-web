@@ -64,7 +64,7 @@ export function DataCycleSection() {
                   {item.step}
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] leading-tight tracking-wider ${tone.badge}`}
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs leading-tight tracking-wider ${tone.badge}`}
                 >
                   {item.tone === "earth" && (
                     <Sun

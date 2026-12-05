@@ -20,7 +20,7 @@ export function PlatformGateway({
       <div className="bio-panel-savia relative overflow-hidden rounded-3xl p-6 sm:p-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#34D399] uppercase">
+            <span className="inline-flex items-center gap-2 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#34D399] uppercase">
               <Server className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Plataforma Central · Savia + Mandarín</span>
             </span>

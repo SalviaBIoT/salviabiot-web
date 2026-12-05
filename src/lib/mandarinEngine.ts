@@ -1,13 +1,17 @@
 export type BiomeType = "paramo" | "cafe" | "sequia";
+export type SensorFaultMode = "none" | "frozen" | "offline";
 
 export interface SensorReading {
   biomeType: BiomeType;
   stationId: string;
   biomeLabel: string;
-  soilMoisturePct: number; // 5 - 100 %
-  airTempC: number; // 0 - 42 °C
+  soilMoisturePct: number; // 0 - 100 % saturación relativa
+  airTempC: number; // 0 - 46 °C
   relHumidityPct: number; // 15 - 100 %
   batteryV: number; // 3.2 - 4.2 V
+  hourOfDay?: number; // 0 - 23
+  rainForecast?: boolean;
+  sensorFault?: SensorFaultMode;
 }
 
 export interface MandarinSlice {
@@ -16,62 +20,72 @@ export interface MandarinSlice {
   severity: "optimal" | "warning" | "critical" | "info";
   title: string;
   summary: string;
+  rationale: string;
   action: string;
 }
 
 export interface IrrigationPlan {
-  mode: "INMEDIATO" | "PROGRAMADO" | "EN ESPERA" | "SUSPENDIDO";
+  mode: "INMEDIATO" | "PROGRAMADO" | "EN ESPERA" | "SUSPENDIDO" | "BLOQUEADO";
   severity: "optimal" | "warning" | "critical" | "info";
   durationMin: number;
   volumeLitersPerM2: number;
   windowLabel: string;
-  waterSavingPct: number;
+  baselineComparison: string;
   note: string;
 }
 
 export interface MandarinDiagnosis {
   vpdKpa: number;
-  overallStatus: "ESTABLE" | "PRECAUCIÓN" | "ALERTA CRÍTICA";
+  overallStatus: "ESTABLE" | "PRECAUCIÓN" | "ALERTA CRÍTICA" | "FALLA DE SENSOR";
   overallSeverity: "optimal" | "warning" | "critical";
   headline: string;
   slices: MandarinSlice[];
   irrigation: IrrigationPlan;
   formattedPacket: string;
+  jsonPacket: string;
 }
 
 export const SENSOR_PRESETS: SensorReading[] = [
   {
     biomeType: "paramo",
-    stationId: "TB-INTI-01 · Reserva Altoandina",
+    stationId: "TRB-INT-CHK-01 · Reserva Altoandina",
     biomeLabel: "Bosque de Niebla · 2.480 m s. n. m.",
     soilMoisturePct: 68,
     airTempC: 13.2,
     relHumidityPct: 91,
     batteryV: 4.08,
+    hourOfDay: 7,
+    rainForecast: false,
+    sensorFault: "none",
   },
   {
     biomeType: "cafe",
-    stationId: "TB-INTI-04 · Lote Cafetero",
+    stationId: "TRB-INT-KTR-04 · Lote Cafetero",
     biomeLabel: "Eje Cafetero · 1.620 m s. n. m.",
     soilMoisturePct: 29,
     airTempC: 27.6,
     relHumidityPct: 48,
     batteryV: 3.96,
+    hourOfDay: 14,
+    rainForecast: false,
+    sensorFault: "none",
   },
   {
     biomeType: "sequia",
-    stationId: "TB-INTI-07 · Cuenca Alta",
+    stationId: "TRB-INT-CHK-07 · Cuenca Alta",
     biomeLabel: "Zona en Estrés Térmico · 1.950 m s. n. m.",
     soilMoisturePct: 18,
     airTempC: 33.4,
     relHumidityPct: 32,
     batteryV: 3.42,
+    hourOfDay: 18,
+    rainForecast: false,
+    sensorFault: "none",
   },
 ];
 
 /**
  * Calcula el Déficit de Presión de Vapor (VPD en kPa) con la ecuación de Tetens.
- * Mide qué tan "sediento" está el aire respecto al agua de las hojas.
  */
 export function calculateVpdKpa(tempC: number, relHumidityPct: number): number {
   const svp = 0.61078 * Math.exp((17.27 * tempC) / (tempC + 237.3));
@@ -79,51 +93,81 @@ export function calculateVpdKpa(tempC: number, relHumidityPct: number): number {
   return Math.max(0, Number(vpd.toFixed(2)));
 }
 
-/**
- * Calcula el plan dinámico de riego automatizado y programado
- * según humedad del suelo, demanda evaporativa y temperatura.
- */
-function buildIrrigationPlan(
+function buildIrrigationRecommendation(
   reading: SensorReading,
-  vpdKpa: number
+  vpdKpa: number,
 ): IrrigationPlan {
+  const fault = reading.sensorFault ?? "none";
+  if (fault !== "none") {
+    return {
+      mode: "BLOQUEADO",
+      severity: "critical",
+      durationMin: 0,
+      volumeLitersPerM2: 0,
+      windowLabel: "Enclavamiento por falla de sensor",
+      baselineComparison: "Sin recomendación hasta validar sonda",
+      note: "Mandarín recomienda no regar ni actuar sin lectura confiable (principio Safety Interlock).",
+    };
+  }
+
+  if (reading.rainForecast) {
+    return {
+      mode: "SUSPENDIDO",
+      severity: "optimal",
+      durationMin: 0,
+      volumeLitersPerM2: 0,
+      windowLabel: "Lluvia prevista en las próximas horas",
+      baselineComparison: "Evita 100 % de riego frente a turno fijo (30 min)",
+      note: "Se recomienda diferir el riego para aprovechar la precipitación esperada (actuación automática en hoja de ruta).",
+    };
+  }
+
   if (reading.soilMoisturePct > 80) {
     return {
       mode: "SUSPENDIDO",
       severity: "warning",
       durationMin: 0,
       volumeLitersPerM2: 0,
-      windowLabel: "Bloqueado por alta saturación",
-      waterSavingPct: 100,
-      note: "Válvula cerrada automáticamente para proteger raíces y evitar desperdicio.",
+      windowLabel: "Bloqueado por alta saturación (> 80 %)",
+      baselineComparison: "Evita exceso hídrico y pérdida de oxígeno radicular",
+      note: "Recomendación de suspender riego para proteger raíces (sin actuación automática directa en v4.5).",
     };
   }
+
+  const hour = reading.hourOfDay ?? 17;
+  const highRadiationWindow = hour >= 10 && hour <= 15;
 
   if (reading.soilMoisturePct < 24) {
     const durationMin = vpdKpa >= 1.8 ? 28 : 22;
     const volumeLitersPerM2 = Number((durationMin * 0.24).toFixed(1));
+    const diffPct = Math.round(((30 - durationMin) / 30) * 100);
     return {
       mode: "INMEDIATO",
       severity: "critical",
       durationMin,
       volumeLitersPerM2,
-      windowLabel: "Pulso de rescate · Baja radiación",
-      waterSavingPct: 34,
-      note: "Activación automatizada en pulsos cortos para máxima absorción radicular.",
+      windowLabel: highRadiationWindow
+        ? "Esperar baja radiación (17:30–18:10) o pulso corto"
+        : "Ventana de baja radiación activa",
+      baselineComparison: `${diffPct}% menos tiempo que riego fijo de 30 min (7,2 L/m²)`,
+      note: "Recomendación de pulso corto de rescate. Mandarín sugiere; el productor decide.",
     };
   }
 
   if (reading.soilMoisturePct < 40) {
     const durationMin = vpdKpa >= 1.4 ? 18 : 14;
     const volumeLitersPerM2 = Number((durationMin * 0.21).toFixed(1));
+    const diffPct = Math.round(((30 - durationMin) / 30) * 100);
     return {
       mode: "PROGRAMADO",
       severity: "warning",
       durationMin,
       volumeLitersPerM2,
-      windowLabel: "17:30 – 18:10 · Atardecer",
-      waterSavingPct: 46,
-      note: "Riego diferido al atardecer para reducir pérdidas por evaporación.",
+      windowLabel: highRadiationWindow
+        ? "Diferir a 17:30 – 18:10 (baja evaporación)"
+        : "Ventana favorable actual",
+      baselineComparison: `${diffPct}% menos tiempo que riego fijo de 30 min (7,2 L/m²)`,
+      note: "Recomendación programada al atardecer para reducir pérdidas por evaporación.",
     };
   }
 
@@ -133,32 +177,44 @@ function buildIrrigationPlan(
     durationMin: 0,
     volumeLitersPerM2: 0,
     windowLabel: "Próxima revisión en 15 min",
-    waterSavingPct: 100,
-    note: "Humedad suficiente en el suelo; riego automatizado en reposo inteligente.",
+    baselineComparison: "Sin riego necesario (0 min vs. 30 min fijos)",
+    note: "Saturación suficiente en zona radicular; se recomienda mantener monitoreo pasivo.",
   };
 }
 
-/**
- * Motor interpretativo de Mandarín:
- * Toma las lecturas en vivo de los sensores y las divide en 3 "gajos"
- * de diagnóstico claro y accionable + plan de riego automatizado.
- */
 export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
   const vpdKpa = calculateVpdKpa(reading.airTempC, reading.relHumidityPct);
   const slices: MandarinSlice[] = [];
+  const fault = reading.sensorFault ?? "none";
 
-  // -------------------------------------------------------------------------
   // GAJO 01: Balance Hídrico del Suelo
-  // -------------------------------------------------------------------------
-  if (reading.soilMoisturePct < 24) {
+  if (fault !== "none") {
+    slices.push({
+      id: "hidrico",
+      label: "GAJO 01 · CALIDAD DE DATO",
+      severity: "critical",
+      title:
+        fault === "frozen"
+          ? "Sonda de suelo congelada (> 6 h sin variación)"
+          : "Sensor de suelo desconectado (riel ADC fuera de rango)",
+      summary:
+        "Mandarín detectó una anomalía en la serie temporal de la sonda capacitiva y bloqueó las recomendaciones de riego.",
+      rationale:
+        fault === "frozen"
+          ? "Por qué: varianza = 0 durante ventana prolongada (posible falla física)."
+          : "Por qué: lectura cruda fuera de rango físico válido.",
+      action: "Inspeccionar conector JST y cableado de la sonda en campo.",
+    });
+  } else if (reading.soilMoisturePct < 24) {
     slices.push({
       id: "hidrico",
       label: "GAJO 01 · BALANCE HÍDRICO",
       severity: "critical",
       title: "Sequía crítica en zona radicular",
-      summary: `La humedad del suelo descendió a ${reading.soilMoisturePct} %. Las raíces están por debajo del punto seguro de absorción de agua.`,
+      summary: `Saturación relativa del suelo en ${reading.soilMoisturePct} %. Las raíces están por debajo del umbral seguro.`,
+      rationale: `Por qué: ${reading.soilMoisturePct} % < umbral crítico de 24 %.`,
       action:
-        "Activar riego de recuperación inmediato y verificar caudal en la cuenca.",
+        "Evaluar pulso de recuperación en ventana de baja radiación y verificar caudal disponible.",
     });
   } else if (reading.soilMoisturePct < 40) {
     slices.push({
@@ -166,9 +222,10 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 01 · BALANCE HÍDRICO",
       severity: "warning",
       title: "Déficit hídrico incipiente",
-      summary: `Humedad en ${reading.soilMoisturePct} %. El suelo comienza a perder reserva disponible para las plantas.`,
+      summary: `Saturación relativa en ${reading.soilMoisturePct} %. El suelo comienza a perder reserva disponible.`,
+      rationale: `Por qué: ${reading.soilMoisturePct} % entre 24 % y umbral preventivo de 40 %.`,
       action:
-        "Programar pulso de riego de precisión al atardecer para evitar evaporación.",
+        "Programar pulso de riego al atardecer si no hay lluvia prevista.",
     });
   } else if (reading.soilMoisturePct <= 80) {
     slices.push({
@@ -176,7 +233,8 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 01 · BALANCE HÍDRICO",
       severity: "optimal",
       title: "Retención de agua en rango óptimo",
-      summary: `Humedad edáfica estable en ${reading.soilMoisturePct} %, favoreciendo la oxigenación radicular y la vitalidad del ecosistema.`,
+      summary: `Saturación relativa estable en ${reading.soilMoisturePct} %, favoreciendo oxigenación radicular.`,
+      rationale: `Por qué: ${reading.soilMoisturePct} % dentro del rango óptimo (40 %–80 %).`,
       action: "Mantener monitoreo pasivo y conservar registro histórico.",
     });
   } else {
@@ -185,34 +243,32 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 01 · BALANCE HÍDRICO",
       severity: "warning",
       title: "Saturación elevada en el suelo",
-      summary: `Humedad del ${reading.soilMoisturePct} %. Exceso de agua retenida que puede limitar oxígeno en raíces o señalar escorrentía.`,
-      action:
-        "Suspender cualquier riego y revisar drenaje natural en el terreno.",
+      summary: `Saturación relativa del ${reading.soilMoisturePct} %. Posible exceso hídrico o infiltración reciente.`,
+      rationale: `Por qué: ${reading.soilMoisturePct} % > límite de saturación de 80 %.`,
+      action: "Suspender cualquier riego y revisar drenaje natural.",
     });
   }
 
-  // -------------------------------------------------------------------------
   // GAJO 02: Microclima y Estrés Atmosférico
-  // -------------------------------------------------------------------------
   if (reading.airTempC <= 5) {
     slices.push({
       id: "microclima",
       label: "GAJO 02 · MICROCLIMA",
       severity: "critical",
       title: "Riesgo de helada o frío extremo",
-      summary: `Temperatura en ${reading.airTempC.toFixed(1)} °C con humedad relativa del ${reading.relHumidityPct} %. Posible daño en tejidos vegetales sensibles.`,
-      action:
-        "Emitir alerta temprana a guardabosques y activar protección de brotes.",
+      summary: `Temperatura en ${reading.airTempC.toFixed(1)} °C con humedad relativa del ${reading.relHumidityPct} %.`,
+      rationale: `Por qué: Temp. aire (${reading.airTempC.toFixed(1)} °C) ≤ umbral de helada (5,0 °C).`,
+      action: "Emitir alerta temprana y activar protección de brotes.",
     });
   } else if (vpdKpa >= 1.8 || reading.airTempC >= 31) {
     slices.push({
       id: "microclima",
       label: "GAJO 02 · MICROCLIMA",
       severity: "critical",
-      title: "Estrés térmico y aire altamente seco",
-      summary: `Aire a ${reading.airTempC.toFixed(1)} °C con alta demanda evaporativa (${vpdKpa} kPa). Las plantas cierran estomas para no deshidratarse.`,
-      action:
-        "Evitar labores de poda/fertilización y evaluar cobertura de sombrío.",
+      title: "Estrés térmico y aire seco",
+      summary: `Aire a ${reading.airTempC.toFixed(1)} °C con alta demanda evaporativa (VPD ${vpdKpa} kPa).`,
+      rationale: `Por qué: VPD (${vpdKpa} kPa) ≥ 1,8 kPa o Temp ≥ 31 °C.`,
+      action: "Evitar labores de poda/fertilización en horas pico.",
     });
   } else if (vpdKpa >= 1.3) {
     slices.push({
@@ -220,19 +276,19 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 02 · MICROCLIMA",
       severity: "warning",
       title: "Evapotranspiración acelerada",
-      summary: `Temperatura de ${reading.airTempC.toFixed(1)} °C y humedad del ${reading.relHumidityPct} % (demanda de vapor ${vpdKpa} kPa).`,
-      action:
-        "Monitorear evolución vespertina antes de decidir riego suplementario.",
+      summary: `Temperatura de ${reading.airTempC.toFixed(1)} °C y humedad del ${reading.relHumidityPct} % (VPD ${vpdKpa} kPa).`,
+      rationale: `Por qué: VPD (${vpdKpa} kPa) entre 1,3 y 1,8 kPa.`,
+      action: "Vigilar evolución vespertina antes de decidir riego.",
     });
   } else if (reading.relHumidityPct >= 90 && reading.biomeType === "cafe") {
     slices.push({
       id: "microclima",
       label: "GAJO 02 · MICROCLIMA",
       severity: "warning",
-      title: "Alta condensación foliar en cultivo",
-      summary: `Humedad ambiental del ${reading.relHumidityPct} % a ${reading.airTempC.toFixed(1)} °C. Ambiente propicio para hongos foliares si se prolonga.`,
-      action:
-        "Inspeccionar ventilación del lote y vigilar hojas jóvenes en las próximas 24 h.",
+      title: "Alta humedad nocturna en cultivo",
+      summary: `Humedad ambiental del ${reading.relHumidityPct} % a ${reading.airTempC.toFixed(1)} °C.`,
+      rationale: `Por qué: HR (${reading.relHumidityPct} %) ≥ 90 % en lote cafetero.`,
+      action: "Inspeccionar ventilación del lote y vigilar hojas jóvenes.",
     });
   } else {
     slices.push({
@@ -240,80 +296,104 @@ export function analyzeWithMandarin(reading: SensorReading): MandarinDiagnosis {
       label: "GAJO 02 · MICROCLIMA",
       severity: "optimal",
       title: "Microclima en equilibrio saludable",
-      summary: `Temperatura de ${reading.airTempC.toFixed(1)} °C y humedad del ${reading.relHumidityPct} % (índice de evaporación ${vpdKpa} kPa), ideal para el intercambio gaseoso.`,
-      action: "Sin novedades atmosféricas; el ecosistema respira en equilibrio.",
+      summary: `Temperatura de ${reading.airTempC.toFixed(1)} °C y humedad del ${reading.relHumidityPct} % (VPD ${vpdKpa} kPa).`,
+      rationale: `Por qué: VPD (${vpdKpa} kPa) y temperatura dentro de banda confortable.`,
+      action: "Sin novedades atmosféricas.",
     });
   }
 
-  // -------------------------------------------------------------------------
-  // GAJO 03: Autonomía Energética Solar de la Estación INTI
-  // -------------------------------------------------------------------------
+  // GAJO 03: Energía
   if (reading.batteryV < 3.45) {
     slices.push({
       id: "energia",
-      label: "GAJO 03 · ENERGÍA SOLAR INTI",
+      label: "GAJO 03 · ENERGÍA DEL NODO",
       severity: "critical",
-      title: "Batería crítica en nodo de campo",
-      summary: `Voltaje en ${reading.batteryV.toFixed(2)} V. La estación INTI entrará en sueño profundo para resguardar los datos almacenados.`,
-      action:
-        "Revisar limpieza del panel solar o planificar relevo de batería en sitio.",
+      title: "Batería crítica (perfil INTI en diseño)",
+      summary: `Voltaje simulado en ${reading.batteryV.toFixed(2)} V. El nodo prioriza respaldo en MicroSD y Deep Sleep.`,
+      rationale: `Por qué: Voltaje (${reading.batteryV.toFixed(2)} V) < umbral crítico 3,45 V.`,
+      action: "Revisar panel solar o relevo de batería en sitio.",
     });
   } else if (reading.batteryV < 3.72) {
     slices.push({
       id: "energia",
-      label: "GAJO 03 · ENERGÍA SOLAR INTI",
+      label: "GAJO 03 · ENERGÍA DEL NODO",
       severity: "warning",
-      title: "Modo ahorro solar activo",
-      summary: `Voltaje en ${reading.batteryV.toFixed(2)} V. Frecuencia de transmisión reducida automáticamente para extender autonomía.`,
-      action: "Verificar horas de sol en los próximos días desde la plataforma.",
+      title: "Modo ahorro energético",
+      summary: `Voltaje en ${reading.batteryV.toFixed(2)} V. Se recomienda espaciar transmisiones Wi-Fi.`,
+      rationale: `Por qué: Voltaje (${reading.batteryV.toFixed(2)} V) entre 3,45 V y 3,72 V.`,
+      action: "Monitorear tendencia de carga en los próximos días.",
     });
   } else {
     slices.push({
       id: "energia",
-      label: "GAJO 03 · ENERGÍA SOLAR INTI",
+      label: "GAJO 03 · ENERGÍA DEL NODO",
       severity: "info",
-      title: "Autonomía solar y batería nominal",
-      summary: `Batería saludable en ${reading.batteryV.toFixed(2)} V con carga solar estable y memoria sincronizada sin pérdida de lecturas.`,
-      action: "Sin intervención técnica requerida en campo.",
+      title: "Alimentación nominal",
+      summary: `Voltaje saludable en ${reading.batteryV.toFixed(2)} V con almacenamiento local íntegro.`,
+      rationale: `Por qué: Voltaje (${reading.batteryV.toFixed(2)} V) ≥ 3,72 V.`,
+      action: "Sin intervención técnica requerida.",
     });
   }
 
-  const irrigation = buildIrrigationPlan(reading, vpdKpa);
-
+  const irrigation = buildIrrigationRecommendation(reading, vpdKpa);
   const hasCritical = slices.some((s) => s.severity === "critical");
   const hasWarning = slices.some((s) => s.severity === "warning");
 
-  const overallSeverity = hasCritical
-    ? "critical"
-    : hasWarning
-      ? "warning"
-      : "optimal";
+  const overallSeverity =
+    fault !== "none" || hasCritical
+      ? "critical"
+      : hasWarning
+        ? "warning"
+        : "optimal";
 
-  const overallStatus = hasCritical
-    ? "ALERTA CRÍTICA"
-    : hasWarning
-      ? "PRECAUCIÓN"
-      : "ESTABLE";
+  const overallStatus =
+    fault !== "none"
+      ? "FALLA DE SENSOR"
+      : hasCritical
+        ? "ALERTA CRÍTICA"
+        : hasWarning
+          ? "PRECAUCIÓN"
+          : "ESTABLE";
 
-  const headline = hasCritical
-    ? "Mandarín detectó condiciones críticas que requieren acción pronta en el territorio."
-    : hasWarning
-      ? "Mandarín identificó variables fuera del rango ideal y preparó recomendaciones preventivas."
-      : "Todos los signos vitales del ecosistema se mantienen dentro de rangos saludables.";
+  const headline =
+    fault !== "none"
+      ? "Mandarín detectó una falla de calidad del dato y bloqueó recomendaciones automáticas."
+      : hasCritical
+        ? "Mandarín detectó condiciones críticas que requieren atención en el territorio."
+        : hasWarning
+          ? "Mandarín identificó variables fuera del rango ideal y preparó recomendaciones preventivas."
+          : "Todos los signos vitales del ecosistema se mantienen dentro de rangos saludables.";
 
-  const qualityFlag = hasCritical
-    ? "ALERTA_PRIORITARIA"
-    : hasWarning
-      ? "ATENCION_PREVENTIVA"
-      : "LECTURA_CALIBRADA_OK";
+  const qualityFlag =
+    fault !== "none"
+      ? `SENSOR_FAULT_${fault.toUpperCase()}`
+      : hasCritical
+        ? "ALERTA_PRIORITARIA"
+        : hasWarning
+          ? "ATENCION_PREVENTIVA"
+          : "LECTURA_CALIBRADA_OK";
 
-  const formattedPacket = `estacion_solar: "${reading.stationId.split(" · ")[0]}"
-humedad_suelo:  ${reading.soilMoisturePct} %
-temperatura:    ${reading.airTempC.toFixed(1)} °C
-humedad_aire:   ${reading.relHumidityPct} %
-indice_sequia:  ${vpdKpa} kPa
-bateria_inti:   ${reading.batteryV.toFixed(2)} V
-estado_paquete: "${qualityFlag}"`;
+  const nodeId = reading.stationId.split(" · ")[0];
+  const packetObj = {
+    schema: "salviabiot/v1",
+    node_id: nodeId,
+    soil_saturation_pct: reading.soilMoisturePct,
+    air_temp_c: Number(reading.airTempC.toFixed(1)),
+    rel_humidity_pct: reading.relHumidityPct,
+    vpd_kpa: vpdKpa,
+    battery_v: Number(reading.batteryV.toFixed(2)),
+    rain_forecast: Boolean(reading.rainForecast),
+    quality_flag: qualityFlag,
+  };
+
+  const formattedPacket = `schema:          "${packetObj.schema}"
+node_id:         "${packetObj.node_id}"
+saturacion_suelo: ${packetObj.soil_saturation_pct} %
+temp_aire:       ${packetObj.air_temp_c} °C
+humedad_aire:    ${packetObj.rel_humidity_pct} %
+vpd_kpa:         ${packetObj.vpd_kpa} kPa
+bateria_v:       ${packetObj.battery_v} V
+quality_flag:    "${packetObj.quality_flag}"`;
 
   return {
     vpdKpa,
@@ -323,5 +403,6 @@ estado_paquete: "${qualityFlag}"`;
     slices,
     irrigation,
     formattedPacket,
+    jsonPacket: JSON.stringify(packetObj, null, 2),
   };
 }

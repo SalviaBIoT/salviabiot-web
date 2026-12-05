@@ -1,0 +1,231 @@
+import { BookOpen, Compass, GitBranch, HeartHandshake } from "lucide-react";
+import { MaturityBadge } from "../components/common/MaturityBadge";
+import { usePageMeta } from "../hooks/usePageMeta";
+
+const GLOSSARY_ITEMS = [
+  {
+    term: "INTI (INT)",
+    origin: "Quechua: sol",
+    meaning:
+      "Perfil de alimentación solar autónoma (panel fotovoltaico + MPPT + batería). Actualmente en diseño; CAMPO-001 operó a 5 V continuos.",
+  },
+  {
+    term: "MAYU (MYU)",
+    origin: "Quechua: río",
+    meaning:
+      "Perfil de alimentación continua regulada (AC/DC o 5 V). Validado en campo durante 97,14 h continuas.",
+  },
+  {
+    term: "CHASKI (CHK)",
+    origin: "Quechua: mensajero",
+    meaning:
+      "Perfil de transmisión por radio local de bajo consumo (LoRa sub-GHz / ESP-NOW) entre nodos satélite y concentrador. En hoja de ruta.",
+  },
+  {
+    term: "KUNTUR (KTR)",
+    origin: "Quechua: cóndor",
+    meaning:
+      "Perfil de enlace ascendente hacia la nube/plataforma. Hoy validado por Wi-Fi + MQTT (puente Ubidots) con respaldo en MicroSD; LTE-M y satélite en desarrollo.",
+  },
+  {
+    term: "Savia Link",
+    origin: "Protocolo interno",
+    meaning:
+      "Esquema de mensajería y enrutamiento previsto bajo tópicos salviabiot/v1/... con idempotencia por nodo y secuencia.",
+  },
+  {
+    term: "VPD (Déficit de Presión de Vapor)",
+    origin: "Psicrometría (kPa)",
+    meaning:
+      "Diferencia entre la humedad que el aire podría retener y la que tiene realmente. Indica qué tan rápido transpiran las plantas (ecuación de Tetens).",
+  },
+  {
+    term: "EMA (Media Móvil Exponencial)",
+    origin: "Procesamiento de señales",
+    meaning:
+      "Filtro digital ligero ejecutado en el microcontrolador para suavizar ruido eléctrico en lecturas de humedad del suelo.",
+  },
+  {
+    term: "ADR-EMP-002",
+    origin: "Decisión de Arquitectura",
+    meaning:
+      "Estándar interno que define la nomenclatura [DOMINIO]-[ENERGÍA]-[MENSAJERO]-[ID] para las 4 estaciones modulares.",
+  },
+] as const;
+
+export function DocsPage() {
+  usePageMeta({
+    title: "Documentación, Arquitectura y Glosario | SalviaBIoT",
+    description:
+      "Diagrama único de arquitectura con niveles de madurez, glosario técnico, explicación de Mandarín y gajos, y nota cultural andina.",
+    path: "/docs",
+  });
+
+  return (
+    <div
+      id="contenido-principal"
+      tabIndex={-1}
+      className="mx-auto max-w-5xl space-y-10 px-4 py-8 outline-none sm:px-6 sm:py-12"
+    >
+      {/* Cabecera */}
+      <header className="rounded-3xl border border-[#FACC15]/30 bg-[#111922]/90 p-6 sm:p-8">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#FACC15]/40 bg-[#FACC15]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#FACC15] uppercase">
+          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Documentación Técnica · Nivel 2</span>
+        </span>
+        <h1 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          Arquitectura, Glosario y Vocabulario
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+          Aquí reunimos los términos técnicos del ecosistema para mantener la
+          portada limpia y comprensible, mostrando con honestidad qué está
+          validado hoy y qué sigue en diseño.
+        </p>
+      </header>
+
+      {/* Diagrama SVG Único de Arquitectura */}
+      <section className="rounded-3xl border border-white/[0.1] bg-[#111922]/90 p-6 sm:p-8">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase">
+              <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Diagrama Único del Sistema</span>
+            </p>
+            <h2 className="font-display mt-1 text-2xl font-bold text-[#F8FAFC]">
+              Del Sensor en Tierra a la Decisión Humana
+            </h2>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#0B1117] p-4">
+          <svg
+            viewBox="0 0 920 210"
+            className="h-auto w-full min-w-[720px]"
+            role="img"
+            aria-label="Diagrama de arquitectura SalviaBIoT: Nodo TerraBit (validado en campo) envía por Wi-Fi/MQTT o vía futura de concentrador Apu (hoja de ruta) hacia Savia Local-First (prototipo de banco), que alimenta a Mandarín para entregar gajos de decisión a la persona en campo."
+          >
+            {/* Flechas */}
+            <line x1="185" y1="100" x2="235" y2="100" stroke="#34D399" strokeWidth="2.5" strokeDasharray="5 4" />
+            <line x1="405" y1="100" x2="455" y2="100" stroke="#38BDF8" strokeWidth="2.5" />
+            <line x1="625" y1="100" x2="675" y2="100" stroke="#FB923C" strokeWidth="2.5" />
+            <line x1="815" y1="100" x2="845" y2="100" stroke="#FACC15" strokeWidth="2.5" />
+
+            {/* Nodo 1: TerraBit */}
+            <rect x="15" y="38" width="170" height="124" rx="16" fill="#111922" stroke="#AD703B" strokeWidth="2" />
+            <text x="100" y="68" textAnchor="middle" fill="#D4955E" fontSize="12" fontWeight="700" fontFamily="monospace">1. PERCEPCIÓN</text>
+            <text x="100" y="92" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">TerraBit (TRB)</text>
+            <text x="100" y="114" textAnchor="middle" fill="#CBD5E1" fontSize="11">Suelo · Raíz · VPD · SD</text>
+            <text x="100" y="142" textAnchor="middle" fill="#34D399" fontSize="11" fontWeight="700" fontFamily="monospace">[Validado en campo]</text>
+
+            {/* Nodo 2: Enlace / Apu */}
+            <rect x="235" y="38" width="170" height="124" rx="16" fill="#111922" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="5 4" />
+            <text x="320" y="68" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="700" fontFamily="monospace">2. TRANSPORTE</text>
+            <text x="320" y="92" textAnchor="middle" fill="#F8FAFC" fontSize="15" fontWeight="700">Wi-Fi/MQTT · Apu</text>
+            <text x="320" y="114" textAnchor="middle" fill="#CBD5E1" fontSize="11">Wi-Fi hoy · LoRa en ruta</text>
+            <text x="320" y="142" textAnchor="middle" fill="#7DD3FC" fontSize="11" fontWeight="700" fontFamily="monospace">[Wi-Fi OK / LoRa ruta]</text>
+
+            {/* Nodo 3: Savia */}
+            <rect x="455" y="38" width="170" height="124" rx="16" fill="#111922" stroke="#10B981" strokeWidth="2" />
+            <text x="540" y="68" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">3. MEMORIA</text>
+            <text x="540" y="92" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Savia (Platform)</text>
+            <text x="540" y="114" textAnchor="middle" fill="#CBD5E1" fontSize="11">Local-First · SQLite WAL</text>
+            <text x="540" y="142" textAnchor="middle" fill="#FACC15" fontSize="11" fontWeight="700" fontFamily="monospace">[Prototipo de banco]</text>
+
+            {/* Nodo 4: Mandarín */}
+            <rect x="675" y="38" width="140" height="124" rx="16" fill="#111922" stroke="#F97316" strokeWidth="2" />
+            <text x="745" y="68" textAnchor="middle" fill="#FB923C" fontSize="12" fontWeight="700" fontFamily="monospace">4. TRADUCCIÓN</text>
+            <text x="745" y="92" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Mandarín</text>
+            <text x="745" y="114" textAnchor="middle" fill="#CBD5E1" fontSize="11">Gajos accionables</text>
+            <text x="745" y="142" textAnchor="middle" fill="#FACC15" fontSize="11" fontWeight="700" fontFamily="monospace">[Simulador / Banco]</text>
+
+            {/* Nodo 5: Persona */}
+            <rect x="845" y="58" width="62" height="84" rx="12" fill="#16202B" stroke="#FACC15" strokeWidth="1.5" />
+            <text x="876" y="96" textAnchor="middle" fill="#F8FAFC" fontSize="12" fontWeight="700">Campo</text>
+            <text x="876" y="116" textAnchor="middle" fill="#FACC15" fontSize="11">Acción</text>
+          </svg>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          <MaturityBadge level="validado" />
+          <MaturityBadge level="banco" />
+          <MaturityBadge level="diseno" />
+          <MaturityBadge level="hoja_ruta" />
+        </div>
+      </section>
+
+      {/* Explicación de Mandarín y Nota Cultural */}
+      <div className="grid gap-6 md:grid-cols-2">
+        <section className="rounded-3xl border border-[#F97316]/30 bg-[#111922]/90 p-6">
+          <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-[#FB923C] uppercase">
+            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Identidad del Copiloto</span>
+          </p>
+          <h2 className="font-display mt-2 text-2xl font-bold text-[#F8FAFC]">
+            ¿Por qué Mandarín y gajos?
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+            El nombre <strong className="text-[#F8FAFC]">Mandarín</strong> une
+            dos significados: por un lado, el aprendizaje del idioma chino
+            mandarín como puente de precisión y estructura; por otro, la fruta
+            de la mandarina, que se entrega naturalmente dividida en{" "}
+            <strong className="text-[#FB923C]">gajos</strong>. En lugar de
+            abrumar con tablas crudas, Mandarín separa cada diagnóstico en gajos
+            claros (agua, microclima, energía y recomendación práctica).
+          </p>
+        </section>
+
+        <section className="rounded-3xl border border-[#10B981]/30 bg-[#111922]/90 p-6">
+          <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase">
+            <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Nota Cultural</span>
+          </p>
+          <h2 className="font-display mt-2 text-2xl font-bold text-[#F8FAFC]">
+            Sobre los nombres andinos del ecosistema
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+            Aunque SalviaBIoT nace en el Eje Cafetero colombiano, los nombres de
+            nuestras familias y perfiles (<strong className="text-[#F8FAFC]">Yaku</strong>,{" "}
+            <strong className="text-[#F8FAFC]">Wayra</strong>,{" "}
+            <strong className="text-[#F8FAFC]">Inti</strong>,{" "}
+            <strong className="text-[#F8FAFC]">Mayu</strong>,{" "}
+            <strong className="text-[#F8FAFC]">Chaski</strong>,{" "}
+            <strong className="text-[#F8FAFC]">Kuntur</strong> y{" "}
+            <strong className="text-[#F8FAFC]">Apu</strong>) provienen del
+            quechua como homenaje poético a la cordillera de los Andes y sus
+            elementos vitales. Reconocemos con profundo respeto su sentido
+            sagrado en las cosmovisiones andinas y, en despliegues junto a
+            comunidades indígenas, consultamos siempre la pertinencia local de
+            esta nomenclatura.
+          </p>
+        </section>
+      </div>
+
+      {/* Glosario */}
+      <section className="rounded-3xl border border-white/[0.08] bg-[#111922]/90 p-6 sm:p-8">
+        <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
+          Glosario Técnico (Nivel 2)
+        </h2>
+        <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+          {GLOSSARY_ITEMS.map((item) => (
+            <div
+              key={item.term}
+              className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4"
+            >
+              <dt className="flex flex-wrap items-center justify-between gap-2 font-mono text-sm font-bold text-[#F8FAFC]">
+                <span>{item.term}</span>
+                <span className="text-xs font-normal text-[#94A3B8]">
+                  {item.origin}
+                </span>
+              </dt>
+              <dd className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
+                {item.meaning}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  );
+}
+
+export default DocsPage;

@@ -146,11 +146,11 @@ export function MandarinPilotAdvisor({
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#FB923C] uppercase">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-[0.14em] text-[#FB923C] uppercase">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Recomendación de Mandarín</span>
             </span>
-            <span className="rounded border border-[#F97316]/40 bg-[#0B1117]/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FDE047]">
+            <span className="rounded border border-[#F97316]/40 bg-[#0B1117]/80 px-2 py-0.5 font-mono text-xs font-semibold text-[#FDE047]">
               {rec.configBadge}
             </span>
           </div>
@@ -164,7 +164,7 @@ export function MandarinPilotAdvisor({
               type="button"
               disabled={alreadyApplied}
               onClick={() => onApplyDomains(rec.suggestedDomains)}
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 font-mono text-[11px] font-bold transition-all ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 font-mono text-xs font-bold transition-all ${
                 alreadyApplied
                   ? "cursor-default border-[#10B981]/40 bg-[#10B981]/15 text-[#34D399]"
                   : "cursor-pointer border-[#F97316]/60 bg-[#F97316] text-[#0B1117] hover:-translate-y-0.5 hover:bg-[#FF8C32]"

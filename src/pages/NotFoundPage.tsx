@@ -26,8 +26,8 @@ export function NotFoundPage() {
       </h1>
 
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#94A3B8] sm:text-base">
-        La ruta que buscas pudo haber cambiado con la arquitectura modular v2.0.
-        Usa el Hub principal o salta directo al módulo que necesitas.
+        La ruta que buscas pudo haber cambiado con la arquitectura modular v3.0.
+        Usa el inicio o salta directo al módulo que necesitas.
       </p>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

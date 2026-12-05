@@ -1,3 +1,5 @@
+import type { MaturityLevel } from "../components/common/MaturityBadge";
+
 export type StationId = "trb" | "yku" | "wyr" | "apu";
 
 export interface StationModuleSpec {
@@ -5,6 +7,8 @@ export interface StationModuleSpec {
   code: string;
   name: string;
   domain: string;
+  maturity: MaturityLevel;
+  maturityNote: string;
   svgPath: string;
   accentHex: string;
   accentBrightHex: string;
@@ -36,7 +40,7 @@ export interface DataCycleStep {
 }
 
 export const SITE_CONFIG = {
-  version: "v2.0",
+  version: "v3.0",
   domain: "salviabiot.com",
   platformName: "SalviaBIoT_Platform",
   platformTargetUrl:
@@ -55,71 +59,83 @@ export const SITE_CONFIG = {
   githubOrg: "https://github.com/SalviaBIoT",
   socials: [
     {
-      id: "linkedin",
+      id: "linkedin" as const,
       label: "LinkedIn",
       handle: "company/salviabiot",
       url: "https://www.linkedin.com/company/salviabiot",
+      brandHex: "#0A66C2",
+      brandBrightHex: "#38BDF8",
     },
     {
-      id: "instagram",
+      id: "instagram" as const,
       label: "Instagram",
       handle: "@salviabiot",
       url: "https://www.instagram.com/salviabiot/",
+      brandHex: "#E4405F",
+      brandBrightHex: "#F472B6",
     },
     {
-      id: "facebook",
+      id: "facebook" as const,
       label: "Facebook",
       handle: "/salviabiot",
       url: "https://www.facebook.com/salviabiot/",
+      brandHex: "#1877F2",
+      brandBrightHex: "#60A5FA",
     },
     {
-      id: "x",
+      id: "x" as const,
       label: "X",
       handle: "@SalviaBIoT",
       url: "https://x.com/SalviaBIoT",
+      brandHex: "#94A3B8",
+      brandBrightHex: "#F8FAFC",
     },
     {
-      id: "youtube",
+      id: "youtube" as const,
       label: "YouTube",
       handle: "@SalviaBIoT",
       url: "https://www.youtube.com/@SalviaBIoT",
+      brandHex: "#EF4444",
+      brandBrightHex: "#F87171",
     },
     {
-      id: "github",
+      id: "github" as const,
       label: "GitHub",
       handle: "@SalviaBIoT",
       url: "https://github.com/SalviaBIoT",
+      brandHex: "#8B5CF6",
+      brandBrightHex: "#C4B5FD",
     },
   ],
 } as const;
 
 export const HUD_METRICS = [
   {
+    id: "campo",
+    label: "EVIDENCIA CAMPO-001",
+    value: "97,14 h · 1.144",
+    unit: "Muestras continuas · 0 errores I2C/1-Wire",
+    accent: "text-[#34D399]",
+  },
+  {
     id: "base",
-    label: "PLACA BASE ÚNICA",
+    label: "ARQUITECTURA MODULAR",
     value: "1 Base · 4 Modos",
-    unit: "Hardware modular adaptable a cada entorno",
+    unit: "TerraBit validado · Yaku, Wayra y Apu en diseño",
     accent: "text-[#FACC15]",
   },
   {
     id: "local",
-    label: "ANÁLISIS EN LOCAL",
-    value: "Soberanía del Dato",
-    unit: "Procesamiento en campo, tus datos son tuyos",
-    accent: "text-[#10B981]",
-  },
-  {
-    id: "carbon",
-    label: "CARBONO & CO₂",
-    value: "Monitoreo Vivo",
-    unit: "Seguimiento de CO₂ y salud del ecosistema",
+    label: "SOBERANÍA DEL DATO",
+    value: "Local-First + CSV",
+    unit: "VPD en borde y datos exportables bajo acuerdo",
     accent: "text-[#38BDF8]",
   },
   {
     id: "territory",
     label: "TERRITORIO ACTIVO",
     value: "Eje Cafetero",
-    unit: "Pereira · Risaralda, CO",
+    unit: "Pereira · Risaralda (~1.395 m s. n. m.)",
     accent: "text-[#F8FAFC]",
   },
 ] as const;
@@ -143,8 +159,8 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     title: "Savia",
     subtitle: "Memoria ambiental e inteligencia territorial",
     summary:
-      "Recibe los datos mediante nuestro sistema de envío inteligente de información, los organiza en la memoria histórica del territorio y detecta cambios críticos a tiempo.",
-    href: "/ia",
+      "Recibe los datos por MQTT / SD hacia nuestra plataforma Local-First, organiza series históricas del predio y detecta anomalías a tiempo.",
+    href: "/inteligencia",
     ctaLabel: "Ver arquitectura Savia",
     accentHex: "#10B981",
     accentBrightHex: "#34D399",
@@ -155,7 +171,7 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     title: "Mandarín · Traductor",
     subtitle: "Decisiones divididas en gajos accionables",
     summary:
-      "Traduce el análisis de Savia en alertas claras y acciones prácticas por Web, App o WhatsApp para productores y guardabosques.",
+      "Traduce la telemetría de Savia en alertas claras y recomendaciones prácticas por Web (WhatsApp y App móvil en hoja de ruta).",
     href: "/simulador",
     ctaLabel: "Probar Mandarín en vivo",
     accentHex: "#F97316",
@@ -169,20 +185,22 @@ export const STATIONS: StationModuleSpec[] = [
     code: "TRB",
     name: "TerraBit",
     domain: "Tierra y Suelo",
+    maturity: "validado",
+    maturityNote: "Validado en campo (CAMPO-001, nov 2026) a 5 V con Wi-Fi + MQTT",
     svgPath: "/brand/stations/TRB_TerraBit_Oscuro.svg",
     accentHex: "#AD703B",
     accentBrightHex: "#D4955E",
     summary:
-      "Nodo edáfico diseñado para medir salud radicular y retención hídrica sin deriva térmica ni ruido eléctrico.",
+      "Nodo edafoclimático diseñado para medir humedad relativa del suelo a dos profundidades, temperatura radicular y microclima con VPD calculado en el borde.",
     variables: [
-      "Humedad volumétrica (VWC)",
-      "Conductividad eléctrica (EC)",
-      "Temperatura edáfica multi-profundidad",
+      "Humedad relativa de suelo a 2 profundidades (Sonda A y B)",
+      "Temperatura radicular (DS18B20) + aire, HR, presión y VPD",
+      "Conductividad eléctrica (EC) y perfil térmico profundo (en diseño)",
     ],
     engineering: [
-      "Calibración física suelo seco / agua",
-      "Filtro de media móvil exponencial (EMA)",
-      "Alimentación adaptable (solar opcional) + memoria local de respaldo",
+      "Calibración física seco / agua (índice relativo 0–100 %)",
+      "Filtro de media móvil exponencial (EMA) en RTC SRAM",
+      "Registro íntegro en MicroSD + cola FIFO 30 lecturas (solar en diseño)",
     ],
     application: "Caficultura de altura, suelos orgánicos y monitoreo de turberas.",
     biomeBadge: "Suelo & Raíz",
@@ -192,22 +210,24 @@ export const STATIONS: StationModuleSpec[] = [
     code: "YKU",
     name: "Yaku",
     domain: "Agua y Cuencas",
+    maturity: "diseno",
+    maturityNote: "En diseño; sin hardware ni series de campo publicadas",
     svgPath: "/brand/stations/YKU_Yaku_Oscuro.svg",
     accentHex: "#0284C7",
     accentBrightHex: "#38BDF8",
     summary:
-      "Centinela hidrológico autónomo para vigilar calidad, nivel y estabilidad fisicoquímica de fuentes de agua vivas.",
+      "Centinela hidrológico en diseño para vigilar nivel, temperatura y estabilidad fisicoquímica básica de fuentes de agua (indicador de apoyo; no sustituye laboratorio).",
     variables: [
-      "Lámina de agua y caudal",
-      "pH y potencial redox (ORP)",
-      "Turbidez y temperatura hídrica",
+      "Nivel de agua y temperatura hídrica (MVP Fase 1)",
+      "Curva nivel-caudal por aforo en sitio (en diseño)",
+      "pH, ORP y turbidez con calendario de calibración (Fase 2)",
     ],
     engineering: [
-      "Sondas selladas IP68 de bajo consumo",
+      "Sondas selladas IP68 de bajo consumo (en diseño)",
       "Compensación automática de temperatura",
-      "Alertas tempranas por crecientes o sedimentos",
+      "Alertas tempranas por tasa de crecida (en diseño)",
     ],
-    application: "Monitoreo continuo de quebradas, bocatomas y reservorios altoandinos.",
+    application: "Monitoreo de quebradas, bocatomas y reservorios altoandinos.",
     biomeBadge: "Cuencas Altoandinas",
   },
   {
@@ -215,46 +235,50 @@ export const STATIONS: StationModuleSpec[] = [
     code: "WYR",
     name: "Wayra",
     domain: "Aire y Atmósfera",
+    maturity: "diseno",
+    maturityNote: "En diseño; cálculo de VPD validado en simulador y TerraBit",
     svgPath: "/brand/stations/WYR_Wayra_Oscuro.svg",
     accentHex: "#94A3B8",
     accentBrightHex: "#CBD5E1",
     summary:
-      "Estación microclimática de alta precisión que caracteriza la demanda evaporativa, el CO₂ ambiental y las condiciones del dosel vegetal.",
+      "Estación microclimática en diseño para caracterizar demanda evaporativa (VPD), lluvia y CO₂ ambiental como contexto del dosel (no equivale a créditos de carbono).",
     variables: [
-      "Temperatura, humedad relativa y CO₂",
-      "Presión barométrica y viento (vel/dir)",
-      "Radiación PAR / UV y cálculo de VPD",
+      "Temperatura, humedad relativa, presión y cálculo de VPD",
+      "Pluviómetro y radiación solar para evapotranspiración (en diseño)",
+      "CO₂ ambiental NDIR y viento (extensiones en diseño)",
     ],
     engineering: [
-      "Cálculo local de Déficit de Presión de Vapor",
-      "Abrigo meteorológico ventilado anti-radiación",
-      "Detección de ventanas propicias para patógenos",
+      "Cálculo local de Déficit de Presión de Vapor (Tetens)",
+      "Abrigo meteorológico ventilado anti-radiación (v4.6)",
+      "Ventanas de riesgo fúngico con humedad foliar (hoja de ruta)",
     ],
-    application: "Microclima en cultivos regenerativos, bosques de niebla y apiarios.",
-    biomeBadge: "Microclima & CO₂",
+    application: "Microclima en cultivos regenerativos y bosques de niebla.",
+    biomeBadge: "Microclima & Aire",
   },
   {
     id: "apu",
     code: "APU",
     name: "Apu",
     domain: "Nodo Maestro · Montaña y Páramo",
+    maturity: "hoja_ruta",
+    maturityNote: "En diseño / Hoja de ruta; sin pruebas de alcance LoRa publicadas",
     svgPath: "/brand/stations/APU_Apu_Oscuro.svg",
     accentHex: "#10B981",
     accentBrightHex: "#34D399",
     summary:
-      "Concentrador territorial y puente resiliente que articula múltiples nodos de campo en zonas sin cobertura.",
+      "Concentrador territorial en diseño para articular nodos satélite en zonas sin cobertura celular y respaldar lecturas en campo.",
     variables: [
-      "Enrutamiento malla LoRa sub-GHz",
-      "Análisis local y compresión de datos",
-      "Estado de salud y energía de la red",
+      "Enlace radio sub-GHz LoRa / ESP-NOW (en diseño)",
+      "Almacenamiento local y compresión de paquetes (en diseño)",
+      "Telemetría de salud y batería de la red",
     ],
     engineering: [
-      "Enlace ascendente LTE / Satelital hacia Savia",
+      "Enlace ascendente LTE-M / Satelital hacia Savia (hoja de ruta)",
       "Buffer persistente en MicroSD + memoria flash",
-      "Sincronización con nuestro sistema de envío inteligente de información",
+      "Protocolo Savia Link en desarrollo (hoy Wi-Fi + MQTT)",
     ],
     application: "Despliegues de alta montaña, reservas naturales y corredores de páramo.",
-    biomeBadge: "Nodo Maestro LoRa",
+    biomeBadge: "Concentrador LoRa",
   },
 ];
 
@@ -262,56 +286,62 @@ export const AI_AGENTS = {
   savia: {
     name: "Savia",
     role: "Sabiduría de la Tierra",
+    maturity: "banco" as MaturityLevel,
+    maturityNote:
+      "Plataforma Local-First funcional en taller (FastAPI + SQLite); nube pública en desarrollo",
     tagline:
-      "Motor cognitivo central que convierte mediciones continuas en memoria viva, alertas preventivas y respaldo ambiental del territorio.",
+      "Motor analítico Local-First que convierte mediciones continuas en memoria histórica, detección de anomalías y respaldo ambiental del territorio.",
     specs: [
       {
-        label: "Envío Inteligente",
+        label: "Ingesta y Respaldo",
         value:
-          "Recibe datos desde campo mediante nuestro sistema de envío inteligente de información, incluso con señal intermitente.",
+          "Hoy recibe datos vía Wi-Fi/MQTT (puente Ubidots) y CSV de MicroSD; broker propio salviabiot/v1 en desarrollo.",
       },
       {
         label: "Memoria Ambiental",
         value:
-          "Organiza series históricas del suelo, agua, aire y CO₂ para entender cómo evoluciona cada predio.",
+          "Organiza series históricas de suelo, aire y microclima en SQLite WAL para entender la evolución de cada predio.",
       },
       {
-        label: "Alertas Tempranas",
+        label: "Alertas y Seguridad",
         value:
-          "Detecta anomalías hídricas, térmicas y ambientales antes de que generen pérdidas.",
+          "Detecta anomalías hídricas y térmicas con motor de enclavamientos (Safety Interlock) en plataforma Local-First.",
       },
       {
-        label: "Respaldo y Carbono",
+        label: "Respaldo Territorial",
         value:
-          "Genera historiales ordenados para apoyar la conservación y el monitoreo de carbono.",
+          "Genera historiales trazables y exportables (.xlsx / CSV) para apoyar conservación e investigación (no certifica créditos de carbono).",
       },
     ],
   },
   mandarin: {
     name: "Mandarín",
     role: "Copiloto de Campo · Subagente Traductor",
+    maturity: "banco" as MaturityLevel,
+    maturityNote:
+      "Simulador determinista operativo en web; copiloto IA híbrido (Gemini/Ollama) en plataforma Local-First",
     tagline:
-      "Intérprete cercano que descompone la complejidad analítica de Savia en gajos claros y accionables para quienes cuidan la tierra.",
+      "Intérprete cercano —inspirado en la mandarina y el idioma que da nombre al puente— que divide la complejidad analítica de Savia en gajos claros y accionables.",
     specs: [
       {
-        label: "Arquitectura",
+        label: "Arquitectura en Gajos",
         value:
-          "Diagnóstico en «gajos» independientes: agua, microclima, energía y acción.",
+          "Diagnóstico en gajos independientes: balance hídrico, microclima, energía y recomendación práctica.",
       },
       {
-        label: "Operación",
+        label: "Recomendación de Riego",
         value:
-          "Genera alertas hídricas y planes de riego programado o de rescate.",
+          "Sugiere ventanas y láminas de riego con base en humedad y VPD (actuación automática sobre válvulas en hoja de ruta).",
       },
       {
-        label: "Contexto",
+        label: "Contexto Territorial",
         value:
-          "Diagnóstico microclimático y reportes ejecutivos de conservación.",
+          "Traduce VPD y umbrales técnicos a lenguaje cotidiano para productores y guardabosques.",
       },
       {
         label: "Canales",
         value:
-          "Lenguaje humano directo a través de Web, App y WhatsApp en campo.",
+          "Disponible hoy en Simulador Web y Plataforma Local-First; alertas por WhatsApp y App en hoja de ruta.",
       },
     ],
   },
@@ -323,7 +353,7 @@ export const DATA_CYCLE_STEPS: DataCycleStep[] = [
     title: "Percepción en Tierra",
     layer: "TRB · YKU · WYR · APU",
     description:
-      "Las estaciones sobre una placa base única miden suelo, agua y aire, filtran el ruido en local y transmiten con nuestro sistema de envío inteligente de información.",
+      "Las estaciones leen variables de suelo, agua o aire, aplican filtro EMA en el borde y respaldan cada muestra en MicroSD antes de transmitir por MQTT.",
     tone: "earth",
   },
   {
@@ -331,7 +361,7 @@ export const DATA_CYCLE_STEPS: DataCycleStep[] = [
     title: "Memoria en Savia",
     layer: "Savia · Sabiduría de la Tierra",
     description:
-      "Savia organiza el historial ambiental y de CO₂ del territorio para detectar anomalías hídricas o climáticas a tiempo.",
+      "Savia organiza el historial ambiental del predio en la plataforma Local-First para detectar anomalías hídricas o climáticas a tiempo.",
     tone: "emerald",
   },
   {
@@ -339,7 +369,7 @@ export const DATA_CYCLE_STEPS: DataCycleStep[] = [
     title: "Gajos en Mandarín",
     layer: "Mandarín · Copiloto",
     description:
-      "Los datos complejos se dividen en gajos comprensibles: estado hídrico, alerta de microclima, plan de riego y salud del nodo.",
+      "Los datos complejos se dividen en gajos comprensibles: estado hídrico, alerta de microclima, recomendación de riego y salud del nodo.",
     tone: "mandarin",
   },
   {
@@ -379,36 +409,37 @@ export const ETYMOLOGY_ROOTS = [
 export const FIELD_EVIDENCE = {
   reportCode: "CAMPO-001",
   nodeLabel: "Nodo TerraBit INTI v4.5",
-  territory: "Pereira · Eje Cafetero, Colombia (~1,395 msnm)",
+  windowDates: "11–15 nov 2026 · Alimentación 5 V",
+  territory: "Pereira · Eje Cafetero, Colombia (~1.395 m s. n. m.)",
   summary:
-    "Corrida continua de 97.14 horas en campo con muestreo cada 5 minutos, 0 errores de bus I2C/1-Wire, duty cycle de 2.02% y captura exacta de la marea barométrica ecuatorial S₂.",
+    "Corrida continua de 97,14 h en campo (11–15 nov 2026) con ciclo real de ~306,18 s (300 s Deep Sleep + 6,18 s activo), 0 errores de bus I2C/1-Wire, duty cycle de 2,02 % y ciclo semidiurno compatible con la marea barométrica S₂ (~1.395 m s. n. m.).",
   metrics: [
     {
       id: "samples",
       label: "MUESTRAS EN CAMPO",
-      value: "1,144",
-      detail: "97.14 h continuas · 99.6% disponibilidad",
+      value: "1.144",
+      detail: "97,14 h continuas · ~99,6 % de ciclos esperados",
       accent: "text-[#34D399]",
     },
     {
       id: "duty",
       label: "DUTY CYCLE ACTIVO",
-      value: "2.02%",
-      detail: "6.18 s activo / 300 s en Deep Sleep",
+      value: "2,02 %",
+      detail: "6,18 s activo / 300 s en reposo profundo (5 V)",
       accent: "text-[#FACC15]",
     },
     {
       id: "bus",
       label: "ERRORES I2C / 1-WIRE",
-      value: "0.00%",
+      value: "0,00 %",
       detail: "Cero fallos de bus en toda la sesión",
       accent: "text-[#38BDF8]",
     },
     {
       id: "next-milestone",
       label: "META EN CURSO",
-      value: "1,000 h",
-      detail: "Autonomía continua antes de escalar",
+      value: "1.000 h",
+      detail: "CAMPO-002 con sensor de referencia y perfil energético",
       accent: "text-[#FB923C]",
     },
   ],
@@ -421,6 +452,8 @@ export interface ArchitectureProfileSpec<T extends string> {
   id: T;
   name: string;
   subtitle: string;
+  maturity: MaturityLevel;
+  maturityNote: string;
   summary: string;
   useCase: string;
   accentHex: string;
@@ -433,23 +466,27 @@ export const ENERGY_PROFILES: ArchitectureProfileSpec<EnergyProfileId>[] = [
     id: "INT",
     name: "INTI · Solar Autónomo",
     subtitle: "Energía fotovoltaica + Deep Sleep",
+    maturity: "diseno",
+    maturityNote: "En diseño; CAMPO-001 operó con alimentación continua de 5 V",
     summary:
-      "Panel solar, gestión MPPT y batería recargable para operar semanas o meses sin red eléctrica en fincas y alta montaña.",
+      "Perfil objetivo con panel solar, gestión MPPT y batería recargable para operar semanas sin red eléctrica. Hoy el nodo validado opera a 5 V mientras se mide el presupuesto energético.",
     useCase: "Lotes remotos, páramos, quebradas y estaciones autónomas.",
     accentHex: "#FACC15",
     accentBrightHex: "#FDE047",
-    badgeNote: "Insignia vectorial INTI en diseño",
+    badgeNote: "Perfil en diseño · Insignia INTI",
   },
   {
     id: "MYU",
     name: "MAYU · Alimentación Continua",
-    subtitle: "Energía fija AC/DC regulada",
+    subtitle: "Energía fija AC/DC regulada (5 V)",
+    maturity: "validado",
+    maturityNote: "Operación a 5 V validada en CAMPO-001 (97,14 h)",
     summary:
-      "Suministro eléctrico continuo para nodos maestros, invernaderos, laboratorios o puntos con muestreo de alta frecuencia.",
+      "Suministro eléctrico continuo de 5 V para nodos maestros, invernaderos, beneficios o puntos con acceso a red.",
     useCase: "Gateways APU, beneficios de café, semilleros y estaciones base.",
     accentHex: "#38BDF8",
     accentBrightHex: "#7DD3FC",
-    badgeNote: "Insignia vectorial MAYU en diseño",
+    badgeNote: "Operación 5 V validada",
   },
 ];
 
@@ -458,23 +495,28 @@ export const MESSENGER_PROFILES: ArchitectureProfileSpec<MessengerProfileId>[] =
     id: "CHK",
     name: "CHASKI · Radio Local",
     subtitle: "LoRa sub-GHz / ESP-NOW · Savia Link binario",
+    maturity: "hoja_ruta",
+    maturityNote: "Hoja de ruta; el firmware actual usa Wi-Fi + MQTT",
     summary:
-      "Enlace de ultra bajo consumo entre nodos satélite y el concentrador APU sin depender de cobertura celular en parcela.",
+      "Enlace de bajo consumo proyectado entre nodos satélite y el concentrador APU sin depender de cobertura celular en parcela.",
     useCase: "Redes multi-nodo en bosques de niebla, cafetales y cuencas.",
     accentHex: "#AD703B",
     accentBrightHex: "#D4955E",
-    badgeNote: "Insignia vectorial CHASKI en diseño",
+    badgeNote: "En hoja de ruta · Insignia CHASKI",
   },
   {
     id: "KTR",
     name: "KUNTUR · Enlace Ascendente",
-    subtitle: "Wi-Fi / LTE-M / Satelital · MQTT salviabiot/v1",
+    subtitle: "Wi-Fi + MQTT validado · LTE-M / Satelital en ruta",
+    maturity: "validado",
+    maturityNote:
+      "Wi-Fi + MQTT (puente Ubidots) + MicroSD + FIFO 30 lecturas validados; LTE-M, satélite y broker salviabiot/v1 en desarrollo",
     summary:
-      "Transmisión directa hacia Savia con cola Store-and-Forward local en LittleFS/MicroSD para cero pérdida de datos ante cortes.",
-    useCase: "Nodos directos con señal o concentradores APU hacia la nube.",
+      "Transmisión por Wi-Fi/MQTT (actualmente vía puente Ubidots mientras madura el broker propio salviabiot/v1), con respaldo íntegro en MicroSD y cola FIFO de 30 lecturas en RTC SRAM.",
+    useCase: "Nodos directos con Wi-Fi o concentradores APU hacia la nube.",
     accentHex: "#10B981",
     accentBrightHex: "#34D399",
-    badgeNote: "Insignia vectorial KUNTUR en diseño",
+    badgeNote: "Wi-Fi/MQTT validado · LTE-M en ruta",
   },
 ];
 
@@ -498,10 +540,10 @@ export const FIELD_GALLERY_ITEMS: FieldGalleryItem[] = [
     category: "campo",
     categoryLabel: "Despliegues en Campo",
     title: "Corrida Forense TerraBit INTI v4.5 (CAMPO-001)",
-    location: "Pereira · Eje Cafetero (~1,395 msnm)",
-    stage: "Validado · 1,144 muestras",
+    location: "Pereira · Eje Cafetero (~1.395 m s. n. m.)",
+    stage: "Validado · 1.144 muestras",
     description:
-      "Primera validación continua de 97.14 h en sustrato real con registro de marea barométrica S₂, inercia térmica radicular y evento de infiltración hídrica.",
+      "Primera validación continua de 97,14 h en sustrato real con ciclo semidiurno barométrico S₂, inercia térmica radicular y evento de infiltración hídrica.",
     accentHex: "#10B981",
   },
   {

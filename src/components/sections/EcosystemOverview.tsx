@@ -100,7 +100,7 @@ export function EcosystemOverview() {
               <div>
                 <div className="mb-5 flex items-start justify-between gap-3">
                   <span
-                    className="font-mono text-[11px] font-bold tracking-[0.12em]"
+                    className="font-mono text-xs font-bold tracking-[0.12em]"
                     style={{ color: pillar.accentBrightHex }}
                   >
                     {pillar.code}

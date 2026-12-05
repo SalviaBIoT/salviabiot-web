@@ -1,6 +1,7 @@
 import { ArrowRight, Cpu, Layers } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { StationConfiguratorModule } from "../components/sections/StationConfiguratorModule";
+import { StationSelectorAndTable } from "../components/sections/StationSelectorAndTable";
 import { StationsModule } from "../components/sections/StationsModule";
 import { STATIONS, type StationId } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -32,7 +33,7 @@ export function StationsPage() {
         tabIndex={-1}
         className="mb-4 rounded-3xl border border-[#AD703B]/35 bg-[#111922]/85 p-6 outline-none sm:p-8"
       >
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#AD703B]/45 bg-[#AD703B]/15 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-[#D4955E] uppercase">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#AD703B]/45 bg-[#AD703B]/15 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#D4955E] uppercase">
           <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Módulo 01 · Percepción en Campo</span>
         </span>
@@ -50,6 +51,8 @@ export function StationsPage() {
         selectedId={selectedId}
         onSelectStation={handleSelectStation}
       />
+
+      <StationSelectorAndTable />
 
       <StationConfiguratorModule selectedStationId={selectedId} />
 
@@ -72,10 +75,10 @@ export function StationsPage() {
         </div>
 
         <Link
-          to="/ia"
+          to="/inteligencia"
           className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border border-[#10B981]/45 bg-[#10B981]/12 px-4 py-2 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/20"
         >
-          <span>Explorar IA Savia &amp; Mandarín</span>
+          <span>Explorar Inteligencia Ambiental</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>

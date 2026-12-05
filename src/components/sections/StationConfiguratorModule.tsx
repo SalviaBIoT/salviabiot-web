@@ -16,6 +16,7 @@ import {
   type MessengerProfileId,
   type StationId,
 } from "../../data/ecosystem";
+import { MaturityBadge } from "../common/MaturityBadge";
 import { SectionHeader } from "../common/SectionHeader";
 
 interface StationConfiguratorModuleProps {
@@ -45,9 +46,9 @@ export function StationConfiguratorModule({
   return (
     <section id="arquitectura-modular" className="py-10">
       <SectionHeader
-        code="// ESTÁNDAR ADR-EMP-002 · SAVIA LINK"
+        code="// ESTÃNDAR ADR-EMP-002 · SAVIA LINK"
         title="Perfiles de Energía y Transmisión Modular"
-        subtitle="Combina el dominio activo con su perfil energético y su canal de comunicación bajo el estándar oficial [DOMINIO]-[ENERGÍA]-[MENSAJERO]-[ID]."
+        subtitle="Combina el dominio activo con su perfil energético y su canal de comunicación bajo el estándar oficial [DOMINIO]-[ENERGÃA]-[MENSAJERO]-[ID]."
         accent="yaku"
       />
 
@@ -55,7 +56,7 @@ export function StationConfiguratorModule({
         {/* Identificador compuesto en vivo */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.1] bg-[#0B1117]/95 p-5 lg:flex-row lg:items-center">
           <div>
-            <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#64748B] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#94A3B8] uppercase">
               IDENTIFICADOR DE NODO GENERADO EN VIVO
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -132,18 +133,21 @@ export function StationConfiguratorModule({
                         <span className="font-display text-sm font-bold text-[#F8FAFC]">
                           {item.name}
                         </span>
-                        <span
-                          className="rounded border px-2 py-0.5 font-mono text-[10px] font-bold"
-                          style={{
-                            borderColor: `${item.accentHex}50`,
-                            backgroundColor: `${item.accentHex}15`,
-                            color: item.accentBrightHex,
-                          }}
-                        >
-                          {item.id}
-                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <MaturityBadge level={item.maturity} note={item.maturityNote} />
+                          <span
+                            className="rounded border px-2 py-0.5 font-mono text-xs font-bold"
+                            style={{
+                              borderColor: `${item.accentHex}50`,
+                              backgroundColor: `${item.accentHex}15`,
+                              color: item.accentBrightHex,
+                            }}
+                          >
+                            {item.id}
+                          </span>
+                        </div>
                       </div>
-                      <p className="mt-0.5 font-mono text-[11px] text-[#94A3B8]">
+                      <p className="mt-0.5 font-mono text-xs text-[#94A3B8]">
                         {item.subtitle}
                       </p>
                       <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
@@ -199,18 +203,21 @@ export function StationConfiguratorModule({
                         <span className="font-display text-sm font-bold text-[#F8FAFC]">
                           {item.name}
                         </span>
-                        <span
-                          className="rounded border px-2 py-0.5 font-mono text-[10px] font-bold"
-                          style={{
-                            borderColor: `${item.accentHex}50`,
-                            backgroundColor: `${item.accentHex}15`,
-                            color: item.accentBrightHex,
-                          }}
-                        >
-                          {item.id}
-                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <MaturityBadge level={item.maturity} note={item.maturityNote} />
+                          <span
+                            className="rounded border px-2 py-0.5 font-mono text-xs font-bold"
+                            style={{
+                              borderColor: `${item.accentHex}50`,
+                              backgroundColor: `${item.accentHex}15`,
+                              color: item.accentBrightHex,
+                            }}
+                          >
+                            {item.id}
+                          </span>
+                        </div>
                       </div>
-                      <p className="mt-0.5 font-mono text-[11px] text-[#94A3B8]">
+                      <p className="mt-0.5 font-mono text-xs text-[#94A3B8]">
                         {item.subtitle}
                       </p>
                       <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
@@ -226,13 +233,13 @@ export function StationConfiguratorModule({
 
         {/* Ruta técnica Savia Link */}
         <div className="mt-6 rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/95 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#34D399]">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#34D399]">
             <span className="inline-flex items-center gap-1.5 font-semibold">
               <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>RUTA DE TELEMETRÍA · PROTOCOLO SAVIA LINK</span>
+              <span>RUTA OBJETIVO · PROTOCOLO SAVIA LINK (EN DISEÑO)</span>
             </span>
-            <span className="text-[#64748B]">
-              Insignias vectoriales dedicadas en desarrollo
+            <span className="text-[#94A3B8]">
+              Hoy validado: Wi-Fi + MQTT (puente Ubidots) + MicroSD
             </span>
           </div>
           <p className="mt-2 overflow-x-auto font-mono text-xs text-[#CBD5E1]">

@@ -19,14 +19,14 @@
 | Componente | Rol en el Ecosistema | Función Principal |
 | :--- | :--- | :--- |
 | **`TerraBit Station`** | **Percepción (Hardware)** | Nodos autónomos de monitoreo microclimático e hidrológico desplegados en campo con filtrado EMA y almacenamiento *Store-and-Forward*. |
-| **`Savia`** | **Cognición (Core AI)** | Motor central de inteligencia ambiental en **`Platform_SalviaBIoT`** que modela series de tiempo y detecta anomalías ecológicas tempranas. |
+| **`Savia`** | **Cognición (Core AI)** | Motor central de inteligencia ambiental en **`SalviaBIoT_Platform`** que modela series de tiempo y detecta anomalías ecológicas tempranas. |
 | **`Mandarín`** | **Interfaz (Subagente)** | Orquestador modular que fragmenta flujos complejos de telemetría (JSON) en *gajos* claros y alertas accionables. |
 
 ---
 
 ## ⚙️ Arquitectura Web Modular (`v1.0`)
 
-Stack alineado 100% con el frontend de **`Platform_SalviaBIoT`**:
+Stack alineado 100% con el frontend de **`SalviaBIoT_Platform`**:
 - **Vite 8 + React 19 + TypeScript (modo estricto)**
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
 - **Fuentes locales empaquetadas** (`@fontsource/plus-jakarta-sans` y `@fontsource/jetbrains-mono`, cero dependencia de CDN externos)
@@ -44,10 +44,10 @@ src/
 └── styles/                  # Tokens Cyberpunk Bio-Tech y animaciones compositor-only
 ```
 
-### Variables de Entorno (Integración con `Platform_SalviaBIoT`)
+### Variables de Entorno (Integración con `SalviaBIoT_Platform`)
 | Variable | Valor por defecto | Propósito |
 | :--- | :--- | :--- |
-| `VITE_PLATFORM_URL` | `https://app.salviabiot.com` | URL pública del software central `Platform_SalviaBIoT`. |
+| `VITE_PLATFORM_URL` | `https://app.salviabiot.com` | URL pública del software central `SalviaBIoT_Platform`. |
 | `VITE_PLATFORM_LIVE` | `false` | Cambiar a `true` en Vercel cuando el subdominio `app.salviabiot.com` esté en línea para habilitar el botón de ingreso directo. |
 
 ### Comandos Locales

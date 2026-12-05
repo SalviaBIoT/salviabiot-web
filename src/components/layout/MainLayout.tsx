@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom";
+import { MobileFloatingCta } from "../common/MobileFloatingCta";
 import { PlatformDialog } from "../common/PlatformDialog";
 import { ScrollToTop } from "../common/ScrollToTop";
 import { Footer } from "./Footer";
@@ -6,6 +7,8 @@ import { Navbar } from "./Navbar";
 
 interface MainLayoutProps {
   motionPaused: boolean;
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
   platformDialogOpen: boolean;
   onOpenPlatformGateway: () => void;
   onClosePlatformGateway: () => void;
@@ -13,6 +16,8 @@ interface MainLayoutProps {
 
 export function MainLayout({
   motionPaused,
+  theme,
+  onToggleTheme,
   platformDialogOpen,
   onOpenPlatformGateway,
   onClosePlatformGateway,
@@ -23,13 +28,18 @@ export function MainLayout({
       className="flex min-h-dvh flex-col"
     >
       <ScrollToTop />
-      <Navbar onOpenPlatformGateway={onOpenPlatformGateway} />
+      <Navbar
+        theme={theme}
+        onToggleTheme={onToggleTheme}
+        onOpenPlatformGateway={onOpenPlatformGateway}
+      />
 
       <main className="flex-1">
         <Outlet />
       </main>
 
       <Footer onOpenPlatformGateway={onOpenPlatformGateway} />
+      <MobileFloatingCta />
 
       <PlatformDialog
         open={platformDialogOpen}
