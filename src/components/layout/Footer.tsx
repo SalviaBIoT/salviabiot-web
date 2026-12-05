@@ -89,16 +89,6 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                   <SocialBrandIcon id="github" className="h-3 w-3" />
                   <span>GitHub</span>
                 </a>
-                <a
-                  href="https://www.facebook.com/profile.php?id=100036846699518"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook personal de Daniel Duque"
-                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-white/10 bg-[#0B1117]/80 px-2 font-mono text-[10px] text-[#60A5FA] transition-colors hover:border-[#1877F2]/50"
-                >
-                  <SocialBrandIcon id="facebook" className="h-3 w-3" />
-                  <span>Facebook</span>
-                </a>
               </div>
             </div>
 

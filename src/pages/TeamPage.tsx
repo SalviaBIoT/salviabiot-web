@@ -69,40 +69,110 @@ export function TeamPage() {
       tabIndex={-1}
       className="mx-auto max-w-5xl space-y-8 px-4 py-8 outline-none sm:px-6 sm:py-12"
     >
-      <header className="rounded-3xl border border-[#10B981]/30 bg-[#111922]/90 p-6 sm:p-8">
+      <header className="rounded-3xl border border-[#10B981]/30 bg-gradient-to-br from-[#111922]/95 via-[#101C22]/95 to-[#111922]/95 p-6 sm:p-8">
         <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#10B981]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
           <User className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Equipo &amp; Trayectoria</span>
+          <span>Equipo, Cultura &amp; Trayectoria</span>
         </span>
         <h1 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">
-          Ingeniería electrónica y territorio desde Pereira para Colombia
+          Construimos inteligencia ambiental desde el territorio
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-          SalviaBIoT nace de unir la electrónica embebida con la vida de campo:
-          entender el código de las máquinas y respetar el código de la tierra.
+          SalviaBIoT une electrónica de campo, cognición ambiental y narrativa
+          territorial. Hoy lidera su arquitectura fundacional Daniel Felipe
+          Duque Lizarralde y abrimos camino hacia un equipo multidisciplinario de
+          hardware embebido, ecología aplicada y diseño de campo en Colombia.
         </p>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-[#AD703B]/35 bg-[#0B1117]/80 px-4 py-3">
+            <span className="block font-mono text-[11px] font-bold text-[#D4955E] uppercase">
+              01 · Hardware de Campo
+            </span>
+            <span className="mt-0.5 block text-xs text-[#CBD5E1]">
+              Nodos autónomos, sensórica de suelo y telemetría resiliente.
+            </span>
+          </div>
+          <div className="rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/80 px-4 py-3">
+            <span className="block font-mono text-[11px] font-bold text-[#34D399] uppercase">
+              02 · Datos &amp; Criterio
+            </span>
+            <span className="mt-0.5 block text-xs text-[#CBD5E1]">
+              Series auditables Local-First e interpretación agronómica clara.
+            </span>
+          </div>
+          <div className="rounded-2xl border border-[#FACC15]/35 bg-[#0B1117]/80 px-4 py-3">
+            <span className="block font-mono text-[11px] font-bold text-[#FACC15] uppercase">
+              03 · Territorio &amp; Cultura
+            </span>
+            <span className="mt-0.5 block text-xs text-[#CBD5E1]">
+              Documentación visual, conservación altoandina y tejido regional.
+            </span>
+          </div>
+        </div>
       </header>
 
-      {/* Perfil principal del Fundador con espacio para fotografía */}
+      {/* Perfil principal del Fundador con marco Solarpunk y trayectoria visual/cultural */}
       <section className="rounded-3xl border border-white/[0.1] bg-[#111922]/95 p-6 sm:p-8">
         <div className="grid gap-8 md:grid-cols-12 md:items-start">
-          {/* Marco de fotografía oficial */}
-          <div className="md:col-span-4">
-            <div className="overflow-hidden rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/90">
-              <img
-                src="/brand/daniel-duque.jpg"
-                alt="Daniel Felipe Duque Lizarralde en alta montaña"
-                width={640}
-                height={800}
-                className="aspect-[4/5] w-full object-cover object-top"
-              />
+          {/* Marco Solarpunk de fotografía oficial + trayectoria visual */}
+          <div className="space-y-3 md:col-span-4">
+            <div className="relative rounded-2xl bg-gradient-to-br from-[#10B981]/80 via-[#FACC15]/55 to-[#AD703B]/80 p-[2px] shadow-[0_0_32px_rgba(16,185,129,0.18)]">
+              <div className="relative overflow-hidden rounded-[14px] bg-[#0B1117]">
+                <img
+                  src="/brand/daniel-duque.jpg"
+                  alt="Daniel Felipe Duque Lizarralde en alta montaña"
+                  width={640}
+                  height={800}
+                  className="aspect-[4/5] w-full object-cover object-top"
+                />
+                {/* Esquinas HUD Solarpunk */}
+                <span
+                  className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t-2 border-l-2 border-[#34D399]"
+                  aria-hidden="true"
+                />
+                <span
+                  className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t-2 border-r-2 border-[#FACC15]"
+                  aria-hidden="true"
+                />
+                <span
+                  className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b-2 border-l-2 border-[#AD703B]"
+                  aria-hidden="true"
+                />
+                <span
+                  className="pointer-events-none absolute right-2.5 bottom-2.5 h-3.5 w-3.5 border-r-2 border-b-2 border-[#34D399]"
+                  aria-hidden="true"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1117]/95 via-[#0B1117]/55 to-transparent px-3.5 pt-8 pb-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/45 bg-[#0B1117]/85 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#34D399] uppercase">
+                    Solarpunk · Bio-IoT · Alta Montaña
+                  </span>
+                </div>
+              </div>
             </div>
 
-            <div className="mt-3 rounded-xl border border-white/[0.08] bg-[#0B1117]/80 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
               <span className="block font-mono text-[11px] font-bold text-[#34D399] uppercase">
                 Raíz y Base
               </span>
               Originario de Fresno, Tolima · Radicado en {SITE_CONFIG.location}
+            </div>
+
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+              <span className="block font-mono text-[11px] font-bold text-[#FACC15] uppercase">
+                Fotografía, Video &amp; Dron
+              </span>
+              Piloto DJI y realizador audiovisual (Sony S-Log, DaVinci Resolve).
+              Exfotógrafo en KONICA y realizador en Moravia Producciones.
+            </div>
+
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+              <span className="block font-mono text-[11px] font-bold text-[#D4955E] uppercase">
+                Cultura &amp; Patrimonio
+              </span>
+              Exposición <em>Flores en el Glaciar</em> (MinCultura), premios
+              Fotazo Tolima y Dirección de Medios en CORAC Fresno (Rumba
+              Criolla y Pijaos y Arrieros).
             </div>
           </div>
 
