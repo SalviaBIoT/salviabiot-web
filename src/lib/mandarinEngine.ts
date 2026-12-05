@@ -45,6 +45,60 @@ export interface MandarinDiagnosis {
   jsonPacket: string;
 }
 
+export interface SimulatorSeriesPoint {
+  t: string;
+  sueloA: number;
+  sueloB?: number;
+  tempAire: number;
+  tempRaiz?: number;
+  humAire: number;
+  vpd: number;
+  presion?: number;
+  batteryV: number;
+  hourOfDay: number;
+}
+
+export function buildPresetSeries(preset: SensorReading): SimulatorSeriesPoint[] {
+  const hours = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22];
+  return hours.map((h, idx) => {
+    const diurnal = Math.sin(((h - 6) / 24) * Math.PI * 2);
+    const tempAmp =
+      preset.biomeType === "paramo" ? 3.2 : preset.biomeType === "cafe" ? 4.8 : 5.4;
+    const rhAmp =
+      preset.biomeType === "paramo" ? 7 : preset.biomeType === "cafe" ? 16 : 14;
+    const tempAire = Number(
+      Math.max(2, Math.min(40, preset.airTempC + diurnal * tempAmp)).toFixed(1),
+    );
+    const humAire = Math.round(
+      Math.max(20, Math.min(99, preset.relHumidityPct - diurnal * rhAmp)),
+    );
+    const soilDrift =
+      preset.biomeType === "paramo"
+        ? Math.sin(idx * 0.45) * 3
+        : preset.biomeType === "cafe"
+          ? -idx * 0.6 + (idx >= 9 ? 6 : 0)
+          : -idx * 0.4;
+    const sueloA = Math.round(
+      Math.max(8, Math.min(100, preset.soilMoisturePct + soilDrift)),
+    );
+    const batteryV = Number(
+      Math.max(
+        3.25,
+        Math.min(4.2, preset.batteryV + (h >= 8 && h <= 16 ? 0.12 : -0.06)),
+      ).toFixed(2),
+    );
+    return {
+      t: `${String(h).padStart(2, "0")}:00`,
+      sueloA,
+      tempAire,
+      humAire,
+      vpd: calculateVpdKpa(tempAire, humAire),
+      batteryV,
+      hourOfDay: h,
+    };
+  });
+}
+
 export const SENSOR_PRESETS: SensorReading[] = [
   {
     biomeType: "paramo",

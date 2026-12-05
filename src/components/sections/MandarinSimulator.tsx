@@ -1,4 +1,5 @@
 import {
+  Activity,
   AlertTriangle,
   ArrowRight,
   BatteryCharging,
@@ -8,6 +9,8 @@ import {
   Copy,
   Database,
   Droplets,
+  Pause,
+  Play,
   RotateCcw,
   Share2,
   SlidersHorizontal,
@@ -23,9 +26,11 @@ import { CAMPO_001_SERIES } from "../../data/campo001Telemetry";
 import { trackEvent } from "../../lib/analytics";
 import {
   analyzeWithMandarin,
+  buildPresetSeries,
   SENSOR_PRESETS,
   type SensorFaultMode,
   type SensorReading,
+  type SimulatorSeriesPoint,
 } from "../../lib/mandarinEngine";
 import { MandarinAvatar } from "../common/MandarinAvatar";
 
@@ -54,12 +59,49 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
     initialReplay ? "campo001" : "synthetic",
   );
   const [campoIndex, setCampoIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [manualOverride, setManualOverride] = useState(false);
+  const [chartVar, setChartVar] = useState<
+    "sueloA" | "sueloB" | "tempAire" | "tempRaiz" | "humAire" | "vpd" | "presion" | "batteryV"
+  >("sueloA");
 
   const [presetIndex, setPresetIndex] = useState(() => {
     const p = searchParams.get("preset");
     const idx = SENSOR_PRESETS.findIndex((item) => item.biomeType === p);
     return idx >= 0 ? idx : 0;
   });
+
+  const activeSeries: SimulatorSeriesPoint[] = useMemo(() => {
+    if (mode === "campo001") {
+      return CAMPO_001_SERIES.map((pt) => {
+        const hourStr = pt.t.split(" ")[1]?.split(":")[0] ?? "12";
+        return {
+          t: pt.t,
+          sueloA: pt.sueloA,
+          sueloB: pt.sueloB,
+          tempAire: pt.tempAire,
+          tempRaiz: pt.tempRaiz,
+          humAire: pt.humAire,
+          vpd: pt.vpd,
+          presion: pt.presion,
+          batteryV: 4.1,
+          hourOfDay: Number.parseInt(hourStr, 10) || 12,
+        };
+      });
+    }
+    return buildPresetSeries(SENSOR_PRESETS[presetIndex] ?? SENSOR_PRESETS[0]);
+  }, [mode, presetIndex]);
+
+  const safeBlockIndex = Math.min(campoIndex, Math.max(activeSeries.length - 1, 0));
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const id = window.setInterval(() => {
+      setManualOverride(false);
+      setCampoIndex((prev) => (prev + 1) % activeSeries.length);
+    }, 1100);
+    return () => window.clearInterval(id);
+  }, [isPlaying, activeSeries.length]);
 
   const [reading, setReading] = useState<SensorReading>(() => {
     const base = SENSOR_PRESETS[presetIndex] ?? SENSOR_PRESETS[0];
@@ -83,7 +125,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
 
   const effectiveReading: SensorReading = useMemo(() => {
     if (mode === "campo001") {
-      const pt = CAMPO_001_SERIES[campoIndex] ?? CAMPO_001_SERIES[0];
+      const pt = CAMPO_001_SERIES[safeBlockIndex] ?? CAMPO_001_SERIES[0];
       const hourStr = pt.t.split(" ")[1]?.split(":")[0] ?? "12";
       return {
         biomeType: "cafe",
@@ -98,8 +140,24 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         sensorFault: "none",
       };
     }
+    if (!manualOverride) {
+      const pt = activeSeries[safeBlockIndex] ?? activeSeries[0];
+      const base = SENSOR_PRESETS[presetIndex] ?? SENSOR_PRESETS[0];
+      if (pt) {
+        return {
+          ...base,
+          soilMoisturePct: pt.sueloA,
+          airTempC: pt.tempAire,
+          relHumidityPct: pt.humAire,
+          batteryV: pt.batteryV,
+          hourOfDay: pt.hourOfDay,
+          sensorFault: reading.sensorFault ?? "none",
+          rainForecast: reading.rainForecast,
+        };
+      }
+    }
     return reading;
-  }, [mode, campoIndex, reading]);
+  }, [mode, safeBlockIndex, activeSeries, presetIndex, manualOverride, reading]);
 
   const diagnosis = useMemo(
     () => analyzeWithMandarin(effectiveReading),
@@ -125,12 +183,21 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
   function handleSelectPreset(index: number) {
     setMode("synthetic");
     setPresetIndex(index);
+    setCampoIndex(0);
+    setManualOverride(false);
+    setIsPlaying(false);
+    if (chartVar === "sueloB" || chartVar === "tempRaiz" || chartVar === "presion") {
+      setChartVar("sueloA");
+    }
     setReading({ ...SENSOR_PRESETS[index] });
     triggerPulse();
   }
 
   function handleReset() {
     setMode("synthetic");
+    setCampoIndex(0);
+    setManualOverride(false);
+    setIsPlaying(false);
     setReading({ ...SENSOR_PRESETS[presetIndex] });
     triggerPulse();
   }
@@ -140,6 +207,8 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
     value: SensorReading[K],
   ) {
     setMode("synthetic");
+    setManualOverride(true);
+    setIsPlaying(false);
     setReading((prev) => ({ ...prev, [key]: value }));
     triggerPulse();
   }
@@ -256,8 +325,8 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
         </div>
       </div>
 
-      {/* Selector de modo: Presets sintéticos + Reproducir CAMPO-001 real */}
-      <div className="mt-5 flex flex-wrap gap-2">
+      {/* Selector de modo: Presets con altitud + CAMPO-004 Real */}
+      <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {SENSOR_PRESETS.map((preset, idx) => {
           const active = mode === "synthetic" && idx === presetIndex;
           return (
@@ -266,14 +335,19 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               type="button"
               onClick={() => handleSelectPreset(idx)}
               aria-pressed={active}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 font-mono text-xs transition-colors ${
+              className={`flex min-h-[54px] cursor-pointer flex-col items-start justify-center rounded-xl border px-3.5 py-2 text-left font-mono text-xs transition-colors ${
                 active
                   ? "border-[#F97316] bg-[#F97316]/18 font-semibold text-[#F8FAFC]"
                   : "border-white/15 bg-[#0B1117]/80 text-[#CBD5E1] hover:border-[#FACC15]/50 hover:text-[#F8FAFC]"
               }`}
             >
-              <Sun className="h-3.5 w-3.5 text-[#FACC15]" aria-hidden="true" />
-              <span>{preset.stationId}</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Sun className="h-3.5 w-3.5 shrink-0 text-[#FACC15]" aria-hidden="true" />
+                <span>{preset.stationId}</span>
+              </span>
+              <span className="mt-0.5 text-xs text-[#94A3B8]">
+                {preset.biomeLabel}
+              </span>
             </button>
           );
         })}
@@ -282,50 +356,187 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
           type="button"
           onClick={() => {
             setMode("campo001");
+            setCampoIndex(0);
+            setManualOverride(false);
             trackEvent("simulator_campo001_replay");
             triggerPulse();
           }}
           aria-pressed={mode === "campo001"}
-          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 font-mono text-xs transition-colors ${
+          className={`flex min-h-[54px] cursor-pointer flex-col items-start justify-center rounded-xl border px-3.5 py-2 text-left font-mono text-xs transition-colors ${
             mode === "campo001"
               ? "border-[#10B981] bg-[#10B981]/18 font-bold text-[#34D399]"
               : "border-[#10B981]/35 bg-[#0B1117]/80 text-[#34D399] hover:border-[#10B981]"
           }`}
         >
-          <Database className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Reproducir CAMPO-004 (Real)</span>
+          <span className="inline-flex items-center gap-1.5">
+            <Database className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Reproducir CAMPO-004 (Real)</span>
+          </span>
+          <span className="mt-0.5 text-xs text-[#94A3B8]">
+            Pereira · ~1.395 m s. n. m. (49 bloques)
+          </span>
         </button>
       </div>
 
-      {/* Barra de reproducción CAMPO-004 si está activo */}
-      {mode === "campo001" && (
-        <div className="mt-4 rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+      {/* Reproductor automático/manual + Gráfica general de transición */}
+      <div className="mt-4 rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="font-mono text-xs">
             <span className="font-bold text-[#34D399]">
-              REPRODUCCIÓN CAMPO-004 · Bloque{" "}
-              {CAMPO_001_SERIES[campoIndex]?.t} (n=
-              {CAMPO_001_SERIES[campoIndex]?.n})
+              {mode === "campo001" ? "CAMPO-004 REAL" : "SIMULACIÓN DIURNA"} · Bloque{" "}
+              {activeSeries[safeBlockIndex]?.t}
             </span>
-            <span className="text-[#CBD5E1]">
-              {campoIndex + 1} / {CAMPO_001_SERIES.length} bloques de 2 h
+            <span className="ml-2 text-[#CBD5E1]">
+              ({safeBlockIndex + 1} / {activeSeries.length} bloques de 2 h)
             </span>
           </div>
-          <input
-            type="range"
-            min={0}
-            max={CAMPO_001_SERIES.length - 1}
-            step={1}
-            value={campoIndex}
-            onChange={(e) => {
-              setCampoIndex(Number(e.target.value));
-              triggerPulse();
+
+          <button
+            type="button"
+            onClick={() => {
+              setManualOverride(false);
+              setIsPlaying((prev) => !prev);
             }}
-            aria-label="Seleccionar bloque temporal de CAMPO-004 para reproducir en Mandarín"
-            aria-valuetext={`Bloque ${CAMPO_001_SERIES[campoIndex]?.t}`}
-            className="sensor-range mt-2"
-          />
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-[#10B981]/45 bg-[#10B981]/15 px-4 py-2 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/25"
+          >
+            {isPlaying ? (
+              <>
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Pausar reproducción</span>
+              </>
+            ) : (
+              <>
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Reproducir automático</span>
+              </>
+            )}
+          </button>
         </div>
-      )}
+
+        <input
+          type="range"
+          min={0}
+          max={Math.max(activeSeries.length - 1, 0)}
+          step={1}
+          value={safeBlockIndex}
+          onChange={(e) => {
+            setIsPlaying(false);
+            setManualOverride(false);
+            setCampoIndex(Number(e.target.value));
+            triggerPulse();
+          }}
+          aria-label="Seleccionar bloque temporal para reproducir en Mandarín"
+          aria-valuetext={`Bloque ${activeSeries[safeBlockIndex]?.t}`}
+          className="sensor-range mt-2"
+        />
+
+        {/* Selector de variable + Gráfica SVG de transición */}
+        {(() => {
+          const availableVars: {
+            key: typeof chartVar;
+            label: string;
+            unit: string;
+            color: string;
+          }[] = [
+            { key: "sueloA", label: "Suelo A", unit: "%", color: "#D4955E" },
+            ...(mode === "campo001"
+              ? [{ key: "sueloB" as const, label: "Suelo B", unit: "%", color: "#AD703B" }]
+              : []),
+            { key: "tempAire", label: "Temp. Aire", unit: "°C", color: "#FB923C" },
+            ...(mode === "campo001"
+              ? [{ key: "tempRaiz" as const, label: "Temp. Raíz", unit: "°C", color: "#10B981" }]
+              : []),
+            { key: "humAire", label: "HR Aire", unit: "%", color: "#FACC15" },
+            { key: "vpd", label: "VPD", unit: "kPa", color: "#34D399" },
+            ...(mode === "campo001"
+              ? [{ key: "presion" as const, label: "Presión", unit: "hPa", color: "#38BDF8" }]
+              : [{ key: "batteryV" as const, label: "Batería", unit: "V", color: "#38BDF8" }]),
+          ];
+          const activeVar = availableVars.find((v) => v.key === chartVar) ?? availableVars[0];
+          const vals = activeSeries.map((pt) => Number(pt[activeVar.key] ?? 0));
+          const rawMin = Math.min(...vals);
+          const rawMax = Math.max(...vals);
+          const pad = Math.max((rawMax - rawMin) * 0.15, activeVar.key === "vpd" ? 0.1 : 1);
+          const minV = rawMin - pad;
+          const maxV = rawMax + pad;
+          const W = 760;
+          const H = 136;
+          const PX = 16;
+          const PY = 14;
+          const pts = vals.map((v, i) => {
+            const x =
+              activeSeries.length <= 1
+                ? W / 2
+                : PX + (i / (activeSeries.length - 1)) * (W - PX * 2);
+            const y = PY + (1 - (v - minV) / (maxV - minV || 1)) * (H - PY * 2);
+            return { x, y, v };
+          });
+          const pathD = pts
+            .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+            .join(" ");
+          const cur = pts[safeBlockIndex] ?? pts[0];
+
+          return (
+            <div className="mt-3 border-t border-white/[0.08] pt-3">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {availableVars.map((v) => (
+                    <button
+                      key={v.key}
+                      type="button"
+                      onClick={() => setChartVar(v.key)}
+                      className={`min-h-[44px] cursor-pointer rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors ${
+                        activeVar.key === v.key
+                          ? "border-[#10B981] bg-[#10B981]/15 font-bold text-[#F8FAFC]"
+                          : "border-white/10 bg-[#111922] text-[#94A3B8] hover:text-[#F8FAFC]"
+                      }`}
+                    >
+                      {v.label}
+                    </button>
+                  ))}
+                </div>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#CBD5E1]">
+                  <Activity className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                  <span>
+                    Actual:{" "}
+                    <strong className="text-[#F8FAFC]">
+                      {(cur?.v ?? 0).toLocaleString("es-CO", { maximumFractionDigits: 2 })}{" "}
+                      {activeVar.unit}
+                    </strong>{" "}
+                    (Mín {rawMin.toLocaleString("es-CO", { maximumFractionDigits: 2 })} · Máx{" "}
+                    {rawMax.toLocaleString("es-CO", { maximumFractionDigits: 2 })})
+                  </span>
+                </span>
+              </div>
+
+              <div className="keep-dark overflow-hidden rounded-xl border border-white/[0.08] bg-[#090E14] p-2">
+                <svg
+                  viewBox={`0 0 ${W} ${H}`}
+                  role="img"
+                  aria-label={`Gráfica de transición de ${activeVar.label} en ${activeSeries.length} bloques`}
+                  className="h-32 w-full select-none"
+                >
+                  <path d={pathD} fill="none" stroke={activeVar.color} strokeWidth="2.5" />
+                  {cur && (
+                    <>
+                      <line
+                        x1={cur.x}
+                        y1={PY}
+                        x2={cur.x}
+                        y2={H - PY}
+                        stroke="#FACC15"
+                        strokeWidth="1.5"
+                        strokeDasharray="3 3"
+                      />
+                      <circle cx={cur.x} cy={cur.y} r="5" fill={activeVar.color} stroke="#F8FAFC" strokeWidth="2" />
+                    </>
+                  )}
+                </svg>
+              </div>
+            </div>
+          );
+        })()}
+      </div>
 
       {/* Panel interactivo */}
       <div className="mt-6 grid items-stretch gap-5 lg:grid-cols-12">

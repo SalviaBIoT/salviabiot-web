@@ -47,7 +47,7 @@ export function StationsModule({
           <SectionHeader
             code="// HARDWARE MODULAR"
             title="Estaciones Modulares de Hardware"
-            subtitle="Familia industrial Bloque B sobre una misma placa base inteligente."
+            subtitle="Cuatro estaciones modulares sobre una misma placa base."
             accent="earth"
           />
         </div>

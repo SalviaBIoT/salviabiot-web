@@ -1,4 +1,5 @@
-import { Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { MaturityBadge } from "../components/common/MaturityBadge";
 import { AIEcosystemModule } from "../components/sections/AIEcosystemModule";
 import { DataCycleSection } from "../components/sections/DataCycleSection";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -42,6 +43,43 @@ export function AIPage({ motionPaused, onToggleMotion }: AIPageProps) {
         motionPaused={motionPaused}
         onToggleMotion={onToggleMotion}
       />
+
+      {/* Diagrama de Flujo con Niveles de Madurez (§7) */}
+      <section className="my-8 rounded-3xl border border-white/[0.08] bg-[#111922]/90 p-6 sm:p-8">
+        <p className="font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase">
+          // Flujo de Datos &amp; Madurez
+        </p>
+        <h2 className="mt-1 font-display text-2xl font-bold text-[#F8FAFC]">
+          Del Sensor en Campo a la Decisión en Territorio
+        </h2>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            { step: "01", title: "Sensor TerraBit", detail: "Suelo, raíz, clima y MicroSD", level: "validado" as const },
+            { step: "02", title: "Wi-Fi / MQTT · Apu", detail: "Wi-Fi hoy · LoRa en ruta", level: "diseno" as const },
+            { step: "03", title: "Savia Local-First", detail: "SQLite WAL + Safety Interlock", level: "banco" as const },
+            { step: "04", title: "Mandarín (Gajos)", detail: "Simulador operativo + copiloto", level: "banco" as const },
+            { step: "05", title: "Decisión & Acción", detail: "Riego y cuidado en campo", level: "validado" as const },
+          ].map((node, idx, arr) => (
+            <div key={node.step} className="relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B1117]/85 p-4">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold text-[#94A3B8]">{node.step}</span>
+                  {idx < arr.length - 1 && (
+                    <ArrowRight className="hidden h-3.5 w-3.5 text-[#34D399] lg:block" aria-hidden="true" />
+                  )}
+                </div>
+                <h3 className="mt-1.5 font-display text-base font-bold text-[#F8FAFC]">
+                  {node.title}
+                </h3>
+                <p className="mt-1 text-xs text-[#CBD5E1]">{node.detail}</p>
+              </div>
+              <div className="mt-3">
+                <MaturityBadge level={node.level} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <DataCycleSection />
     </div>
