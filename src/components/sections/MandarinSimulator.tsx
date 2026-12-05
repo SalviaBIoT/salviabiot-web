@@ -58,7 +58,7 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
   const [mode, setMode] = useState<"campo" | "manual">(
     initialReplay ? "campo" : "campo",
   );
-  const [selectedCampaignId, setSelectedCampaignId] = useState<string>("campo-004-nov");
+  const [selectedCampaignId, setSelectedCampaignId] = useState<string>("campo-002-jul");
   const [blockIndex, setBlockIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [manualOverride, setManualOverride] = useState<Partial<SensorReading> | null>(null);
@@ -867,12 +867,12 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
             )}
           </div>
 
-          {/* Recomendación de Riego */}
+          {/* Acción recomendada por contexto (sin cifras rígidas de caudal) */}
           <div className="bio-panel-earth rounded-2xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
               <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#D4955E]">
                 <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
-                RECOMENDACIÓN DE RIEGO
+                <span>ACCIÓN POR CONTEXTO · {diagnosis.irrigation.contextLabel}</span>
               </span>
               <span
                 className={`rounded border px-2 py-0.5 font-mono text-xs font-bold tracking-wider uppercase ${
@@ -883,33 +883,14 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               </span>
             </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-2 text-center font-mono">
-              <div className="rounded-lg border border-white/[0.08] bg-[#0B1117]/90 px-2 py-2">
-                <span className="block text-xs text-[#94A3B8]">DURACIÓN</span>
-                <strong className="tabular-nums text-sm text-[#F8FAFC]">
-                  {diagnosis.irrigation.durationMin} min
-                </strong>
-              </div>
-              <div className="rounded-lg border border-white/[0.08] bg-[#0B1117]/90 px-2 py-2">
-                <span className="block text-xs text-[#94A3B8]">LÁMINA</span>
-                <strong className="tabular-nums text-sm text-[#34D399]">
-                  {diagnosis.irrigation.volumeLitersPerM2.toLocaleString("es-CO", {
-                    minimumFractionDigits: 1,
-                    maximumFractionDigits: 1,
-                  })}{" "}
-                  L/m²
-                </strong>
-              </div>
-            </div>
-
-            <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-[#F8FAFC]">
+            <p className="mt-3 font-display text-sm font-bold text-[#F8FAFC]">
+              {diagnosis.irrigation.actionSummary}
+            </p>
+            <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs text-[#FACC15]">
               <Clock className="h-3.5 w-3.5 text-[#AD703B]" aria-hidden="true" />
-              <span>Ventana: {diagnosis.irrigation.windowLabel}</span>
+              <span>{diagnosis.irrigation.windowLabel}</span>
             </p>
-            <p className="mt-1 font-mono text-xs text-[#FACC15]">
-              Base: {diagnosis.irrigation.baselineComparison}
-            </p>
-            <p className="mt-1 text-xs text-[#CBD5E1]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1]">
               {diagnosis.irrigation.note}
             </p>
           </div>

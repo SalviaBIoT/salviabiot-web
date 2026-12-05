@@ -35,9 +35,9 @@ export function SimulatorPage({
             Simulador Interactivo Mandarín
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#94A3B8] sm:text-base">
-            Entorno de pruebas aislado con lecturas sintéticas de demostración.
-            Modifica humedad del suelo, clima y batería solar para ver cómo
-            Mandarín calcula diagnósticos en gajos y recomendaciones de riego al instante.
+            Entorno de pruebas aislado con despliegues reales y modo manual.
+            Modifica humedad del suelo, clima y batería para ver cómo
+            Mandarín calcula diagnósticos en gajos y la acción recomendada por contexto al instante.
           </p>
         </div>
 

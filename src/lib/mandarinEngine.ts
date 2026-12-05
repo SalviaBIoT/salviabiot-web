@@ -25,12 +25,11 @@ export interface MandarinSlice {
 }
 
 export interface IrrigationPlan {
-  mode: "INMEDIATO" | "PROGRAMADO" | "EN ESPERA" | "SUSPENDIDO" | "BLOQUEADO";
+  mode: "ATENCIÓN" | "PREVENTIVO" | "EN ESPERA" | "SUSPENDIDO" | "BLOQUEADO" | "CONSERVACIÓN";
+  contextLabel: string;
   severity: "optimal" | "warning" | "critical" | "info";
-  durationMin: number;
-  volumeLitersPerM2: number;
+  actionSummary: string;
   windowLabel: string;
-  baselineComparison: string;
   note: string;
 }
 
@@ -162,36 +161,47 @@ function buildIrrigationRecommendation(
   if (fault !== "none") {
     return {
       mode: "BLOQUEADO",
+      contextLabel: "Safety Interlock",
       severity: "critical",
-      durationMin: 0,
-      volumeLitersPerM2: 0,
-      windowLabel: "Enclavamiento por falla de sensor",
-      baselineComparison: "Sin recomendación hasta validar sonda",
-      note: "Mandarín recomienda no regar ni actuar sin lectura confiable (principio Safety Interlock).",
+      actionSummary: "Validar sonda física antes de tomar acción",
+      windowLabel: "Enclavamiento activo por falla de sensor",
+      note: "Mandarín bloquea recomendaciones hídricas cuando detecta lectura congelada o desconexión.",
     };
   }
+
+  if (reading.biomeType === "paramo") {
+    return {
+      mode: "CONSERVACIÓN",
+      contextLabel: "Reserva / Páramo",
+      severity: reading.soilMoisturePct < 40 ? "warning" : "optimal",
+      actionSummary: "Monitoreo de regulación hídrica (sin riego artificial)",
+      windowLabel: "Vigilancia continua de cuenca y neblina",
+      note: "En ecosistemas altoandinos el objetivo es conservar retención natural y detectar sequía o heladas.",
+    };
+  }
+
+  const contextLabel =
+    reading.biomeType === "cafe" ? "Cultivo · Caficultura" : "Cuenca / Lote en Estrés";
 
   if (reading.rainForecast) {
     return {
       mode: "SUSPENDIDO",
+      contextLabel,
       severity: "optimal",
-      durationMin: 0,
-      volumeLitersPerM2: 0,
-      windowLabel: "Lluvia prevista en las próximas horas",
-      baselineComparison: "Evita 100 % de riego frente a turno fijo (30 min)",
-      note: "Se recomienda diferir el riego para aprovechar la precipitación esperada (actuación automática en hoja de ruta).",
+      actionSummary: "Diferir aporte hídrico y aprovechar lluvia prevista",
+      windowLabel: "Lluvia esperada en las próximas horas",
+      note: "Evita exceso hídrico aprovechando la precipitación natural.",
     };
   }
 
   if (reading.soilMoisturePct > 80) {
     return {
       mode: "SUSPENDIDO",
+      contextLabel,
       severity: "warning",
-      durationMin: 0,
-      volumeLitersPerM2: 0,
-      windowLabel: "Bloqueado por alta saturación (> 80 %)",
-      baselineComparison: "Evita exceso hídrico y pérdida de oxígeno radicular",
-      note: "Recomendación de suspender riego para proteger raíces (sin actuación automática directa en v4.5).",
+      actionSummary: "Suspender aportes para proteger oxigenación radicular",
+      windowLabel: "Saturación elevada (> 80 %)",
+      note: "Revisar drenaje natural antes de volver a evaluar.",
     };
   }
 
@@ -199,47 +209,40 @@ function buildIrrigationRecommendation(
   const highRadiationWindow = hour >= 10 && hour <= 15;
 
   if (reading.soilMoisturePct < 24) {
-    const durationMin = vpdKpa >= 1.8 ? 28 : 22;
-    const volumeLitersPerM2 = Number((durationMin * 0.24).toFixed(1));
-    const diffPct = Math.round(((30 - durationMin) / 30) * 100);
     return {
-      mode: "INMEDIATO",
+      mode: "ATENCIÓN",
+      contextLabel,
       severity: "critical",
-      durationMin,
-      volumeLitersPerM2,
+      actionSummary: highRadiationWindow
+        ? "Preparar hidratación de rescate al bajar la radiación"
+        : "Aplicar hidratación de rescate en zona radicular",
       windowLabel: highRadiationWindow
-        ? "Esperar baja radiación (17:30–18:10) o pulso corto"
+        ? "Esperar baja radiación (17:30–18:30)"
         : "Ventana de baja radiación activa",
-      baselineComparison: `${diffPct}% menos tiempo que riego fijo de 30 min (7,2 L/m²)`,
-      note: "Recomendación de pulso corto de rescate. Mandarín sugiere; el productor decide.",
+      note: `Suelo por debajo del umbral seguro (VPD ${fmtEs(vpdKpa, 2)} kPa). Mandarín sugiere; el productor decide.`,
     };
   }
 
   if (reading.soilMoisturePct < 40) {
-    const durationMin = vpdKpa >= 1.4 ? 18 : 14;
-    const volumeLitersPerM2 = Number((durationMin * 0.21).toFixed(1));
-    const diffPct = Math.round(((30 - durationMin) / 30) * 100);
     return {
-      mode: "PROGRAMADO",
+      mode: "PREVENTIVO",
+      contextLabel,
       severity: "warning",
-      durationMin,
-      volumeLitersPerM2,
+      actionSummary: "Programar aporte ligero al atardecer si no llueve",
       windowLabel: highRadiationWindow
-        ? "Diferir a 17:30 – 18:10 (baja evaporación)"
-        : "Ventana favorable actual",
-      baselineComparison: `${diffPct}% menos tiempo que riego fijo de 30 min (7,2 L/m²)`,
-      note: "Recomendación programada al atardecer para reducir pérdidas por evaporación.",
+        ? "Ventana sugerida: 17:30 – 18:30"
+        : "Ventana vespertina / matinal favorable",
+      note: "Reducir pérdidas por evaporación evitando horas pico de radiación.",
     };
   }
 
   return {
     mode: "EN ESPERA",
+    contextLabel,
     severity: "optimal",
-    durationMin: 0,
-    volumeLitersPerM2: 0,
-    windowLabel: "Próxima revisión en 15 min",
-    baselineComparison: "Sin riego necesario (0 min vs. 30 min fijos)",
-    note: "Saturación suficiente en zona radicular; se recomienda mantener monitoreo pasivo.",
+    actionSummary: "Mantener monitoreo pasivo sin intervención",
+    windowLabel: "Saturación estable en zona radicular",
+    note: "Reserva hídrica adecuada para el contexto actual.",
   };
 }
 
