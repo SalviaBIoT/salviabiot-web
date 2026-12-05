@@ -108,18 +108,18 @@ export function Navbar({
             </li>
             <li>
               <NavLink
-                to="/simulador"
-                className={navLinkClass("text-[#FB923C]")}
-              >
-                Simulador
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
                 to="/evidencia"
                 className={navLinkClass("text-[#38BDF8]")}
               >
                 Evidencia
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/simulador"
+                className={navLinkClass("text-[#FB923C]")}
+              >
+                Simulador
               </NavLink>
             </li>
             <li>
@@ -330,20 +330,6 @@ export function Navbar({
             </li>
             <li>
               <NavLink
-                to="/simulador"
-                className={({ isActive }) =>
-                  `flex min-h-[44px] items-center rounded-xl px-3.5 transition-colors ${
-                    isActive
-                      ? "bg-[#F97316]/15 text-[#FB923C]"
-                      : "hover:bg-white/[0.05] hover:text-[#FB923C]"
-                  }`
-                }
-              >
-                Laboratorio Simulador Mandarín
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
                 to="/evidencia"
                 className={({ isActive }) =>
                   `flex min-h-[44px] items-center rounded-xl px-3.5 transition-colors ${
@@ -354,6 +340,20 @@ export function Navbar({
                 }
               >
                 Evidencia Abierta (CAMPO-001 &amp; Datos)
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/simulador"
+                className={({ isActive }) =>
+                  `flex min-h-[44px] items-center rounded-xl px-3.5 transition-colors ${
+                    isActive
+                      ? "bg-[#F97316]/15 text-[#FB923C]"
+                      : "hover:bg-white/[0.05] hover:text-[#FB923C]"
+                  }`
+                }
+              >
+                Laboratorio Simulador Mandarín
               </NavLink>
             </li>
             <li>

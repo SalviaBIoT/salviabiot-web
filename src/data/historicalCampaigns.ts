@@ -67,8 +67,9 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
     durationLabel: "177,03 h (7,37 días)",
     samples: 687,
     continuityNote:
-      "Serie con ventanas intermitentes (brecha máxima 5,03 h) usada para calibrar amplitud térmica antes de CAMPO-001.",
+      "Cadencia mediana ~15,2 min (909 s). Solo 1 pausa de 5,03 h el 22 oct (01:22–06:24); resto de la semana continuo.",
     variables: "Humedad A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
+    csvUrl: "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
   },
 ];
 

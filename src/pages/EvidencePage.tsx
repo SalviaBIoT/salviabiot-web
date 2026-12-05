@@ -97,7 +97,43 @@ export function EvidencePage() {
         </div>
       </header>
 
-      {/* Bloque Principal CAMPO-001 con Gráfica (incluye Suelo A/B y Tabla) */}
+      {/* Hito Académico Destacado: InBeersa UTP (arriba para visibilidad manteniendo frontera PI) */}
+      <section className="rounded-3xl border border-[#FACC15]/35 bg-[#0B1117]/95 p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold text-[#FACC15] uppercase">
+          <GraduationCap className="h-4 w-4" aria-hidden="true" />
+          <span>
+            Hito de Estabilidad Paralelo · {INBEERSA_ACADEMIC_EVIDENCE.institution}
+          </span>
+        </div>
+        <h2 className="font-display mt-2 text-2xl font-bold text-[#F8FAFC]">
+          {INBEERSA_ACADEMIC_EVIDENCE.title}
+        </h2>
+        <p className="mt-1 font-mono text-xs text-[#94A3B8]">
+          Reporte {INBEERSA_ACADEMIC_EVIDENCE.code} · {INBEERSA_ACADEMIC_EVIDENCE.window}
+        </p>
+        <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#CBD5E1]">
+          {INBEERSA_ACADEMIC_EVIDENCE.disclaimer}
+        </p>
+
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {INBEERSA_ACADEMIC_EVIDENCE.metrics.map((m) => (
+            <div
+              key={m.label}
+              className="rounded-2xl border border-white/[0.08] bg-[#111922] p-4"
+            >
+              <p className="font-mono text-xs text-[#94A3B8] uppercase">
+                {m.label}
+              </p>
+              <p className="mt-1 font-mono text-xl font-extrabold text-[#FACC15]">
+                {m.value}
+              </p>
+              <p className="mt-1 text-xs text-[#CBD5E1]">{m.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Bloque Principal CAMPO-001 con Gráfica (Selector de 4 despliegues + Suelo A/B + Tabla) */}
       <FieldEvidenceSection showChart />
 
       {/* Transparencia Forense: 4 hallazgos reales */}
@@ -228,42 +264,6 @@ export function EvidencePage() {
 
       {/* Galería Territorial (lista para fotos reales del río) */}
       <FieldGallerySection />
-
-      {/* Bloque Académico Separado: InBeersa UTP */}
-      <section className="rounded-3xl border border-white/[0.12] bg-[#0B1117]/95 p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold text-[#CBD5E1] uppercase">
-          <GraduationCap className="h-4 w-4 text-[#FACC15]" aria-hidden="true" />
-          <span>
-            Investigación Académica Paralela · {INBEERSA_ACADEMIC_EVIDENCE.institution}
-          </span>
-        </div>
-        <h2 className="font-display mt-2 text-2xl font-bold text-[#F8FAFC]">
-          {INBEERSA_ACADEMIC_EVIDENCE.title}
-        </h2>
-        <p className="mt-1 font-mono text-xs text-[#94A3B8]">
-          Reporte {INBEERSA_ACADEMIC_EVIDENCE.code} · {INBEERSA_ACADEMIC_EVIDENCE.window}
-        </p>
-        <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#CBD5E1]">
-          {INBEERSA_ACADEMIC_EVIDENCE.disclaimer}
-        </p>
-
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {INBEERSA_ACADEMIC_EVIDENCE.metrics.map((m) => (
-            <div
-              key={m.label}
-              className="rounded-2xl border border-white/[0.08] bg-[#111922] p-4"
-            >
-              <p className="font-mono text-xs text-[#94A3B8] uppercase">
-                {m.label}
-              </p>
-              <p className="mt-1 font-mono text-xl font-extrabold text-[#FACC15]">
-                {m.value}
-              </p>
-              <p className="mt-1 text-xs text-[#CBD5E1]">{m.detail}</p>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }
