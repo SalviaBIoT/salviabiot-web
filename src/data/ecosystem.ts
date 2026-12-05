@@ -259,7 +259,7 @@ export const STATIONS: StationModuleSpec[] = [
     id: "apu",
     code: "APU",
     name: "Apu",
-    domain: "Nodo Maestro · Montaña y Páramo",
+    domain: "Maestro: Montaña y Páramo",
     maturity: "hoja_ruta",
     maturityNote: "En diseño / Hoja de ruta; sin pruebas de alcance LoRa publicadas",
     svgPath: "/brand/stations/APU_Apu_Oscuro.svg",

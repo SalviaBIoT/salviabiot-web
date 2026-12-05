@@ -223,16 +223,6 @@ export function StationConfiguratorModule({
                       <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
                         {item.summary}
                       </p>
-                      {item.id === "KTR" && (
-                        <div className="mt-2.5 flex flex-wrap gap-1.5 font-mono text-xs">
-                          <span className="rounded-md border border-[#10B981]/40 bg-[#10B981]/12 px-2 py-0.5 font-semibold text-[#34D399]">
-                            Wi-Fi + MQTT: Validado
-                          </span>
-                          <span className="rounded-md border border-white/15 bg-white/[0.05] px-2 py-0.5 text-[#CBD5E1]">
-                            LTE-M / Satelital: Hoja de ruta
-                          </span>
-                        </div>
-                      )}
                     </div>
                   </button>
                 );
@@ -241,20 +231,29 @@ export function StationConfiguratorModule({
           </div>
         </div>
 
-        {/* Ruta técnica Savia Link */}
-        <div className="mt-6 rounded-2xl border border-[#10B981]/25 bg-[#0B1117]/95 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#34D399]">
-            <span className="inline-flex items-center gap-1.5 font-semibold">
-              <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>RUTA OBJETIVO · PROTOCOLO SAVIA LINK (EN DISEÑO)</span>
+        {/* Ruta técnica Savia Link y estado de conectividad */}
+        <div className="surface-gradient-card mt-6 rounded-2xl border border-[#10B981]/35 bg-[linear-gradient(135deg,rgba(16,185,129,0.1)_0%,rgba(11,17,23,0.96)_60%)] p-4 sm:p-5">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <span className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase">
+              <Terminal className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Ruta objetivo &middot; Protocolo Savia Link (En diseño)</span>
             </span>
-            <span className="text-[#94A3B8]">
-              Hoy validado: Wi-Fi + MQTT (puente Ubidots) + MicroSD
-            </span>
+
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span className="rounded-lg border border-[#10B981]/45 bg-[#10B981]/14 px-2.5 py-1 font-semibold text-[#34D399]">
+                Wi-Fi + MQTT + MicroSD: Validado hoy
+              </span>
+              <span className="rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[#CBD5E1]">
+                LTE-M / Satelital: Hoja de ruta
+              </span>
+            </div>
           </div>
-          <p className="mt-2 overflow-x-auto font-mono text-xs text-[#CBD5E1]">
-            {saviaLinkRoute}
-          </p>
+
+          <div className="mt-3 rounded-xl border border-white/[0.08] bg-[#090E14]/90 px-3.5 py-2.5">
+            <p className="overflow-x-auto font-mono text-xs font-medium text-[#F8FAFC]">
+              {saviaLinkRoute}
+            </p>
+          </div>
         </div>
       </div>
     </section>

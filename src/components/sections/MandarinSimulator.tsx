@@ -348,8 +348,9 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
               </span>
             </div>
 
-            <h2 className="mt-3 font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
-              De sensores a decisiones
+            <h2 className="mt-3 font-display text-2xl font-extrabold tracking-[-0.02em] text-[#F8FAFC] sm:text-3xl">
+              De <span className="text-[#34D399]">Sensores</span> a{" "}
+              <span className="text-[#FACC15]">Decisiones</span>
             </h2>
             <p className="mt-1.5 max-w-xl text-sm text-[#CBD5E1]">
               {mode === "campo"

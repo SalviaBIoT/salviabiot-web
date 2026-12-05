@@ -84,7 +84,12 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
             <span className="text-[#64748B]" aria-hidden="true">
               &middot;
             </span>{" "}
-            <span className="text-[#F8FAFC]">Monitoreo Hecho en Colombia</span>
+            <span className="text-[#F8FAFC]">
+              Monitoreo Hecho en{" "}
+              <span className="text-[#FACC15]">Col</span>
+              <span className="text-[#38BDF8]">omb</span>
+              <span className="text-[#F87171]">ia</span>
+            </span>
           </p>
 
           {/* Único H1 de la Home: Lema Central */}
@@ -97,9 +102,10 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
             <span className="text-[#FACC15]">Decisiones</span>
           </h1>
 
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-            Monitoreo ambiental de precisión en suelo, agua y microclima. Datos
-            en tus manos y alertas claras en campo.
+          <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+            Monitoreo ambiental de precisión en suelo, agua y microclima.
+            <br className="hidden sm:inline" /> Datos en tus manos y alertas
+            claras en campo.
           </p>
 
           {/* CTA Primario: Simulador Mandarín + Secundario: Pilotos */}
