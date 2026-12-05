@@ -99,59 +99,63 @@ export function DocsPage() {
 
         <div className="keep-dark overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#0B1117] p-4">
           <svg
-            viewBox="0 0 920 265"
-            className="h-auto w-full min-w-[720px]"
+            viewBox="0 0 960 265"
+            className="h-auto w-full min-w-[740px]"
             role="img"
-            aria-label="Diagrama de arquitectura SalviaBIoT y Noctua Visual Lab: Nodo TerraBit (validado en campo) envía por Wi-Fi/MQTT o concentrador Apu hacia Savia Local-First, que alimenta a Mandarín para entregar gajos de decisión en campo, en alianza visual con Noctua Visual Lab (los ojos del dato)."
+            aria-label="Diagrama de arquitectura SalviaBIoT y Noctua Visual Lab: Nodo TerraBit (validado en campo) envía por Wi-Fi/MQTT o concentrador Apu hacia Savia Local-First, que alimenta a Mandarín para llegar a Decisión, Campo y Acción en el territorio, en alianza visual con Noctua Visual Lab (los ojos del dato)."
           >
             {/* Flechas principales */}
-            <line x1="185" y1="92" x2="235" y2="92" stroke="#34D399" strokeWidth="2.5" strokeDasharray="5 4" />
-            <line x1="405" y1="92" x2="455" y2="92" stroke="#38BDF8" strokeWidth="2.5" />
-            <line x1="625" y1="92" x2="675" y2="92" stroke="#FB923C" strokeWidth="2.5" />
-            <line x1="815" y1="92" x2="845" y2="92" stroke="#FACC15" strokeWidth="2.5" />
+            <line x1="175" y1="92" x2="205" y2="92" stroke="#34D399" strokeWidth="2.5" strokeDasharray="5 4" />
+            <line x1="365" y1="92" x2="395" y2="92" stroke="#38BDF8" strokeWidth="2.5" />
+            <line x1="555" y1="92" x2="585" y2="92" stroke="#FB923C" strokeWidth="2.5" />
+            <line x1="735" y1="92" x2="765" y2="92" stroke="#FACC15" strokeWidth="2.5" />
 
             {/* Nodo 1: TerraBit */}
-            <rect x="15" y="30" width="170" height="124" rx="16" fill="#111922" stroke="#AD703B" strokeWidth="2" />
-            <text x="100" y="60" textAnchor="middle" fill="#D4955E" fontSize="12" fontWeight="700" fontFamily="monospace">1. PERCEPCIÓN</text>
-            <text x="100" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">TerraBit (TRB)</text>
-            <text x="100" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Suelo · Raíz · VPD · SD</text>
-            <text x="100" y="134" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">[4 campos validados]</text>
+            <rect x="15" y="30" width="160" height="124" rx="16" fill="#111922" stroke="#AD703B" strokeWidth="2" />
+            <text x="95" y="60" textAnchor="middle" fill="#D4955E" fontSize="12" fontWeight="700" fontFamily="monospace">1. PERCEPCIÓN</text>
+            <text x="95" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">TerraBit (TRB)</text>
+            <text x="95" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Suelo · Raíz · VPD · SD</text>
+            <text x="95" y="134" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">[4 campos validados]</text>
 
             {/* Nodo 2: Enlace / Apu */}
-            <rect x="235" y="30" width="170" height="124" rx="16" fill="#111922" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="5 4" />
-            <text x="320" y="60" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="700" fontFamily="monospace">2. TRANSPORTE</text>
-            <text x="320" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="15" fontWeight="700">Wi-Fi/MQTT · Apu</text>
-            <text x="320" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Wi-Fi hoy · LoRa en ruta</text>
-            <text x="320" y="134" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="700" fontFamily="monospace">[Wi-Fi OK / LoRa ruta]</text>
+            <rect x="205" y="30" width="160" height="124" rx="16" fill="#111922" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="5 4" />
+            <text x="285" y="60" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="700" fontFamily="monospace">2. TRANSPORTE</text>
+            <text x="285" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="15" fontWeight="700">Wi-Fi/MQTT · Apu</text>
+            <text x="285" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Wi-Fi hoy · LoRa en ruta</text>
+            <text x="285" y="134" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="700" fontFamily="monospace">[Wi-Fi OK / LoRa ruta]</text>
 
             {/* Nodo 3: Savia */}
-            <rect x="455" y="30" width="170" height="124" rx="16" fill="#111922" stroke="#10B981" strokeWidth="2" />
-            <text x="540" y="60" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">3. MEMORIA</text>
-            <text x="540" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Savia (Platform)</text>
-            <text x="540" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Local-First · SQLite WAL</text>
-            <text x="540" y="134" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">[Prototipo de banco]</text>
+            <rect x="395" y="30" width="160" height="124" rx="16" fill="#111922" stroke="#10B981" strokeWidth="2" />
+            <text x="475" y="60" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">3. MEMORIA</text>
+            <text x="475" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Savia (Platform)</text>
+            <text x="475" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Local-First · SQLite WAL</text>
+            <text x="475" y="134" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">[Prototipo de banco]</text>
 
             {/* Nodo 4: Mandarín */}
-            <rect x="675" y="30" width="140" height="124" rx="16" fill="#111922" stroke="#F97316" strokeWidth="2" />
-            <text x="745" y="60" textAnchor="middle" fill="#FB923C" fontSize="12" fontWeight="700" fontFamily="monospace">4. TRADUCCIÓN</text>
-            <text x="745" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Mandarín</text>
-            <text x="745" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Gajos accionables</text>
-            <text x="745" y="134" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">[Simulador / Banco]</text>
+            <rect x="585" y="30" width="150" height="124" rx="16" fill="#111922" stroke="#F97316" strokeWidth="2" />
+            <text x="660" y="60" textAnchor="middle" fill="#FB923C" fontSize="12" fontWeight="700" fontFamily="monospace">4. TRADUCCIÓN</text>
+            <text x="660" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Mandarín</text>
+            <text x="660" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Gajos accionables</text>
+            <text x="660" y="134" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">[Simulador / Banco]</text>
 
-            {/* Nodo 5: Persona */}
-            <rect x="845" y="50" width="62" height="84" rx="12" fill="#16202B" stroke="#FACC15" strokeWidth="1.5" />
-            <text x="876" y="88" textAnchor="middle" fill="#F8FAFC" fontSize="12" fontWeight="700">Campo</text>
-            <text x="876" y="108" textAnchor="middle" fill="#FACC15" fontSize="12">Acción</text>
+            {/* Nodo 5: Decisión, Campo y Acción (Protagonista) */}
+            <rect x="765" y="30" width="180" height="124" rx="16" fill="#16202B" stroke="#FACC15" strokeWidth="2.5" />
+            <text x="855" y="60" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">5. DECISIÓN</text>
+            <text x="855" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Campo &amp; Acción</text>
+            <text x="855" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Riego · Cuidado · Territorio</text>
+            <text x="855" y="134" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">[Propósito del sistema]</text>
 
-            {/* Conector inferior hacia Alianza Noctua Visual Lab */}
-            <line x1="540" y1="154" x2="540" y2="188" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
-            <line x1="100" y1="154" x2="100" y2="218" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
-            <line x1="100" y1="218" x2="265" y2="218" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
-            <rect x="265" y="188" width="550" height="58" rx="14" fill="#161E29" stroke="#FACC15" strokeWidth="1.5" />
-            <text x="540" y="212" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">
+            {/* Conectores inferiores hacia Alianza Noctua Visual Lab */}
+            <line x1="475" y1="154" x2="475" y2="188" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
+            <line x1="95" y1="154" x2="95" y2="218" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
+            <line x1="95" y1="218" x2="245" y2="218" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
+            <line x1="855" y1="154" x2="855" y2="218" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
+            <line x1="795" y1="218" x2="855" y2="218" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
+            <rect x="245" y="188" width="550" height="58" rx="14" fill="#161E29" stroke="#FACC15" strokeWidth="1.5" />
+            <text x="520" y="212" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">
               ALIANZA VISUAL · NOCTUA VISUAL LAB (LOS OJOS DEL DATO)
             </text>
-            <text x="540" y="232" textAnchor="middle" fill="#CBD5E1" fontSize="12">
+            <text x="520" y="232" textAnchor="middle" fill="#CBD5E1" fontSize="12">
               Documentación de campo y dron RAW · Capas GIS · Gráficas científicas · Narrativa territorial
             </text>
           </svg>
