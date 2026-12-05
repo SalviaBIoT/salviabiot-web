@@ -55,43 +55,46 @@ export function EvidencePage() {
           originales para que cualquier técnico o investigador pueda auditarlos.
         </p>
 
-        {/* Resumen honesto de muestras acumuladas */}
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
-            <p className="font-mono text-xs text-[#94A3B8] uppercase">
-              {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} DESPLIEGUES EN CAMPO
+        {/* Resumen claro de horas y muestras acumuladas */}
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-4">
+            <p className="font-mono text-xs font-semibold text-[#94A3B8] uppercase">
+              HORAS EN CAMPO ({TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} DESPLIEGUES)
             </p>
-            <p className="mt-1 font-mono text-2xl font-extrabold text-[#34D399]">
-              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")}
+            <p className="mt-1 font-mono text-2xl font-extrabold text-[#34D399] sm:text-3xl">
+              {TERRABIT_DATASET_SUMMARY.fieldHoursTotal}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              Muestras reales · {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} (may–nov 2026)
+              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")}{" "}
+              muestras reales · 22,2 días (may–nov 2026)
             </p>
           </div>
           <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
             <p className="font-mono text-xs text-[#94A3B8] uppercase">
-              CAMPAÑAS CURADAS
+              MUESTRAS · CAMPO-001 (NOV 2026)
             </p>
-            <p className="mt-1 font-mono text-2xl font-extrabold text-[#FACC15]">
-              {TERRABIT_DATASET_SUMMARY.curatedFieldAndBenchSamples.toLocaleString(
-                "es-CO",
-              )}
+            <p className="mt-1 font-mono text-2xl font-extrabold text-[#FACC15] sm:text-3xl">
+              {TERRABIT_DATASET_SUMMARY.campo001Samples.toLocaleString("es-CO")}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              Campo + banco limpio (may–nov 2026)
+              97,14 h continuas · ~99,6 % disponibilidad · 0 errores
             </p>
           </div>
-          <div className="col-span-2 rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4 sm:col-span-1">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
             <p className="font-mono text-xs text-[#94A3B8] uppercase">
-              HISTÓRICO TOTAL REGISTROS
+              REGISTROS TOTALES HISTÓRICOS
             </p>
-            <p className="mt-1 font-mono text-2xl font-extrabold text-[#38BDF8]">
+            <p className="mt-1 font-mono text-2xl font-extrabold text-[#38BDF8] sm:text-3xl">
               {TERRABIT_DATASET_SUMMARY.totalRecordedIncludingLongBench.toLocaleString(
                 "es-CO",
               )}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              Incluyendo pruebas largas de banco
+              Incluye{" "}
+              {TERRABIT_DATASET_SUMMARY.curatedFieldAndBenchSamples.toLocaleString(
+                "es-CO",
+              )}{" "}
+              muestras validadas y pruebas largas de laboratorio
             </p>
           </div>
         </div>
@@ -138,23 +141,28 @@ export function EvidencePage() {
 
       {/* Transparencia Forense: 4 hallazgos reales */}
       <section className="rounded-3xl border border-[#FACC15]/30 bg-[#111922]/90 p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col gap-4">
           <div>
             <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-[#FACC15] uppercase">
               <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Transparencia Forense · CAMPO-001</span>
             </p>
-            <h2 className="font-display mt-1 text-2xl font-bold text-[#F8FAFC]">
+            <h2 className="font-display mt-1.5 text-2xl font-bold text-[#F8FAFC]">
               4 hallazgos reales detectados en v4.5 y cómo los corregimos en v4.6
             </h2>
           </div>
-          <Link
-            to="/simulador?modo=campo001"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F97316] px-4 py-2 font-mono text-xs font-bold text-[#0B1117] transition-colors hover:bg-[#FB923C]"
-          >
-            <span>Reproducir CAMPO-001 en Mandarín</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/simulador?modo=campo001"
+              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-[#F97316] px-5 py-3 font-mono text-xs font-bold text-[#0B1117] shadow-lg shadow-[#F97316]/20 transition-colors hover:bg-[#FB923C]"
+            >
+              <span>Reproducir CAMPO-001 en el Simulador Mandarín</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <span className="font-mono text-xs text-[#94A3B8]">
+              Carga los 1.144 registros reales directamente en el motor de reglas.
+            </span>
+          </div>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">

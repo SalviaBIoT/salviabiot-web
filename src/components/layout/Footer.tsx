@@ -22,98 +22,115 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               <img
                 src="/brand/SalviaBIoT_Wordmark_Compacto_Oscuro.svg"
                 alt="SalviaBIoT"
-                width={126}
-                height={48}
+                width={210}
+                height={80}
                 loading="lazy"
-                className="-my-1 h-12 w-auto object-contain"
+                className="h-16 w-auto object-contain sm:h-20"
               />
             </Link>
-            <p className="mt-3 text-sm text-[#94A3B8]">
+            <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
               Telemetría biológica e inteligencia ambiental de precisión
               construida desde {SITE_CONFIG.location}.
             </p>
-            <div className="mt-4 border-l-2 border-[#10B981]/50 pl-3 text-xs text-[#94A3B8]">
-              <strong className="block font-semibold text-[#F8FAFC]">
+            <Link
+              to="/equipo"
+              className="group mt-4 block rounded-xl border border-white/[0.08] border-l-2 border-l-[#10B981]/70 bg-[#111922]/70 px-3.5 py-2.5 text-xs text-[#94A3B8] transition-colors hover:border-[#10B981]/50 hover:bg-[#111922]"
+            >
+              <strong className="block font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#34D399]">
                 {SITE_CONFIG.founder}
               </strong>
-              <span>{SITE_CONFIG.founderRole}</span>
-            </div>
+              <span className="mt-0.5 block">{SITE_CONFIG.founderRole}</span>
+              <span className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#34D399]">
+                Ver equipo, trayectoria y foto →
+              </span>
+            </Link>
+            <p className="mt-3 text-xs leading-relaxed text-[#94A3B8]">
+              Ecosistema hermano:{" "}
+              <Link
+                to="/equipo#noctua-visual"
+                className="font-semibold text-[#FACC15] underline decoration-[#FACC15]/40 underline-offset-2 hover:text-[#FDE047]"
+              >
+                Noctua Visual Lab
+              </Link>{" "}
+              (documentación territorial, drones y gráficas científicas ·
+              próximo despliegue).
+            </p>
           </div>
 
-          {/* Enlaces del Ecosistema (Rutas modulares) */}
+          {/* Enlaces del Ecosistema (2 columnas compactas) */}
           <div>
             <h2 className="font-mono text-xs font-semibold tracking-[0.15em] text-[#10B981] uppercase">
               // Módulos del Ecosistema
             </h2>
-            <ul className="mt-2 space-y-0.5 text-sm text-[#94A3B8]">
+            <ul className="mt-2 grid grid-cols-1 gap-x-5 gap-y-0.5 text-sm text-[#94A3B8] sm:grid-cols-2">
               <li>
                 <Link
                   to="/estaciones"
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#D4955E]"
+                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#D4955E]"
                 >
-                  Estaciones Modulares (TRB · YKU · WYR · APU)
+                  Estaciones (TRB · YKU · WYR · APU)
                 </Link>
               </li>
               <li>
                 <Link
                   to="/inteligencia"
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#34D399]"
+                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#34D399]"
                 >
-                  Inteligencia Ambiental (Savia &amp; Mandarín)
+                  Inteligencia (Savia &amp; Mandarín)
                 </Link>
               </li>
               <li>
                 <Link
                   to="/simulador"
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#FB923C]"
+                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#FB923C]"
                 >
-                  Laboratorio Interactivo Mandarín
+                  Simulador Mandarín
                 </Link>
               </li>
               <li>
                 <Link
                   to="/evidencia"
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#38BDF8]"
+                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#38BDF8]"
                 >
-                  Evidencia Abierta (CAMPO-001 &amp; CSV)
+                  Evidencia (4 despliegues)
                 </Link>
               </li>
               <li>
                 <Link
                   to="/manifiesto"
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#38BDF8]"
+                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#38BDF8]"
                 >
-                  Manifiesto &amp; Soberanía del Dato
+                  Manifiesto &amp; Datos
                 </Link>
               </li>
               <li>
                 <Link
                   to="/pilotos"
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#34D399]"
+                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#34D399]"
                 >
-                  Solicitar Piloto · Ficha de Proyecto
+                  Pilotos &amp; Finca Zero
                 </Link>
               </li>
               <li>
                 <Link
                   to="/docs"
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#FACC15]"
+                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#FACC15]"
                 >
-                  Documentación, Arquitectura &amp; Glosario
+                  Docs &amp; Arquitectura
                 </Link>
               </li>
               <li>
                 <Link
                   to="/equipo"
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F8FAFC]"
+                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#F8FAFC]"
                 >
-                  Equipo, Trayectoria &amp; Frontera UTP
+                  Equipo &amp; Frontera UTP
                 </Link>
               </li>
               <li>
                 <Link
                   to="/estado"
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#34D399]"
+                  className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#34D399]"
                 >
                   Estado del Ecosistema
                 </Link>
@@ -122,7 +139,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                 <button
                   type="button"
                   onClick={onOpenPlatformGateway}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-left transition-colors hover:text-[#34D399]"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 text-left transition-colors hover:text-[#34D399]"
                 >
                   <span>{SITE_CONFIG.platformName}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

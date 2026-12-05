@@ -47,7 +47,7 @@ export const SITE_CONFIG = {
     import.meta.env.VITE_PLATFORM_URL ?? "https://app.salviabiot.com",
   platformLive: import.meta.env.VITE_PLATFORM_LIVE === "true",
   founder: "Daniel Felipe Duque Lizarralde",
-  founderRole: "Fundador · Ingeniería Electrónica BIoT (UTP)",
+  founderRole: "Fundador · Ingeniería Electrónica (UTP)",
   location: "Pereira, Risaralda · Colombia",
   emails: {
     founder: "felipe@salviabiot.com",
