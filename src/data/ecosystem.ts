@@ -321,7 +321,7 @@ export const AI_AGENTS = {
     maturityNote:
       "Simulador determinista operativo en web; copiloto IA híbrido (Gemini/Ollama) en plataforma Local-First",
     tagline:
-      "Intérprete cercano —inspirado en la mandarina y el idioma que da nombre al puente— que divide la complejidad analítica de Savia en gajos claros y accionables.",
+      "Intérprete cercano que traduce la complejidad analítica de Savia en gajos claros, alertas prácticas y decisiones accionables para el campo.",
     specs: [
       {
         label: "Arquitectura en Gajos",

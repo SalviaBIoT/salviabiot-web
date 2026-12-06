@@ -53,9 +53,13 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
                   <span>Abrir Simulador</span>
                   <span
                     aria-hidden="true"
-                    className="absolute -right-2.5 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#FB923C] bg-[radial-gradient(circle_at_50%_45%,#F97316_0%,#C2410C_72%,#7C2D12_100%)] shadow-[0_6px_22px_rgba(249,115,22,0.45)] transition-transform duration-200 group-hover:scale-105"
+                    className="absolute -right-2.5 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#F97316]/80 bg-[#0B1117] shadow-[0_6px_22px_rgba(249,115,22,0.28)] transition-transform duration-200 group-hover:scale-105"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.36) 0%, rgba(249, 115, 22, 0.14) 55%, rgba(11, 17, 23, 0.96) 100%)",
+                    }}
                   >
-                    <span className="pointer-events-none absolute inset-1 rounded-full border border-dashed border-[#FACC15]/80" />
+                    <span className="pointer-events-none absolute inset-1 rounded-full border border-dashed border-[#FACC15]/55" />
                     <img
                       src="/assets/salviabiot/Mandarin_Personaje_Base_Alfa.png"
                       alt=""

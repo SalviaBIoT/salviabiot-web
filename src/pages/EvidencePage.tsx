@@ -19,8 +19,76 @@ import {
   TERRABIT_DATASET_SUMMARY,
 } from "../data/historicalCampaigns";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useSiteTheme } from "../hooks/useSiteTheme";
+
+function BeeIcon({ className = "h-10 w-10" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Alas translúcidas */}
+      <ellipse
+        cx="23"
+        cy="22"
+        rx="10"
+        ry="7"
+        transform="rotate(-24 23 22)"
+        fill="#E0F2FE"
+        fillOpacity="0.85"
+        stroke="#38BDF8"
+        strokeWidth="2"
+      />
+      <ellipse
+        cx="41"
+        cy="22"
+        rx="10"
+        ry="7"
+        transform="rotate(24 41 22)"
+        fill="#E0F2FE"
+        fillOpacity="0.85"
+        stroke="#38BDF8"
+        strokeWidth="2"
+      />
+      {/* Antenas */}
+      <path
+        d="M27 17 C24 11, 20 10, 17 11"
+        stroke="#FACC15"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M37 17 C40 11, 44 10, 47 11"
+        stroke="#FACC15"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      {/* Cuerpo dorado */}
+      <ellipse
+        cx="32"
+        cy="37"
+        rx="12"
+        ry="15"
+        fill="#FACC15"
+        stroke="#B45309"
+        strokeWidth="2.2"
+      />
+      {/* Franjas */}
+      <path d="M21 34 H43" stroke="#1E293B" strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M22 41 H42" stroke="#1E293B" strokeWidth="3.5" strokeLinecap="round" />
+      {/* Cabeza */}
+      <circle cx="32" cy="21" r="6.5" fill="#1E293B" stroke="#FACC15" strokeWidth="1.8" />
+      <circle cx="29.8" cy="20.2" r="1.1" fill="#F8FAFC" />
+      <circle cx="34.2" cy="20.2" r="1.1" fill="#F8FAFC" />
+    </svg>
+  );
+}
 
 export function EvidencePage() {
+  const theme = useSiteTheme();
+  const isLight = theme === "light";
   usePageMeta({
     title: "Centro de Evidencia Abierta · CAMPO-004 y Datasets | SalviaBIoT",
     description:
@@ -56,7 +124,17 @@ export function EvidencePage() {
 
         {/* Resumen claro de horas y muestras acumuladas */}
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-4">
+          <div
+            className="rounded-2xl border p-4"
+            style={{
+              backgroundColor: isLight
+                ? "rgba(5, 150, 105, 0.08)"
+                : "rgba(16, 185, 129, 0.08)",
+              borderColor: isLight
+                ? "rgba(5, 150, 105, 0.30)"
+                : "rgba(16, 185, 129, 0.35)",
+            }}
+          >
             <p className="font-mono text-xs font-semibold text-[#94A3B8] uppercase">
               HORAS CONTINUAS EN CAMPO
             </p>
@@ -67,33 +145,46 @@ export function EvidencePage() {
               {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues continuos · 22,2 días (may–nov 2026)
             </p>
           </div>
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
+          <div
+            className="rounded-2xl border p-4"
+            style={{
+              backgroundColor: isLight
+                ? "rgba(194, 125, 0, 0.08)"
+                : "rgba(250, 204, 21, 0.08)",
+              borderColor: isLight
+                ? "rgba(194, 125, 0, 0.28)"
+                : "rgba(250, 204, 21, 0.32)",
+            }}
+          >
             <p className="font-mono text-xs font-semibold text-[#94A3B8] uppercase">
               SESIÓN CONTINUA MÁS LARGA
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#FACC15] sm:text-3xl">
-              177,03 h
+              207,66 h
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              7,37 días ininterrumpidos · CAMPO-003 (oct 2026)
+              8,65 días ininterrumpidos · CAMPO-002 (20–28 jul 2026)
             </p>
           </div>
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
+          <div
+            className="rounded-2xl border p-4"
+            style={{
+              backgroundColor: isLight
+                ? "rgba(3, 105, 161, 0.08)"
+                : "rgba(56, 189, 248, 0.08)",
+              borderColor: isLight
+                ? "rgba(3, 105, 161, 0.28)"
+                : "rgba(56, 189, 248, 0.32)",
+            }}
+          >
             <p className="font-mono text-xs font-semibold text-[#94A3B8] uppercase">
-              REGISTROS TOTALES DE LA ESTACIÓN
+              MUESTRAS VÁLIDAS EN CAMPO
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#38BDF8] sm:text-3xl">
-              {TERRABIT_DATASET_SUMMARY.totalRecordedIncludingLongBench.toLocaleString(
-                "es-CO",
-              )}
+              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} en campo +{" "}
-              {(
-                TERRABIT_DATASET_SUMMARY.totalRecordedIncludingLongBench -
-                TERRABIT_DATASET_SUMMARY.fieldSamplesTotal
-              ).toLocaleString("es-CO")}{" "}
-              en pruebas de estrés
+              4 CSV públicos (3.275 filas crudas · licencia CC BY 4.0)
             </p>
           </div>
         </div>
@@ -101,27 +192,57 @@ export function EvidencePage() {
 
       {/* Investigación académica paralela: InBeersa UTP (en 2da posición) */}
       <section className="rounded-3xl border border-[#FACC15]/35 bg-[#0B1117]/95 p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold text-[#FACC15] uppercase">
-          <GraduationCap className="h-4 w-4" aria-hidden="true" />
-          <span>
-            Investigación Académica Paralela · {INBEERSA_ACADEMIC_EVIDENCE.institution}
-          </span>
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold text-[#FACC15] uppercase">
+              <GraduationCap className="h-4 w-4" aria-hidden="true" />
+              <span>
+                Investigación Académica Paralela · {INBEERSA_ACADEMIC_EVIDENCE.institution}
+              </span>
+            </div>
+            <h2 className="font-display mt-2 text-2xl font-bold text-[#F8FAFC]">
+              {INBEERSA_ACADEMIC_EVIDENCE.title}
+            </h2>
+            <p className="mt-1 font-mono text-xs text-[#94A3B8]">
+              Reporte {INBEERSA_ACADEMIC_EVIDENCE.code} · {INBEERSA_ACADEMIC_EVIDENCE.window}
+            </p>
+            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#CBD5E1]">
+              {INBEERSA_ACADEMIC_EVIDENCE.disclaimer}
+            </p>
+          </div>
+
+          <div
+            className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl border sm:flex"
+            style={{
+              backgroundColor: isLight
+                ? "rgba(217, 119, 6, 0.10)"
+                : "rgba(250, 204, 21, 0.10)",
+              borderColor: isLight
+                ? "rgba(217, 119, 6, 0.35)"
+                : "rgba(250, 204, 21, 0.38)",
+              boxShadow: isLight
+                ? "0 0 24px rgba(217, 119, 6, 0.14)"
+                : "0 0 24px rgba(250, 204, 21, 0.18)",
+            }}
+            aria-hidden="true"
+          >
+            <BeeIcon className="h-11 w-11" />
+          </div>
         </div>
-        <h2 className="font-display mt-2 text-2xl font-bold text-[#F8FAFC]">
-          {INBEERSA_ACADEMIC_EVIDENCE.title}
-        </h2>
-        <p className="mt-1 font-mono text-xs text-[#94A3B8]">
-          Reporte {INBEERSA_ACADEMIC_EVIDENCE.code} · {INBEERSA_ACADEMIC_EVIDENCE.window}
-        </p>
-        <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#CBD5E1]">
-          {INBEERSA_ACADEMIC_EVIDENCE.disclaimer}
-        </p>
 
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {INBEERSA_ACADEMIC_EVIDENCE.metrics.map((m) => (
             <div
               key={m.label}
-              className="rounded-2xl border border-white/[0.08] bg-[#111922] p-4"
+              className="rounded-2xl border p-4"
+              style={{
+                backgroundColor: isLight
+                  ? "rgba(217, 119, 6, 0.08)"
+                  : "rgba(250, 204, 21, 0.08)",
+                borderColor: isLight
+                  ? "rgba(217, 119, 6, 0.28)"
+                  : "rgba(250, 204, 21, 0.28)",
+              }}
             >
               <p className="font-mono text-xs text-[#94A3B8] uppercase">
                 {m.label}
