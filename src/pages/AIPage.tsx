@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from "lucide-react";
+﻿import { ArrowRight, Sparkles } from "lucide-react";
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { AIEcosystemModule } from "../components/sections/AIEcosystemModule";
 import { DataCycleSection } from "../components/sections/DataCycleSection";
@@ -20,9 +20,7 @@ export function AIPage({ motionPaused, onToggleMotion }: AIPageProps) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <div
-        id="contenido-principal"
-        tabIndex={-1}
-        className="mb-4 rounded-3xl border border-[#10B981]/30 bg-[#111922]/85 p-6 outline-none sm:p-8"
+        className="mb-4 rounded-3xl border border-[#10B981]/30 bg-[#111922]/85 p-6 sm:p-8"
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#10B981]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />

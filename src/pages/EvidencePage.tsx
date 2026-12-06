@@ -1,4 +1,4 @@
-import {
+﻿import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
@@ -9,8 +9,9 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { MaturityBadge } from "../components/common/MaturityBadge";
-import { FieldEvidenceSection } from "../components/sections/FieldEvidenceSection";
+import { SectionHeader } from "../components/common/SectionHeader";
 import { FieldGallerySection } from "../components/sections/FieldGallerySection";
+import { FieldTelemetryChart } from "../components/sections/FieldTelemetryChart";
 import {
   FORENSIC_FINDINGS_CAMPO001,
   HISTORICAL_CAMPAIGNS,
@@ -29,9 +30,7 @@ export function EvidencePage() {
 
   return (
     <div
-      id="contenido-principal"
-      tabIndex={-1}
-      className="mx-auto max-w-6xl space-y-10 px-4 py-8 outline-none sm:px-6 sm:py-10"
+      className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10"
     >
       {/* Cabecera */}
       <header className="rounded-3xl border border-[#10B981]/35 bg-[#111922]/90 p-6 sm:p-8">
@@ -135,8 +134,18 @@ export function EvidencePage() {
         </div>
       </section>
 
-      {/* Bloque Principal CAMPO-004 con Gráfica (Selector de 4 despliegues + Suelo A/B + Tabla) */}
-      <FieldEvidenceSection showChart />
+      {/* Gráfica Interactiva Real (4 despliegues CAMPO-001..004) */}
+      <section id="evidencia-campo" className="scroll-reveal py-4">
+        <SectionHeader
+          code="// TELEMETRÍA VERIFICADA"
+          title="Series Reales en Campo (CAMPO-001 a CAMPO-004)"
+          subtitle="Explora las curvas reales de suelo, temperatura, humedad relativa, presión barométrica y VPD registradas fuera del escritorio."
+          accent="emerald"
+        />
+        <div className="bio-panel-savia rounded-3xl p-6 sm:p-8">
+          <FieldTelemetryChart />
+        </div>
+      </section>
 
       {/* Transparencia Forense: 4 hallazgos reales */}
       <section className="rounded-3xl border border-[#FACC15]/30 bg-[#111922]/90 p-6 sm:p-8">

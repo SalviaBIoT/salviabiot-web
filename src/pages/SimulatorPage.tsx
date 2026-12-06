@@ -1,4 +1,4 @@
-import { ArrowRight, FlaskConical, Pause, Play, Send } from "lucide-react";
+﻿import { ArrowRight, FlaskConical, Pause, Play, Send } from "lucide-react";
 import { Link } from "react-router-dom";
 import { MandarinSimulator } from "../components/sections/MandarinSimulator";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -22,9 +22,7 @@ export function SimulatorPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <div
-        id="contenido-principal"
-        tabIndex={-1}
-        className="flex flex-col justify-between gap-4 rounded-3xl border border-[#F97316]/35 bg-[#111922]/85 p-6 outline-none sm:flex-row sm:items-end sm:p-8"
+        className="flex flex-col justify-between gap-4 rounded-3xl border border-[#F97316]/35 bg-[#111922]/85 p-6 sm:flex-row sm:items-end sm:p-8"
       >
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/45 bg-[#F97316]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#FB923C] uppercase">
@@ -85,8 +83,8 @@ export function SimulatorPage({
           >
             <span>
               Ver arquitectura{" "}
-              <span className="text-[#059669]">Savia</span> &amp;{" "}
-              <span className="text-[#EA580C]">Mandarín</span>
+              <span className="text-[#065F46]">Savia</span> &amp;{" "}
+              <span className="text-[#9A3412]">Mandarín</span>
             </span>
             <ArrowRight className="h-3.5 w-3.5 text-[#0B1117]" aria-hidden="true" />
           </Link>

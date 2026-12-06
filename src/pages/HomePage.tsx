@@ -28,7 +28,7 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
         <FieldEvidenceSection compact />
 
         {/* Banda CTA Dual Final del Hub */}
-        <section className="scroll-reveal py-10">
+        <section className="scroll-reveal pt-10 pb-16 sm:pb-20">
           <div className="surface-gradient-card rounded-3xl border border-white/[0.1] bg-[linear-gradient(125deg,rgba(16,185,129,0.14)_0%,rgba(17,25,34,0.94)_52%,rgba(249,115,22,0.14)_100%)] p-6 shadow-[0_18px_48px_rgba(0,0,0,0.45)] sm:p-8">
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">

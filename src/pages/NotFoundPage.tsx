@@ -1,4 +1,4 @@
-import { ArrowLeft, Compass, Cpu, Send, Sparkles } from "lucide-react";
+﻿import { ArrowLeft, Compass, Cpu, Send, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../hooks/usePageMeta";
 
@@ -12,9 +12,7 @@ export function NotFoundPage() {
 
   return (
     <section
-      id="contenido-principal"
-      tabIndex={-1}
-      className="mx-auto flex max-w-3xl flex-col items-center px-4 py-20 text-center outline-none sm:px-6 sm:py-28"
+      className="mx-auto flex max-w-3xl flex-col items-center px-4 py-20 text-center sm:px-6 sm:py-28"
     >
       <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/40 bg-[#F97316]/12 px-4 py-1.5 font-mono text-xs font-bold tracking-[0.16em] text-[#FB923C] uppercase">
         <Compass className="h-3.5 w-3.5" aria-hidden="true" />

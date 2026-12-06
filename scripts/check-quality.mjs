@@ -112,6 +112,82 @@ if (!fs.existsSync(DIST)) {
       errors.push("Inline executable <script> found in dist/index.html (violates CSP script-src 'self').");
     }
   }
+
+  // 3d. Verify evidence block deduplication across prerendered routes
+  const evidenceHeading = "Nodo TerraBit INTI v4.5 validado";
+  const routesWithHeading = [];
+  for (const routePath of locs) {
+    const relHtml =
+      routePath === "/" ? "index.html" : path.join(routePath.replace(/^\//, ""), "index.html");
+    const fullHtml = path.join(DIST, relHtml);
+    if (fs.existsSync(fullHtml) && fs.readFileSync(fullHtml, "utf-8").includes(evidenceHeading)) {
+      routesWithHeading.push(routePath);
+    }
+  }
+  if (routesWithHeading.length > 1) {
+    errors.push(`Evidence block duplicated across routes: ${routesWithHeading.join(", ")}`);
+  }
+
+  // 3e. Verify CSV datasets exist in public/data and dist/data and match expected raw row counts
+  const expectedCsvs = [
+    ["CAMPO-001_TerraBit_Mayo_2026.csv", 608],
+    ["CAMPO-002_TerraBit_Julio_2026.csv", 834],
+    ["CAMPO-003_TerraBit_Octubre_2026.csv", 687],
+    ["CAMPO-004_TerraBit_INTI_Nov2026.csv", 1146],
+  ];
+  for (const [csvName, expectedRows] of expectedCsvs) {
+    const pubCsv = path.join(PUBLIC, "data", csvName);
+    const distCsv = path.join(DIST, "data", csvName);
+    if (!fs.existsSync(pubCsv) || !fs.existsSync(distCsv)) {
+      errors.push(`Missing CSV dataset ${csvName} in public/data or dist/data`);
+      continue;
+    }
+    const dataRows = fs.readFileSync(pubCsv, "utf-8").trim().split(/\r?\n/).length - 1;
+    if (dataRows !== expectedRows) {
+      errors.push(`CSV row count mismatch in ${csvName}: expected ${expectedRows}, got ${dataRows}`);
+    }
+  }
+
+  // 3f. Verify site.webmanifest completeness and icon files
+  const manifestPath = path.join(PUBLIC, "site.webmanifest");
+  if (!fs.existsSync(manifestPath)) {
+    errors.push("Missing public/site.webmanifest");
+  } else {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
+    for (const field of ["id", "name", "short_name", "start_url", "scope", "description", "lang"]) {
+      if (!manifest[field]) errors.push(`site.webmanifest missing required field: ${field}`);
+    }
+    for (const icon of manifest.icons ?? []) {
+      const iconFile = path.join(PUBLIC, icon.src.replace(/^\//, ""));
+      if (!fs.existsSync(iconFile)) {
+        errors.push(`site.webmanifest icon missing on disk: ${icon.src}`);
+      }
+    }
+  }
+
+  // 3g. Verify security headers and CSV 301 redirects in vercel.json
+  const globalHeaders = (vercelConfig.headers ?? []).find((h) => h.source === "/(.*)")?.headers ?? [];
+  const headerKeys = new Set(globalHeaders.map((h) => h.key));
+  for (const reqKey of [
+    "Strict-Transport-Security",
+    "Content-Security-Policy",
+    "X-Content-Type-Options",
+    "Permissions-Policy",
+    "Cross-Origin-Opener-Policy",
+  ]) {
+    if (!headerKeys.has(reqKey)) errors.push(`vercel.json missing security header: ${reqKey}`);
+  }
+  const redirectSources = new Set((vercelConfig.redirects ?? []).map((r) => r.source));
+  for (const legacyCsv of [
+    "/data/CAMPO-001_TerraBit_INTI_Nov2026.csv",
+    "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
+    "/data/CAMPO-000B_TerraBit_Julio_2026.csv",
+    "/data/CAMPO-000A_TerraBit_Mayo_2026.csv",
+  ]) {
+    if (!redirectSources.has(legacyCsv)) {
+      errors.push(`vercel.json missing 301 redirect for legacy CSV: ${legacyCsv}`);
+    }
+  }
 }
 
 if (errors.length > 0) {
@@ -119,4 +195,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log("Quality check passed: 0 mojibake, 0 <=11px fonts, all SSG routes, hreflang, canonical, sitemap & CSP verified.");
+console.log("Quality check passed: 0 mojibake, 0 <=11px fonts, all SSG routes, hreflang, canonical, sitemap, CSP, CSVs, manifest & headers verified.");

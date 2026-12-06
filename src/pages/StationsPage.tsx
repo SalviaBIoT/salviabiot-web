@@ -1,4 +1,4 @@
-import { ArrowRight, Cpu, Layers } from "lucide-react";
+﻿import { ArrowRight, Cpu, Layers } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { StationConfiguratorModule } from "../components/sections/StationConfiguratorModule";
 import { StationSelectorAndTable } from "../components/sections/StationSelectorAndTable";
@@ -29,9 +29,7 @@ export function StationsPage() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       {/* Cabecera de módulo */}
       <div
-        id="contenido-principal"
-        tabIndex={-1}
-        className="mb-4 rounded-3xl border border-[#AD703B]/35 bg-[#111922]/85 p-6 outline-none sm:p-8"
+        className="mb-4 rounded-3xl border border-[#AD703B]/35 bg-[#111922]/85 p-6 sm:p-8"
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-[#AD703B]/45 bg-[#AD703B]/15 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#D4955E] uppercase">
           <Cpu className="h-3.5 w-3.5" aria-hidden="true" />

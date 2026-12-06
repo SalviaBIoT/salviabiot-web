@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArrowRight,
   Cpu,
   ExternalLink,
@@ -65,9 +65,7 @@ export function TeamPage() {
 
   return (
     <div
-      id="contenido-principal"
-      tabIndex={-1}
-      className="mx-auto max-w-5xl space-y-8 px-4 py-8 outline-none sm:px-6 sm:py-12"
+      className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-12"
     >
       <header className="rounded-3xl border border-[#10B981]/30 bg-gradient-to-br from-[#111922]/95 via-[#101C22]/95 to-[#111922]/95 p-6 sm:p-8">
         <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#10B981]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">

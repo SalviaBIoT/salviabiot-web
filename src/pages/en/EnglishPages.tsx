@@ -558,8 +558,11 @@ export function EnTermsPage() {
           outputs are decision-support tools and do not replace certified agronomic or laboratory testing.
         </p>
         <p>
-          <strong>Open Licenses:</strong> Web portal source code is licensed under MIT; open field
-          datasets under CC BY 4.0.
+          <strong>Open Licenses:</strong> TerraBit Nodo INTI &amp; SalviaBIoT_Core firmware are
+          licensed under <strong>Apache-2.0</strong>; web portal source code (<code>salviabiot-web</code>)
+          under <strong>MIT</strong>; open field datasets (<code>CAMPO-001..004</code>) under{" "}
+          <strong>CC BY 4.0</strong>; and <code>SalviaBIoT_Platform</code> remains proprietary with
+          all rights reserved.
         </p>
         <p>
           <strong>Trademarks:</strong> The SalviaBIoT name, wordmarks, station badges, and Savia /

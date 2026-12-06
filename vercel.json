@@ -12,11 +12,15 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
         },
         {
           "key": "Strict-Transport-Security",
-          "value": "max-age=63072000; includeSubDomains; preload"
+          "value": "max-age=31536000; includeSubDomains"
         },
         {
           "key": "Content-Security-Policy",
@@ -41,12 +45,46 @@
           "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
+    },
+    {
+      "source": "/(site.webmanifest)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        }
+      ]
     }
   ],
   "redirects": [
     {
       "source": "/ia",
       "destination": "/inteligencia",
+      "permanent": true
+    },
+    {
+      "source": "/data/CAMPO-001_TerraBit_INTI_Nov2026.csv",
+      "destination": "/data/CAMPO-004_TerraBit_INTI_Nov2026.csv",
+      "permanent": true
+    },
+    {
+      "source": "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
+      "destination": "/data/CAMPO-003_TerraBit_Octubre_2026.csv",
+      "permanent": true
+    },
+    {
+      "source": "/data/CAMPO-000B_TerraBit_Julio_2026.csv",
+      "destination": "/data/CAMPO-002_TerraBit_Julio_2026.csv",
+      "permanent": true
+    },
+    {
+      "source": "/data/CAMPO-000A_TerraBit_Mayo_2026.csv",
+      "destination": "/data/CAMPO-001_TerraBit_Mayo_2026.csv",
+      "permanent": true
+    },
+    {
+      "source": "/data/CAMPO-001_README.txt",
+      "destination": "/data/README.md",
       "permanent": true
     }
   ],

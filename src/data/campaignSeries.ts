@@ -2427,7 +2427,7 @@ export const CAMPAIGN_DATASETS: CampaignChartDataset[] = [
     windowLabel: "09–11 may 2026 · 50,50 h",
     samples: 608,
     cadenceNote: "Cadencia exacta 5,0 min · 0 pausas > 5 min · VPD calculado Tetens",
-    csvUrl: "/data/CAMPO-000A_TerraBit_Mayo_2026.csv",
+    csvUrl: "/data/CAMPO-001_TerraBit_Mayo_2026.csv",
     series: HIST_MAY_2026_SERIES,
   },
   {
@@ -2437,7 +2437,7 @@ export const CAMPAIGN_DATASETS: CampaignChartDataset[] = [
     windowLabel: "20–28 jul 2026 · 207,66 h",
     samples: 834,
     cadenceNote: "Cadencia ~15,1 min · 0 pausas > 30 min en 8,65 días",
-    csvUrl: "/data/CAMPO-000B_TerraBit_Julio_2026.csv",
+    csvUrl: "/data/CAMPO-002_TerraBit_Julio_2026.csv",
     series: HIST_JUL_2026_SERIES,
   },
   {
@@ -2447,7 +2447,7 @@ export const CAMPAIGN_DATASETS: CampaignChartDataset[] = [
     windowLabel: "18–25 oct 2026 · 177,03 h",
     samples: 687,
     cadenceNote: "Cadencia ~15,2 min · 1 única pausa de 5,03 h el 22 oct (resto continuo)",
-    csvUrl: "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
+    csvUrl: "/data/CAMPO-003_TerraBit_Octubre_2026.csv",
     series: HIST_OCT_2026_SERIES,
   },
   {

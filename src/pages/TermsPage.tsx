@@ -1,4 +1,4 @@
-import { ArrowLeft, FileText } from "lucide-react";
+﻿import { ArrowLeft, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -13,9 +13,7 @@ export function TermsPage() {
 
   return (
     <section
-      id="contenido-principal"
-      tabIndex={-1}
-      className="mx-auto max-w-4xl px-4 py-10 outline-none sm:px-6 sm:py-14"
+      className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14"
     >
       <Link
         to="/"
@@ -74,32 +72,60 @@ export function TermsPage() {
             <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
               3. Propiedad Intelectual y Licencias
             </h2>
-            <ul className="mt-2 list-disc space-y-1.5 pl-5">
-              <li>
-                <strong className="text-[#F8FAFC]">
-                  Firmware embebido (Estacion_TerraBit_Inti y SalviaBIoT_Core):
-                </strong>{" "}
-                licenciado bajo <strong>Apache License 2.0</strong>.
-              </li>
-              <li>
-                <strong className="text-[#F8FAFC]">
-                  Código fuente de este portal (salviabiot-web):
-                </strong>{" "}
-                licenciado bajo <strong>MIT License</strong>.
-              </li>
-              <li>
-                <strong className="text-[#F8FAFC]">
-                  Plataforma SalviaBIoT_Platform (Savia &amp; Mandarín):
-                </strong>{" "}
-                software propietario con todos los derechos reservados.
-              </li>
-              <li>
-                <strong className="text-[#F8FAFC]">Marca e Identidad Visual:</strong>{" "}
-                el nombre SalviaBIoT, logotipos, insignias de estaciones y los
-                personajes Savia y Mandarín son activos reservados de{" "}
-                {SITE_CONFIG.founder}.
-              </li>
-            </ul>
+            <div className="mt-3 overflow-x-auto rounded-2xl border border-white/[0.08]">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="border-b border-white/[0.08] bg-[#0B1117]/80 font-mono text-xs text-[#94A3B8] uppercase">
+                  <tr>
+                    <th className="px-4 py-3">Activo</th>
+                    <th className="px-4 py-3">Licencia</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.08]">
+                  <tr>
+                    <td className="px-4 py-3 font-semibold text-[#F8FAFC]">
+                      Firmware TerraBit Nodo INTI y SalviaBIoT_Core
+                    </td>
+                    <td className="px-4 py-3">
+                      <strong>Apache License 2.0</strong> (ver <code>LICENSE</code> y{" "}
+                      <code>NOTICE</code> en el repositorio)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-semibold text-[#F8FAFC]">
+                      Datasets CAMPO-001 a CAMPO-004 (CSV)
+                    </td>
+                    <td className="px-4 py-3">
+                      <strong>CC BY 4.0</strong> (cita sugerida:{" "}
+                      <em>SalviaBIoT (2026) — salviabiot.com/evidencia</em>)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-semibold text-[#F8FAFC]">
+                      Código fuente del portal web (salviabiot-web)
+                    </td>
+                    <td className="px-4 py-3">
+                      <strong>MIT License</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-semibold text-[#F8FAFC]">
+                      Plataforma SalviaBIoT_Platform (Savia &amp; Mandarín)
+                    </td>
+                    <td className="px-4 py-3">
+                      Software propietario · Todos los derechos reservados
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-semibold text-[#F8FAFC]">
+                      Marca SalviaBIoT, logotipos, insignias y nombres de estación
+                    </td>
+                    <td className="px-4 py-3">
+                      Todos los derechos reservados ({SITE_CONFIG.founder})
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section>

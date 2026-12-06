@@ -1,11 +1,20 @@
 {
+  "id": "/",
   "name": "SalviaBIoT — De Sensores a Decisiones",
   "short_name": "SalviaBIoT",
-  "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ],
+  "description": "Monitoreo ambiental de suelo, agua y microclima hecho en Colombia: estaciones TerraBit, plataforma Savia y copiloto Mandarín.",
+  "lang": "es-CO",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
   "theme_color": "#0B1117",
   "background_color": "#0B1117",
-  "display": "standalone"
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

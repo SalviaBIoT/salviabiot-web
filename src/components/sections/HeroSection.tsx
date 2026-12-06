@@ -93,11 +93,7 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
           </p>
 
           {/* Único H1 de la Home: Lema Central */}
-          <h1
-            id="contenido-principal"
-            tabIndex={-1}
-            className="font-display mt-2 text-3xl font-extrabold tracking-[-0.03em] text-[#F8FAFC] drop-shadow-[0_2px_18px_rgba(11,17,23,0.85)] outline-none sm:text-5xl lg:text-[3.2rem]"
-          >
+          <h1 className="font-display mt-2 text-3xl font-extrabold tracking-[-0.03em] text-[#F8FAFC] drop-shadow-[0_2px_18px_rgba(11,17,23,0.85)] sm:text-5xl lg:text-[3.2rem]">
             De <span className="text-[#34D399]">Sensores</span> a{" "}
             <span className="text-[#FACC15]">Decisiones</span>
           </h1>

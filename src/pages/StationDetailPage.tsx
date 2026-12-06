@@ -1,4 +1,4 @@
-import {
+﻿import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
@@ -73,9 +73,7 @@ export function StationDetailPage() {
 
   return (
     <article
-      id="contenido-principal"
-      tabIndex={-1}
-      className="mx-auto max-w-5xl px-4 py-8 outline-none sm:px-6 sm:py-12"
+      className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12"
     >
       {/* Migas de pan */}
       <nav

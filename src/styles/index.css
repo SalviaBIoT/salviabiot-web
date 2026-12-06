@@ -36,6 +36,9 @@
   --accent-earth: #D4955E;
   --accent-savia: #34D399;
   --accent-mandarin: #FB923C;
+  --accent-green: #10B981;
+  --accent-orange: #FB923C;
+  --accent-copper: #D4955E;
   --accent-yaku: #38BDF8;
   --accent-wayra: #CBD5E1;
   --accent-inti: #FDE047;
@@ -414,6 +417,7 @@ html[data-theme="light"] dialog.cyber-dialog :where([class*="text-[#34D399]"]) {
    ========================================================================== */
 html[data-theme="light"] {
   color-scheme: light;
+  --page-bg-light: #E4E9F0;
   --bg-void: #E4E9F0;
   --bg-surface: #FFFFFF;
   --bg-elevated: #F1F5F9;
@@ -422,8 +426,11 @@ html[data-theme="light"] {
   --card-bg-active: #F1F5F9;
   --card-border-subtle: #CBD5E1;
   --accent-earth: #92400E;
-  --accent-savia: #047857;
-  --accent-mandarin: #C2410C;
+  --accent-savia: #065F46;
+  --accent-mandarin: #9A3412;
+  --accent-green: #065F46;
+  --accent-orange: #9A3412;
+  --accent-copper: #92400E;
   --accent-yaku: #0369A1;
   --accent-wayra: #334155;
   --accent-inti: #854D0E;
@@ -431,6 +438,18 @@ html[data-theme="light"] {
   --text-secondary: #1E293B;
   --text-muted: #475569;
   scrollbar-color: #94A3B8 #E4E9F0;
+}
+
+html[data-theme="light"] .keep-dark {
+  --accent-savia: #34D399;
+  --accent-mandarin: #FB923C;
+  --accent-earth: #D4955E;
+  --accent-green: #10B981;
+  --accent-orange: #FB923C;
+  --accent-copper: #D4955E;
+  --text-main: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
 }
 
 html[data-theme="light"] .skip-link:focus {
@@ -479,12 +498,12 @@ html[data-theme="light"] main :where([class*="text-[#94A3B8]"]):not(.keep-dark):
   color: #475569;
 }
 
-html[data-theme="light"] main :where([class*="text-[#34D399]"], [class*="text-[#10B981]"]):not(.keep-dark):not(.keep-dark *) {
-  color: #047857;
+html[data-theme="light"] main :where([class*="text-[#34D399]"], [class*="text-[#10B981]"], [class*="text-[#059669]"]):not(.keep-dark):not(.keep-dark *) {
+  color: var(--accent-green);
 }
 
-html[data-theme="light"] main :where([class*="text-[#FB923C]"], [class*="text-[#F97316]"]):not(.keep-dark):not(.keep-dark *) {
-  color: #C2410C;
+html[data-theme="light"] main :where([class*="text-[#FB923C]"], [class*="text-[#F97316]"], [class*="text-[#EA580C]"]):not(.keep-dark):not(.keep-dark *) {
+  color: var(--accent-orange);
 }
 
 html[data-theme="light"] main :where([class*="text-[#FACC15]"], [class*="text-[#FDE047]"], [class*="text-[#FDE68A]"]):not(.keep-dark):not(.keep-dark *) {
@@ -492,7 +511,7 @@ html[data-theme="light"] main :where([class*="text-[#FACC15]"], [class*="text-[#
 }
 
 html[data-theme="light"] main :where([class*="text-[#D4955E]"], [class*="text-[#AD703B]"], [class*="text-[#E5B88E]"]):not(.keep-dark):not(.keep-dark *) {
-  color: #92400E;
+  color: var(--accent-copper);
 }
 
 html[data-theme="light"] main :where([class*="text-[#38BDF8]"], [class*="text-[#7DD3FC]"]):not(.keep-dark):not(.keep-dark *) {
@@ -504,6 +523,63 @@ html[data-theme="light"] main .keep-dark {
   background-color: #0B1117 !important;
   color: #F8FAFC !important;
   border-color: #334155 !important;
+}
+
+.keep-dark :where([class*="text-[#AD703B]"]) {
+  color: var(--accent-copper);
+}
+
+/* ==========================================================================
+   Transición suave Hero → Fondo Claro y Footer (solo Modo Campo claro)
+   ========================================================================== */
+html[data-theme="light"] #top {
+  position: relative;
+  padding-bottom: clamp(7rem, 18vh, 12rem);
+}
+
+html[data-theme="light"] #top::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  z-index: 1;
+  height: clamp(8rem, 22vh, 14rem);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(11 17 23 / 0) 0%,
+    rgb(228 233 240 / 0.04) 12%,
+    rgb(228 233 240 / 0.15) 25%,
+    rgb(228 233 240 / 0.35) 40%,
+    rgb(228 233 240 / 0.58) 55%,
+    rgb(228 233 240 / 0.78) 70%,
+    rgb(228 233 240 / 0.93) 85%,
+    var(--page-bg-light) 100%
+  );
+}
+
+html[data-theme="light"] footer {
+  position: relative;
+  border-top: 0;
+  margin-top: clamp(7rem, 14vh, 10rem);
+}
+
+html[data-theme="light"] footer::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100% 0;
+  height: clamp(7rem, 14vh, 10rem);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(228 233 240 / 0) 0%,
+    rgb(11 17 23 / 0.04) 12%,
+    rgb(11 17 23 / 0.15) 25%,
+    rgb(11 17 23 / 0.35) 40%,
+    rgb(11 17 23 / 0.58) 55%,
+    rgb(11 17 23 / 0.78) 70%,
+    rgb(11 17 23 / 0.93) 85%,
+    #0B1117 100%
+  );
 }
 
 /* ==========================================================================

@@ -1,4 +1,4 @@
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+﻿import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -13,9 +13,7 @@ export function PrivacyPage() {
 
   return (
     <section
-      id="contenido-principal"
-      tabIndex={-1}
-      className="mx-auto max-w-4xl px-4 py-10 outline-none sm:px-6 sm:py-14"
+      className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14"
     >
       <Link
         to="/"

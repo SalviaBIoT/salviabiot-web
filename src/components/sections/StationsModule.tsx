@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2, Cpu, MapPin, Shield } from "lucide-react";
 import { type KeyboardEvent, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { STATIONS, type StationId } from "../../data/ecosystem";
+import { BrandMark } from "../common/BrandMark";
 import { MaturityBadge } from "../common/MaturityBadge";
 import { SectionHeader } from "../common/SectionHeader";
 
@@ -75,7 +76,13 @@ export function StationsModule({
               id={`tab-station-${station.id}`}
               type="button"
               role="tab"
-              aria-label={`${station.name} — ${station.domain}`}
+              aria-label={`${station.name}, ${station.domain.toLowerCase()}. ${
+                station.maturity === "validado"
+                  ? "Estación validada en campo"
+                  : station.maturity === "diseno" || station.maturity === "banco"
+                    ? "Estación en diseño"
+                    : "Estación en hoja de ruta"
+              }`}
               aria-selected={isActive}
               aria-controls={`panel-station-${station.id}`}
               tabIndex={isActive ? 0 : -1}
@@ -94,10 +101,9 @@ export function StationsModule({
                   : "none",
               }}
             >
-              <img
-                src={station.svgPath}
-                alt=""
-                aria-hidden="true"
+              <BrandMark
+                name={station.id}
+                mode="labelled"
                 className="h-10 w-10 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
               />
               <div className="min-w-0">

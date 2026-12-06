@@ -12,8 +12,8 @@ export interface CampaignCatalogEntry {
 export const CAMPAIGNS_CATALOG: CampaignCatalogEntry[] = [
   {
     publicCode: "CAMPO-001",
-    fileCode: "CAMPO-000A",
-    csvFile: "/data/CAMPO-000A_TerraBit_Mayo_2026.csv",
+    fileCode: "CAMPO-001",
+    csvFile: "/data/CAMPO-001_TerraBit_Mayo_2026.csv",
     windowDates: "09–11 may 2026",
     hwFwVersion: "TerraBit v4.1",
     rawCsvRows: 608,
@@ -22,8 +22,8 @@ export const CAMPAIGNS_CATALOG: CampaignCatalogEntry[] = [
   },
   {
     publicCode: "CAMPO-002",
-    fileCode: "CAMPO-000B",
-    csvFile: "/data/CAMPO-000B_TerraBit_Julio_2026.csv",
+    fileCode: "CAMPO-002",
+    csvFile: "/data/CAMPO-002_TerraBit_Julio_2026.csv",
     windowDates: "20–28 jul 2026",
     hwFwVersion: "TerraBit v4.2",
     rawCsvRows: 834,
@@ -32,8 +32,8 @@ export const CAMPAIGNS_CATALOG: CampaignCatalogEntry[] = [
   },
   {
     publicCode: "CAMPO-003",
-    fileCode: "CAMPO-000C",
-    csvFile: "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
+    fileCode: "CAMPO-003",
+    csvFile: "/data/CAMPO-003_TerraBit_Octubre_2026.csv",
     windowDates: "18–25 oct 2026",
     hwFwVersion: "TerraBit v4.4",
     rawCsvRows: 687,
@@ -42,8 +42,8 @@ export const CAMPAIGNS_CATALOG: CampaignCatalogEntry[] = [
   },
   {
     publicCode: "CAMPO-004",
-    fileCode: "CAMPO-001 (archivo)",
-    csvFile: "/data/CAMPO-001_TerraBit_INTI_Nov2026.csv",
+    fileCode: "CAMPO-004",
+    csvFile: "/data/CAMPO-004_TerraBit_INTI_Nov2026.csv",
     windowDates: "11–15 nov 2026",
     hwFwVersion: "TerraBit INTI v4.5",
     rawCsvRows: 1146,

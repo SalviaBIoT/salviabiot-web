@@ -23,81 +23,139 @@ export function FieldEvidenceSection({
       />
 
       <div className="bio-panel-savia rounded-3xl p-6 sm:p-8">
-        <div className="grid items-start gap-8 lg:grid-cols-12">
-          {/* Izquierda: Narrativa verificada + métricas CAMPO-001 */}
-          <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/40 bg-[#10B981]/12 px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase">
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Reporte {FIELD_EVIDENCE.reportCode}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#0B1117]/80 px-3 py-1 font-mono text-xs text-[#CBD5E1]">
-                <MapPin className="h-3.5 w-3.5 text-[#FACC15]" aria-hidden="true" />
-                <span>{FIELD_EVIDENCE.territory}</span>
-              </span>
+        {compact ? (
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/40 bg-[#10B981]/12 px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Reporte {FIELD_EVIDENCE.reportCode}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#0B1117]/80 px-3 py-1 font-mono text-xs text-[#CBD5E1]">
+                  <MapPin className="h-3.5 w-3.5 text-[#FACC15]" aria-hidden="true" />
+                  <span>{FIELD_EVIDENCE.territory}</span>
+                </span>
+              </div>
+
+              <Link
+                to="/evidencia"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#10B981]/40 bg-[#10B981]/12 px-4 py-2 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/20"
+              >
+                <span>Ver datos y fallos</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
 
-            <h3 className="mt-4 font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
+            <h3 className="font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
               {FIELD_EVIDENCE.nodeLabel} validado en condiciones reales
             </h3>
 
-            <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-              {compact
-                ? "Validación continua a 5 V en Pereira (~1.395 m s. n. m.): 97,14 h netas, 1.144 muestras válidas y 0 errores de bus I2C/1-Wire."
-                : FIELD_EVIDENCE.summary}
-            </p>
-
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              {FIELD_EVIDENCE.metrics.map((metric) => (
-                <div
-                  key={metric.id}
-                  className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4"
-                >
-                  <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
-                    {metric.label}
-                  </p>
-                  <p
-                    className={`tabular-nums mt-1 font-mono text-xl font-extrabold sm:text-2xl ${metric.accent}`}
-                  >
-                    {metric.value}
-                  </p>
-                  <p className="mt-1 text-xs text-[#CBD5E1]">{metric.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Derecha: Espacio preparado para fotografía real de campo + enlace */}
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-dashed border-[#10B981]/30 bg-[#0B1117]/85 p-5 lg:col-span-5">
-            <div>
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-[#34D399] uppercase">
-                <Camera className="h-4 w-4" aria-hidden="true" />
-                <span>Documentación Visual &amp; Gráfica Real</span>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
+                <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
+                  OPERACIÓN CONTINUA
+                </p>
+                <p className="tabular-nums mt-1 font-mono text-xl font-extrabold text-[#34D399] sm:text-2xl">
+                  97,14 h continuas
+                </p>
+                <p className="mt-1 text-xs text-[#CBD5E1]">
+                  ~99,6 % disponibilidad (1.144 / 1.147 ciclos)
+                </p>
               </div>
-              <h4 className="mt-3 font-display text-lg font-bold text-[#F8FAFC]">
-                Telemetría verificada + Galería territorial
-              </h4>
-              <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
-                En SalviaBIoT no usamos fotografías de banco ni métricas
-                inventadas. Explora los{" "}
-                <strong className="text-[#F8FAFC]">4 despliegues en campo</strong>{" "}
-                (destacando <strong className="text-[#F8FAFC]">CAMPO-003</strong>{" "}
-                de octubre y <strong className="text-[#F8FAFC]">CAMPO-004</strong>{" "}
-                forense de noviembre) junto a la bitácora visual con{" "}
-                <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong>.
-              </p>
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
+                <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
+                  INTEGRIDAD DE BUS
+                </p>
+                <p className="tabular-nums mt-1 font-mono text-xl font-extrabold text-[#FACC15] sm:text-2xl">
+                  0 errores de bus
+                </p>
+                <p className="mt-1 text-xs text-[#CBD5E1]">
+                  I²C / 1-Wire sin bloqueos en 4 días
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
+                <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
+                  EFICIENCIA EN BORDE
+                </p>
+                <p className="tabular-nums mt-1 font-mono text-xl font-extrabold text-[#38BDF8] sm:text-2xl">
+                  2,02 % duty cycle
+                </p>
+                <p className="mt-1 text-xs text-[#CBD5E1]">
+                  6,18 s activo · 300 s Deep Sleep
+                </p>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-2.5 border-t border-white/[0.08] pt-4">
-              {compact ? (
-                <Link
-                  to="/evidencia"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#10B981]/40 bg-[#10B981]/12 px-4 py-2 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/20"
-                >
-                  <span>Explorar gráfica real &amp; galería</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              ) : (
+            <p className="text-sm leading-relaxed text-[#CBD5E1]">
+              CAMPO-004: estabilidad de firmware, energía y bus validada; humedad
+              volumétrica calibrada llega con CAMPO-005.
+            </p>
+          </div>
+        ) : (
+          <div className="grid items-start gap-8 lg:grid-cols-12">
+            {/* Izquierda: Narrativa verificada + métricas CAMPO-004 */}
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/40 bg-[#10B981]/12 px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Reporte {FIELD_EVIDENCE.reportCode}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#0B1117]/80 px-3 py-1 font-mono text-xs text-[#CBD5E1]">
+                  <MapPin className="h-3.5 w-3.5 text-[#FACC15]" aria-hidden="true" />
+                  <span>{FIELD_EVIDENCE.territory}</span>
+                </span>
+              </div>
+
+              <h3 className="mt-4 font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
+                {FIELD_EVIDENCE.nodeLabel} validado en condiciones reales
+              </h3>
+
+              <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+                {FIELD_EVIDENCE.summary}
+              </p>
+
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                {FIELD_EVIDENCE.metrics.map((metric) => (
+                  <div
+                    key={metric.id}
+                    className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4"
+                  >
+                    <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
+                      {metric.label}
+                    </p>
+                    <p
+                      className={`tabular-nums mt-1 font-mono text-xl font-extrabold sm:text-2xl ${metric.accent}`}
+                    >
+                      {metric.value}
+                    </p>
+                    <p className="mt-1 text-xs text-[#CBD5E1]">{metric.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Derecha: Espacio preparado para fotografía real de campo + enlace */}
+            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-dashed border-[#10B981]/30 bg-[#0B1117]/85 p-5 lg:col-span-5">
+              <div>
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-[#34D399] uppercase">
+                  <Camera className="h-4 w-4" aria-hidden="true" />
+                  <span>Documentación Visual &amp; Gráfica Real</span>
+                </div>
+                <h4 className="mt-3 font-display text-lg font-bold text-[#F8FAFC]">
+                  Telemetría verificada + Galería territorial
+                </h4>
+                <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
+                  En SalviaBIoT no usamos fotografías de banco ni métricas
+                  inventadas. Explora los{" "}
+                  <strong className="text-[#F8FAFC]">4 despliegues en campo</strong>{" "}
+                  (destacando <strong className="text-[#F8FAFC]">CAMPO-003</strong>{" "}
+                  de octubre y <strong className="text-[#F8FAFC]">CAMPO-004</strong>{" "}
+                  forense de noviembre) junto a la bitácora visual con{" "}
+                  <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong>.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5 border-t border-white/[0.08] pt-4">
                 <Link
                   to="/pilotos?tipo=Conservaci%C3%B3n%20%2F%20P%C3%A1ramo"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#10B981] px-4 py-2 font-mono text-xs font-bold text-[#04130D] transition-colors hover:bg-[#34D399]"
@@ -105,12 +163,12 @@ export function FieldEvidenceSection({
                   <span>Proponer territorio para piloto</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
-              )}
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
-        {/* Gráfica interactiva real CAMPO-001 */}
+        {/* Gráfica interactiva real CAMPO-004 */}
         {showChart && <FieldTelemetryChart />}
       </div>
     </section>

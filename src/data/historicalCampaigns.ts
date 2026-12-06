@@ -33,7 +33,7 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
     continuityNote:
       "Serie estable de referencia con cadencia mediana ~15,2 min (909 s). Solo 1 pausa de 5,03 h el 22 oct (01:22–06:24); resto de la semana continuo.",
     variables: "Humedad A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
-    csvUrl: "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
+    csvUrl: "/data/CAMPO-003_TerraBit_Octubre_2026.csv",
   },
   {
     id: "campo-004-nov",
@@ -46,7 +46,7 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
     continuityNote:
       "1 única brecha de instalación (18,95 min al sembrar sondas) y 1 ciclo perdido en 4 días (~99,6 % disponibilidad). 0 errores de bus I2C/1-Wire.",
     variables: "Suelo A/B, Temp. Raíz, Temp. Aire, HR, Presión, VPD",
-    csvUrl: "/data/CAMPO-001_TerraBit_INTI_Nov2026.csv",
+    csvUrl: "/data/CAMPO-004_TerraBit_INTI_Nov2026.csv",
   },
   {
     id: "campo-002-jul",
@@ -59,7 +59,7 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
     continuityNote:
       "Muestreo cada ~15 min sin saltos negativos ni cortes mayores (brecha máxima de 24 min). Alimentación fija 5 V.",
     variables: "Humedad A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
-    csvUrl: "/data/CAMPO-000B_TerraBit_Julio_2026.csv",
+    csvUrl: "/data/CAMPO-002_TerraBit_Julio_2026.csv",
   },
   {
     id: "campo-001-may",
@@ -72,7 +72,7 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
     continuityNote:
       "0 brechas > 15 min y 0 saltos negativos. Primera validación continua en campo de doble sonda de suelo + DS18B20.",
     variables: "Suelo A/B, Temp. Aire, HR, Presión, Temp. Raíz",
-    csvUrl: "/data/CAMPO-000A_TerraBit_Mayo_2026.csv",
+    csvUrl: "/data/CAMPO-001_TerraBit_Mayo_2026.csv",
   },
 ];
 

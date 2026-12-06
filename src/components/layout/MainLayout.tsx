@@ -34,7 +34,7 @@ export function MainLayout({
         onOpenPlatformGateway={onOpenPlatformGateway}
       />
 
-      <main className="flex-1">
+      <main id="contenido-principal" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
 

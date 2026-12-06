@@ -26,8 +26,8 @@ export const CAMPO_001_META = {
   altitudeEstimateM: 1395,
   infiltrationBucket: "14/11 10:00",
   powerNote: "Alimentación continua 5 V · ciclo real ≈ 306,18 s",
-  csvUrl: "/data/CAMPO-001_TerraBit_INTI_Nov2026.csv",
-  readmeUrl: "/data/CAMPO-001_README.txt",
+  csvUrl: "/data/CAMPO-004_TerraBit_INTI_Nov2026.csv",
+  readmeUrl: "/data/README.md",
 } as const;
 
 export const CAMPO_001_SERIES: CampoTelemetryPoint[] = [

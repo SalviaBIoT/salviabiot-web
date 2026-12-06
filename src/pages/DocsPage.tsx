@@ -1,4 +1,4 @@
-import { BookOpen, Compass, GitBranch, HeartHandshake } from "lucide-react";
+﻿import { BookOpen, Compass, GitBranch, HeartHandshake } from "lucide-react";
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { usePageMeta } from "../hooks/usePageMeta";
 
@@ -63,9 +63,7 @@ export function DocsPage() {
 
   return (
     <div
-      id="contenido-principal"
-      tabIndex={-1}
-      className="mx-auto max-w-5xl space-y-10 px-4 py-8 outline-none sm:px-6 sm:py-12"
+      className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-12"
     >
       {/* Cabecera */}
       <header className="rounded-3xl border border-[#FACC15]/30 bg-[#111922]/90 p-6 sm:p-8">
