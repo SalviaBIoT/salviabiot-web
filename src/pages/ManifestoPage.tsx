@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import { FieldGallerySection } from "../components/sections/FieldGallerySection";
 import { ManifestoSection } from "../components/sections/ManifestoSection";
+import { TERRABIT_DATASET_SUMMARY } from "../data/historicalCampaigns";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export function ManifestoPage() {
@@ -45,8 +46,9 @@ export function ManifestoPage() {
               Series reales y transparencia forense
             </h2>
             <p className="mt-1.5 max-w-2xl text-sm text-[#CBD5E1]">
-              Explora los 4 despliegues reales (3.273 muestras válidas, 532,33 h),
-              descarga los CSV bajo CC BY 4.0 y revisa los hallazgos de laboratorio y campo.
+              Explora los {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues reales (
+              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} muestras válidas,{" "}
+              {TERRABIT_DATASET_SUMMARY.fieldHoursTotal}), descarga los CSV bajo CC BY 4.0 y revisa los hallazgos de laboratorio y campo.
             </p>
           </div>
           <Link

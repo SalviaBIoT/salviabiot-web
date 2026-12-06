@@ -11,14 +11,29 @@ export interface HistoricalCampaign {
   csvUrl?: string;
 }
 
+/**
+ * Resumen canónico de telemetría TerraBit (Fuente Única de Verdad).
+ * Desglose de `totalRecordedIncludingLongBench` (22.933):
+ * - `17.435` filas de sesión larga de calibración/ajustes (`terrabit_sesion_larga.csv` a 5 s en SalviaBIoT_Core/03_Validacion_Campo_y_Benchmarks/raw/).
+ * - `5.498` muestras curadas en campañas y banco (incluyendo `3.273` muestras válidas en los 4 CSV públicos `CAMPO-001..004`).
+ */
 export const TERRABIT_DATASET_SUMMARY = {
   curatedFieldAndBenchSamples: 5498,
+  longBenchRawSamples: 17435,
   totalRecordedIncludingLongBench: 22933,
   campo001Samples: 1144,
   fieldDeploymentsCount: 4,
   fieldSamplesTotal: 3273,
   fieldHoursTotal: "532,33 h",
+  fieldDaysTotal: "22,2 días",
   campaignsCount: 5,
+  longestContinuousSession: {
+    code: "CAMPO-002",
+    hours: "207,66 h",
+    days: "8,65 días",
+    shortDays: "8,65 d",
+    window: "20–28 jul 2026",
+  },
 } as const;
 
 export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [

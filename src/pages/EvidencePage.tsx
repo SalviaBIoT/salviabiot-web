@@ -12,6 +12,7 @@ import { MaturityBadge } from "../components/common/MaturityBadge";
 import { SectionHeader } from "../components/common/SectionHeader";
 import { FieldGallerySection } from "../components/sections/FieldGallerySection";
 import { FieldTelemetryChart } from "../components/sections/FieldTelemetryChart";
+import { CAMPO_001_META } from "../data/campo001Telemetry";
 import {
   FORENSIC_FINDINGS_CAMPO001,
   HISTORICAL_CAMPAIGNS,
@@ -20,6 +21,7 @@ import {
 } from "../data/historicalCampaigns";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useSiteTheme } from "../hooks/useSiteTheme";
+import { useI18n } from "../i18n/useI18n";
 
 function BeeIcon({ className = "h-14 w-14" }: { className?: string }) {
   return (
@@ -94,12 +96,68 @@ function UtpMark({ isLight }: { isLight: boolean }) {
 export function EvidencePage() {
   const theme = useSiteTheme();
   const isLight = theme === "light";
-  usePageMeta({
-    title: "Centro de Evidencia Abierta · CAMPO-004 y Datasets | SalviaBIoT",
-    description:
-      "Series reales de campo (4 despliegues; CAMPO-004 con humedad de suelo A/B, 97,14 h), transparencia forense, CSV descargables bajo CC BY 4.0 y antecedentes académicos.",
-    path: "/evidencia",
-  });
+  const { isEn, t } = useI18n();
+  usePageMeta(t.meta.evidence);
+
+  if (isEn) {
+    const ev = t.enViews.evidence;
+    return (
+      <div
+        id="contenido-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-5xl space-y-8 px-4 py-10 outline-none sm:px-6"
+      >
+        <header className="rounded-3xl border border-[#10B981]/35 bg-[#111922]/90 p-6 sm:p-8">
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#34D399] uppercase">
+            <Database className="h-4 w-4" aria-hidden="true" />
+            <span>{ev.eyebrow}</span>
+          </span>
+          <h1 className="font-display mt-2 text-3xl font-extrabold text-[#F8FAFC] sm:text-4xl">
+            {ev.title}
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+            {ev.summary}
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={CAMPO_001_META.csvUrl}
+              download
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#10B981] px-5 py-2.5 font-mono text-xs font-bold text-[#04130D] hover:bg-[#34D399]"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>{ev.downloadCta}</span>
+            </a>
+            <Link
+              to="/evidencia"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#0B1117] px-4 py-2.5 font-mono text-xs text-[#F8FAFC]"
+            >
+              <span>{ev.interactiveCta}</span>
+            </Link>
+          </div>
+        </header>
+
+        <section className="rounded-3xl border border-white/[0.08] bg-[#111922]/90 p-6 sm:p-8">
+          <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
+            {ev.forensicTitle}
+          </h2>
+          <ul className="mt-4 space-y-3 text-sm text-[#CBD5E1]">
+            {ev.findings.map((f) => (
+              <li key={f.label} className="flex items-start gap-2">
+                <CheckCircle2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]"
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong>{f.label}</strong> {f.detail}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -147,7 +205,7 @@ export function EvidencePage() {
               {TERRABIT_DATASET_SUMMARY.fieldHoursTotal}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues continuos · 22,2 días (may–nov 2026)
+              {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues continuos · {TERRABIT_DATASET_SUMMARY.fieldDaysTotal} (may–nov 2026)
             </p>
           </div>
           <div
@@ -165,10 +223,12 @@ export function EvidencePage() {
               SESIÓN CONTINUA MÁS LARGA
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#FACC15] sm:text-3xl">
-              207,66 h
+              {TERRABIT_DATASET_SUMMARY.longestContinuousSession.hours}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              8,65 días ininterrumpidos · CAMPO-002 (20–28 jul 2026)
+              {TERRABIT_DATASET_SUMMARY.longestContinuousSession.days} ininterrumpidos ·{" "}
+              {TERRABIT_DATASET_SUMMARY.longestContinuousSession.code} (
+              {TERRABIT_DATASET_SUMMARY.longestContinuousSession.window})
             </p>
           </div>
           <div
@@ -280,9 +340,9 @@ export function EvidencePage() {
           4 Despliegues Reales en Campo · TerraBit (2026)
         </h2>
         <p className="mt-1.5 text-sm text-[#CBD5E1]">
-          Nuestros 4 despliegues reales en campo acumulan 3.273 muestras y 532,33 h
-          (22,2 días) entre mayo y noviembre de 2026. Publicamos cada serie con
-          su ventana, cadencia y brechas reales sin maquillar.
+          Nuestros {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues reales en campo acumulan{" "}
+          {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} muestras y{" "}
+          {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} ({TERRABIT_DATASET_SUMMARY.fieldDaysTotal}) entre mayo y noviembre de 2026. Publicamos cada serie con su ventana, cadencia y brechas reales sin maquillar.
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">

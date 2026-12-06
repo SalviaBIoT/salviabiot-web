@@ -1,0 +1,50 @@
+# ARCHITECTURE.md — Arquitectura Web (`salviabiot-web`)
+
+> **Alcance exclusivo Web:** Mapa vivo de 1 página del portal `https://salviabiot.com`. **Obligatorio actualizar la Bitácora al cerrar cada sprint web.** Las arquitecturas de Estaciones (`SalviaBIoT_Core/ARCHITECTURE.md`) y Plataforma (`SalviaBIoT_Platform/ARCHITECTURE.md`) viven separadas en sus propios repositorios.
+
+## 1. Mapa de Rutas (25 SSG + 1 Serverless API)
+
+Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (16 ES + 9 EN) y verificadas por [scripts/check-quality.mjs](scripts/check-quality.mjs):
+
+| Grupo | Rutas | Controlador Principal |
+| :--- | :--- | :--- |
+| **ES Core** | `/`, `/estaciones`, `/estaciones/:stationSlug` (`terrabit`, `yaku`, `wayra`, `apu`), `/inteligencia`, `/simulador` | [src/App.tsx](src/App.tsx) → `src/pages/*` |
+| **ES Evidencia & Lab** | `/evidencia`, `/manifiesto`, `/pilotos`, `/docs`, `/equipo`, `/estado` | [src/App.tsx](src/App.tsx) → `src/pages/*` |
+| **ES Legal & Redirect** | `/privacidad`, `/terminos` (`/ia` redirige a `/inteligencia`) | [src/App.tsx](src/App.tsx) → `src/pages/*` |
+| **EN (Mirror SSG)** | `/en`, `/en/stations`, `/en/intelligence`, `/en/evidence`, `/en/pilots`, `/en/docs`, `/en/team`, `/en/privacy`, `/en/terms` | [src/lib/i18nRoutes.ts](src/lib/i18nRoutes.ts) · [src/i18n/useI18n.ts](src/i18n/useI18n.ts) → páginas unificadas `src/pages/*` |
+| **API Serverless** | `POST /api/brief` (radicación de pilotos con honeypot, `MIN_FILL_MS`, rate-limit y Resend/webhook) | [api/brief.js](api/brief.js) · [vercel.json](vercel.json) |
+
+## 2. Mapa de Carpetas y Límites de Responsabilidad
+
+- `src/pages/` — Páginas de ruta, metadata (`usePageMeta`) y composición de secciones. **Sin métricas de campo ni catálogos hardcodeados.**
+- `src/components/` — `layout/` (`MainLayout`, header/footer), `sections/` (incluye `brief/` y `simulator/` modularizados `< 400` líneas), `brand/` (avatares, logos, badges) y `ui/`.
+- `src/data/` — **Fuente Única de Verdad** de métricas, campañas, estaciones y hallazgos.
+- `src/i18n/` — Diccionarios tipados compartidos (`types.ts`, `es.ts`, `en.ts`) y hook síncrono `useI18n.ts` compatible con SSG.
+- `src/hooks/` & `src/lib/` — Lógica pura y hooks compartidos (`useSiteTheme`, `usePageMeta`, `mandarinEngine`, `i18nRoutes`, `analytics`).
+- `src/styles/` — Design system modularizado (`index.css` → `tokens.css`, `components.css`, `animations.css`, `light-mode.css`).
+- `api/` — Funciones Serverless Vercel (`brief.js`).
+- `scripts/` — Pipeline SSG (`prerender.mjs`) y auditoría SEO/enlaces/calidad (`check-quality.mjs`).
+- `public/` — Activos estáticos (`assets/salviabiot/`, `brand/layers/`, `data/CAMPO-001..004.csv`, `data/README.md`).
+
+## 3. Fuente Única de Verdad (Métricas Públicas)
+
+| Métrica | Valor Canónico | Archivo Fuente (`src/data/`) | Uso Principal |
+| :--- | :--- | :--- | :--- |
+| Horas netas en campo (`CAMPO-001..004`) | `532,33 h` (`4` despliegues) | `TERRABIT_DATASET_SUMMARY.fieldHoursTotal` ([historicalCampaigns.ts](src/data/historicalCampaigns.ts)) | `/evidencia`, `/manifiesto`, Home |
+| Sesión continua más larga (`CAMPO-002`) | `207,66 h` (`8,65 días`, `20–28 jul 2026`) | `TERRABIT_DATASET_SUMMARY.longestContinuousSession` ([historicalCampaigns.ts](src/data/historicalCampaigns.ts)) | `/evidencia`, Home |
+| Muestras válidas en 4 CSV públicos | `3.273` (`3.275` crudas) | `TERRABIT_DATASET_SUMMARY.fieldSamplesTotal` ([historicalCampaigns.ts](src/data/historicalCampaigns.ts)) | `/evidencia`, `/manifiesto`, `public/data/README.md` |
+| Total acumulado estación + banco largo | `22.933` (`17.435` banco 5 s + `5.498` curadas) | `TERRABIT_DATASET_SUMMARY.totalRecordedIncludingLongBench` ([historicalCampaigns.ts](src/data/historicalCampaigns.ts)) | `/evidencia`, `public/data/README.md` |
+| Estabilidad académica InBeersa (UTP) | `81,13 h` (`993/993` JSON, `500 WAV`) | `INBEERSA_ACADEMIC_EVIDENCE` ([historicalCampaigns.ts](src/data/historicalCampaigns.ts)) | `/evidencia`, `/equipo` |
+
+## 4. Contratos de Tema y Marca
+
+- **Tema (`dark` / `light`):** Gestionado en `App.tsx` (`localStorage.salviabiot_theme` + `html[data-theme]`) y leído reactivamente por componentes mediante [useSiteTheme.ts](src/hooks/useSiteTheme.ts).
+- **Avatares Canvas v2.2:** Activos en `public/assets/salviabiot/` (`Savia_Personaje_Base_Alfa.png`, `Savia_Ojos_Feliz_Overlay.png`, `Mandarin_Personaje_Base_Alfa.png`, `Mandarin_Ojos_Feliz_Overlay.png`).
+- **Bloque F (Capas Hardware/Software):** Variantes `_Claro.svg` y `_Oscuro.svg` para `INTI`, `CHASKI`, `MAYU` y `KUNTUR` en `public/brand/layers/`.
+
+## 5. Bitácora de Sprints
+
+- **Sprint 4 (2026-12-06):** Suite Vitest (16 tests en `mandarinEngine`, `buildMandarinRecommendation`, `i18nRoutes` y `api/brief`), script `npm run gate` en `package.json`, CI en `.github/workflows/ci.yml` y rate-limit Upstash Redis REST + fallback `Map` en `api/brief.js` (documentado en `.env.example`).
+- **Sprint 3 (2026-12-06):** Migración a `src/i18n/` (`types.ts`, `es.ts`, `en.ts`, `useI18n.ts`) tipado compartido ES/EN sin librerías externas (`0 KB` extra), unificación de las 9 rutas `/en/*` y `BriefBuilderSection`, y eliminación de `EnglishPages.tsx` y `EnBriefBuilderSection.tsx` preservando 25 rutas SSG, `hreflang` y `canonical`.
+- **Sprint 2 (2026-12-06):** Modularización `< 400` líneas sin cambios de UI ni rutas: `BriefBuilderSection.tsx` → `src/components/sections/brief/` (6 módulos), `MandarinSimulator.tsx` → `src/components/sections/simulator/` (6 módulos) y `src/styles/index.css` → `tokens.css`, `components.css`, `animations.css` y `light-mode.css`.
+- **Sprint 1 (2026-12-06):** Creación de `ARCHITECTURE.md`, actualización de `AGENTS.md` (Fuente Única de Verdad + gate de cierre), centralización de `207,66 h` (`CAMPO-002`) y métricas de `TERRABIT_DATASET_SUMMARY`, y documentación explícita de `22.933` (`17.435` + `5.498`) en `historicalCampaigns.ts` y `public/data/README.md`.

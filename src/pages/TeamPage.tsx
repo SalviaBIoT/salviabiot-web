@@ -13,6 +13,7 @@ import { SocialBrandIcon, type SocialId } from "../components/common/SocialBrand
 import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useSiteTheme } from "../hooks/useSiteTheme";
+import { useI18n } from "../i18n/useI18n";
 
 const FOUNDER_SOCIALS: ReadonlyArray<{
   id: SocialId;
@@ -58,12 +59,51 @@ const FOUNDER_SOCIALS: ReadonlyArray<{
 
 export function TeamPage() {
   const theme = useSiteTheme();
-  usePageMeta({
-    title: "Equipo, Trayectoria y Noctua Visual Lab | SalviaBIoT",
-    description:
-      "Conoce a Daniel Felipe Duque Lizarralde, fundador de SalviaBIoT, estudiante de Ingeniería Electrónica (UTP), su trayectoria en alta montaña y la simbiosis con Noctua Visual Lab.",
-    path: "/equipo",
-  });
+  const { isEn, t } = useI18n();
+  usePageMeta(t.meta.team);
+
+  if (isEn) {
+    const tm = t.enViews.team;
+    return (
+      <div
+        id="contenido-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-5xl space-y-8 px-4 py-10 outline-none sm:px-6"
+      >
+        <header className="rounded-3xl border border-[#10B981]/35 bg-[#111922]/90 p-6 sm:p-8">
+          <span className="font-mono text-xs font-bold text-[#34D399] uppercase">
+            {tm.eyebrow}
+          </span>
+          <h1 className="font-display mt-2 text-3xl font-extrabold text-[#F8FAFC] sm:text-4xl">
+            {tm.title}
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+            {tm.subtitle}
+          </p>
+        </header>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <section className="rounded-2xl border border-white/[0.08] bg-[#111922]/90 p-6">
+            <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+              {tm.utpTitle}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+              {tm.utpBody}
+            </p>
+          </section>
+
+          <section className="rounded-2xl border border-[#FACC15]/30 bg-[#111922]/90 p-6">
+            <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+              {tm.noctuaTitle}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+              {tm.noctuaBody}
+            </p>
+          </section>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -114,9 +154,9 @@ export function TeamPage() {
 
       {/* Perfil principal del Fundador con marco Solarpunk y trayectoria visual/cultural */}
       <section className="rounded-3xl border border-white/[0.1] bg-[#111922]/95 p-6 sm:p-8">
-        <div className="grid gap-8 md:grid-cols-12 md:items-start">
-          {/* Marco Solarpunk de fotografía oficial + trayectoria visual */}
-          <div className="space-y-3 md:col-span-4">
+        <div className="grid gap-6 md:grid-cols-12 md:grid-rows-[auto_1fr] md:items-start md:gap-x-8 md:gap-y-4">
+          {/* 1. Marco Solarpunk de fotografía oficial */}
+          <div className="md:col-span-4 md:col-start-1 md:row-start-1">
             <div className="relative rounded-2xl bg-gradient-to-br from-[#10B981]/80 via-[#FACC15]/55 to-[#AD703B]/80 p-[2px] shadow-[0_0_32px_rgba(16,185,129,0.18)]">
               <div className="relative overflow-hidden rounded-[14px] bg-[#0B1117]">
                 <img
@@ -145,34 +185,10 @@ export function TeamPage() {
                 />
               </div>
             </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
-              <span className="block font-mono text-xs font-bold text-[#34D399] uppercase">
-                Raíz y Base
-              </span>
-              Originario de Fresno, Tolima · Radicado en {SITE_CONFIG.location}
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
-              <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
-                Fotografía, Video &amp; Dron
-              </span>
-              Piloto DJI y realizador audiovisual (Sony S-Log, DaVinci Resolve).
-              Exfotógrafo en KONICA y realizador en Moravia Producciones.
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
-              <span className="block font-mono text-xs font-bold text-[#D4955E] uppercase">
-                Cultura &amp; Patrimonio
-              </span>
-              Exposición <em>Flores en el Glaciar</em> (MinCultura), premios
-              Fotazo Tolima y Dirección de Medios en CORAC Fresno (Rumba
-              Criolla y Pijaos y Arrieros).
-            </div>
           </div>
 
-          {/* Narrativa y perfil técnico */}
-          <div className="md:col-span-8">
+          {/* 2. Narrativa y perfil técnico (aparece justo después de la foto en móvil) */}
+          <div className="md:col-span-8 md:col-start-5 md:row-span-2 md:row-start-1">
             <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#34D399] uppercase">
               <Cpu className="h-4 w-4" aria-hidden="true" />
               <span>Fundador &amp; Arquitecto del Sistema</span>
@@ -257,6 +273,32 @@ export function TeamPage() {
                   </a>
                 ))}
               </div>
+            </div>
+          </div>
+          {/* 3. Tarjetas de trayectoria (debajo del nombre en móvil, debajo de la foto en desktop) */}
+          <div className="space-y-3 md:col-span-4 md:col-start-1 md:row-start-2">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+              <span className="block font-mono text-xs font-bold text-[#34D399] uppercase">
+                Raíz y Base
+              </span>
+              Originario de Fresno, Tolima · Radicado en {SITE_CONFIG.location}
+            </div>
+
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+              <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
+                Fotografía, Video &amp; Dron
+              </span>
+              Piloto DJI y realizador audiovisual (Sony S-Log, DaVinci Resolve).
+              Exfotógrafo en KONICA y realizador en Moravia Producciones.
+            </div>
+
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+              <span className="block font-mono text-xs font-bold text-[#D4955E] uppercase">
+                Cultura &amp; Patrimonio
+              </span>
+              Exposición <em>Flores en el Glaciar</em> (MinCultura), premios
+              Fotazo Tolima y Dirección de Medios en CORAC Fresno (Rumba
+              Criolla / Pijaos y Arrieros).
             </div>
           </div>
         </div>
@@ -400,6 +442,32 @@ export function TeamPage() {
           >
             <span>Proponer colaboración o alianza</span>
           </Link>
+          {/* 3. Tarjetas de trayectoria (debajo del nombre en móvil, debajo de la foto en desktop) */}
+          <div className="space-y-3 md:col-span-4 md:col-start-1 md:row-start-2">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+              <span className="block font-mono text-xs font-bold text-[#34D399] uppercase">
+                Raíz y Base
+              </span>
+              Originario de Fresno, Tolima · Radicado en {SITE_CONFIG.location}
+            </div>
+
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+              <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
+                Fotografía, Video &amp; Dron
+              </span>
+              Piloto DJI y realizador audiovisual (Sony S-Log, DaVinci Resolve).
+              Exfotógrafo en KONICA y realizador en Moravia Producciones.
+            </div>
+
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
+              <span className="block font-mono text-xs font-bold text-[#D4955E] uppercase">
+                Cultura &amp; Patrimonio
+              </span>
+              Exposición <em>Flores en el Glaciar</em> (MinCultura), premios
+              Fotazo Tolima y Dirección de Medios en CORAC Fresno (Rumba
+              Criolla / Pijaos y Arrieros).
+            </div>
+          </div>
         </div>
       </section>
     </div>

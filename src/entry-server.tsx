@@ -15,17 +15,6 @@ import { StationsPage } from "./pages/StationsPage";
 import { StatusPage } from "./pages/StatusPage";
 import { TeamPage } from "./pages/TeamPage";
 import { TermsPage } from "./pages/TermsPage";
-import {
-  EnDocsPage,
-  EnEvidencePage,
-  EnHomePage,
-  EnIntelligencePage,
-  EnPilotsPage,
-  EnPrivacyPage,
-  EnStationsPage,
-  EnTeamPage,
-  EnTermsPage,
-} from "./pages/en/EnglishPages";
 
 const noop = () => {};
 
@@ -71,15 +60,21 @@ export function render(url: string): string {
           <Route path="/estado" element={<StatusPage />} />
           <Route path="/privacidad" element={<PrivacyPage />} />
           <Route path="/terminos" element={<TermsPage />} />
-          <Route path="/en" element={<EnHomePage />} />
-          <Route path="/en/stations" element={<EnStationsPage />} />
-          <Route path="/en/intelligence" element={<EnIntelligencePage />} />
-          <Route path="/en/evidence" element={<EnEvidencePage />} />
-          <Route path="/en/pilots" element={<EnPilotsPage />} />
-          <Route path="/en/docs" element={<EnDocsPage />} />
-          <Route path="/en/team" element={<EnTeamPage />} />
-          <Route path="/en/privacy" element={<EnPrivacyPage />} />
-          <Route path="/en/terms" element={<EnTermsPage />} />
+          <Route path="/en" element={<HomePage onOpenPlatformGateway={noop} />} />
+          <Route path="/en/stations" element={<StationsPage />} />
+          <Route
+            path="/en/intelligence"
+            element={<AIPage motionPaused={false} onToggleMotion={noop} />}
+          />
+          <Route path="/en/evidence" element={<EvidencePage />} />
+          <Route
+            path="/en/pilots"
+            element={<PilotsPage onOpenPlatformGateway={noop} />}
+          />
+          <Route path="/en/docs" element={<DocsPage />} />
+          <Route path="/en/team" element={<TeamPage />} />
+          <Route path="/en/privacy" element={<PrivacyPage />} />
+          <Route path="/en/terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

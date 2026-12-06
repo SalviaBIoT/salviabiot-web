@@ -1,22 +1,85 @@
-import { ArrowRight, Send } from "lucide-react";
+import { ArrowRight, Database, Send } from "lucide-react";
 import { Link } from "react-router-dom";
 import { EcosystemOverview } from "../components/sections/EcosystemOverview";
 import { FieldEvidenceSection } from "../components/sections/FieldEvidenceSection";
 import { HeroSection } from "../components/sections/HeroSection";
 import { StationsCompactStrip } from "../components/sections/StationsCompactStrip";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useI18n } from "../i18n/useI18n";
 
 interface HomePageProps {
   onOpenPlatformGateway: () => void;
 }
 
 export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
-  usePageMeta({
-    title: "SalviaBIoT | De Sensores a Decisiones",
-    description:
-      "Telemetría biológica e inteligencia ambiental de precisión. Estaciones modulares TRB, YKU, WYR y APU, motor cognitivo Savia y copiloto de campo Mandarín.",
-    path: "/",
-  });
+  const { isEn, t } = useI18n();
+  usePageMeta(t.meta.home);
+
+  if (isEn) {
+    const h = t.enViews.home;
+    return (
+      <div
+        id="contenido-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-6xl space-y-10 px-4 py-10 outline-none sm:px-6"
+      >
+        <header className="keep-dark rounded-3xl border border-[#10B981]/35 bg-[#0B1117] p-8 sm:p-12">
+          <p className="font-mono text-xs font-bold tracking-[0.16em] text-[#34D399] uppercase">
+            {h.eyebrow}
+          </p>
+          <h1 className="font-display mt-3 text-4xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-5xl">
+            {h.titleLead}{" "}
+            <span className="brand-title-accent">{h.titleAccent}</span>
+          </h1>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+            {h.subtitle}
+          </p>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              to="/en/pilots"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#10B981] px-6 py-3 font-display text-sm font-bold text-[#04130D] transition-colors hover:bg-[#34D399]"
+            >
+              <span>{h.ctaPilot}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/en/evidence"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/20 bg-[#111922] px-6 py-3 font-display text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#34D399]"
+            >
+              <Database className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
+              <span>{h.ctaEvidence}</span>
+            </Link>
+          </div>
+        </header>
+
+        <section className="grid gap-5 md:grid-cols-3">
+          {h.cards.map((card) => (
+            <article
+              key={card.code}
+              className="rounded-2xl border border-white/[0.08] bg-[#111922]/90 p-6"
+            >
+              <span className={`font-mono text-xs font-bold ${card.accentClass}`}>
+                {card.code}
+              </span>
+              <h2 className="mt-2 font-display text-xl font-bold text-[#F8FAFC]">
+                {card.title}
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
+                {card.body}
+              </p>
+              <Link
+                to={card.to}
+                className={`mt-4 inline-flex min-h-[44px] items-center font-mono text-xs font-bold underline ${card.accentClass}`}
+              >
+                {card.linkLabel}
+              </Link>
+            </article>
+          ))}
+        </section>
+      </div>
+    );
+  }
 
   return (
     <>

@@ -2,6 +2,7 @@
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useSiteTheme } from "../hooks/useSiteTheme";
+import { useI18n } from "../i18n/useI18n";
 
 const BLOQUE_F_LAYERS = [
   {
@@ -152,12 +153,64 @@ export function DocsPage() {
         inti: "#FACC15",
       };
 
-  usePageMeta({
-    title: "Documentación, Arquitectura y Glosario | SalviaBIoT",
-    description:
-      "Diagrama único de arquitectura con niveles de madurez, glosario técnico, explicación de Mandarín y gajos, y nota cultural andina.",
-    path: "/docs",
-  });
+  const { isEn, t } = useI18n();
+  usePageMeta(t.meta.docs);
+
+  if (isEn) {
+    const d = t.enViews.docs;
+    return (
+      <div
+        id="contenido-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-5xl space-y-8 px-4 py-10 outline-none sm:px-6"
+      >
+        <header className="rounded-3xl border border-[#FACC15]/30 bg-[#111922]/90 p-6 sm:p-8">
+          <span className="font-mono text-xs font-bold text-[#FACC15] uppercase">
+            {d.eyebrow}
+          </span>
+          <h1 className="font-display mt-2 text-3xl font-extrabold text-[#F8FAFC] sm:text-4xl">
+            {d.title}
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+            {d.subtitle}
+          </p>
+        </header>
+
+        <section className="rounded-3xl border border-white/[0.08] bg-[#111922]/90 p-6 sm:p-8">
+          <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
+            {d.glossaryTitle}
+          </h2>
+          <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+            {d.glossary.map((item) => (
+              <div
+                key={item.term}
+                className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4"
+              >
+                <dt className="flex items-center justify-between font-mono text-sm font-bold text-[#F8FAFC]">
+                  <span>{item.term}</span>
+                  <span className="text-xs font-normal text-[#94A3B8]">
+                    {item.origin}
+                  </span>
+                </dt>
+                <dd className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
+                  {item.meaning}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="rounded-3xl border border-[#10B981]/30 bg-[#111922]/90 p-6">
+          <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+            {d.culturalTitle}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+            {d.culturalBody}
+          </p>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div

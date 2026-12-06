@@ -2,14 +2,50 @@
 import { Link } from "react-router-dom";
 import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useI18n } from "../i18n/useI18n";
 
 export function TermsPage() {
-  usePageMeta({
-    title: "Términos de Uso y Propiedad Intelectual | SalviaBIoT",
-    description:
-      "Condiciones de uso de salviabiot.com, alcance de las etiquetas de madurez, licencias abiertas y reserva de marca.",
-    path: "/terminos",
-  });
+  const { isEn, t } = useI18n();
+  usePageMeta(t.meta.terms);
+
+  if (isEn) {
+    const tr = t.enViews.terms;
+    return (
+      <div
+        id="contenido-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-4xl space-y-6 px-4 py-10 outline-none sm:px-6"
+      >
+        <header className="rounded-3xl border border-[#38BDF8]/35 bg-[#111922]/90 p-6 sm:p-8">
+          <span className="font-mono text-xs font-bold text-[#7DD3FC] uppercase">
+            {tr.eyebrow}
+          </span>
+          <h1 className="font-display mt-2 text-3xl font-extrabold text-[#F8FAFC]">
+            {tr.title}
+          </h1>
+          <p className="mt-2 text-xs text-[#94A3B8]">
+            {tr.bindingNote}{" "}
+            <Link to={tr.bindingLink} className="text-[#34D399] underline">
+              {tr.bindingLink}
+            </Link>
+            .
+          </p>
+        </header>
+
+        <section className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111922]/90 p-6 text-sm leading-relaxed text-[#CBD5E1]">
+          <p>
+            <strong>{tr.scopeLabel}</strong> {tr.scopeBody}
+          </p>
+          <p>
+            <strong>{tr.licensesLabel}</strong> {tr.licensesBody}
+          </p>
+          <p>
+            <strong>{tr.trademarksLabel}</strong> {tr.trademarksBody}
+          </p>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <section

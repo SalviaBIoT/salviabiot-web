@@ -15,39 +15,6 @@ const TeamPage = lazy(() => import("./pages/TeamPage"));
 const StatusPage = lazy(() => import("./pages/StatusPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const TermsPage = lazy(() => import("./pages/TermsPage"));
-const EnHomePage = lazy(() =>
-  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnHomePage })),
-);
-const EnStationsPage = lazy(() =>
-  import("./pages/en/EnglishPages").then((m) => ({
-    default: m.EnStationsPage,
-  })),
-);
-const EnEvidencePage = lazy(() =>
-  import("./pages/en/EnglishPages").then((m) => ({
-    default: m.EnEvidencePage,
-  })),
-);
-const EnPilotsPage = lazy(() =>
-  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnPilotsPage })),
-);
-const EnIntelligencePage = lazy(() =>
-  import("./pages/en/EnglishPages").then((m) => ({
-    default: m.EnIntelligencePage,
-  })),
-);
-const EnDocsPage = lazy(() =>
-  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnDocsPage })),
-);
-const EnTeamPage = lazy(() =>
-  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnTeamPage })),
-);
-const EnPrivacyPage = lazy(() =>
-  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnPrivacyPage })),
-);
-const EnTermsPage = lazy(() =>
-  import("./pages/en/EnglishPages").then((m) => ({ default: m.EnTermsPage })),
-);
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 function ModuleFallback() {
@@ -148,15 +115,29 @@ export function App() {
           <Route path="/estado" element={<StatusPage />} />
           <Route path="/privacidad" element={<PrivacyPage />} />
           <Route path="/terminos" element={<TermsPage />} />
-          <Route path="/en" element={<EnHomePage />} />
-          <Route path="/en/stations" element={<EnStationsPage />} />
-          <Route path="/en/intelligence" element={<EnIntelligencePage />} />
-          <Route path="/en/evidence" element={<EnEvidencePage />} />
-          <Route path="/en/pilots" element={<EnPilotsPage />} />
-          <Route path="/en/docs" element={<EnDocsPage />} />
-          <Route path="/en/team" element={<EnTeamPage />} />
-          <Route path="/en/privacy" element={<EnPrivacyPage />} />
-          <Route path="/en/terms" element={<EnTermsPage />} />
+          <Route
+            path="/en"
+            element={<HomePage onOpenPlatformGateway={openPlatform} />}
+          />
+          <Route path="/en/stations" element={<StationsPage />} />
+          <Route
+            path="/en/intelligence"
+            element={
+              <AIPage
+                motionPaused={motionPaused}
+                onToggleMotion={toggleMotion}
+              />
+            }
+          />
+          <Route path="/en/evidence" element={<EvidencePage />} />
+          <Route
+            path="/en/pilots"
+            element={<PilotsPage onOpenPlatformGateway={openPlatform} />}
+          />
+          <Route path="/en/docs" element={<DocsPage />} />
+          <Route path="/en/team" element={<TeamPage />} />
+          <Route path="/en/privacy" element={<PrivacyPage />} />
+          <Route path="/en/terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

@@ -2,14 +2,50 @@
 import { Link } from "react-router-dom";
 import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useI18n } from "../i18n/useI18n";
 
 export function PrivacyPage() {
-  usePageMeta({
-    title: "Política de Privacidad y Tratamiento de Datos | SalviaBIoT",
-    description:
-      "Política de tratamiento de datos personales (Ley 1581 de 2012, Colombia) y principios de Soberanía del Dato de SalviaBIoT.",
-    path: "/privacidad",
-  });
+  const { isEn, t } = useI18n();
+  usePageMeta(t.meta.privacy);
+
+  if (isEn) {
+    const p = t.enViews.privacy;
+    return (
+      <div
+        id="contenido-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-4xl space-y-6 px-4 py-10 outline-none sm:px-6"
+      >
+        <header className="rounded-3xl border border-[#10B981]/35 bg-[#111922]/90 p-6 sm:p-8">
+          <span className="font-mono text-xs font-bold text-[#34D399] uppercase">
+            {p.eyebrow}
+          </span>
+          <h1 className="font-display mt-2 text-3xl font-extrabold text-[#F8FAFC]">
+            {p.title}
+          </h1>
+          <p className="mt-2 text-xs text-[#94A3B8]">
+            {p.bindingNote}{" "}
+            <Link to={p.bindingLink} className="text-[#34D399] underline">
+              {p.bindingLink}
+            </Link>
+            .
+          </p>
+        </header>
+
+        <section className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111922]/90 p-6 text-sm leading-relaxed text-[#CBD5E1]">
+          <p>
+            <strong>{p.controllerLabel}</strong> {p.controllerBody}
+          </p>
+          <p>
+            <strong>{p.purposeLabel}</strong> {p.purposeBody}
+          </p>
+          <p>
+            <strong>{p.sovereigntyLabel}</strong> {p.sovereigntyBody}
+          </p>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <section

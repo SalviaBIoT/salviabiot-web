@@ -1,9 +1,11 @@
-﻿import { Send } from "lucide-react";
-import { useSearchParams } from "react-router-dom";
+﻿import { Mail, Send, Sparkles } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
 import { BriefBuilderSection } from "../components/sections/BriefBuilderSection";
 import { CommercialOfferSection } from "../components/sections/CommercialOfferSection";
 import { PlatformGateway } from "../components/sections/PlatformGateway";
+import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useI18n } from "../i18n/useI18n";
 
 interface PilotsPageProps {
   onOpenPlatformGateway: () => void;
@@ -18,12 +20,8 @@ const STATION_TO_DOMAIN: Record<string, string> = {
 };
 
 export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
-  usePageMeta({
-    title: "Pilotos, Alianzas & Ficha de Proyecto | SalviaBIoT",
-    description:
-      "Completa la ficha de tu finca, reserva o proyecto y envíala directo a SalviaBIoT para pilotos en campo, convocatoria Finca Zero o alianzas.",
-    path: "/pilotos",
-  });
+  const { isEn, t } = useI18n();
+  usePageMeta(t.meta.pilots);
 
   const [searchParams] = useSearchParams();
   const tipoParam = searchParams.get("tipo") ?? "";
@@ -34,6 +32,54 @@ export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
   const initialNotes = nodoParam
     ? `Configuración modular sugerida desde /estaciones: ${nodoParam}.`
     : "";
+
+  if (isEn) {
+    const p = t.enViews.pilots;
+    return (
+      <div
+        id="contenido-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-5xl space-y-8 px-4 py-10 outline-none sm:px-6"
+      >
+        <header className="rounded-3xl border border-[#10B981]/35 bg-[#111922]/90 p-6 sm:p-8">
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#34D399] uppercase">
+            <Send className="h-4 w-4" aria-hidden="true" />
+            <span>{p.eyebrow}</span>
+          </span>
+          <h1 className="font-display mt-2 text-3xl font-extrabold text-[#F8FAFC] sm:text-4xl">
+            {p.title}
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">{p.body}</p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={`mailto:${SITE_CONFIG.emails.partnerships}?subject=${encodeURIComponent("[SalviaBIoT] Pilot / Partnership Inquiry")}`}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#10B981] px-5 py-3 font-mono text-xs font-bold text-[#04130D] hover:bg-[#34D399]"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {p.emailPrefix} {SITE_CONFIG.emails.partnerships}
+              </span>
+            </a>
+            <Link
+              to="/pilotos"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/15 bg-[#0B1117] px-5 py-3 font-mono text-xs font-semibold text-[#F8FAFC]"
+            >
+              <Sparkles className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
+              <span>{p.spanishCta}</span>
+            </Link>
+          </div>
+        </header>
+
+        <BriefBuilderSection
+          key={`en-${tipoParam}-${estacionParam}-${nodoParam}`}
+          initialProjectType={tipoParam}
+          initialDomains={initialDomains}
+          initialNotes={initialNotes}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">

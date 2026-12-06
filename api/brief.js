@@ -10,7 +10,7 @@ const SAVIA_AVATAR_URL =
   "https://salviabiot.com/brand/agents/Savia_Personaje_Feliz_Alfa.png";
 const ipHits = new Map();
 
-function escapeHtml(value) {
+export function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -47,7 +47,11 @@ function generateReferenceId() {
   return `SB-${y}${m}${d}-${rand}`;
 }
 
-function isRateLimited(ip) {
+export function resetInMemoryRateLimit() {
+  ipHits.clear();
+}
+
+function isRateLimitedInMemory(ip) {
   const now = Date.now();
   const entry = ipHits.get(ip);
   if (!entry || now - entry.windowStart > RATE_WINDOW_MS) {
@@ -56,6 +60,38 @@ function isRateLimited(ip) {
   }
   entry.count += 1;
   return entry.count > RATE_MAX_REQUESTS;
+}
+
+export async function isRateLimited(ip) {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (upstashUrl && upstashToken) {
+    try {
+      const key = `ratelimit:brief:${ip}`;
+      const ttlSec = Math.ceil(RATE_WINDOW_MS / 1000);
+      const resp = await fetch(`${upstashUrl.replace(/\/+$/, "")}/pipeline`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${upstashToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify([
+          ["INCR", key],
+          ["EXPIRE", key, ttlSec, "NX"],
+        ]),
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        const count = Number(data?.[0]?.result ?? 0);
+        if (Number.isFinite(count) && count > 0) {
+          return count > RATE_MAX_REQUESTS;
+        }
+      }
+    } catch {
+      // Fallback automático a Map en memoria si Upstash no responde
+    }
+  }
+  return isRateLimitedInMemory(ip);
 }
 
 async function sendResendEmail(apiKey, payload) {
@@ -205,7 +241,7 @@ export default async function handler(req, res) {
       .split(",")[0]
       .trim();
     const clientIp = forwarded || req.socket?.remoteAddress || "unknown";
-    if (isRateLimited(clientIp)) {
+    if (await isRateLimited(clientIp)) {
       return res.status(429).json({
         ok: false,
         fallback: true,
@@ -244,11 +280,11 @@ export default async function handler(req, res) {
     const scale = clampText(body.scale, 120);
     const notes = clampText(body.notes, 1500);
     const privacyConsent = Boolean(body.privacyConsent);
+    const createdAt = new Date().toISOString();
     const consentTimestamp = clampText(body.consentTimestamp, 40) || createdAt;
 
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     const referenceId = generateReferenceId();
-    const createdAt = new Date().toISOString();
 
     const toEmail = process.env.BRIEF_TO_EMAIL || "contacto@salviabiot.com";
     const fromEmail =

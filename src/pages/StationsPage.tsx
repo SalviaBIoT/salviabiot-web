@@ -5,16 +5,13 @@ import { StationSelectorAndTable } from "../components/sections/StationSelectorA
 import { StationsModule } from "../components/sections/StationsModule";
 import { STATIONS, type StationId } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useI18n } from "../i18n/useI18n";
 
 const VALID_IDS = new Set<StationId>(STATIONS.map((s) => s.id));
 
 export function StationsPage() {
-  usePageMeta({
-    title: "Estaciones Modulares (TRB · YKU · WYR · APU) | SalviaBIoT",
-    description:
-      "Hardware ambiental modular sobre una placa base única: TerraBit (suelo), Yaku (agua), Wayra (aire) y Apu (alta montaña).",
-    path: "/estaciones",
-  });
+  const { isEn, t } = useI18n();
+  usePageMeta(t.meta.stations);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get("tab") as StationId | null;
@@ -24,6 +21,48 @@ export function StationsPage() {
   const handleSelectStation = (id: StationId) => {
     setSearchParams({ tab: id }, { replace: true });
   };
+
+  if (isEn) {
+    const s = t.enViews.stations;
+    return (
+      <div
+        id="contenido-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-5xl space-y-8 px-4 py-10 outline-none sm:px-6"
+      >
+        <header className="rounded-3xl border border-[#AD703B]/35 bg-[#111922]/90 p-6 sm:p-8">
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#D4955E] uppercase">
+            <Cpu className="h-4 w-4" aria-hidden="true" />
+            <span>{s.eyebrow}</span>
+          </span>
+          <h1 className="font-display mt-2 text-3xl font-extrabold text-[#F8FAFC] sm:text-4xl">
+            {s.title}
+          </h1>
+          <p className="mt-2 text-sm text-[#CBD5E1]">{s.subtitle}</p>
+        </header>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          {s.rows.map((r) => (
+            <article
+              key={r.name}
+              className="rounded-2xl border border-white/[0.08] bg-[#111922]/90 p-6"
+            >
+              <span className="font-mono text-xs font-bold text-[#34D399] uppercase">
+                {r.status}
+              </span>
+              <h2 className="mt-2 font-display text-xl font-bold text-[#F8FAFC]">
+                {r.name}
+              </h2>
+              <p className="font-mono text-xs text-[#94A3B8]">{r.domain}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+                {r.detail}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">

@@ -1,8 +1,10 @@
 ﻿import { ArrowRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { AIEcosystemModule } from "../components/sections/AIEcosystemModule";
 import { DataCycleSection } from "../components/sections/DataCycleSection";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useI18n } from "../i18n/useI18n";
 
 interface AIPageProps {
   motionPaused: boolean;
@@ -10,12 +12,69 @@ interface AIPageProps {
 }
 
 export function AIPage({ motionPaused, onToggleMotion }: AIPageProps) {
-  usePageMeta({
-    title: "Inteligencia Ambiental · Savia & Mandarín | SalviaBIoT",
-    description:
-      "Conoce la arquitectura de Inteligencia Ambiental de SalviaBIoT: Savia (plataforma Local-First) y Mandarín (copiloto traductor en gajos) junto al ciclo del dato.",
-    path: "/inteligencia",
-  });
+  const { isEn, t } = useI18n();
+  usePageMeta(t.meta.intelligence);
+
+  if (isEn) {
+    const intel = t.enViews.intelligence;
+    return (
+      <div
+        id="contenido-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-5xl space-y-8 px-4 py-10 outline-none sm:px-6"
+      >
+        <header className="rounded-3xl border border-[#10B981]/35 bg-[#111922]/90 p-6 sm:p-8">
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#34D399] uppercase">
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <span>{intel.eyebrow}</span>
+          </span>
+          <h1 className="font-display mt-2 text-3xl font-extrabold text-[#F8FAFC] sm:text-4xl">
+            {intel.title}
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+            {intel.subtitle}
+          </p>
+        </header>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <article className="rounded-2xl border border-[#10B981]/35 bg-[#111922]/90 p-6">
+            <span className="font-mono text-xs font-bold text-[#34D399] uppercase">
+              {intel.savia.tag}
+            </span>
+            <h2 className="mt-2 font-display text-2xl font-bold text-[#F8FAFC]">
+              {intel.savia.title}
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
+              {intel.savia.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="rounded-2xl border border-[#F97316]/35 bg-[#111922]/90 p-6">
+            <span className="font-mono text-xs font-bold text-[#FB923C] uppercase">
+              {intel.mandarin.tag}
+            </span>
+            <h2 className="mt-2 font-display text-2xl font-bold text-[#F8FAFC]">
+              {intel.mandarin.title}
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
+              {intel.mandarin.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+            <Link
+              to="/simulador"
+              className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F97316] px-4 py-2 font-mono text-xs font-bold text-[#0B1117] transition-colors hover:bg-[#FB923C]"
+            >
+              <span>{intel.mandarin.cta}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">

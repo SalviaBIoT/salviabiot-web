@@ -1,4 +1,6 @@
-const ES_TO_EN_MAP: Record<string, string> = {
+export type SiteLocale = "es" | "en";
+
+export const ES_TO_EN_MAP: Record<string, string> = {
   "/": "/en",
   "/estaciones": "/en/stations",
   "/inteligencia": "/en/intelligence",
@@ -10,7 +12,7 @@ const ES_TO_EN_MAP: Record<string, string> = {
   "/terminos": "/en/terms",
 };
 
-const EN_TO_ES_MAP: Record<string, string> = Object.fromEntries(
+export const EN_TO_ES_MAP: Record<string, string> = Object.fromEntries(
   Object.entries(ES_TO_EN_MAP).map(([es, en]) => [en, es]),
 );
 
@@ -22,6 +24,18 @@ function normalizePath(pathname: string): string {
 export function isEnglishPath(pathname: string): boolean {
   const clean = normalizePath(pathname);
   return clean === "/en" || clean.startsWith("/en/");
+}
+
+export function getLocaleFromPath(pathname: string): SiteLocale {
+  return isEnglishPath(pathname) ? "en" : "es";
+}
+
+export function localizePath(esPath: string, locale: SiteLocale): string {
+  const clean = normalizePath(esPath);
+  if (locale === "en") {
+    return ES_TO_EN_MAP[clean] ?? clean;
+  }
+  return EN_TO_ES_MAP[clean] ?? clean;
 }
 
 export function getAlternateLangPath(pathname: string): string {
