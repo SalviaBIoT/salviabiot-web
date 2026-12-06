@@ -9,6 +9,7 @@
   Shield,
 } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
+import { BrandMark } from "../components/common/BrandMark";
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { STATIONS, type StationId } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -107,8 +108,9 @@ export function StationDetailPage() {
             className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border bg-[#0B1117] p-3"
             style={{ borderColor: `${station.accentHex}50` }}
           >
-            <img
-              src={station.svgPath}
+            <BrandMark
+              name={station.id}
+              mode="informative"
               alt={`Isotipo ${station.code} ${station.name}`}
               width={72}
               height={72}

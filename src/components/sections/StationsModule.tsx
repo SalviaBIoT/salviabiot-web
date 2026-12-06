@@ -145,10 +145,11 @@ export function StationsModule({
                 className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border bg-[#0B1117] p-3"
                 style={{ borderColor: `${activeStation.accentHex}45` }}
               >
-                <img
-                  key={activeStation.svgPath}
-                  src={activeStation.svgPath}
-                  alt={`Isotipo hexagonal ${activeStation.code} ${activeStation.name}`}
+                <BrandMark
+                  key={activeStation.id}
+                  name={activeStation.id}
+                  mode="informative"
+                  alt={`Isotipo hexagonal de ${activeStation.name} (${activeStation.code}), ${activeStation.domain.toLowerCase()}`}
                   className="h-full w-full object-contain"
                 />
               </div>

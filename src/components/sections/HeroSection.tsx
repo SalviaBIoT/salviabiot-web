@@ -16,9 +16,9 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
           className="pointer-events-none absolute inset-0 overflow-hidden"
           style={{
             WebkitMaskImage:
-              "linear-gradient(180deg, transparent 0%, black 18%, black 65%, transparent 96%)",
+              "radial-gradient(ellipse 78% 72% at 50% 45%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.12) 72%, transparent 94%)",
             maskImage:
-              "linear-gradient(180deg, transparent 0%, black 18%, black 65%, transparent 96%)",
+              "radial-gradient(ellipse 78% 72% at 50% 45%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.12) 72%, transparent 94%)",
           }}
         >
           <picture>
@@ -73,7 +73,7 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
               className="dark-only-logo -my-6 h-auto w-[min(560px,92vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-8 sm:w-[640px] lg:w-[680px]"
             />
             <img
-              src="/brand/SalviaBIoT_Wordmark_Principal_Claro.svg"
+              src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
               alt="SalviaBIoT"
               width={640}
               height={240}

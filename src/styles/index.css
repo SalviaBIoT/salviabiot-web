@@ -469,8 +469,7 @@ html:not([data-theme="light"]) .light-only-logo {
 
 .hero-ambient-veil {
   background:
-    linear-gradient(90deg, #0B1117 0%, rgba(11, 17, 23, 0.4) 16%, transparent 45%, transparent 55%, rgba(11, 17, 23, 0.4) 84%, #0B1117 100%),
-    radial-gradient(ellipse 64% 52% at 50% 48%, rgba(11, 17, 23, 0.62) 0%, rgba(11, 17, 23, 0.18) 72%, transparent 100%);
+    radial-gradient(ellipse 75% 65% at 50% 45%, rgba(11, 17, 23, 0.25) 0%, rgba(11, 17, 23, 0.65) 68%, transparent 100%);
 }
 
 @keyframes salvia-logo-settle {
@@ -535,14 +534,13 @@ html[data-theme="light"] #top {
 }
 
 html[data-theme="light"] #top .hero-ambient-photo {
-  opacity: 0.14;
-  filter: blur(2px) saturate(0.85);
+  opacity: 0.18;
+  filter: blur(2px) saturate(0.9);
 }
 
 html[data-theme="light"] #top .hero-ambient-veil {
   background:
-    linear-gradient(90deg, #E4E9F0 0%, rgba(228, 233, 240, 0.65) 18%, transparent 45%, transparent 55%, rgba(228, 233, 240, 0.65) 82%, #E4E9F0 100%),
-    radial-gradient(ellipse 68% 54% at 50% 48%, rgba(228, 233, 240, 0.72) 0%, rgba(228, 233, 240, 0.28) 72%, transparent 100%);
+    radial-gradient(ellipse 72% 62% at 50% 45%, rgba(228, 233, 240, 0.42) 0%, rgba(228, 233, 240, 0.22) 62%, transparent 100%);
 }
 
 html[data-theme="light"] #top .hero-status-pill {
@@ -577,7 +575,12 @@ html[data-theme="light"] #top a[href="/simulador"] {
   color: #0F172A;
 }
 
-html[data-theme="light"] #top a[href="/estaciones"],
+html[data-theme="light"] #top a[href="/estaciones"] {
+  background-color: rgba(254, 249, 195, 0.78);
+  border-color: rgba(202, 138, 4, 0.58);
+  color: #854D0E;
+}
+
 html[data-theme="light"] #top button {
   background-color: rgba(255, 255, 255, 0.9);
   color: #1E293B;
@@ -629,6 +632,16 @@ html[data-theme="light"] footer :where([class*="text-[#FACC15]"]) {
 
 html[data-theme="light"] footer :where([class*="text-[#38BDF8]"]) {
   color: #0369A1;
+}
+
+html[data-theme="light"] footer [data-social-id="x"] span:first-child {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+  border-color: #94A3B8 !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] footer [data-social-id="x"] svg {
+  color: #0F172A !important;
 }
 
 html[data-theme="light"] main .bio-panel,

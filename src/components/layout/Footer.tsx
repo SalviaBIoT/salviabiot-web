@@ -32,12 +32,12 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                 className="dark-only-logo h-11 w-auto object-contain object-left sm:h-12"
               />
               <img
-                src="/brand/SalviaBIoT_Wordmark_Principal_Claro.svg"
+                src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
                 alt="SalviaBIoT — De sensores a decisiones"
                 width={200}
                 height={82}
                 loading="lazy"
-                className="light-only-logo h-11 w-auto object-contain object-left sm:h-12"
+                className="light-only-logo h-12 w-auto object-contain object-left sm:h-14"
               />
             </Link>
             <p className="mt-1.5 text-xs leading-snug text-[#94A3B8]">
@@ -281,6 +281,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
             {SITE_CONFIG.socials.map((social) => (
               <a
                 key={social.id}
+                data-social-id={social.id}
                 href={social.url}
                 target="_blank"
                 rel="noreferrer"
