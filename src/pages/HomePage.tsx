@@ -23,7 +23,7 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
         tabIndex={-1}
         className="mx-auto max-w-6xl space-y-10 px-4 py-10 outline-none sm:px-6"
       >
-        <header className="keep-dark rounded-3xl border border-[#10B981]/35 bg-[#0B1117] p-8 sm:p-12">
+        <section className="rounded-3xl border border-[#10B981]/35 bg-[#111922]/95 p-8 sm:p-12">
           <p className="font-mono text-xs font-bold tracking-[0.16em] text-[#34D399] uppercase">
             {h.eyebrow}
           </p>
@@ -51,7 +51,7 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
               <span>{h.ctaEvidence}</span>
             </Link>
           </div>
-        </header>
+        </section>
 
         <section className="grid gap-5 md:grid-cols-3">
           {h.cards.map((card) => (

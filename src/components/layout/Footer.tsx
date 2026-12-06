@@ -46,8 +46,9 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               )}
             </Link>
             <p className="mt-1.5 text-xs leading-snug text-[#94A3B8]">
-              Inteligencia Ambiental y Monitoreo de Precisión desde{" "}
-              {SITE_CONFIG.location}.
+              {isEn
+                ? `Environmental Intelligence and Precision Monitoring from ${SITE_CONFIG.location}.`
+                : `Inteligencia Ambiental y Monitoreo de Precisión desde ${SITE_CONFIG.location}.`}
             </p>
 
             <div className="mt-3 border-t border-white/[0.08] pt-3">
@@ -200,7 +201,11 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                   <strong className="block truncate font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#34D399]">
                     {SITE_CONFIG.founder}
                   </strong>
-                  <span className="block truncate text-xs">{SITE_CONFIG.founderRole}</span>
+                  <span className="block truncate text-xs">
+                    {isEn
+                      ? "Founder · Electronic Engineering (UTP)"
+                      : SITE_CONFIG.founderRole}
+                  </span>
                   <span className="mt-1 inline-flex items-center gap-1 rounded-md border border-[#10B981]/35 bg-[#10B981]/12 px-2 py-0.5 font-mono text-xs font-semibold text-[#34D399] transition-colors group-hover:bg-[#10B981]/20">
                     {isEn ? "View team →" : "Ver equipo →"}
                   </span>
@@ -261,7 +266,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               />
               <div className="min-w-0 flex-1">
                 <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
-                  Alianza · Noctua Visual Lab
+                  {isEn ? "Alliance · Noctua Visual Lab" : "Alianza · Noctua Visual Lab"}
                 </span>
                 <span className="mt-0.5 block leading-snug text-xs text-[#CBD5E1] group-hover:text-[#F8FAFC]">
                   {isEn
@@ -277,10 +282,12 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
         <div className="mt-8 border-t border-white/[0.08] pt-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-mono text-xs font-semibold tracking-[0.15em] text-[#10B981] uppercase">
-              // Canales &amp; Redes Oficiales
+              {isEn ? "// Official Channels & Networks" : "// Canales & Redes Oficiales"}
             </h2>
             <span className="font-mono text-xs text-[#94A3B8]">
-              Conecta con el ecosistema en tiempo real
+              {isEn
+                ? "Connect with the ecosystem in real time"
+                : "Conecta con el ecosistema en tiempo real"}
             </span>
           </div>
 

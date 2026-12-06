@@ -442,32 +442,6 @@ export function TeamPage() {
           >
             <span>Proponer colaboración o alianza</span>
           </Link>
-          {/* 3. Tarjetas de trayectoria (debajo del nombre en móvil, debajo de la foto en desktop) */}
-          <div className="space-y-3 md:col-span-4 md:col-start-1 md:row-start-2">
-            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
-              <span className="block font-mono text-xs font-bold text-[#34D399] uppercase">
-                Raíz y Base
-              </span>
-              Originario de Fresno, Tolima · Radicado en {SITE_CONFIG.location}
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
-              <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
-                Fotografía, Video &amp; Dron
-              </span>
-              Piloto DJI y realizador audiovisual (Sony S-Log, DaVinci Resolve).
-              Exfotógrafo en KONICA y realizador en Moravia Producciones.
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-[#0B1117]/85 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
-              <span className="block font-mono text-xs font-bold text-[#D4955E] uppercase">
-                Cultura &amp; Patrimonio
-              </span>
-              Exposición <em>Flores en el Glaciar</em> (MinCultura), premios
-              Fotazo Tolima y Dirección de Medios en CORAC Fresno (Rumba
-              Criolla / Pijaos y Arrieros).
-            </div>
-          </div>
         </div>
       </section>
     </div>
