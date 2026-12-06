@@ -536,9 +536,16 @@ html[data-theme="light"] header .nav-tint-docs {
   color: #854D0E;
 }
 
-html[data-theme="light"] header :where([class*="bg-[#0B1117]"], [class*="bg-[#111922]"], [class*="bg-white/[0.07]"]) {
-  background-color: rgba(255, 255, 255, 0.92);
+html[data-theme="light"] header :where([class*="bg-[#0B1117]"], [class*="bg-[#111922]"], [class*="bg-white/[0.07]"], [class*="bg-white/[0.06]"]) {
+  background-color: rgba(255, 255, 255, 0.94);
   border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+html[data-theme="light"] header :where([class*="bg-white/[0.06]"]:hover) {
+  background-color: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
 }
 
 html[data-theme="light"] header :where([class*="text-[#F8FAFC]"]) {
