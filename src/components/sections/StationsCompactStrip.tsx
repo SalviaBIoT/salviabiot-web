@@ -39,40 +39,44 @@ export function StationsCompactStrip() {
             }}
           >
             <div>
-              <div className="flex items-center justify-between gap-3">
-                <span
-                  className="rounded-md border px-2 py-0.5 font-mono text-xs font-bold tracking-wider uppercase"
-                  style={{
-                    borderColor: `${station.accentHex}45`,
-                    backgroundColor: `${station.accentHex}15`,
-                    color: station.accentBrightHex,
-                  }}
-                >
-                  {station.code}
-                </span>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <span
+                    className="inline-block rounded-md border px-2 py-0.5 font-mono text-xs font-bold tracking-wider uppercase"
+                    style={{
+                      borderColor: `${station.accentHex}45`,
+                      backgroundColor: `${station.accentHex}15`,
+                      color: station.accentBrightHex,
+                    }}
+                  >
+                    {station.code}
+                  </span>
+
+                  <h3 className="mt-2.5 font-display text-lg font-bold text-[#F8FAFC]">
+                    {station.name}
+                  </h3>
+                  <p
+                    className="font-mono text-xs font-medium"
+                    style={{ color: station.accentBrightHex }}
+                  >
+                    {station.domain}
+                  </p>
+                  <div className="mt-2">
+                    <MaturityBadge
+                      level={station.maturity}
+                      note={station.maturityNote}
+                    />
+                  </div>
+                </div>
+
                 <BrandMark
                   name={station.id}
                   mode="labelled"
-                  className="h-14 w-14 object-contain transition-transform duration-200 group-hover:scale-105 sm:h-16 sm:w-16"
+                  className="h-16 w-16 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 sm:h-20 sm:w-20"
                 />
               </div>
 
-              <h3 className="mt-4 font-display text-lg font-bold text-[#F8FAFC]">
-                {station.name}
-              </h3>
-              <p
-                className="font-mono text-xs font-medium"
-                style={{ color: station.accentBrightHex }}
-              >
-                {station.domain}
-              </p>
-              <div className="mt-2.5">
-                <MaturityBadge
-                  level={station.maturity}
-                  note={station.maturityNote}
-                />
-              </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#94A3B8]">
+              <p className="mt-3 text-xs leading-relaxed text-[#94A3B8]">
                 {station.summary}
               </p>
             </div>

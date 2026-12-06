@@ -45,20 +45,24 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap items-center gap-4">
                 <Link
                   to="/simulador"
-                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl border border-[#F97316]/55 bg-[#F97316]/15 px-5 py-3 font-mono text-xs font-bold tracking-wider text-[#FB923C] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#F97316]/25"
+                  className="group relative inline-flex min-h-[48px] items-center rounded-xl border border-[#F97316]/65 bg-[#F97316]/15 py-3 pr-14 pl-5 font-mono text-xs font-bold tracking-wider text-[#FB923C] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#F97316]/25"
                 >
-                  <img
-                    src="/assets/salviabiot/Mandarin_Personaje_Base_Alfa.png"
-                    alt=""
-                    width={22}
-                    height={22}
-                    className="h-5 w-5 object-contain"
-                    aria-hidden="true"
-                  />
                   <span>Abrir Simulador</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-2.5 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#F97316] bg-[#0B1117] shadow-[0_6px_20px_rgba(249,115,22,0.35)] transition-transform duration-200 group-hover:scale-105"
+                  >
+                    <img
+                      src="/assets/salviabiot/Mandarin_Personaje_Base_Alfa.png"
+                      alt=""
+                      width={44}
+                      height={44}
+                      className="h-11 w-11 object-contain"
+                    />
+                  </span>
                 </Link>
 
                 <Link
