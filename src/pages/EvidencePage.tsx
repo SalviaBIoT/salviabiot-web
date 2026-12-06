@@ -76,33 +76,17 @@ function BeeIcon({ className = "h-14 w-14" }: { className?: string }) {
 function UtpMark({ isLight }: { isLight: boolean }) {
   return (
     <div
-      className="flex items-center gap-2 rounded-xl border px-3 py-2"
+      className="flex items-center rounded-xl px-2.5 py-1.5"
       style={{
         backgroundColor: isLight ? "#FFFFFF" : "rgba(255, 255, 255, 0.96)",
-        borderColor: isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(255, 255, 255, 0.2)",
       }}
       title="Universidad Tecnológica de Pereira (UTP)"
     >
-      <svg
-        viewBox="0 0 120 52"
-        className="h-8 w-auto"
-        role="img"
-        aria-label="Logo Universidad Tecnológica de Pereira (UTP)"
-      >
-        {/* U */}
-        <polygon points="8,4 20,0 20,38 8,48" fill="#A3B817" />
-        <polygon points="8,48 20,38 40,38 28,48" fill="#6D6A56" />
-        <polygon points="28,12 40,12 40,38 28,38" fill="#044732" />
-        {/* T */}
-        <polygon points="28,12 40,0 60,0 48,12" fill="#008D4C" />
-        <polygon points="48,12 60,0 80,0 68,12" fill="#00457C" />
-        <polygon points="48,12 60,12 60,38 48,48" fill="#007AC2" />
-        {/* P */}
-        <polygon points="68,12 80,0 108,0 118,12" fill="#E31E24" />
-        <polygon points="104,12 118,12 118,28 104,38" fill="#F37021" />
-        <polygon points="84,26 104,26 104,38 84,38" fill="#FDB913" />
-        <polygon points="72,38 84,26 84,38 72,48" fill="#63152A" />
-      </svg>
+      <img
+        src="/brand/utp-logo.svg"
+        alt="Universidad Tecnológica de Pereira (UTP)"
+        className="h-11 w-auto object-contain sm:h-12"
+      />
     </div>
   );
 }
@@ -238,23 +222,13 @@ export function EvidencePage() {
 
           <div className="flex shrink-0 items-center gap-3 self-start sm:self-center">
             <UtpMark isLight={isLight} />
-            <div
-              className="flex h-20 w-20 items-center justify-center rounded-2xl border"
-              style={{
-                backgroundColor: isLight
-                  ? "rgba(217, 119, 6, 0.10)"
-                  : "rgba(250, 204, 21, 0.08)",
-                borderColor: isLight
-                  ? "rgba(217, 119, 6, 0.35)"
-                  : "rgba(250, 204, 21, 0.35)",
-                boxShadow: isLight
-                  ? "0 0 24px rgba(217, 119, 6, 0.14)"
-                  : "0 0 24px rgba(250, 204, 21, 0.16)",
-              }}
+            <span
+              className="font-mono text-base font-bold text-[#94A3B8]"
               aria-hidden="true"
             >
-              <BeeIcon className="h-14 w-14" />
-            </div>
+              ×
+            </span>
+            <BeeIcon className="h-16 w-16 shrink-0" />
           </div>
         </div>
 

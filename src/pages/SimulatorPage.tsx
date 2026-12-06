@@ -20,19 +20,19 @@ export function SimulatorPage({
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
       <div
-        className="flex flex-col justify-between gap-4 rounded-3xl border border-[#F97316]/35 bg-[#111922]/85 p-6 sm:flex-row sm:items-end sm:p-8"
+        className="flex flex-col justify-between gap-4 rounded-3xl border border-[#F97316]/35 bg-[#111922]/85 p-5 sm:flex-row sm:items-start sm:p-6"
       >
-        <div>
+        <div className="min-w-0 flex-1">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/45 bg-[#F97316]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#FB923C] uppercase">
             <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Módulo 03 · Laboratorio Demo (Datos Sintéticos)</span>
           </span>
-          <h1 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          <h1 className="font-display mt-2.5 text-2xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-3xl">
             Simulador Interactivo Mandarín
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+          <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">
             Entorno de pruebas aislado con despliegues reales y modo manual.
             Modifica humedad del suelo, clima y batería para ver cómo
             Mandarín calcula diagnósticos en gajos y la acción recomendada por contexto al instante.

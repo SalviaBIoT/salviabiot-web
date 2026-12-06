@@ -346,20 +346,20 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
   return (
     <div
       id="mandarin-live-lab"
-      className="bio-panel-mandarin mt-6 rounded-3xl p-6 sm:p-8"
+      className="bio-panel-mandarin mt-4 rounded-3xl p-5 sm:p-6"
     >
       {/* Cabecera interactiva */}
-      <div className="flex flex-col items-start justify-between gap-6 border-b border-[#F97316]/20 pb-6 lg:flex-row lg:items-center">
-        <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-5 border-b border-[#F97316]/20 pb-5 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <MandarinAvatar
-            size={184}
+            size={164}
             state={avatarState}
             halo={true}
             theme={theme}
             paused={motionPaused}
           />
 
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/40 bg-[#F97316]/12 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#FB923C] uppercase">
                 <span>
