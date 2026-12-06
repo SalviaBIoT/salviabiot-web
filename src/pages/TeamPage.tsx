@@ -266,84 +266,78 @@ export function TeamPage() {
         {/* Alianza Estratégica: Noctua Visual Lab */}
         <section
           id="noctua-visual"
-          className="flex flex-col justify-between rounded-3xl border border-[#FACC15]/35 bg-[#111922]/90 p-6 sm:p-8"
+          className="flex flex-col rounded-3xl border border-[#FACC15]/35 bg-[#111922]/90 p-6 sm:p-8"
         >
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#FACC15] uppercase">
-                <Mountain className="h-4 w-4" aria-hidden="true" />
-                <span>Alianza · Ecosistema Hermano</span>
-              </div>
-              <img
-                src={
-                  theme === "light"
-                    ? "/brand/Noctua_Visual_Lab_Claro.png"
-                    : "/brand/Noctua_Visual_Lab_Oscuro.png"
-                }
-                alt="Noctua Visual Lab"
-                width={220}
-                height={68}
-                loading="lazy"
-                className="h-14 w-auto object-contain sm:h-16"
-              />
+          <div className="flex min-h-[64px] items-center justify-between gap-4">
+            <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#FACC15] uppercase">
+              <Mountain className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Alianza · Ecosistema</span>
             </div>
-            <h2 className="font-display mt-3 text-2xl font-bold text-[#F8FAFC]">
-              Noctua Visual Lab
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
-              Dirigido también por Daniel Duque,{" "}
-              <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong> es
-              el activo estratégico que convierte la telemetría ambiental de
-              SalviaBIoT en evidencia visual de alto impacto: fotografía
-              documental de alta montaña, levantamientos con dron en RAW, capas
-              cartográficas GIS y narrativa científica que respalda
-              convocatorias, reportes de conservación y alianzas
-              institucionales.
-            </p>
+            <img
+              src={
+                theme === "light"
+                  ? "/brand/Noctua_Visual_Lab_Claro.png"
+                  : "/brand/Noctua_Visual_Lab_Oscuro.png"
+              }
+              alt="Noctua Visual Lab"
+              width={220}
+              height={64}
+              loading="lazy"
+              className="h-14 w-auto shrink-0 object-contain sm:h-16"
+            />
           </div>
-          <div className="mt-5">
-            <a
-              href="https://noctua-visual-lab.lovable.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#FACC15]/45 bg-[#FACC15]/12 px-4 py-2.5 font-mono text-xs font-bold text-[#FACC15] transition-colors hover:bg-[#FACC15]/20"
-            >
-              <span>Visitar Noctua Visual Lab</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
+          <h2 className="font-display mt-3 text-2xl font-bold text-[#F8FAFC]">
+            Noctua Visual Lab
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+            Dirigido también por Daniel Duque,{" "}
+            <strong className="text-[#F8FAFC]">Noctua Visual Lab</strong> convierte
+            la telemetría ambiental de SalviaBIoT en evidencia visual de alto
+            impacto: fotografía documental de alta montaña, dron en RAW, capas
+            GIS y narrativa científica que respalda convocatorias, reportes de
+            conservación y alianzas institucionales.
+          </p>
+          <a
+            href="https://noctua-visual-lab.lovable.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-auto flex min-h-[64px] items-center justify-between gap-2 rounded-xl border border-[#FACC15]/45 bg-[#FACC15]/12 px-4 py-3 font-mono text-xs font-bold text-[#FACC15] transition-colors hover:bg-[#FACC15]/20"
+          >
+            <span>Visitar Noctua Visual Lab</span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </a>
         </section>
 
         {/* Frontera institucional */}
-        <section className="rounded-3xl border border-[#38BDF8]/30 bg-[#111922]/90 p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <section className="flex flex-col rounded-3xl border border-[#38BDF8]/30 bg-[#111922]/90 p-6 sm:p-8">
+          <div className="flex min-h-[64px] items-center justify-between gap-4">
             <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#7DD3FC] uppercase">
-              <GraduationCap className="h-4 w-4" aria-hidden="true" />
-              <span>Frontera Académica y PI</span>
+              <GraduationCap className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Frontera Académica</span>
             </div>
-            <div className="rounded-xl bg-white px-2.5 py-1.5">
+            <div className="shrink-0 rounded-xl bg-white px-2.5 py-1">
               <img
                 src="/brand/utp-logo.jpg"
                 alt="Universidad Tecnológica de Pereira (UTP)"
                 loading="lazy"
-                className="h-10 w-auto object-contain sm:h-11"
+                className="h-12 w-auto object-contain sm:h-14"
               />
             </div>
           </div>
-          <h2 className="font-display mt-3 text-xl font-bold text-[#F8FAFC]">
-            Separación clara con Semilleros UTP
+          <h2 className="font-display mt-3 text-2xl font-bold text-[#F8FAFC]">
+            Semilleros UTP
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
-            Aunque el fundador participa como investigador en los semilleros{" "}
-            <strong className="text-[#F8FAFC]">Kilby</strong> (proyectos
-            académicos como <em>InBeersa</em> y <em>Sigatoka</em>) y{" "}
-            <strong className="text-[#F8FAFC]">MUCEM</strong> (acústica y
-            complejidad) de la UTP, el código, marca y repositorios de{" "}
-            <strong className="text-[#F8FAFC]">SalviaBIoT</strong> se mantienen
-            física y jurídicamente independientes.
+            El fundador participa como investigador en los semilleros{" "}
+            <strong className="text-[#F8FAFC]">Kilby</strong> (<em>InBeersa</em> y{" "}
+            <em>Sigatoka</em>) y <strong className="text-[#F8FAFC]">MUCEM</strong>{" "}
+            (acústica y complejidad) de la UTP. Por eso, el código, la marca y los
+            repositorios de <strong className="text-[#F8FAFC]">SalviaBIoT</strong> se
+            mantienen física y jurídicamente independientes de cualquier proyecto
+            académico.
           </p>
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-white/[0.08] bg-[#0B1117]/90 p-3.5 text-xs text-[#CBD5E1]">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]" aria-hidden="true" />
+          <div className="mt-auto flex min-h-[64px] items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0B1117]/90 px-4 py-3 text-xs text-[#CBD5E1]">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#34D399]" aria-hidden="true" />
             <span>
               Consulta nuestra matriz pública de licencias (Apache-2.0, MIT y
               software propietario) en{" "}

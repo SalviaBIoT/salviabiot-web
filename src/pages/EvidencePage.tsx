@@ -85,7 +85,7 @@ function UtpMark({ isLight }: { isLight: boolean }) {
       <img
         src="/brand/utp-logo.jpg"
         alt="Universidad Tecnológica de Pereira (UTP)"
-        className="h-12 w-auto object-contain sm:h-14"
+        className="h-14 w-auto object-contain sm:h-16"
       />
     </div>
   );
@@ -220,15 +220,15 @@ export function EvidencePage() {
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3 self-start sm:self-center">
+          <div className="flex shrink-0 items-center justify-center gap-5 self-center sm:gap-7 sm:px-4">
             <UtpMark isLight={isLight} />
             <span
-              className="font-mono text-base font-bold text-[#94A3B8]"
+              className="font-mono text-3xl leading-none font-extrabold text-[#FACC15]"
               aria-hidden="true"
             >
               ×
             </span>
-            <BeeIcon className="h-16 w-16 shrink-0" />
+            <BeeIcon className="h-24 w-24 shrink-0 sm:h-28 sm:w-28" />
           </div>
         </div>
 
