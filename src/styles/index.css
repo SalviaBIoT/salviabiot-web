@@ -432,9 +432,11 @@ html[data-theme="light"] {
   --accent-green: #065F46;
   --accent-orange: #9A3412;
   --accent-copper: #92400E;
-  --accent-yaku: #0369A1;
+  --accent-yellow: #A16207;
+  --accent-blue: #0284C7;
+  --accent-yaku: #0284C7;
   --accent-wayra: #334155;
-  --accent-inti: #854D0E;
+  --accent-inti: #A16207;
   --text-main: #0F172A;
   --text-secondary: #1E293B;
   --text-muted: #475569;
@@ -499,6 +501,24 @@ html[data-theme="light"] body {
   color: #0F172A;
 }
 
+/* Destello sutil y transición suave en tarjetas al situar el cursor */
+:where(article, .hero-hud-card, [data-social-id]) {
+  transition:
+    transform 0.25s var(--ease-soft),
+    border-color 0.25s var(--ease-soft),
+    box-shadow 0.25s var(--ease-soft);
+}
+
+:where(article, .hero-hud-card):hover {
+  border-color: rgba(16, 185, 129, 0.42);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.08);
+}
+
+html[data-theme="light"] :where(article, .hero-hud-card):hover {
+  border-color: rgba(6, 95, 70, 0.42);
+  box-shadow: 0 12px 28px rgba(6, 95, 70, 0.09);
+}
+
 /* ==========================================================================
    Opción A — Continuidad Total Modo Claro (Header, Hero, Body y Footer)
    ========================================================================== */
@@ -513,27 +533,27 @@ html[data-theme="light"] header :where(a, button) {
 }
 
 html[data-theme="light"] header .nav-tint-earth {
-  color: #92400E;
+  color: var(--accent-copper);
 }
 
 html[data-theme="light"] header .nav-tint-savia {
-  color: #065F46;
+  color: var(--accent-green);
 }
 
 html[data-theme="light"] header .nav-tint-yaku {
-  color: #0369A1;
+  color: var(--accent-blue);
 }
 
 html[data-theme="light"] header .nav-tint-mandarin {
-  color: #9A3412;
+  color: var(--accent-orange);
 }
 
 html[data-theme="light"] header .nav-tint-pilots {
-  color: #047857;
+  color: var(--accent-green);
 }
 
 html[data-theme="light"] header .nav-tint-docs {
-  color: #854D0E;
+  color: var(--accent-yellow);
 }
 
 html[data-theme="light"] header :where([class*="bg-[#0B1117]"], [class*="bg-[#111922]"], [class*="bg-white/[0.07]"], [class*="bg-white/[0.06]"]) {
@@ -594,20 +614,12 @@ html[data-theme="light"] #top h1 {
   filter: none;
 }
 
-html[data-theme="light"] #top h1 :where([class*="text-[#34D399]"]) {
-  color: #059669;
-}
-
-html[data-theme="light"] #top h1 :where([class*="text-[#FACC15]"]) {
-  color: #D97706;
-}
-
 html[data-theme="light"] #top :where([class*="text-[#FACC15]"]) {
-  color: #B45309;
+  color: var(--accent-yellow);
 }
 
 html[data-theme="light"] #top :where([class*="text-[#38BDF8]"]) {
-  color: #0284C7;
+  color: var(--accent-blue);
 }
 
 html[data-theme="light"] #top :where([class*="text-[#F87171]"]) {
@@ -635,9 +647,9 @@ html[data-theme="light"] #top a[href="/simulador"] {
 }
 
 html[data-theme="light"] #top a[href="/estaciones"] {
-  background-color: rgba(254, 249, 195, 0.78);
-  border-color: rgba(202, 138, 4, 0.58);
-  color: #854D0E;
+  background-color: rgba(254, 249, 195, 0.85);
+  border-color: rgba(161, 98, 7, 0.5);
+  color: var(--accent-yellow);
 }
 
 html[data-theme="light"] #top button {
@@ -686,11 +698,11 @@ html[data-theme="light"] footer :where([class*="text-[#FB923C]"], [class*="text-
 }
 
 html[data-theme="light"] footer :where([class*="text-[#FACC15]"]) {
-  color: #854D0E;
+  color: var(--accent-yellow);
 }
 
 html[data-theme="light"] footer :where([class*="text-[#38BDF8]"]) {
-  color: #0369A1;
+  color: var(--accent-blue);
 }
 
 html[data-theme="light"] footer [data-social-id="x"] .social-icon-box {
@@ -743,7 +755,7 @@ html[data-theme="light"] main :where([class*="text-[#FB923C]"], [class*="text-[#
 }
 
 html[data-theme="light"] main :where([class*="text-[#FACC15]"], [class*="text-[#FDE047]"], [class*="text-[#FDE68A]"]):not(.keep-dark):not(.keep-dark *) {
-  color: #B45309;
+  color: var(--accent-yellow);
 }
 
 html[data-theme="light"] main :where([class*="text-[#D4955E]"], [class*="text-[#AD703B]"], [class*="text-[#E5B88E]"]):not(.keep-dark):not(.keep-dark *) {
@@ -751,7 +763,7 @@ html[data-theme="light"] main :where([class*="text-[#D4955E]"], [class*="text-[#
 }
 
 html[data-theme="light"] main :where([class*="text-[#38BDF8]"], [class*="text-[#7DD3FC]"]):not(.keep-dark):not(.keep-dark *) {
-  color: #0284C7;
+  color: var(--accent-blue);
 }
 
 html[data-theme="light"] main pre,
