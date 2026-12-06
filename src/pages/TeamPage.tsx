@@ -301,7 +301,7 @@ export function TeamPage() {
             href="https://noctua-visual-lab.lovable.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-auto flex min-h-[64px] items-center justify-between gap-2 rounded-xl border border-[#FACC15]/45 bg-[#FACC15]/12 px-4 py-3 font-mono text-xs font-bold text-[#FACC15] transition-colors hover:bg-[#FACC15]/20"
+            className="mt-5 flex min-h-[48px] items-center justify-between gap-2 rounded-xl border border-[#FACC15]/45 bg-[#FACC15]/12 px-4 py-2.5 font-mono text-xs font-bold text-[#FACC15] transition-colors hover:bg-[#FACC15]/20 sm:mt-auto"
           >
             <span>Visitar Noctua Visual Lab</span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -315,7 +315,7 @@ export function TeamPage() {
               <GraduationCap className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Frontera Académica</span>
             </div>
-            <div className="shrink-0 rounded-xl bg-white px-2.5 py-1">
+            <div className="mr-2 shrink-0 rounded-xl bg-white px-2.5 py-1 sm:mr-5">
               <img
                 src="/brand/utp-logo.jpg"
                 alt="Universidad Tecnológica de Pereira (UTP)"
@@ -336,7 +336,7 @@ export function TeamPage() {
             mantienen física y jurídicamente independientes de cualquier proyecto
             académico.
           </p>
-          <div className="mt-auto flex min-h-[64px] items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0B1117]/90 px-4 py-3 text-xs text-[#CBD5E1]">
+          <div className="mt-5 flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0B1117]/90 px-4 py-2.5 text-xs text-[#CBD5E1] sm:mt-auto">
             <ShieldCheck className="h-4 w-4 shrink-0 text-[#34D399]" aria-hidden="true" />
             <span>
               Consulta nuestra matriz pública de licencias (Apache-2.0, MIT y

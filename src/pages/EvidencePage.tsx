@@ -24,7 +24,7 @@ import { useSiteTheme } from "../hooks/useSiteTheme";
 function BeeIcon({ className = "h-14 w-14" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 80 80"
+      viewBox="8 3 64 74"
       fill="none"
       className={className}
       aria-hidden="true"
@@ -220,7 +220,7 @@ export function EvidencePage() {
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center justify-center gap-5 self-center sm:gap-7 sm:px-4">
+          <div className="flex shrink-0 items-center justify-center gap-6 self-center sm:gap-8 sm:px-4">
             <UtpMark isLight={isLight} />
             <span
               className="font-mono text-3xl leading-none font-extrabold text-[#FACC15]"
@@ -228,7 +228,7 @@ export function EvidencePage() {
             >
               ×
             </span>
-            <BeeIcon className="h-24 w-24 shrink-0 sm:h-28 sm:w-28" />
+            <BeeIcon className="h-24 w-auto shrink-0 sm:h-28" />
           </div>
         </div>
 
