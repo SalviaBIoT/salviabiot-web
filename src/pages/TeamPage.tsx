@@ -141,11 +141,6 @@ export function TeamPage() {
                   className="pointer-events-none absolute right-2.5 bottom-2.5 h-3.5 w-3.5 border-r-2 border-b-2 border-[#34D399]"
                   aria-hidden="true"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1117]/95 via-[#0B1117]/55 to-transparent px-3.5 pt-8 pb-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/45 bg-[#0B1117]/85 px-2.5 py-0.5 font-mono text-xs font-bold text-[#34D399] uppercase">
-                    Solarpunk · Bio-IoT · Alta Montaña
-                  </span>
-                </div>
               </div>
             </div>
 
@@ -195,7 +190,7 @@ export function TeamPage() {
 
             <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#CBD5E1]">
               <p>
-                Estudiante de 5.º semestre de{" "}
+                Estudiante de 6.º semestre de{" "}
                 <strong className="text-[#F8FAFC]">
                   Ingeniería Electrónica en la Universidad Tecnológica de
                   Pereira (UTP)
@@ -283,7 +278,15 @@ export function TeamPage() {
                 width={156}
                 height={48}
                 loading="lazy"
-                className="h-9 w-auto object-contain"
+                className="dark-only-logo h-9 w-auto object-contain"
+              />
+              <img
+                src="/brand/Noctua_Visual_Lab_Claro.png"
+                alt="Noctua Visual Lab"
+                width={156}
+                height={48}
+                loading="lazy"
+                className="light-only-logo h-9 w-auto object-contain"
               />
             </div>
             <h2 className="font-display mt-3 text-xl font-bold text-[#F8FAFC]">

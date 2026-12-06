@@ -242,16 +242,22 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               rel="noopener noreferrer"
               className="group flex items-center gap-3.5 rounded-xl border border-[#FACC15]/40 bg-[#111922]/85 px-3.5 py-3 text-xs text-[#CBD5E1] shadow-[0_8px_24px_rgba(250,204,21,0.08)] transition-colors hover:border-[#FACC15]/75 hover:bg-[#16202B]"
             >
-              <span className="noctua-logo-badge shrink-0 rounded-lg p-1">
-                <img
-                  src="/brand/Noctua_Visual_Lab_Oscuro.png"
-                  alt="Noctua Visual Lab"
-                  width={116}
-                  height={36}
-                  loading="lazy"
-                  className="h-8 w-auto object-contain"
-                />
-              </span>
+              <img
+                src="/brand/Noctua_Visual_Lab_Oscuro.png"
+                alt="Noctua Visual Lab"
+                width={116}
+                height={36}
+                loading="lazy"
+                className="dark-only-logo h-8 w-auto shrink-0 object-contain"
+              />
+              <img
+                src="/brand/Noctua_Visual_Lab_Claro.png"
+                alt="Noctua Visual Lab"
+                width={116}
+                height={36}
+                loading="lazy"
+                className="light-only-logo h-8 w-auto shrink-0 object-contain"
+              />
               <div className="min-w-0 flex-1">
                 <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
                   Alianza · Noctua Visual Lab

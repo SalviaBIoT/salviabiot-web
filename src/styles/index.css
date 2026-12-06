@@ -669,10 +669,6 @@ html[data-theme="light"] footer :where([class*="bg-[#111922]"], [class*="bg-[#0B
   border-color: #CBD5E1;
 }
 
-html[data-theme="light"] footer .noctua-logo-badge {
-  background-color: #0B1117;
-}
-
 html[data-theme="light"] footer :where([class*="border-white"]) {
   border-color: #CBD5E1;
 }
@@ -705,13 +701,13 @@ html[data-theme="light"] footer :where([class*="text-[#38BDF8]"]) {
   color: var(--accent-blue);
 }
 
-html[data-theme="light"] footer [data-social-id="x"] .social-icon-box {
+html[data-theme="light"] footer :where([data-social-id="x"], [data-social-id="github"]) .social-icon-box {
   background-color: rgba(15, 23, 42, 0.08) !important;
   border-color: #94A3B8 !important;
   color: #0F172A !important;
 }
 
-html[data-theme="light"] footer [data-social-id="x"] svg {
+html[data-theme="light"] footer :where([data-social-id="x"], [data-social-id="github"]) svg {
   color: #0F172A !important;
 }
 
