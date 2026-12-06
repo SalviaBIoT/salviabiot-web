@@ -326,22 +326,22 @@ export const AI_AGENTS = {
       {
         label: "Arquitectura en Gajos",
         value:
-          "Diagnóstico en gajos independientes: balance hídrico, microclima, energía y recomendación práctica.",
+          "Separa cada lectura en gajos independientes: balance hídrico del suelo, microclima, energía solar y recomendación práctica.",
       },
       {
         label: "Recomendación de Riego",
         value:
-          "Sugiere ventanas y láminas de riego con base en humedad y VPD (actuación automática sobre válvulas en hoja de ruta).",
+          "Calcula ventanas y láminas de riego según humedad edáfica, VPD y pronóstico (actuación automática sobre válvulas en hoja de ruta).",
       },
       {
         label: "Contexto Territorial",
         value:
-          "Traduce VPD y umbrales técnicos a lenguaje cotidiano para productores y guardabosques.",
+          "Traduce VPD, estrés hídrico y umbrales técnicos a lenguaje cotidiano para productores, fincas y guardabosques.",
       },
       {
-        label: "Canales",
+        label: "Canales de Entrega",
         value:
-          "Disponible hoy en Simulador Web y Plataforma Local-First; alertas por WhatsApp y App en hoja de ruta.",
+          "Operativo hoy en Simulador Web y Plataforma Local-First; alertas automáticas por WhatsApp y App móvil en hoja de ruta.",
       },
     ],
   },

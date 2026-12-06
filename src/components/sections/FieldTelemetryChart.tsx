@@ -2,6 +2,7 @@ import { Activity, Download, FileText, Info, Table2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { type CampoTelemetryPoint } from "../../data/campo001Telemetry";
 import { CAMPAIGN_DATASETS } from "../../data/campaignSeries";
+import { useSiteTheme } from "../../hooks/useSiteTheme";
 import { trackEvent } from "../../lib/analytics";
 
 type MetricKey =
@@ -96,6 +97,8 @@ function fmtEs(n: number, decimals = 2): string {
 }
 
 export function FieldTelemetryChart() {
+  const theme = useSiteTheme();
+  const isLight = theme === "light";
   const [datasetId, setDatasetId] = useState<string>("campo-003-oct");
   const [metricKey, setMetricKey] = useState<MetricKey>("sueloA");
   const [showTable, setShowTable] = useState(false);
@@ -184,7 +187,9 @@ export function FieldTelemetryChart() {
               aria-pressed={isSelected}
               className={`min-h-[44px] cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
                 isSelected
-                  ? "border-[#10B981] bg-[#10B981]/18 font-bold text-[#34D399]"
+                  ? isLight
+                    ? "border-[#059669] bg-[#059669] font-bold text-white"
+                    : "border-[#10B981] bg-[#10B981]/18 font-bold text-[#34D399]"
                   : "border-white/10 bg-[#111922] text-[#CBD5E1] hover:border-white/25"
               }`}
             >
@@ -299,7 +304,13 @@ export function FieldTelemetryChart() {
       </div>
 
       {/* Gráfica SVG interactiva */}
-      <div className="keep-dark mt-4 overflow-hidden rounded-xl border border-white/[0.06] bg-[#090E14] p-2 sm:p-3">
+      <div
+        className={`mt-4 overflow-hidden rounded-xl border p-2 sm:p-3 ${
+          isLight
+            ? "border-slate-300/80 bg-[#EFF4FA]"
+            : "border-white/[0.06] bg-[#090E14]"
+        }`}
+      >
         <svg
           viewBox={`0 0 ${W} ${H}`}
           role="img"
@@ -317,8 +328,12 @@ export function FieldTelemetryChart() {
               x2="0"
               y2="1"
             >
-              <stop offset="0%" stopColor={metric.color} stopOpacity="0.32" />
-              <stop offset="100%" stopColor={metric.color} stopOpacity="0.02" />
+              <stop
+                offset="0%"
+                stopColor={metric.color}
+                stopOpacity={isLight ? "0.28" : "0.32"}
+              />
+              <stop offset="100%" stopColor={metric.color} stopOpacity="0.03" />
             </linearGradient>
           </defs>
 
@@ -332,7 +347,7 @@ export function FieldTelemetryChart() {
                 y1={y}
                 x2={W - PAD_X}
                 y2={y}
-                stroke="rgba(255,255,255,0.07)"
+                stroke={isLight ? "rgba(15,23,42,0.10)" : "rgba(255,255,255,0.07)"}
                 strokeDasharray="4 4"
               />
             );
@@ -344,7 +359,7 @@ export function FieldTelemetryChart() {
             d={linePath}
             fill="none"
             stroke={metric.color}
-            strokeWidth="2.4"
+            strokeWidth="2.6"
             strokeLinejoin="round"
             strokeLinecap="round"
           />
@@ -358,14 +373,14 @@ export function FieldTelemetryChart() {
                 x2={activeCoord.x}
                 y2={H - PAD_Y}
                 stroke={metric.color}
-                strokeOpacity="0.45"
+                strokeOpacity="0.55"
                 strokeDasharray="3 3"
               />
               <circle
                 cx={activeCoord.x}
                 cy={activeCoord.y}
                 r="5.5"
-                fill="#0B1117"
+                fill={isLight ? "#FFFFFF" : "#0B1117"}
                 stroke={metric.color}
                 strokeWidth="2.5"
               />
@@ -392,10 +407,12 @@ export function FieldTelemetryChart() {
         <div className="mt-2 px-1">
           <label
             htmlFor="campo-scrubber"
-            className="flex items-center justify-between font-mono text-xs text-[#94A3B8]"
+            className={`flex items-center justify-between font-mono text-xs ${
+              isLight ? "text-slate-600" : "text-[#94A3B8]"
+            }`}
           >
             <span>{series[0]?.t}</span>
-            <span className="text-[#CBD5E1]">
+            <span className={isLight ? "font-semibold text-slate-900" : "text-[#CBD5E1]"}>
               Inspeccionar ventana: {activePoint.t}
             </span>
             <span>{series[series.length - 1]?.t}</span>

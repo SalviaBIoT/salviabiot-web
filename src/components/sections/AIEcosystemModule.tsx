@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AI_AGENTS } from "../../data/ecosystem";
 import { useSiteTheme } from "../../hooks/useSiteTheme";
 import { MandarinAvatar, SaviaAvatar } from "../salviabiot";
+import { MaturityBadge } from "../common/MaturityBadge";
 import { SectionHeader } from "../common/SectionHeader";
 
 interface AIEcosystemModuleProps {
@@ -52,7 +53,7 @@ export function AIEcosystemModule({
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Sub-módulo A · Savia */}
         <article className="bio-panel-savia flex flex-col rounded-3xl p-6 sm:p-8">
-          <div className="flex flex-1 flex-col items-center gap-6 border-b border-white/[0.08] pb-6 sm:flex-row">
+          <div className="flex flex-col items-center gap-6 border-b border-white/[0.08] pb-6 sm:min-h-[216px] sm:flex-row">
             <SaviaAvatar
               size={184}
               state="idle"
@@ -63,14 +64,15 @@ export function AIEcosystemModule({
 
             <div className="min-w-0 flex-1 text-center sm:text-left">
               <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                <span className="inline-block whitespace-nowrap rounded-full border border-[#10B981]/35 bg-[#10B981]/12 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#34D399] uppercase">
-                  Sabiduría de la Tierra
-                </span>
+                <MaturityBadge
+                  level="diseno"
+                  note={AI_AGENTS.savia.maturityNote}
+                />
               </div>
-              <h3 className="mt-3 font-display text-2xl font-extrabold text-[#F8FAFC] sm:text-3xl">
+              <h3 className="mt-3 font-display text-3xl font-extrabold text-[#F8FAFC] sm:text-4xl">
                 {AI_AGENTS.savia.name}
               </h3>
-              <p className="font-mono text-xs text-[#38BDF8]">
+              <p className="mt-0.5 font-mono text-sm font-medium text-[#38BDF8]">
                 {AI_AGENTS.savia.role}
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
@@ -79,7 +81,7 @@ export function AIEcosystemModule({
             </div>
           </div>
 
-          <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+          <dl className="mt-6 grid flex-1 gap-3 sm:grid-cols-2">
             {AI_AGENTS.savia.specs.map((spec) => (
               <div
                 key={spec.label}
@@ -98,7 +100,7 @@ export function AIEcosystemModule({
 
         {/* Sub-módulo B · Mandarín */}
         <article className="bio-panel-mandarin flex flex-col rounded-3xl p-6 sm:p-8">
-          <div className="flex flex-1 flex-col items-center gap-6 border-b border-white/[0.08] pb-6 sm:flex-row">
+          <div className="flex flex-col items-center gap-6 border-b border-white/[0.08] pb-6 sm:min-h-[216px] sm:flex-row">
             <MandarinAvatar
               size={184}
               state="idle"
@@ -109,14 +111,15 @@ export function AIEcosystemModule({
 
             <div className="min-w-0 flex-1 text-center sm:text-left">
               <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                <span className="inline-block whitespace-nowrap rounded-full border border-[#F97316]/40 bg-[#F97316]/12 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#FB923C] uppercase">
-                  Copiloto de Campo
-                </span>
+                <MaturityBadge
+                  level="validado"
+                  note="Copiloto determinista operativo en web y campo"
+                />
               </div>
-              <h3 className="mt-3 font-display text-2xl font-extrabold text-[#F8FAFC] sm:text-3xl">
+              <h3 className="mt-3 font-display text-3xl font-extrabold text-[#F8FAFC] sm:text-4xl">
                 {AI_AGENTS.mandarin.name}
               </h3>
-              <p className="font-mono text-xs text-[#FB923C]">
+              <p className="mt-0.5 font-mono text-sm font-medium text-[#FB923C]">
                 {AI_AGENTS.mandarin.role}
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
@@ -125,7 +128,7 @@ export function AIEcosystemModule({
             </div>
           </div>
 
-          <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+          <dl className="mt-6 grid flex-1 gap-3 sm:grid-cols-2">
             {AI_AGENTS.mandarin.specs.map((spec) => (
               <div
                 key={spec.label}

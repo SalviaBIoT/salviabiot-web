@@ -21,68 +21,89 @@ import {
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useSiteTheme } from "../hooks/useSiteTheme";
 
-function BeeIcon({ className = "h-10 w-10" }: { className?: string }) {
+function BeeIcon({ className = "h-14 w-14" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 80 80"
       fill="none"
       className={className}
       aria-hidden="true"
     >
-      {/* Alas translúcidas */}
-      <ellipse
-        cx="23"
-        cy="22"
-        rx="10"
-        ry="7"
-        transform="rotate(-24 23 22)"
-        fill="#E0F2FE"
-        fillOpacity="0.85"
-        stroke="#38BDF8"
-        strokeWidth="2"
+      {/* Hexágono de panal doble estilo SalviaBIoT */}
+      <polygon
+        points="40,5 70,22.5 70,57.5 40,75 10,57.5 10,22.5"
+        fill="rgba(250, 204, 21, 0.08)"
+        stroke="#FACC15"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
       />
-      <ellipse
-        cx="41"
-        cy="22"
-        rx="10"
-        ry="7"
-        transform="rotate(24 41 22)"
+      <polygon
+        points="40,11 64.5,25.2 64.5,54.8 40,69 15.5,54.8 15.5,25.2"
+        stroke="#FACC15"
+        strokeOpacity="0.38"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      {/* Alas geométricas */}
+      <path
+        d="M37 35 C27 25, 21 29, 25 38 C28 42, 34 40, 37 37 Z"
         fill="#E0F2FE"
-        fillOpacity="0.85"
+        fillOpacity="0.88"
         stroke="#38BDF8"
-        strokeWidth="2"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M43 35 C53 25, 59 29, 55 38 C52 42, 46 40, 43 37 Z"
+        fill="#E0F2FE"
+        fillOpacity="0.88"
+        stroke="#38BDF8"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
       />
       {/* Antenas */}
-      <path
-        d="M27 17 C24 11, 20 10, 17 11"
-        stroke="#FACC15"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M37 17 C40 11, 44 10, 47 11"
-        stroke="#FACC15"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      {/* Cuerpo dorado */}
-      <ellipse
-        cx="32"
-        cy="37"
-        rx="12"
-        ry="15"
-        fill="#FACC15"
-        stroke="#B45309"
-        strokeWidth="2.2"
-      />
-      {/* Franjas */}
-      <path d="M21 34 H43" stroke="#1E293B" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M22 41 H42" stroke="#1E293B" strokeWidth="3.5" strokeLinecap="round" />
-      {/* Cabeza */}
-      <circle cx="32" cy="21" r="6.5" fill="#1E293B" stroke="#FACC15" strokeWidth="1.8" />
-      <circle cx="29.8" cy="20.2" r="1.1" fill="#F8FAFC" />
-      <circle cx="34.2" cy="20.2" r="1.1" fill="#F8FAFC" />
+      <path d="M37 25 L33 19" stroke="#FACC15" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M43 25 L47 19" stroke="#FACC15" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Cuerpo de abejita estilizada */}
+      <ellipse cx="40" cy="44" rx="8.5" ry="11.5" fill="#FACC15" stroke="#B45309" strokeWidth="1.8" />
+      <path d="M32.5 42 H47.5" stroke="#0B1117" strokeWidth="2.8" strokeLinecap="round" />
+      <path d="M33.2 47.5 H46.8" stroke="#0B1117" strokeWidth="2.8" strokeLinecap="round" />
+      <circle cx="40" cy="29.5" r="4.8" fill="#0B1117" stroke="#FACC15" strokeWidth="1.6" />
     </svg>
+  );
+}
+
+function UtpMark({ isLight }: { isLight: boolean }) {
+  return (
+    <div
+      className="flex items-center gap-2 rounded-xl border px-3 py-2"
+      style={{
+        backgroundColor: isLight ? "#FFFFFF" : "rgba(255, 255, 255, 0.96)",
+        borderColor: isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(255, 255, 255, 0.2)",
+      }}
+      title="Universidad Tecnológica de Pereira (UTP)"
+    >
+      <svg
+        viewBox="0 0 120 52"
+        className="h-8 w-auto"
+        role="img"
+        aria-label="Logo Universidad Tecnológica de Pereira (UTP)"
+      >
+        {/* U */}
+        <polygon points="8,4 20,0 20,38 8,48" fill="#A3B817" />
+        <polygon points="8,48 20,38 40,38 28,48" fill="#6D6A56" />
+        <polygon points="28,12 40,12 40,38 28,38" fill="#044732" />
+        {/* T */}
+        <polygon points="28,12 40,0 60,0 48,12" fill="#008D4C" />
+        <polygon points="48,12 60,0 80,0 68,12" fill="#00457C" />
+        <polygon points="48,12 60,12 60,38 48,48" fill="#007AC2" />
+        {/* P */}
+        <polygon points="68,12 80,0 108,0 118,12" fill="#E31E24" />
+        <polygon points="104,12 118,12 118,28 104,38" fill="#F37021" />
+        <polygon points="84,26 104,26 104,38 84,38" fill="#FDB913" />
+        <polygon points="72,38 84,26 84,38 72,48" fill="#63152A" />
+      </svg>
+    </div>
   );
 }
 
@@ -178,13 +199,17 @@ export function EvidencePage() {
             }}
           >
             <p className="font-mono text-xs font-semibold text-[#94A3B8] uppercase">
-              MUESTRAS VÁLIDAS EN CAMPO
+              REGISTROS TOTALES DE LA ESTACIÓN
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#38BDF8] sm:text-3xl">
-              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")}
+              {TERRABIT_DATASET_SUMMARY.totalRecordedIncludingLongBench.toLocaleString(
+                "es-CO",
+              )}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              4 CSV públicos (3.275 filas crudas · licencia CC BY 4.0)
+              Total acumulado registrado · incluye{" "}
+              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")}{" "}
+              muestras en 4 CSV públicos
             </p>
           </div>
         </div>
@@ -192,7 +217,7 @@ export function EvidencePage() {
 
       {/* Investigación académica paralela: InBeersa UTP (en 2da posición) */}
       <section className="rounded-3xl border border-[#FACC15]/35 bg-[#0B1117]/95 p-6 sm:p-8">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold text-[#FACC15] uppercase">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
@@ -211,22 +236,25 @@ export function EvidencePage() {
             </p>
           </div>
 
-          <div
-            className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl border sm:flex"
-            style={{
-              backgroundColor: isLight
-                ? "rgba(217, 119, 6, 0.10)"
-                : "rgba(250, 204, 21, 0.10)",
-              borderColor: isLight
-                ? "rgba(217, 119, 6, 0.35)"
-                : "rgba(250, 204, 21, 0.38)",
-              boxShadow: isLight
-                ? "0 0 24px rgba(217, 119, 6, 0.14)"
-                : "0 0 24px rgba(250, 204, 21, 0.18)",
-            }}
-            aria-hidden="true"
-          >
-            <BeeIcon className="h-11 w-11" />
+          <div className="flex shrink-0 items-center gap-3 self-start sm:self-center">
+            <UtpMark isLight={isLight} />
+            <div
+              className="flex h-20 w-20 items-center justify-center rounded-2xl border"
+              style={{
+                backgroundColor: isLight
+                  ? "rgba(217, 119, 6, 0.10)"
+                  : "rgba(250, 204, 21, 0.08)",
+                borderColor: isLight
+                  ? "rgba(217, 119, 6, 0.35)"
+                  : "rgba(250, 204, 21, 0.35)",
+                boxShadow: isLight
+                  ? "0 0 24px rgba(217, 119, 6, 0.14)"
+                  : "0 0 24px rgba(250, 204, 21, 0.16)",
+              }}
+              aria-hidden="true"
+            >
+              <BeeIcon className="h-14 w-14" />
+            </div>
           </div>
         </div>
 
@@ -269,6 +297,99 @@ export function EvidencePage() {
         </div>
       </section>
 
+      {/* Galería Territorial (debajo de Series Reales) */}
+      <FieldGallerySection />
+
+      {/* 4 Despliegues Reales en Campo TerraBit (May-Nov 2026) */}
+      <section className="rounded-3xl border border-[#10B981]/25 bg-[#111922]/90 p-6 sm:p-8">
+        <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
+          4 Despliegues Reales en Campo · TerraBit (2026)
+        </h2>
+        <p className="mt-1.5 text-sm text-[#CBD5E1]">
+          Nuestros 4 despliegues reales en campo acumulan 3.273 muestras y 532,33 h
+          (22,2 días) entre mayo y noviembre de 2026. Publicamos cada serie con
+          su ventana, cadencia y brechas reales sin maquillar.
+        </p>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {HISTORICAL_CAMPAIGNS.map((camp, idx) => {
+            const palette = [
+              {
+                darkBg: "rgba(16, 185, 129, 0.09)",
+                darkBorder: "rgba(16, 185, 129, 0.32)",
+                lightBg: "rgba(5, 150, 105, 0.08)",
+                lightBorder: "rgba(5, 150, 105, 0.28)",
+              },
+              {
+                darkBg: "rgba(249, 115, 22, 0.09)",
+                darkBorder: "rgba(249, 115, 22, 0.32)",
+                lightBg: "rgba(234, 88, 12, 0.08)",
+                lightBorder: "rgba(234, 88, 12, 0.28)",
+              },
+              {
+                darkBg: "rgba(56, 189, 248, 0.09)",
+                darkBorder: "rgba(56, 189, 248, 0.32)",
+                lightBg: "rgba(3, 105, 161, 0.08)",
+                lightBorder: "rgba(3, 105, 161, 0.28)",
+              },
+              {
+                darkBg: "rgba(250, 204, 21, 0.09)",
+                darkBorder: "rgba(250, 204, 21, 0.32)",
+                lightBg: "rgba(194, 125, 0, 0.08)",
+                lightBorder: "rgba(194, 125, 0, 0.28)",
+              },
+            ][idx % 4];
+            return (
+              <article
+                key={camp.id}
+                className="flex flex-col justify-between rounded-2xl border p-5"
+                style={{
+                  backgroundColor: isLight ? palette.lightBg : palette.darkBg,
+                  borderColor: isLight ? palette.lightBorder : palette.darkBorder,
+                }}
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold text-[#34D399]">
+                      {camp.code} · {camp.window}
+                    </span>
+                    <span className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 font-mono text-xs text-[#CBD5E1]">
+                      {camp.stageLabel}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-display text-lg font-bold text-[#F8FAFC]">
+                    {camp.title}
+                  </h3>
+                  <p className="mt-1 font-mono text-xs text-[#FACC15]">
+                    {camp.samples.toLocaleString("es-CO")} muestras ·{" "}
+                    {camp.durationLabel}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
+                    {camp.continuityNote}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3">
+                  <span className="font-mono text-xs text-[#94A3B8]">
+                    {camp.variables}
+                  </span>
+                  {camp.csvUrl && (
+                    <a
+                      href={camp.csvUrl}
+                      download
+                      className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-bold text-[#34D399] underline underline-offset-4 hover:text-[#6EE7B7]"
+                    >
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Descargar CSV</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Transparencia Forense: 4 hallazgos reales */}
       <section className="rounded-3xl border border-[#FACC15]/30 bg-[#111922]/90 p-6 sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -286,7 +407,7 @@ export function EvidencePage() {
             className="inline-flex min-h-[54px] shrink-0 items-center gap-3 rounded-xl bg-[#F97316] px-4 py-2.5 text-[#0B1117] shadow-lg shadow-[#F97316]/20 transition-colors hover:bg-[#FB923C]"
           >
             <img
-              src="/brand/agents/Mandarin_Personaje_Base_Alfa.png"
+              src="/assets/salviabiot/Mandarin_Personaje_Base_Alfa.png"
               alt=""
               width={36}
               height={36}
@@ -309,7 +430,15 @@ export function EvidencePage() {
           {FORENSIC_FINDINGS_CAMPO001.map((item) => (
             <article
               key={item.id}
-              className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-5"
+              className="rounded-2xl border p-5"
+              style={{
+                backgroundColor: isLight
+                  ? "rgba(194, 125, 0, 0.07)"
+                  : "rgba(250, 204, 21, 0.06)",
+                borderColor: isLight
+                  ? "rgba(194, 125, 0, 0.28)"
+                  : "rgba(250, 204, 21, 0.28)",
+              }}
             >
               <span className="font-mono text-xs font-bold text-[#FACC15]">
                 HALLAZGO {item.id}
@@ -332,7 +461,17 @@ export function EvidencePage() {
         </div>
 
         {/* Nota metodológica CSV vs Web + Saturación 100 % */}
-        <div className="mt-6 rounded-2xl border border-[#FACC15]/30 bg-[#0B1117]/90 p-5 text-xs leading-relaxed text-[#CBD5E1]">
+        <div
+          className="mt-6 rounded-2xl border p-5 text-xs leading-relaxed text-[#CBD5E1]"
+          style={{
+            backgroundColor: isLight
+              ? "rgba(5, 150, 105, 0.06)"
+              : "rgba(11, 17, 23, 0.90)",
+            borderColor: isLight
+              ? "rgba(5, 150, 105, 0.26)"
+              : "rgba(250, 204, 21, 0.30)",
+          }}
+        >
           <p className="font-mono font-bold text-[#FACC15] uppercase">
             Nota Metodológica &amp; Alcance Científico (CSV vs Web · CAMPO-004)
           </p>
@@ -340,7 +479,7 @@ export function EvidencePage() {
             <li>
               • <strong className="text-[#F8FAFC]">Criterio de conteo:</strong> los 4 CSV suman{" "}
               <strong className="text-[#F8FAFC]">3.275 filas crudas</strong> (1.146 en CAMPO-004, ventana de 97,54 h). Excluimos{" "}
-              <strong className="text-[#F8FAFC]">2 registros iniciales de arranque en frío</strong> en banco, quedando{" "}
+              <strong className="text-[#F8FAFC]">2 registros iniciales de arranque en frío</strong>, quedando{" "}
               <strong className="text-[#F8FAFC]">3.273 muestras válidas</strong> (1.144 en CAMPO-004; 97,14 h netas; 1.144 / 1.147 ciclos esperados ≈ 99,6 %).
             </li>
             <li>
@@ -357,66 +496,18 @@ export function EvidencePage() {
         </div>
       </section>
 
-      {/* 4 Despliegues Reales en Campo TerraBit (May-Nov 2026) */}
-      <section className="rounded-3xl border border-white/[0.08] bg-[#111922]/90 p-6 sm:p-8">
-        <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
-          4 Despliegues Reales en Campo · TerraBit (2026)
-        </h2>
-        <p className="mt-1.5 text-sm text-[#CBD5E1]">
-          Nuestros 4 despliegues reales en campo acumulan 3.273 muestras y 532,33 h
-          (22,2 días) entre mayo y noviembre de 2026. Publicamos cada serie con
-          su ventana, cadencia y brechas reales sin maquillar.
-        </p>
-
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {HISTORICAL_CAMPAIGNS.map((camp) => (
-            <article
-              key={camp.id}
-              className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-5"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-[#34D399]">
-                    {camp.code} · {camp.window}
-                  </span>
-                  <span className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 font-mono text-xs text-[#CBD5E1]">
-                    {camp.stageLabel}
-                  </span>
-                </div>
-                <h3 className="mt-2 font-display text-lg font-bold text-[#F8FAFC]">
-                  {camp.title}
-                </h3>
-                <p className="mt-1 font-mono text-xs text-[#FACC15]">
-                  {camp.samples.toLocaleString("es-CO")} muestras ·{" "}
-                  {camp.durationLabel}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
-                  {camp.continuityNote}
-                </p>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3">
-                <span className="font-mono text-xs text-[#94A3B8]">
-                  {camp.variables}
-                </span>
-                {camp.csvUrl && (
-                  <a
-                    href={camp.csvUrl}
-                    download
-                    className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-bold text-[#34D399] underline underline-offset-4 hover:text-[#6EE7B7]"
-                  >
-                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Descargar CSV</span>
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Protocolo CAMPO-005 */}
-      <section className="rounded-3xl border border-[#38BDF8]/30 bg-[#111922]/90 p-6 sm:p-8">
+      {/* Protocolo CAMPO-005 (Meta 1.000 h al final) */}
+      <section
+        className="rounded-3xl border p-6 sm:p-8"
+        style={{
+          backgroundColor: isLight
+            ? "rgba(3, 105, 161, 0.06)"
+            : "rgba(17, 25, 34, 0.90)",
+          borderColor: isLight
+            ? "rgba(3, 105, 161, 0.28)"
+            : "rgba(56, 189, 248, 0.30)",
+        }}
+      >
         <div className="flex flex-wrap items-center gap-2">
           <FlaskConical className="h-4 w-4 text-[#7DD3FC]" aria-hidden="true" />
           <span className="font-mono text-xs font-bold tracking-wider text-[#7DD3FC] uppercase">
@@ -434,9 +525,6 @@ export function EvidencePage() {
           cercana, más perfilado real de consumo eléctrico (reposo + activo).
         </p>
       </section>
-
-      {/* Galería Territorial (lista para fotos reales del río) */}
-      <FieldGallerySection />
     </div>
   );
 }
