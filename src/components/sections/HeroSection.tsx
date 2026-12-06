@@ -10,7 +10,7 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
   return (
     <section id="top" className="relative w-full overflow-hidden pb-10">
       {/* Portada Atmosférica Full-Bleed compactada para que el HUD respire cerca del pliegue */}
-      <div className="relative flex min-h-[520px] flex-col justify-center overflow-hidden px-4 pt-10 pb-14 sm:min-h-[560px] sm:px-6 sm:pt-14 sm:pb-16">
+      <div className="relative flex min-h-[560px] flex-col justify-center overflow-hidden px-4 pt-6 pb-14 sm:min-h-[610px] sm:px-6 sm:pt-8 sm:pb-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -45,45 +45,48 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
         />
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          {/* Píldora superior de estado real (sin "EN VIVO" ambiguo) */}
-          <div className="hero-status-pill mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B1117]/80 px-3.5 py-1.5 font-mono text-xs font-medium tracking-[0.08em] text-[#F8FAFC] backdrop-blur-md sm:gap-2.5 sm:px-4">
+          {/* Píldora superior de estado real (elevada y con jerarquía cromática clara) */}
+          <div className="hero-status-pill mb-7 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0B1117]/80 px-4 py-1.5 font-mono text-xs font-medium tracking-[0.08em] text-[#F8FAFC] backdrop-blur-md sm:mb-9 sm:gap-2.5 sm:px-5">
             <span
               className="pulse-dot-live inline-block h-2.5 w-2.5 shrink-0 rounded-full"
               aria-hidden="true"
             />
-            <span className="whitespace-nowrap font-bold text-[#F8FAFC]">
+            <span className="hero-status-label whitespace-nowrap font-bold tracking-[0.12em] text-[#34D399] uppercase">
               Piloto en preparación
             </span>
-            <span className="whitespace-nowrap text-[#94A3B8]" aria-hidden="true">
+            <span className="whitespace-nowrap text-[#64748B]" aria-hidden="true">
               ·
             </span>
             <span className="whitespace-nowrap text-[#CBD5E1]">
-              Último dataset: 15 nov 2026
+              Último dataset:{" "}
+              <strong className="hero-status-date font-bold text-[#FACC15]">
+                15 Nov 2026
+              </strong>
             </span>
           </div>
 
-          {/* Wordmark Principal (anclaje para pulso radial y futura intro del isotipo) */}
-          <div data-hero-logo className="hero-logo-anchor mx-auto my-1 flex justify-center">
+          {/* Wordmark Principal (protagonista con mayor respiro vertical) */}
+          <div data-hero-logo className="hero-logo-anchor mx-auto my-3 flex justify-center sm:my-5">
             <img
               src="/brand/SalviaBIoT_Wordmark_Principal_Oscuro_Transparente.png"
               alt="SalviaBIoT"
-              width={640}
-              height={240}
+              width={720}
+              height={270}
               fetchPriority="high"
-              className="dark-only-logo -my-6 h-auto w-[min(560px,92vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-8 sm:w-[640px] lg:w-[680px]"
+              className="dark-only-logo -my-5 h-auto w-[min(600px,94vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-6 sm:w-[680px] lg:w-[740px]"
             />
             <img
               src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
               alt="SalviaBIoT"
-              width={640}
-              height={240}
+              width={720}
+              height={270}
               fetchPriority="high"
-              className="light-only-logo -my-6 h-auto w-[min(560px,92vw)] object-contain sm:-my-8 sm:w-[640px] lg:w-[680px]"
+              className="light-only-logo -my-5 h-auto w-[min(600px,94vw)] object-contain sm:-my-6 sm:w-[680px] lg:w-[740px]"
             />
           </div>
 
           {/* Insignia de Identidad: Inteligencia Ambiental */}
-          <p className="mt-2 font-mono text-xs font-bold tracking-[0.16em] uppercase">
+          <p className="mt-5 font-mono text-xs font-bold tracking-[0.16em] uppercase sm:mt-6">
             <span className="text-[#FACC15]">Inteligencia Ambiental</span>{" "}
             <span className="text-[#64748B]" aria-hidden="true">
               &middot;

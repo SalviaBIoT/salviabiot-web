@@ -512,6 +512,30 @@ html[data-theme="light"] header :where(a, button) {
   color: #1E293B;
 }
 
+html[data-theme="light"] header .nav-tint-earth {
+  color: #92400E;
+}
+
+html[data-theme="light"] header .nav-tint-savia {
+  color: #065F46;
+}
+
+html[data-theme="light"] header .nav-tint-yaku {
+  color: #0369A1;
+}
+
+html[data-theme="light"] header .nav-tint-mandarin {
+  color: #9A3412;
+}
+
+html[data-theme="light"] header .nav-tint-pilots {
+  color: #047857;
+}
+
+html[data-theme="light"] header .nav-tint-docs {
+  color: #854D0E;
+}
+
 html[data-theme="light"] header :where([class*="bg-[#0B1117]"], [class*="bg-[#111922]"], [class*="bg-white/[0.07]"]) {
   background-color: rgba(255, 255, 255, 0.92);
   border-color: #CBD5E1;
@@ -534,20 +558,28 @@ html[data-theme="light"] #top {
 }
 
 html[data-theme="light"] #top .hero-ambient-photo {
-  opacity: 0.18;
-  filter: blur(2px) saturate(0.9);
+  opacity: 0.36;
+  filter: blur(1.5px) contrast(1.08) saturate(1.05);
 }
 
 html[data-theme="light"] #top .hero-ambient-veil {
   background:
-    radial-gradient(ellipse 72% 62% at 50% 45%, rgba(228, 233, 240, 0.42) 0%, rgba(228, 233, 240, 0.22) 62%, transparent 100%);
+    radial-gradient(ellipse 72% 62% at 50% 45%, rgba(228, 233, 240, 0.25) 0%, rgba(228, 233, 240, 0.14) 62%, transparent 100%);
 }
 
 html[data-theme="light"] #top .hero-status-pill {
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(255, 255, 255, 0.94);
   border-color: #CBD5E1;
   color: #0F172A;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] #top .hero-status-label {
+  color: #065F46;
+}
+
+html[data-theme="light"] #top .hero-status-date {
+  color: #9A3412;
 }
 
 html[data-theme="light"] #top h1 {
@@ -634,7 +666,7 @@ html[data-theme="light"] footer :where([class*="text-[#38BDF8]"]) {
   color: #0369A1;
 }
 
-html[data-theme="light"] footer [data-social-id="x"] span:first-child {
+html[data-theme="light"] footer [data-social-id="x"] .social-icon-box {
   background-color: rgba(15, 23, 42, 0.08) !important;
   border-color: #94A3B8 !important;
   color: #0F172A !important;

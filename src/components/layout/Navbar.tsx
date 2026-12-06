@@ -51,12 +51,12 @@ export function Navbar({
     };
   }, []);
 
-  const navLinkClass = (activeColor: string) =>
+  const navLinkClass = (activeColor: string, restingClass: string) =>
     ({ isActive }: { isActive: boolean }) =>
       `inline-flex min-h-[44px] items-center rounded-lg px-2.5 text-sm font-medium transition-colors hover:bg-white/[0.05] ${
         isActive
-          ? `bg-white/[0.07] ${activeColor}`
-          : `text-[#CBD5E1] hover:${activeColor}`
+          ? `bg-white/[0.07] font-semibold ${activeColor}`
+          : `${restingClass} hover:${activeColor}`
       }`;
 
   return (
@@ -75,16 +75,16 @@ export function Navbar({
           <img
             src="/brand/SalviaBIoT_Wordmark_Compacto_Tight.png"
             alt="SalviaBIoT"
-            width={136}
-            height={56}
-            className="dark-only-logo -my-1 h-11 w-auto object-contain sm:h-12"
+            width={156}
+            height={64}
+            className="dark-only-logo -my-1 h-12 w-auto object-contain sm:h-14"
           />
           <img
             src="/brand/SalviaBIoT_Wordmark_Compacto_Claro_Transparente.png"
             alt="SalviaBIoT"
             width={136}
             height={56}
-            className="light-only-logo -my-1 h-11 w-auto object-contain sm:h-12"
+            className="light-only-logo -my-1 h-9 w-auto object-contain sm:h-10"
           />
         </Link>
 
@@ -94,7 +94,7 @@ export function Navbar({
             <li>
               <NavLink
                 to={isEn ? "/en/stations" : "/estaciones"}
-                className={navLinkClass("text-[#D4955E]")}
+                className={navLinkClass("text-[#D4955E]", "nav-tint-earth text-[#E5B88E]/85")}
               >
                 {isEn ? "Stations" : "Estaciones"}
               </NavLink>
@@ -110,8 +110,8 @@ export function Navbar({
                 className={({ isActive }) =>
                   `group inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2.5 text-sm font-medium transition-colors hover:bg-white/[0.05] ${
                     isActive
-                      ? "bg-white/[0.07] text-[#F8FAFC]"
-                      : "text-[#CBD5E1]"
+                      ? "bg-white/[0.07] font-semibold text-[#34D399]"
+                      : "nav-tint-savia text-[#6EE7B7]/85"
                   }`
                 }
               >
@@ -123,7 +123,7 @@ export function Navbar({
             <li>
               <NavLink
                 to={isEn ? "/en/evidence" : "/evidencia"}
-                className={navLinkClass("text-[#38BDF8]")}
+                className={navLinkClass("text-[#38BDF8]", "nav-tint-yaku text-[#7DD3FC]/85")}
               >
                 {isEn ? "Evidence" : "Evidencia"}
               </NavLink>
@@ -131,7 +131,7 @@ export function Navbar({
             <li>
               <NavLink
                 to="/simulador"
-                className={navLinkClass("text-[#FB923C]")}
+                className={navLinkClass("text-[#FB923C]", "nav-tint-mandarin text-[#FDBA74]/85")}
               >
                 <span>{isEn ? "Simulator" : "Simulador"}</span>
                 {isEn && (
@@ -144,7 +144,7 @@ export function Navbar({
             <li>
               <NavLink
                 to={isEn ? "/en/pilots" : "/pilotos"}
-                className={navLinkClass("text-[#4ADE80]")}
+                className={navLinkClass("text-[#4ADE80]", "nav-tint-pilots text-[#86EFAC]/85")}
               >
                 {isEn ? "Pilots" : "Pilotos"}
               </NavLink>
@@ -152,7 +152,7 @@ export function Navbar({
             <li>
               <NavLink
                 to={isEn ? "/en/docs" : "/docs"}
-                className={navLinkClass("text-[#FACC15]")}
+                className={navLinkClass("text-[#FACC15]", "nav-tint-docs text-[#FDE68A]/85")}
               >
                 <span>Docs</span>
               </NavLink>

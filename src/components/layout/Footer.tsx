@@ -26,18 +26,18 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               <img
                 src="/brand/SalviaBIoT_Wordmark_Principal_Tight.png"
                 alt="SalviaBIoT — De sensores a decisiones"
-                width={200}
-                height={82}
+                width={260}
+                height={106}
                 loading="lazy"
-                className="dark-only-logo h-11 w-auto object-contain object-left sm:h-12"
+                className="dark-only-logo h-14 w-auto object-contain object-left sm:h-16"
               />
               <img
                 src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
                 alt="SalviaBIoT — De sensores a decisiones"
-                width={200}
-                height={82}
+                width={260}
+                height={106}
                 loading="lazy"
-                className="light-only-logo h-12 w-auto object-contain object-left sm:h-14"
+                className="light-only-logo -ml-2 h-16 w-auto object-contain object-left sm:h-20"
               />
             </Link>
             <p className="mt-1.5 text-xs leading-snug text-[#94A3B8]">
@@ -294,7 +294,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border"
+                    className="social-icon-box flex h-8 w-8 items-center justify-center rounded-lg border"
                     style={{
                       backgroundColor: `${social.brandHex}24`,
                       borderColor: `${social.brandHex}60`,
