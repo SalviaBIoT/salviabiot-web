@@ -10,6 +10,10 @@ const BLOQUE_F_LAYERS = [
     role: "Energía Solar Autónoma",
     darkSrc: "/brand/layers/INTI_Inti_Oscuro.svg",
     lightSrc: "/brand/layers/INTI_Inti_Claro.svg",
+    darkTint: "rgba(250, 204, 21, 0.08)",
+    darkBorder: "rgba(250, 204, 21, 0.28)",
+    lightTint: "rgba(194, 125, 0, 0.08)",
+    lightBorder: "rgba(194, 125, 0, 0.28)",
   },
   {
     id: "MYU",
@@ -17,13 +21,21 @@ const BLOQUE_F_LAYERS = [
     role: "Alimentación Continua 5 V",
     darkSrc: "/brand/layers/MAYU_Mayu_Oscuro.svg",
     lightSrc: "/brand/layers/MAYU_Mayu_Claro.svg",
+    darkTint: "rgba(56, 189, 248, 0.08)",
+    darkBorder: "rgba(56, 189, 248, 0.28)",
+    lightTint: "rgba(3, 105, 161, 0.08)",
+    lightBorder: "rgba(3, 105, 161, 0.26)",
   },
   {
     id: "CHK",
     name: "Chaski",
-    role: "Radio Local LoRa / ESP-NOW",
+    role: "Radio Local LoRa",
     darkSrc: "/brand/layers/CHASKI_Chaski_Oscuro.svg",
     lightSrc: "/brand/layers/CHASKI_Chaski_Claro.svg",
+    darkTint: "rgba(16, 185, 129, 0.08)",
+    darkBorder: "rgba(16, 185, 129, 0.28)",
+    lightTint: "rgba(5, 150, 105, 0.08)",
+    lightBorder: "rgba(5, 150, 105, 0.26)",
   },
   {
     id: "KTR",
@@ -31,6 +43,10 @@ const BLOQUE_F_LAYERS = [
     role: "Enlace Ascendente Cloud",
     darkSrc: "/brand/layers/KUNTUR_Kuntur_Oscuro.svg",
     lightSrc: "/brand/layers/KUNTUR_Kuntur_Claro.svg",
+    darkTint: "rgba(148, 163, 184, 0.09)",
+    darkBorder: "rgba(148, 163, 184, 0.28)",
+    lightTint: "rgba(71, 85, 105, 0.08)",
+    lightBorder: "rgba(71, 85, 105, 0.26)",
   },
 ] as const;
 
@@ -108,6 +124,33 @@ const GLOSSARY_ITEMS: readonly GlossaryItem[] = [
 
 export function DocsPage() {
   const theme = useSiteTheme();
+  const isLight = theme === "light";
+
+  const svgColors = isLight
+    ? {
+        nodeBg: "#FFFFFF",
+        decisionBg: "#FEFCE8",
+        noctuaBg: "#FFFBEB",
+        title: "#0F172A",
+        sub: "#334155",
+        earth: "#9A5B25",
+        yaku: "#0369A1",
+        savia: "#047857",
+        mandarin: "#C2410C",
+        inti: "#A16207",
+      }
+    : {
+        nodeBg: "#111922",
+        decisionBg: "#16202B",
+        noctuaBg: "#161E29",
+        title: "#F8FAFC",
+        sub: "#CBD5E1",
+        earth: "#D4955E",
+        yaku: "#7DD3FC",
+        savia: "#34D399",
+        mandarin: "#FB923C",
+        inti: "#FACC15",
+      };
 
   usePageMeta({
     title: "Documentación, Arquitectura y Glosario | SalviaBIoT",
@@ -150,7 +193,13 @@ export function DocsPage() {
           </div>
         </div>
 
-        <div className="keep-dark overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#0B1117] p-4">
+        <div
+          className={`overflow-x-auto rounded-2xl border p-4 ${
+            isLight
+              ? "border-slate-300/80 bg-[#E8EEF5]"
+              : "border-white/[0.08] bg-[#0B1117]"
+          }`}
+        >
           <svg
             viewBox="0 0 960 265"
             className="h-auto w-full min-w-[740px]"
@@ -158,57 +207,57 @@ export function DocsPage() {
             aria-label="Diagrama de arquitectura SalviaBIoT y Noctua Visual Lab: Nodo TerraBit (validado en campo) envía por Wi-Fi/MQTT o concentrador Apu hacia Savia Local-First, que alimenta a Mandarín para llegar a Decisión, Campo y Acción en el territorio, en alianza visual con Noctua Visual Lab (los ojos del dato)."
           >
             {/* Flechas principales */}
-            <line x1="175" y1="92" x2="205" y2="92" stroke="#34D399" strokeWidth="2.5" strokeDasharray="5 4" />
-            <line x1="365" y1="92" x2="395" y2="92" stroke="#38BDF8" strokeWidth="2.5" />
-            <line x1="555" y1="92" x2="585" y2="92" stroke="#FB923C" strokeWidth="2.5" />
-            <line x1="735" y1="92" x2="765" y2="92" stroke="#FACC15" strokeWidth="2.5" />
+            <line x1="175" y1="92" x2="205" y2="92" stroke={svgColors.savia} strokeWidth="2.5" strokeDasharray="5 4" />
+            <line x1="365" y1="92" x2="395" y2="92" stroke={svgColors.yaku} strokeWidth="2.5" />
+            <line x1="555" y1="92" x2="585" y2="92" stroke={svgColors.mandarin} strokeWidth="2.5" />
+            <line x1="735" y1="92" x2="765" y2="92" stroke={svgColors.inti} strokeWidth="2.5" />
 
             {/* Nodo 1: TerraBit */}
-            <rect x="15" y="30" width="160" height="124" rx="16" fill="#111922" stroke="#AD703B" strokeWidth="2" />
-            <text x="95" y="60" textAnchor="middle" fill="#D4955E" fontSize="12" fontWeight="700" fontFamily="monospace">1. PERCEPCIÓN</text>
-            <text x="95" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">TerraBit (TRB)</text>
-            <text x="95" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Suelo · Raíz · VPD · SD</text>
-            <text x="95" y="134" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">[4 campos validados]</text>
+            <rect x="15" y="30" width="160" height="124" rx="16" fill={svgColors.nodeBg} stroke="#AD703B" strokeWidth="2" />
+            <text x="95" y="60" textAnchor="middle" fill={svgColors.earth} fontSize="12" fontWeight="700" fontFamily="monospace">1. PERCEPCIÓN</text>
+            <text x="95" y="84" textAnchor="middle" fill={svgColors.title} fontSize="16" fontWeight="700">TerraBit (TRB)</text>
+            <text x="95" y="106" textAnchor="middle" fill={svgColors.sub} fontSize="12">Suelo · Raíz · VPD · SD</text>
+            <text x="95" y="134" textAnchor="middle" fill={svgColors.savia} fontSize="12" fontWeight="700" fontFamily="monospace">[4 campos validados]</text>
 
             {/* Nodo 2: Enlace / Apu */}
-            <rect x="205" y="30" width="160" height="124" rx="16" fill="#111922" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="5 4" />
-            <text x="285" y="60" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="700" fontFamily="monospace">2. TRANSPORTE</text>
-            <text x="285" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="15" fontWeight="700">Wi-Fi/MQTT · Apu</text>
-            <text x="285" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Wi-Fi hoy · LoRa en ruta</text>
-            <text x="285" y="134" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="700" fontFamily="monospace">[Wi-Fi OK / LoRa ruta]</text>
+            <rect x="205" y="30" width="160" height="124" rx="16" fill={svgColors.nodeBg} stroke="#0284C7" strokeWidth="1.5" strokeDasharray="5 4" />
+            <text x="285" y="60" textAnchor="middle" fill={svgColors.yaku} fontSize="12" fontWeight="700" fontFamily="monospace">2. TRANSPORTE</text>
+            <text x="285" y="84" textAnchor="middle" fill={svgColors.title} fontSize="15" fontWeight="700">Wi-Fi/MQTT · Apu</text>
+            <text x="285" y="106" textAnchor="middle" fill={svgColors.sub} fontSize="12">Wi-Fi hoy · LoRa en ruta</text>
+            <text x="285" y="134" textAnchor="middle" fill={svgColors.yaku} fontSize="12" fontWeight="700" fontFamily="monospace">[Wi-Fi OK / LoRa ruta]</text>
 
             {/* Nodo 3: Savia */}
-            <rect x="395" y="30" width="160" height="124" rx="16" fill="#111922" stroke="#10B981" strokeWidth="2" />
-            <text x="475" y="60" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">3. MEMORIA</text>
-            <text x="475" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Savia (Platform)</text>
-            <text x="475" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Local-First · SQLite WAL</text>
-            <text x="475" y="134" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">[Prototipo de banco]</text>
+            <rect x="395" y="30" width="160" height="124" rx="16" fill={svgColors.nodeBg} stroke="#10B981" strokeWidth="2" />
+            <text x="475" y="60" textAnchor="middle" fill={svgColors.savia} fontSize="12" fontWeight="700" fontFamily="monospace">3. MEMORIA</text>
+            <text x="475" y="84" textAnchor="middle" fill={svgColors.title} fontSize="16" fontWeight="700">Savia (Platform)</text>
+            <text x="475" y="106" textAnchor="middle" fill={svgColors.sub} fontSize="12">Local-First · SQLite WAL</text>
+            <text x="475" y="134" textAnchor="middle" fill={svgColors.inti} fontSize="12" fontWeight="700" fontFamily="monospace">[Prototipo de banco]</text>
 
             {/* Nodo 4: Mandarín */}
-            <rect x="585" y="30" width="150" height="124" rx="16" fill="#111922" stroke="#F97316" strokeWidth="2" />
-            <text x="660" y="60" textAnchor="middle" fill="#FB923C" fontSize="12" fontWeight="700" fontFamily="monospace">4. TRADUCCIÓN</text>
-            <text x="660" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Mandarín</text>
-            <text x="660" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Gajos accionables</text>
-            <text x="660" y="134" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">[Simulador / Banco]</text>
+            <rect x="585" y="30" width="150" height="124" rx="16" fill={svgColors.nodeBg} stroke="#F97316" strokeWidth="2" />
+            <text x="660" y="60" textAnchor="middle" fill={svgColors.mandarin} fontSize="12" fontWeight="700" fontFamily="monospace">4. TRADUCCIÓN</text>
+            <text x="660" y="84" textAnchor="middle" fill={svgColors.title} fontSize="16" fontWeight="700">Mandarín</text>
+            <text x="660" y="106" textAnchor="middle" fill={svgColors.sub} fontSize="12">Gajos accionables</text>
+            <text x="660" y="134" textAnchor="middle" fill={svgColors.inti} fontSize="12" fontWeight="700" fontFamily="monospace">[Simulador / Banco]</text>
 
             {/* Nodo 5: Decisión, Campo y Acción (Protagonista) */}
-            <rect x="765" y="30" width="180" height="124" rx="16" fill="#16202B" stroke="#FACC15" strokeWidth="2.5" />
-            <text x="855" y="60" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">5. DECISIÓN</text>
-            <text x="855" y="84" textAnchor="middle" fill="#F8FAFC" fontSize="16" fontWeight="700">Campo &amp; Acción</text>
-            <text x="855" y="106" textAnchor="middle" fill="#CBD5E1" fontSize="12">Riego · Cuidado · Territorio</text>
-            <text x="855" y="134" textAnchor="middle" fill="#34D399" fontSize="12" fontWeight="700" fontFamily="monospace">[Propósito del sistema]</text>
+            <rect x="765" y="30" width="180" height="124" rx="16" fill={svgColors.decisionBg} stroke={svgColors.inti} strokeWidth="2.5" />
+            <text x="855" y="60" textAnchor="middle" fill={svgColors.inti} fontSize="12" fontWeight="700" fontFamily="monospace">5. DECISIÓN</text>
+            <text x="855" y="84" textAnchor="middle" fill={svgColors.title} fontSize="16" fontWeight="700">Campo &amp; Acción</text>
+            <text x="855" y="106" textAnchor="middle" fill={svgColors.sub} fontSize="12">Riego · Cuidado · Territorio</text>
+            <text x="855" y="134" textAnchor="middle" fill={svgColors.savia} fontSize="12" fontWeight="700" fontFamily="monospace">[Propósito del sistema]</text>
 
             {/* Conectores inferiores hacia Alianza Noctua Visual Lab */}
-            <line x1="475" y1="154" x2="475" y2="188" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
-            <line x1="95" y1="154" x2="95" y2="218" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
-            <line x1="95" y1="218" x2="245" y2="218" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
-            <line x1="855" y1="154" x2="855" y2="218" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
-            <line x1="795" y1="218" x2="855" y2="218" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 4" />
-            <rect x="245" y="188" width="550" height="58" rx="14" fill="#161E29" stroke="#FACC15" strokeWidth="1.5" />
-            <text x="520" y="212" textAnchor="middle" fill="#FACC15" fontSize="12" fontWeight="700" fontFamily="monospace">
+            <line x1="475" y1="154" x2="475" y2="188" stroke={svgColors.inti} strokeWidth="1.5" strokeDasharray="4 4" />
+            <line x1="95" y1="154" x2="95" y2="218" stroke={svgColors.inti} strokeWidth="1.5" strokeDasharray="4 4" />
+            <line x1="95" y1="218" x2="245" y2="218" stroke={svgColors.inti} strokeWidth="1.5" strokeDasharray="4 4" />
+            <line x1="855" y1="154" x2="855" y2="218" stroke={svgColors.inti} strokeWidth="1.5" strokeDasharray="4 4" />
+            <line x1="795" y1="218" x2="855" y2="218" stroke={svgColors.inti} strokeWidth="1.5" strokeDasharray="4 4" />
+            <rect x="245" y="188" width="550" height="58" rx="14" fill={svgColors.noctuaBg} stroke={svgColors.inti} strokeWidth="1.5" />
+            <text x="520" y="212" textAnchor="middle" fill={svgColors.inti} fontSize="12" fontWeight="700" fontFamily="monospace">
               ALIANZA VISUAL · NOCTUA VISUAL LAB (LOS OJOS DEL DATO)
             </text>
-            <text x="520" y="232" textAnchor="middle" fill="#CBD5E1" fontSize="12">
+            <text x="520" y="232" textAnchor="middle" fill={svgColors.sub} fontSize="12">
               Documentación de campo y dron RAW · Capas GIS · Gráficas científicas · Narrativa territorial
             </text>
           </svg>
@@ -218,10 +267,14 @@ export function DocsPage() {
           {BLOQUE_F_LAYERS.map((layer) => (
             <div
               key={layer.id}
-              className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#0B1117]/80 p-3"
+              className="flex items-center gap-3 rounded-2xl border p-3 transition-colors"
+              style={{
+                backgroundColor: isLight ? layer.lightTint : layer.darkTint,
+                borderColor: isLight ? layer.lightBorder : layer.darkBorder,
+              }}
             >
               <img
-                src={theme === "light" ? layer.lightSrc : layer.darkSrc}
+                src={isLight ? layer.lightSrc : layer.darkSrc}
                 alt={`Insignia ${layer.name}`}
                 width={40}
                 height={40}

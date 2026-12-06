@@ -53,7 +53,7 @@ export function StationsCompactStrip() {
                 <BrandMark
                   name={station.id}
                   mode="labelled"
-                  className="h-11 w-11 object-contain transition-transform duration-200 group-hover:scale-105"
+                  className="h-14 w-14 object-contain transition-transform duration-200 group-hover:scale-105 sm:h-16 sm:w-16"
                 />
               </div>
 

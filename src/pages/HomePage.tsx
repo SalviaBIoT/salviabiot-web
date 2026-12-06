@@ -1,4 +1,4 @@
-import { ArrowRight, Send, Sparkles } from "lucide-react";
+import { ArrowRight, Send } from "lucide-react";
 import { Link } from "react-router-dom";
 import { EcosystemOverview } from "../components/sections/EcosystemOverview";
 import { FieldEvidenceSection } from "../components/sections/FieldEvidenceSection";
@@ -48,9 +48,16 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
               <div className="flex flex-wrap gap-3">
                 <Link
                   to="/simulador"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[#F97316]/55 bg-[#F97316]/15 px-5 py-3 font-mono text-xs font-bold tracking-wider text-[#FB923C] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#F97316]/25"
+                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl border border-[#F97316]/55 bg-[#F97316]/15 px-5 py-3 font-mono text-xs font-bold tracking-wider text-[#FB923C] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#F97316]/25"
                 >
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  <img
+                    src="/assets/salviabiot/Mandarin_Personaje_Base_Alfa.png"
+                    alt=""
+                    width={22}
+                    height={22}
+                    className="h-5 w-5 object-contain"
+                    aria-hidden="true"
+                  />
                   <span>Abrir Simulador</span>
                 </Link>
 

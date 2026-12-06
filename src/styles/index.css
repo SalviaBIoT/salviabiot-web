@@ -773,6 +773,16 @@ html[data-theme="light"] main .keep-dark {
   color: var(--accent-copper);
 }
 
+html[data-theme="light"] main :where(a, button)[class*="bg-[#10B981]"] {
+  background-color: #059669;
+  color: #FFFFFF;
+}
+
+html[data-theme="light"] main :where(a, button)[class*="bg-[#10B981]"]:hover {
+  background-color: #047857;
+  color: #FFFFFF;
+}
+
 /* ==========================================================================
    Impresión limpia para Fichas Técnicas PDF (@media print)
    ========================================================================== */

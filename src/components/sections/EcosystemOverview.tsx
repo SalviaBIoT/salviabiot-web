@@ -17,26 +17,19 @@ function PillarEmblem({
   if (id === "hardware") {
     return (
       <div
-        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-[#0B1117]"
+        className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 bg-[#0B1117] sm:h-24 sm:w-24"
         style={{
-          borderColor: `${color}55`,
-          boxShadow: `0 0 24px ${color}28`,
+          borderColor: color,
+          boxShadow: `0 0 26px ${color}35`,
         }}
         aria-hidden="true"
       >
-        <div
-          className="h-12 w-12"
-          style={{
-            backgroundColor: color,
-            maskImage: "url(/brand/SalviaBIoT_Isotipo_Principal_Oscuro.svg)",
-            WebkitMaskImage: "url(/brand/SalviaBIoT_Isotipo_Principal_Oscuro.svg)",
-            maskRepeat: "no-repeat",
-            WebkitMaskRepeat: "no-repeat",
-            maskPosition: "center",
-            WebkitMaskPosition: "center",
-            maskSize: "contain",
-            WebkitMaskSize: "contain",
-          }}
+        <img
+          src="/brand/SalviaBIoT_Isotipo_Principal_Oscuro.svg"
+          alt=""
+          width={80}
+          height={80}
+          className="h-16 w-16 object-contain sm:h-20 sm:w-20"
         />
       </div>
     );
@@ -45,28 +38,28 @@ function PillarEmblem({
   if (id === "savia") {
     return (
       <div
-        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-[#0B1117] p-1"
+        className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 bg-[#0B1117] sm:h-24 sm:w-24"
         style={{
-          borderColor: `${color}60`,
-          boxShadow: `0 0 26px ${color}30`,
+          borderColor: color,
+          boxShadow: `0 0 26px ${color}38`,
         }}
         aria-hidden="true"
       >
-        <SaviaAvatar state="idle" halo={false} theme={theme} size={54} />
+        <SaviaAvatar state="idle" halo={false} theme={theme} size={88} />
       </div>
     );
   }
 
   return (
     <div
-      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-[#0B1117] p-1"
+      className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 bg-[#0B1117] sm:h-24 sm:w-24"
       style={{
-        borderColor: `${color}60`,
-        boxShadow: `0 0 26px ${color}32`,
+        borderColor: color,
+        boxShadow: `0 0 26px ${color}38`,
       }}
       aria-hidden="true"
     >
-      <MandarinAvatar state="idle" halo={false} theme={theme} size={54} />
+      <MandarinAvatar state="idle" halo={false} theme={theme} size={88} />
     </div>
   );
 }
