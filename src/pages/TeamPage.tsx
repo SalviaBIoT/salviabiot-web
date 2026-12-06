@@ -269,7 +269,7 @@ export function TeamPage() {
           className="flex flex-col justify-between rounded-3xl border border-[#FACC15]/35 bg-[#111922]/90 p-6 sm:p-8"
         >
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#FACC15] uppercase">
                 <Mountain className="h-4 w-4" aria-hidden="true" />
                 <span>Alianza · Ecosistema Hermano</span>
@@ -281,14 +281,14 @@ export function TeamPage() {
                     : "/brand/Noctua_Visual_Lab_Oscuro.png"
                 }
                 alt="Noctua Visual Lab"
-                width={156}
-                height={48}
+                width={220}
+                height={68}
                 loading="lazy"
-                className="h-9 w-auto object-contain"
+                className="h-14 w-auto object-contain sm:h-16"
               />
             </div>
-            <h2 className="font-display mt-3 text-xl font-bold text-[#F8FAFC]">
-              Noctua Visual Lab — Evidencia Visual y Cartografía de Alto Valor
+            <h2 className="font-display mt-3 text-2xl font-bold text-[#F8FAFC]">
+              Noctua Visual Lab
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
               Dirigido también por Daniel Duque,{" "}
@@ -316,9 +316,19 @@ export function TeamPage() {
 
         {/* Frontera institucional */}
         <section className="rounded-3xl border border-[#38BDF8]/30 bg-[#111922]/90 p-6 sm:p-8">
-          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#7DD3FC] uppercase">
-            <GraduationCap className="h-4 w-4" aria-hidden="true" />
-            <span>Frontera Académica y PI</span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#7DD3FC] uppercase">
+              <GraduationCap className="h-4 w-4" aria-hidden="true" />
+              <span>Frontera Académica y PI</span>
+            </div>
+            <div className="rounded-xl bg-white px-2.5 py-1.5">
+              <img
+                src="/brand/utp-logo.jpg"
+                alt="Universidad Tecnológica de Pereira (UTP)"
+                loading="lazy"
+                className="h-10 w-auto object-contain sm:h-11"
+              />
+            </div>
           </div>
           <h2 className="font-display mt-3 text-xl font-bold text-[#F8FAFC]">
             Separación clara con Semilleros UTP

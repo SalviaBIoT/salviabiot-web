@@ -78,14 +78,14 @@ function UtpMark({ isLight }: { isLight: boolean }) {
     <div
       className="flex items-center rounded-xl px-2.5 py-1.5"
       style={{
-        backgroundColor: isLight ? "#FFFFFF" : "rgba(255, 255, 255, 0.96)",
+        backgroundColor: isLight ? "#FFFFFF" : "rgba(255, 255, 255, 0.98)",
       }}
       title="Universidad Tecnológica de Pereira (UTP)"
     >
       <img
-        src="/brand/utp-logo.svg"
+        src="/brand/utp-logo.jpg"
         alt="Universidad Tecnológica de Pereira (UTP)"
-        className="h-11 w-auto object-contain sm:h-12"
+        className="h-12 w-auto object-contain sm:h-14"
       />
     </div>
   );

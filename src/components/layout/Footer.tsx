@@ -201,8 +201,8 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                     {SITE_CONFIG.founder}
                   </strong>
                   <span className="block truncate text-xs">{SITE_CONFIG.founderRole}</span>
-                  <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#34D399]">
-                    {isEn ? "View profile →" : "Ver perfil →"}
+                  <span className="mt-1 inline-flex items-center gap-1 rounded-md border border-[#10B981]/35 bg-[#10B981]/12 px-2 py-0.5 font-mono text-xs font-semibold text-[#34D399] transition-colors group-hover:bg-[#10B981]/20">
+                    {isEn ? "View team →" : "Ver equipo →"}
                   </span>
                 </div>
               </Link>

@@ -160,6 +160,14 @@ export function Navbar({
                 <span>Docs</span>
               </NavLink>
             </li>
+            <li>
+              <NavLink
+                to={isEn ? "/en/team" : "/equipo"}
+                className={navLinkClass("text-[#34D399]", "nav-tint-savia text-[#CBD5E1]")}
+              >
+                <span>{isEn ? "Team" : "Equipo"}</span>
+              </NavLink>
+            </li>
 
             {/* Desplegable de Redes Oficiales */}
             <li ref={dropdownRef} className="relative">
@@ -420,6 +428,20 @@ export function Navbar({
                 {isEn
                   ? "Documentation, Architecture & Glossary"
                   : "Documentación, Arquitectura & Glosario"}
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to={isEn ? "/en/team" : "/equipo"}
+                className={({ isActive }) =>
+                  `flex min-h-[44px] items-center rounded-xl px-3.5 transition-colors ${
+                    isActive
+                      ? "bg-[#10B981]/15 text-[#34D399]"
+                      : "hover:bg-white/[0.05] hover:text-[#34D399]"
+                  }`
+                }
+              >
+                {isEn ? "Team & Alliances" : "Equipo & Alianzas"}
               </NavLink>
             </li>
           </ul>
