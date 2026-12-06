@@ -85,8 +85,8 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
             />
           </div>
 
-          {/* Insignia de Identidad: Inteligencia Ambiental */}
-          <p className="mt-2 font-mono text-xs font-bold tracking-[0.16em] uppercase sm:mt-3">
+          {/* Único H1 de la Home: Identidad Ambiental (sin repetir el lema del wordmark) */}
+          <h1 className="font-mono mt-3 text-sm font-bold tracking-[0.16em] uppercase sm:mt-4 sm:text-base">
             <span className="text-[#FACC15]">Inteligencia Ambiental</span>{" "}
             <span className="text-[#64748B]" aria-hidden="true">
               &middot;
@@ -97,15 +97,9 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
               <span className="text-[#38BDF8]">omb</span>
               <span className="text-[#F87171]">ia</span>
             </span>
-          </p>
-
-          {/* Único H1 de la Home: Lema Central */}
-          <h1 className="font-display mt-2 text-3xl font-extrabold tracking-[-0.03em] text-[#F8FAFC] drop-shadow-[0_2px_18px_rgba(11,17,23,0.85)] sm:text-5xl lg:text-[3.2rem]">
-            De <span className="text-[#34D399]">Sensores</span> a{" "}
-            <span className="text-[#FACC15]">Decisiones</span>
           </h1>
 
-          <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+          <p className="mx-auto mt-3.5 max-w-3xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
             Monitoreo ambiental de precisión en suelo, agua y microclima.
             <br className="hidden sm:inline" /> Datos en tus manos y alertas
             claras en campo.
