@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { STATIONS } from "../../data/ecosystem";
+import { BrandMark } from "../common/BrandMark";
 import { MaturityBadge } from "../common/MaturityBadge";
 import { SectionHeader } from "../common/SectionHeader";
 
@@ -49,10 +50,9 @@ export function StationsCompactStrip() {
                 >
                   {station.code}
                 </span>
-                <img
-                  src={station.svgPath}
-                  alt=""
-                  aria-hidden="true"
+                <BrandMark
+                  name={station.id}
+                  mode="labelled"
                   className="h-11 w-11 object-contain transition-transform duration-200 group-hover:scale-105"
                 />
               </div>

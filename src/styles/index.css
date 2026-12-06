@@ -587,6 +587,26 @@ html[data-theme="light"] #top h1 {
   filter: none;
 }
 
+html[data-theme="light"] #top h1 :where([class*="text-[#34D399]"]) {
+  color: #059669;
+}
+
+html[data-theme="light"] #top h1 :where([class*="text-[#FACC15]"]) {
+  color: #D97706;
+}
+
+html[data-theme="light"] #top :where([class*="text-[#FACC15]"]) {
+  color: #B45309;
+}
+
+html[data-theme="light"] #top :where([class*="text-[#38BDF8]"]) {
+  color: #0284C7;
+}
+
+html[data-theme="light"] #top :where([class*="text-[#F87171]"]) {
+  color: #DC2626;
+}
+
 html[data-theme="light"] #top .hero-hud-grid {
   border-color: #CBD5E1;
   background-color: #CBD5E1;
@@ -716,7 +736,7 @@ html[data-theme="light"] main :where([class*="text-[#FB923C]"], [class*="text-[#
 }
 
 html[data-theme="light"] main :where([class*="text-[#FACC15]"], [class*="text-[#FDE047]"], [class*="text-[#FDE68A]"]):not(.keep-dark):not(.keep-dark *) {
-  color: #854D0E;
+  color: #B45309;
 }
 
 html[data-theme="light"] main :where([class*="text-[#D4955E]"], [class*="text-[#AD703B]"], [class*="text-[#E5B88E]"]):not(.keep-dark):not(.keep-dark *) {
@@ -724,7 +744,7 @@ html[data-theme="light"] main :where([class*="text-[#D4955E]"], [class*="text-[#
 }
 
 html[data-theme="light"] main :where([class*="text-[#38BDF8]"], [class*="text-[#7DD3FC]"]):not(.keep-dark):not(.keep-dark *) {
-  color: #0369A1;
+  color: #0284C7;
 }
 
 html[data-theme="light"] main pre,

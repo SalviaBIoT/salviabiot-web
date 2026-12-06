@@ -82,9 +82,9 @@ export function Navbar({
           <img
             src="/brand/SalviaBIoT_Wordmark_Compacto_Claro_Transparente.png"
             alt="SalviaBIoT"
-            width={136}
-            height={56}
-            className="light-only-logo -my-1 h-9 w-auto object-contain sm:h-10"
+            width={156}
+            height={64}
+            className="light-only-logo -my-2 h-14 w-auto object-contain sm:h-16"
           />
         </Link>
 

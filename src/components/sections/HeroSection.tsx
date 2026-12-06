@@ -10,7 +10,7 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
   return (
     <section id="top" className="relative w-full overflow-hidden pb-10">
       {/* Portada Atmosférica Full-Bleed compactada para que el HUD respire cerca del pliegue */}
-      <div className="relative flex min-h-[560px] flex-col justify-center overflow-hidden px-4 pt-6 pb-14 sm:min-h-[610px] sm:px-6 sm:pt-8 sm:pb-16">
+      <div className="relative flex min-h-[460px] flex-col justify-center overflow-hidden px-4 pt-5 pb-10 sm:min-h-[500px] sm:px-6 sm:pt-6 sm:pb-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -46,7 +46,7 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           {/* Píldora superior de estado real (elevada y con jerarquía cromática clara) */}
-          <div className="hero-status-pill mb-7 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0B1117]/80 px-4 py-1.5 font-mono text-xs font-medium tracking-[0.08em] text-[#F8FAFC] backdrop-blur-md sm:mb-9 sm:gap-2.5 sm:px-5">
+          <div className="hero-status-pill mb-3 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0B1117]/80 px-4 py-1.5 font-mono text-xs font-medium tracking-[0.08em] text-[#F8FAFC] backdrop-blur-md sm:mb-4 sm:gap-2.5 sm:px-5">
             <span
               className="pulse-dot-live inline-block h-2.5 w-2.5 shrink-0 rounded-full"
               aria-hidden="true"
@@ -65,15 +65,15 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
             </span>
           </div>
 
-          {/* Wordmark Principal (protagonista con mayor respiro vertical) */}
-          <div data-hero-logo className="hero-logo-anchor mx-auto my-3 flex justify-center sm:my-5">
+          {/* Wordmark Principal (protagonista, cercano a la píldora superior) */}
+          <div data-hero-logo className="hero-logo-anchor mx-auto my-1 flex justify-center sm:my-2">
             <img
               src="/brand/SalviaBIoT_Wordmark_Principal_Oscuro_Transparente.png"
               alt="SalviaBIoT"
               width={720}
               height={270}
               fetchPriority="high"
-              className="dark-only-logo -my-5 h-auto w-[min(600px,94vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-6 sm:w-[680px] lg:w-[740px]"
+              className="dark-only-logo -my-7 h-auto w-[min(600px,94vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-9 sm:w-[680px] lg:w-[740px]"
             />
             <img
               src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
@@ -81,12 +81,12 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
               width={720}
               height={270}
               fetchPriority="high"
-              className="light-only-logo -my-5 h-auto w-[min(600px,94vw)] object-contain sm:-my-6 sm:w-[680px] lg:w-[740px]"
+              className="light-only-logo -my-7 h-auto w-[min(600px,94vw)] object-contain sm:-my-9 sm:w-[680px] lg:w-[740px]"
             />
           </div>
 
           {/* Insignia de Identidad: Inteligencia Ambiental */}
-          <p className="mt-5 font-mono text-xs font-bold tracking-[0.16em] uppercase sm:mt-6">
+          <p className="mt-2 font-mono text-xs font-bold tracking-[0.16em] uppercase sm:mt-3">
             <span className="text-[#FACC15]">Inteligencia Ambiental</span>{" "}
             <span className="text-[#64748B]" aria-hidden="true">
               &middot;

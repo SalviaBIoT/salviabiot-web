@@ -34,10 +34,10 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               <img
                 src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
                 alt="SalviaBIoT — De sensores a decisiones"
-                width={260}
-                height={106}
+                width={300}
+                height={120}
                 loading="lazy"
-                className="light-only-logo -ml-2 h-16 w-auto object-contain object-left sm:h-20"
+                className="light-only-logo -my-4 -ml-3 h-24 w-auto object-contain object-left sm:h-28"
               />
             </Link>
             <p className="mt-1.5 text-xs leading-snug text-[#94A3B8]">
