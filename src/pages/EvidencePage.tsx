@@ -58,29 +58,29 @@ export function EvidencePage() {
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/95 p-4">
             <p className="font-mono text-xs font-semibold text-[#94A3B8] uppercase">
-              MUESTRAS EN CAMPO ({TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} DESPLIEGUES)
+              HORAS CONTINUAS EN CAMPO
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#34D399] sm:text-3xl">
-              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")}
+              {TERRABIT_DATASET_SUMMARY.fieldHoursTotal}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} netas · 22,2 días (may–nov 2026)
+              {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues continuos · 22,2 días (may–nov 2026)
             </p>
           </div>
           <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
-            <p className="font-mono text-xs text-[#94A3B8] uppercase">
-              MUESTRAS VÁLIDAS · CAMPO-004
+            <p className="font-mono text-xs font-semibold text-[#94A3B8] uppercase">
+              SESIÓN CONTINUA MÁS LARGA
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#FACC15] sm:text-3xl">
-              {TERRABIT_DATASET_SUMMARY.campo001Samples.toLocaleString("es-CO")}
+              177,03 h
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              97,14 h netas · ~99,6 % disponibilidad · 0 errores I2C
+              7,37 días ininterrumpidos · CAMPO-003 (oct 2026)
             </p>
           </div>
           <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
-            <p className="font-mono text-xs text-[#94A3B8] uppercase">
-              REGISTROS TOTALES (CAMPO + BANCO)
+            <p className="font-mono text-xs font-semibold text-[#94A3B8] uppercase">
+              REGISTROS TOTALES DE LA ESTACIÓN
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#38BDF8] sm:text-3xl">
               {TERRABIT_DATASET_SUMMARY.totalRecordedIncludingLongBench.toLocaleString(
@@ -88,11 +88,12 @@ export function EvidencePage() {
               )}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              Incluye{" "}
-              {TERRABIT_DATASET_SUMMARY.curatedFieldAndBenchSamples.toLocaleString(
-                "es-CO",
-              )}{" "}
-              muestras curadas + pruebas largas de laboratorio
+              {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} en campo +{" "}
+              {(
+                TERRABIT_DATASET_SUMMARY.totalRecordedIncludingLongBench -
+                TERRABIT_DATASET_SUMMARY.fieldSamplesTotal
+              ).toLocaleString("es-CO")}{" "}
+              en pruebas de estrés
             </p>
           </div>
         </div>

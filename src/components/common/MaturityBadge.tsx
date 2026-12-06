@@ -63,7 +63,7 @@ export function MaturityBadge({
     <span
       title={titleText}
       aria-label={titleText}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold tracking-wide ${meta.classes} ${className}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold tracking-wide ${meta.classes} ${className}`}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>{meta.label}</span>

@@ -45,7 +45,7 @@ function PillarEmblem({
         }}
         aria-hidden="true"
       >
-        <div className="flex items-center justify-center scale-[1.35] sm:scale-[1.45]">
+        <div className="flex items-center justify-center scale-[1.16] sm:scale-[1.22]">
           <SaviaAvatar state="idle" halo={false} theme={theme} size={96} />
         </div>
       </div>
@@ -61,7 +61,7 @@ function PillarEmblem({
       }}
       aria-hidden="true"
     >
-      <div className="flex items-center justify-center scale-[1.28] sm:scale-[1.36]">
+      <div className="flex items-center justify-center scale-[1.12] sm:scale-[1.18]">
         <MandarinAvatar state="idle" halo={false} theme={theme} size={96} />
       </div>
     </div>

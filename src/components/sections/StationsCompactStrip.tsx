@@ -61,22 +61,23 @@ export function StationsCompactStrip() {
                   >
                     {station.domain}
                   </p>
-                  <div className="mt-2">
-                    <MaturityBadge
-                      level={station.maturity}
-                      note={station.maturityNote}
-                    />
-                  </div>
                 </div>
 
                 <BrandMark
                   name={station.id}
                   mode="labelled"
-                  className="h-16 w-16 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 sm:h-20 sm:w-20"
+                  className="h-14 w-14 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 sm:h-16 sm:w-16"
                 />
               </div>
 
-              <p className="mt-3 text-xs leading-relaxed text-[#94A3B8]">
+              <div className="mt-2.5">
+                <MaturityBadge
+                  level={station.maturity}
+                  note={station.maturityNote}
+                />
+              </div>
+
+              <p className="mt-2.5 text-xs leading-relaxed text-[#94A3B8]">
                 {station.summary}
               </p>
             </div>

@@ -168,7 +168,7 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
   {
     id: "mandarin",
     code: "03 // COPILOTO DE CAMPO",
-    title: "Mandarín · Traductor",
+    title: "Mandarín",
     subtitle: "Decisiones divididas en gajos accionables",
     summary:
       "Traduce la telemetría de Savia en alertas claras y recomendaciones prácticas por Web (WhatsApp y App móvil en hoja de ruta).",
@@ -316,7 +316,7 @@ export const AI_AGENTS = {
   },
   mandarin: {
     name: "Mandarín",
-    role: "Copiloto de Campo · Subagente Traductor",
+    role: "Copiloto de Campo",
     maturity: "banco" as MaturityLevel,
     maturityNote:
       "Simulador determinista operativo en web; copiloto IA híbrido (Gemini/Ollama) en plataforma Local-First",

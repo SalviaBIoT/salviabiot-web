@@ -62,9 +62,9 @@ export function AIEcosystemModule({
               paused={motionPaused}
             />
 
-            <div className="text-center sm:text-left">
-              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                <span className="inline-block rounded-full border border-[#10B981]/35 bg-[#10B981]/12 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#34D399] uppercase">
+            <div className="min-w-0 flex-1 text-center sm:text-left">
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:flex-nowrap sm:justify-start">
+                <span className="inline-block whitespace-nowrap rounded-full border border-[#10B981]/35 bg-[#10B981]/12 px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-[#34D399] uppercase">
                   Sabiduría de la Tierra
                 </span>
                 <MaturityBadge
@@ -112,10 +112,10 @@ export function AIEcosystemModule({
               paused={motionPaused}
             />
 
-            <div className="text-center sm:text-left">
-              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                <span className="inline-block rounded-full border border-[#F97316]/40 bg-[#F97316]/12 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#FB923C] uppercase">
-                  Subagente Traductor
+            <div className="min-w-0 flex-1 text-center sm:text-left">
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:flex-nowrap sm:justify-start">
+                <span className="inline-block whitespace-nowrap rounded-full border border-[#F97316]/40 bg-[#F97316]/12 px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-[#FB923C] uppercase">
+                  Copiloto de Campo
                 </span>
                 <MaturityBadge
                   level={AI_AGENTS.mandarin.maturity}
