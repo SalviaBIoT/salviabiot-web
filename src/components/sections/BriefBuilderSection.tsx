@@ -21,7 +21,8 @@ import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { SITE_CONFIG } from "../../data/ecosystem";
 import { trackEvent } from "../../lib/analytics";
-import { SaviaAvatar } from "../common/SaviaAvatar";
+import { useSiteTheme } from "../../hooks/useSiteTheme";
+import { SaviaAvatar } from "../salviabiot";
 import { SectionHeader } from "../common/SectionHeader";
 import { MandarinPilotAdvisor } from "./MandarinPilotAdvisor";
 
@@ -88,6 +89,7 @@ export function BriefBuilderSection({
   initialDomains = [],
   initialNotes = "",
 }: BriefBuilderSectionProps = {}) {
+  const theme = useSiteTheme();
   const mountedAtRef = useRef<number>(Date.now());
   const [step, setStep] = useState<StepId>(1);
   const [projectType, setProjectType] = useState<string>(initialProjectType);
@@ -356,7 +358,7 @@ export function BriefBuilderSection({
               </div>
 
               <div className="mt-5">
-                <SaviaAvatar size="md" state="happy" motionPaused={false} />
+                <SaviaAvatar state="happy" halo={true} theme={theme} size={192} />
               </div>
 
               <h3 className="font-display mt-5 text-2xl leading-tight font-extrabold text-[#F8FAFC] sm:text-3xl">

@@ -1,6 +1,30 @@
 import { Check, Sparkles } from "lucide-react";
 import { useMemo } from "react";
-import { MandarinAvatar } from "../common/MandarinAvatar";
+import { useSiteTheme } from "../../hooks/useSiteTheme";
+import { MandarinAvatar } from "../salviabiot";
+
+const LAYER_BADGES = {
+  INT: {
+    name: "Inti",
+    dark: "/brand/layers/INTI_Inti_Oscuro.svg",
+    light: "/brand/layers/INTI_Inti_Claro.svg",
+  },
+  MYU: {
+    name: "Mayu",
+    dark: "/brand/layers/MAYU_Mayu_Oscuro.svg",
+    light: "/brand/layers/MAYU_Mayu_Claro.svg",
+  },
+  CHK: {
+    name: "Chaski",
+    dark: "/brand/layers/CHASKI_Chaski_Oscuro.svg",
+    light: "/brand/layers/CHASKI_Chaski_Claro.svg",
+  },
+  KTR: {
+    name: "Kuntur",
+    dark: "/brand/layers/KUNTUR_Kuntur_Oscuro.svg",
+    light: "/brand/layers/KUNTUR_Kuntur_Claro.svg",
+  },
+} as const;
 
 export interface PilotRecommendationInput {
   projectType: string;
@@ -14,6 +38,7 @@ export interface PilotRecommendation {
   message: string;
   suggestedDomains: string[];
   configBadge: string;
+  layerIds: Array<keyof typeof LAYER_BADGES>;
 }
 
 export function buildMandarinRecommendation(
@@ -45,11 +70,14 @@ export function buildMandarinRecommendation(
       "APU · Apu (Alta Montaña)",
       "Savia & Mandarín (IA)",
     ];
+    const energyLayers: Array<keyof typeof LAYER_BADGES> =
+      energyTag === "INT/MYU" ? ["INT", "MYU"] : ["INT"];
     return {
       headline: "Arquitectura sugerida para Conservación / Alta Montaña",
       message: `Para este ecosistema te recomiendo combinar estaciones Yaku (cuenca/agua) y Wayra (microclima) junto a un nodo maestro Apu solar (${energyTag}-${linkTag}) con ${linkLabel}.`,
       suggestedDomains: domains,
       configBadge: `YKU + WYR + APU-${energyTag}-${linkTag}`,
+      layerIds: [...energyLayers, linkTag],
     };
   }
 
@@ -60,11 +88,14 @@ export function buildMandarinRecommendation(
       "Savia & Mandarín (IA)",
     ];
     if (isOffline) domains.push("APU · Apu (Alta Montaña)");
+    const energyLayers: Array<keyof typeof LAYER_BADGES> =
+      energyTag === "INT/MYU" ? ["INT", "MYU"] : ["INT"];
     return {
       headline: "Arquitectura sugerida para Investigación / Semillero",
       message: `Para tu línea de investigación te sugiero iniciar con TerraBit (suelo/raíz) + Wayra (microclima) con registro continuo en memoria local y ${linkLabel} para análisis histórico en Savia.`,
       suggestedDomains: domains,
       configBadge: `TRB + WYR (${energyTag}-${linkTag})`,
+      layerIds: [...energyLayers, linkTag],
     };
   }
 
@@ -75,11 +106,14 @@ export function buildMandarinRecommendation(
       "APU · Apu (Alta Montaña)",
       "Savia & Mandarín (IA)",
     ];
+    const energyLayers: Array<keyof typeof LAYER_BADGES> =
+      energyTag === "INT/MYU" ? ["INT", "MYU"] : ["INT"];
     return {
       headline: "Arquitectura sugerida para Alianza Territorial",
       message: `Para escalar con varios predios te recomiendo una red modular base (TerraBit + Wayra) articulada con concentradores Apu y diagnósticos automáticos en Savia & Mandarín.`,
       suggestedDomains: domains,
       configBadge: `RED MODULAR · ${energyTag}-${linkTag}`,
+      layerIds: [...energyLayers, linkTag],
     };
   }
 
@@ -99,11 +133,15 @@ export function buildMandarinRecommendation(
       ? "3 a 4 nodos TerraBit solares + 1 estación Wayra"
       : "2 nodos TerraBit solares para suelo + 1 estación Wayra";
 
+  const energyLayers: Array<keyof typeof LAYER_BADGES> =
+    energyTag === "INT/MYU" ? ["INT", "MYU"] : ["INT"];
+
   return {
     headline: "Arquitectura sugerida para tu finca o cultivo",
     message: `Para tu predio${altitudeRange && !altitudeRange.includes("No conozco") ? ` en piso ${altitudeRange.toLowerCase()}` : ""} te recomiendo ${nodeCount}${isOffline || isLarge ? " articulados con 1 nodo maestro Apu" : ""} usando ${linkLabel}.`,
     suggestedDomains: domains,
     configBadge: `TRB-${energyTag}-${linkTag}${isOffline || isLarge ? " + APU" : ""}`,
+    layerIds: [...energyLayers, linkTag],
   };
 }
 
@@ -118,12 +156,13 @@ export function MandarinPilotAdvisor({
   selectedDomains,
   onApplyDomains,
 }: MandarinPilotAdvisorProps) {
+  const theme = useSiteTheme();
   const rec = useMemo(() => buildMandarinRecommendation(input), [input]);
 
   if (!rec) {
     return (
       <div className="flex items-center gap-3.5 rounded-2xl border border-[#F97316]/30 bg-[#F97316]/[0.07] p-4">
-        <MandarinAvatar size="sm" state="idle" motionPaused={false} />
+        <MandarinAvatar size={80} state="idle" halo={true} theme={theme} />
         <p className="text-xs leading-relaxed text-[#CBD5E1]">
           <strong className="font-mono text-[#FB923C]">Mandarín:</strong>{" "}
           selecciona tu tipo de proyecto o piso térmico en el Paso 1 y te
@@ -141,7 +180,7 @@ export function MandarinPilotAdvisor({
     <div className="surface-gradient-card rounded-2xl border border-[#F97316]/40 bg-[linear-gradient(125deg,rgba(249,115,22,0.14)_0%,rgba(17,25,34,0.92)_58%,rgba(16,185,129,0.08)_100%)] p-4 sm:p-5">
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
         <div className="shrink-0">
-          <MandarinAvatar size="sm" state="happy" motionPaused={false} />
+          <MandarinAvatar size={80} state="happy" halo={true} theme={theme} />
         </div>
 
         <div className="min-w-0 flex-1">
@@ -152,6 +191,22 @@ export function MandarinPilotAdvisor({
             </span>
             <span className="rounded border border-[#F97316]/40 bg-[#0B1117]/80 px-2 py-0.5 font-mono text-xs font-semibold text-[#FDE047]">
               {rec.configBadge}
+            </span>
+            <span className="inline-flex items-center gap-1.5" aria-label="Insignias de capa sugeridas">
+              {rec.layerIds.map((layerId) => {
+                const layer = LAYER_BADGES[layerId];
+                return (
+                  <img
+                    key={layerId}
+                    src={theme === "light" ? layer.light : layer.dark}
+                    alt={`Insignia ${layer.name}`}
+                    title={`Capa ${layer.name} (${layerId})`}
+                    width={24}
+                    height={24}
+                    className="h-6 w-6 object-contain"
+                  />
+                );
+              })}
             </span>
           </div>
 

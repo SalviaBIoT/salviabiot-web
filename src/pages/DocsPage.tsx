@@ -1,31 +1,84 @@
 ﻿import { BookOpen, Compass, GitBranch, HeartHandshake } from "lucide-react";
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useSiteTheme } from "../hooks/useSiteTheme";
 
-const GLOSSARY_ITEMS = [
+const BLOQUE_F_LAYERS = [
+  {
+    id: "INT",
+    name: "Inti",
+    role: "Energía Solar Autónoma",
+    darkSrc: "/brand/layers/INTI_Inti_Oscuro.svg",
+    lightSrc: "/brand/layers/INTI_Inti_Claro.svg",
+  },
+  {
+    id: "MYU",
+    name: "Mayu",
+    role: "Alimentación Continua 5 V",
+    darkSrc: "/brand/layers/MAYU_Mayu_Oscuro.svg",
+    lightSrc: "/brand/layers/MAYU_Mayu_Claro.svg",
+  },
+  {
+    id: "CHK",
+    name: "Chaski",
+    role: "Radio Local LoRa / ESP-NOW",
+    darkSrc: "/brand/layers/CHASKI_Chaski_Oscuro.svg",
+    lightSrc: "/brand/layers/CHASKI_Chaski_Claro.svg",
+  },
+  {
+    id: "KTR",
+    name: "Kuntur",
+    role: "Enlace Ascendente Cloud",
+    darkSrc: "/brand/layers/KUNTUR_Kuntur_Oscuro.svg",
+    lightSrc: "/brand/layers/KUNTUR_Kuntur_Claro.svg",
+  },
+] as const;
+
+interface GlossaryItem {
+  term: string;
+  origin: string;
+  meaning: string;
+  badgeDark?: string;
+  badgeLight?: string;
+  badgeAlt?: string;
+}
+
+const GLOSSARY_ITEMS: readonly GlossaryItem[] = [
   {
     term: "INTI (INT)",
     origin: "Quechua: sol",
     meaning:
       "Perfil de alimentación solar autónoma (panel fotovoltaico + MPPT + batería). Actualmente en diseño; CAMPO-001..004 operaron a 5 V continuos.",
+    badgeDark: "/brand/layers/INTI_Inti_Oscuro.svg",
+    badgeLight: "/brand/layers/INTI_Inti_Claro.svg",
+    badgeAlt: "Insignia octagonal Inti",
   },
   {
     term: "MAYU (MYU)",
     origin: "Quechua: río",
     meaning:
       "Perfil de alimentación continua regulada (AC/DC o 5 V). Validado en campo durante 97,14 h continuas.",
+    badgeDark: "/brand/layers/MAYU_Mayu_Oscuro.svg",
+    badgeLight: "/brand/layers/MAYU_Mayu_Claro.svg",
+    badgeAlt: "Insignia octagonal Mayu",
   },
   {
     term: "CHASKI (CHK)",
     origin: "Quechua: mensajero",
     meaning:
       "Perfil de transmisión por radio local de bajo consumo (LoRa sub-GHz / ESP-NOW) entre nodos satélite y concentrador. En hoja de ruta.",
+    badgeDark: "/brand/layers/CHASKI_Chaski_Oscuro.svg",
+    badgeLight: "/brand/layers/CHASKI_Chaski_Claro.svg",
+    badgeAlt: "Insignia octagonal Chaski",
   },
   {
     term: "KUNTUR (KTR)",
     origin: "Quechua: cóndor",
     meaning:
       "Perfil de enlace ascendente hacia la nube/plataforma. Hoy validado por Wi-Fi + MQTT (puente Ubidots) con respaldo en MicroSD; LTE-M y satélite en desarrollo.",
+    badgeDark: "/brand/layers/KUNTUR_Kuntur_Oscuro.svg",
+    badgeLight: "/brand/layers/KUNTUR_Kuntur_Claro.svg",
+    badgeAlt: "Insignia octagonal Kuntur",
   },
   {
     term: "Savia Link",
@@ -54,6 +107,8 @@ const GLOSSARY_ITEMS = [
 ] as const;
 
 export function DocsPage() {
+  const theme = useSiteTheme();
+
   usePageMeta({
     title: "Documentación, Arquitectura y Glosario | SalviaBIoT",
     description:
@@ -159,6 +214,29 @@ export function DocsPage() {
           </svg>
         </div>
 
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {BLOQUE_F_LAYERS.map((layer) => (
+            <div
+              key={layer.id}
+              className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#0B1117]/80 p-3"
+            >
+              <img
+                src={theme === "light" ? layer.lightSrc : layer.darkSrc}
+                alt={`Insignia ${layer.name}`}
+                width={40}
+                height={40}
+                className="h-10 w-10 shrink-0 object-contain"
+              />
+              <div className="min-w-0">
+                <p className="font-mono text-xs font-bold text-[#F8FAFC]">
+                  {layer.name} ({layer.id})
+                </p>
+                <p className="text-xs text-[#94A3B8]">{layer.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
         <div className="mt-4 flex flex-wrap gap-2">
           <MaturityBadge level="validado" />
           <MaturityBadge level="banco" />
@@ -226,7 +304,18 @@ export function DocsPage() {
               className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4"
             >
               <dt className="flex flex-wrap items-center justify-between gap-2 font-mono text-sm font-bold text-[#F8FAFC]">
-                <span>{item.term}</span>
+                <span className="inline-flex items-center gap-2.5">
+                  {item.badgeDark && item.badgeLight && (
+                    <img
+                      src={theme === "light" ? item.badgeLight : item.badgeDark}
+                      alt={item.badgeAlt ?? ""}
+                      width={28}
+                      height={28}
+                      className="h-7 w-7 shrink-0 object-contain"
+                    />
+                  )}
+                  <span>{item.term}</span>
+                </span>
                 <span className="text-xs font-normal text-[#94A3B8]">
                   {item.origin}
                 </span>

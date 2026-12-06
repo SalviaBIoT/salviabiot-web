@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { SITE_CONFIG } from "../../data/ecosystem";
+import { useSiteTheme } from "../../hooks/useSiteTheme";
 import { isEnglishPath } from "../../lib/i18nRoutes";
 import { SocialBrandIcon } from "../common/SocialBrandIcon";
 
@@ -9,6 +10,7 @@ interface FooterProps {
 }
 
 export function Footer({ onOpenPlatformGateway }: FooterProps) {
+  const theme = useSiteTheme();
   const { pathname } = useLocation();
   const isEn = isEnglishPath(pathname);
 
@@ -23,22 +25,25 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               className="inline-flex min-h-[44px] items-center rounded-md"
               aria-label={isEn ? "SalviaBIoT — Home" : "SalviaBIoT — Inicio"}
             >
-              <img
-                src="/brand/SalviaBIoT_Wordmark_Principal_Tight.png"
-                alt="SalviaBIoT — De sensores a decisiones"
-                width={260}
-                height={106}
-                loading="lazy"
-                className="dark-only-logo h-14 w-auto object-contain object-left sm:h-16"
-              />
-              <img
-                src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
-                alt="SalviaBIoT — De sensores a decisiones"
-                width={300}
-                height={120}
-                loading="lazy"
-                className="light-only-logo -my-4 -ml-3 h-24 w-auto object-contain object-left sm:h-28"
-              />
+              {theme === "light" ? (
+                <img
+                  src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
+                  alt="SalviaBIoT — De sensores a decisiones"
+                  width={300}
+                  height={120}
+                  loading="lazy"
+                  className="-my-4 -ml-3 h-24 w-auto object-contain object-left sm:h-28"
+                />
+              ) : (
+                <img
+                  src="/brand/SalviaBIoT_Wordmark_Principal_Tight.png"
+                  alt="SalviaBIoT — De sensores a decisiones"
+                  width={260}
+                  height={106}
+                  loading="lazy"
+                  className="h-14 w-auto object-contain object-left sm:h-16"
+                />
+              )}
             </Link>
             <p className="mt-1.5 text-xs leading-snug text-[#94A3B8]">
               Inteligencia Ambiental y Monitoreo de Precisión desde{" "}
@@ -243,20 +248,16 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               className="group flex items-center gap-3.5 rounded-xl border border-[#FACC15]/40 bg-[#111922]/85 px-3.5 py-3 text-xs text-[#CBD5E1] shadow-[0_8px_24px_rgba(250,204,21,0.08)] transition-colors hover:border-[#FACC15]/75 hover:bg-[#16202B]"
             >
               <img
-                src="/brand/Noctua_Visual_Lab_Oscuro.png"
+                src={
+                  theme === "light"
+                    ? "/brand/Noctua_Visual_Lab_Claro.png"
+                    : "/brand/Noctua_Visual_Lab_Oscuro.png"
+                }
                 alt="Noctua Visual Lab"
                 width={116}
                 height={36}
                 loading="lazy"
-                className="dark-only-logo h-8 w-auto shrink-0 object-contain"
-              />
-              <img
-                src="/brand/Noctua_Visual_Lab_Claro.png"
-                alt="Noctua Visual Lab"
-                width={116}
-                height={36}
-                loading="lazy"
-                className="light-only-logo h-8 w-auto shrink-0 object-contain"
+                className="h-8 w-auto shrink-0 object-contain"
               />
               <div className="min-w-0 flex-1">
                 <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">

@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 import { SocialBrandIcon, type SocialId } from "../components/common/SocialBrandIcon";
 import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useSiteTheme } from "../hooks/useSiteTheme";
 
 const FOUNDER_SOCIALS: ReadonlyArray<{
   id: SocialId;
@@ -56,6 +57,7 @@ const FOUNDER_SOCIALS: ReadonlyArray<{
 ];
 
 export function TeamPage() {
+  const theme = useSiteTheme();
   usePageMeta({
     title: "Equipo, Trayectoria y Noctua Visual Lab | SalviaBIoT",
     description:
@@ -273,20 +275,16 @@ export function TeamPage() {
                 <span>Alianza · Ecosistema Hermano</span>
               </div>
               <img
-                src="/brand/Noctua_Visual_Lab_Oscuro.png"
+                src={
+                  theme === "light"
+                    ? "/brand/Noctua_Visual_Lab_Claro.png"
+                    : "/brand/Noctua_Visual_Lab_Oscuro.png"
+                }
                 alt="Noctua Visual Lab"
                 width={156}
                 height={48}
                 loading="lazy"
-                className="dark-only-logo h-9 w-auto object-contain"
-              />
-              <img
-                src="/brand/Noctua_Visual_Lab_Claro.png"
-                alt="Noctua Visual Lab"
-                width={156}
-                height={48}
-                loading="lazy"
-                className="light-only-logo h-9 w-auto object-contain"
+                className="h-9 w-auto object-contain"
               />
             </div>
             <h2 className="font-display mt-3 text-xl font-bold text-[#F8FAFC]">

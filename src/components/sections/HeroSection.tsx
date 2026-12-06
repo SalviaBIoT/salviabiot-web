@@ -1,12 +1,14 @@
 import { ArrowRight, Cpu, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { HUD_METRICS } from "../../data/ecosystem";
+import { useSiteTheme } from "../../hooks/useSiteTheme";
 
 interface HeroSectionProps {
   onOpenPlatformGateway: () => void;
 }
 
 export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
+  const theme = useSiteTheme();
   return (
     <section id="top" className="relative w-full overflow-hidden pb-10">
       {/* Portada Atmosférica Full-Bleed compactada para que el HUD respire cerca del pliegue */}
@@ -67,22 +69,25 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
 
           {/* Wordmark Principal (protagonista, cercano a la píldora superior) */}
           <div data-hero-logo className="hero-logo-anchor mx-auto my-1 flex justify-center sm:my-2">
-            <img
-              src="/brand/SalviaBIoT_Wordmark_Principal_Oscuro_Transparente.png"
-              alt="SalviaBIoT"
-              width={720}
-              height={270}
-              fetchPriority="high"
-              className="dark-only-logo -my-7 h-auto w-[min(600px,94vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-9 sm:w-[680px] lg:w-[740px]"
-            />
-            <img
-              src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
-              alt="SalviaBIoT"
-              width={720}
-              height={270}
-              fetchPriority="high"
-              className="light-only-logo -my-7 h-auto w-[min(600px,94vw)] object-contain sm:-my-9 sm:w-[680px] lg:w-[740px]"
-            />
+            {theme === "light" ? (
+              <img
+                src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
+                alt="SalviaBIoT"
+                width={720}
+                height={270}
+                fetchPriority="high"
+                className="-my-7 h-auto w-[min(600px,94vw)] object-contain sm:-my-9 sm:w-[680px] lg:w-[740px]"
+              />
+            ) : (
+              <img
+                src="/brand/SalviaBIoT_Wordmark_Principal_Oscuro_Transparente.png"
+                alt="SalviaBIoT"
+                width={720}
+                height={270}
+                fetchPriority="high"
+                className="-my-7 h-auto w-[min(600px,94vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-9 sm:w-[680px] lg:w-[740px]"
+              />
+            )}
           </div>
 
           {/* Único H1 de la Home: Identidad Ambiental (sin repetir el lema del wordmark) */}

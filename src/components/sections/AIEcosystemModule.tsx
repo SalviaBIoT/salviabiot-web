@@ -1,9 +1,9 @@
 import { ArrowRight, Pause, Play, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AI_AGENTS } from "../../data/ecosystem";
-import { MandarinAvatar } from "../common/MandarinAvatar";
+import { useSiteTheme } from "../../hooks/useSiteTheme";
+import { MandarinAvatar, SaviaAvatar } from "../salviabiot";
 import { MaturityBadge } from "../common/MaturityBadge";
-import { SaviaAvatar } from "../common/SaviaAvatar";
 import { SectionHeader } from "../common/SectionHeader";
 
 interface AIEcosystemModuleProps {
@@ -15,6 +15,8 @@ export function AIEcosystemModule({
   motionPaused,
   onToggleMotion,
 }: AIEcosystemModuleProps) {
+  const theme = useSiteTheme();
+
   return (
     <section id="ia" className="py-8 sm:py-10">
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -53,9 +55,11 @@ export function AIEcosystemModule({
         <article className="bio-panel-savia flex flex-col rounded-3xl p-6 sm:p-8">
           <div className="flex flex-col items-center gap-6 border-b border-white/[0.08] pb-6 sm:flex-row">
             <SaviaAvatar
-              size="md"
+              size={184}
               state="idle"
-              motionPaused={motionPaused}
+              halo={true}
+              theme={theme}
+              paused={motionPaused}
             />
 
             <div className="text-center sm:text-left">
@@ -101,9 +105,11 @@ export function AIEcosystemModule({
         <article className="bio-panel-mandarin flex flex-col rounded-3xl p-6 sm:p-8">
           <div className="flex flex-col items-center gap-6 border-b border-white/[0.08] pb-6 sm:flex-row">
             <MandarinAvatar
-              size="md"
+              size={184}
               state="idle"
-              motionPaused={motionPaused}
+              halo={true}
+              theme={theme}
+              paused={motionPaused}
             />
 
             <div className="text-center sm:text-left">
@@ -151,9 +157,11 @@ export function AIEcosystemModule({
         <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
           <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
             <MandarinAvatar
-              size="sm"
+              size={84}
               state="happy"
-              motionPaused={motionPaused}
+              halo={true}
+              theme={theme}
+              paused={motionPaused}
             />
             <div>
               <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-[0.14em] text-[#FB923C] uppercase">

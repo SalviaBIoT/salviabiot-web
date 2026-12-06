@@ -72,20 +72,23 @@ export function Navbar({
           className="inline-flex min-h-[44px] shrink-0 items-center rounded-md py-0.5 transition-transform duration-200 hover:scale-[1.02]"
           aria-label={isEn ? "SalviaBIoT — Home" : "SalviaBIoT — Inicio"}
         >
-          <img
-            src="/brand/SalviaBIoT_Wordmark_Compacto_Tight.png"
-            alt="SalviaBIoT"
-            width={156}
-            height={64}
-            className="dark-only-logo -my-1 h-12 w-auto object-contain sm:h-14"
-          />
-          <img
-            src="/brand/SalviaBIoT_Wordmark_Compacto_Claro_Transparente.png"
-            alt="SalviaBIoT"
-            width={156}
-            height={64}
-            className="light-only-logo -my-2 h-14 w-auto object-contain sm:h-16"
-          />
+          {theme === "light" ? (
+            <img
+              src="/brand/SalviaBIoT_Wordmark_Compacto_Claro_Transparente.png"
+              alt="SalviaBIoT"
+              width={156}
+              height={64}
+              className="-my-2 h-14 w-auto object-contain sm:h-16"
+            />
+          ) : (
+            <img
+              src="/brand/SalviaBIoT_Wordmark_Compacto_Tight.png"
+              alt="SalviaBIoT"
+              width={156}
+              height={64}
+              className="-my-1 h-12 w-auto object-contain sm:h-14"
+            />
+          )}
         </Link>
 
         {/* Navegación Desktop (visible desde lg / 1024px) */}

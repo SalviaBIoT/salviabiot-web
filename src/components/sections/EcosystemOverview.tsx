@@ -1,9 +1,19 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ECOSYSTEM_PILLARS, type EcosystemPillar } from "../../data/ecosystem";
+import { useSiteTheme } from "../../hooks/useSiteTheme";
+import { MandarinAvatar, SaviaAvatar } from "../salviabiot";
 import { SectionHeader } from "../common/SectionHeader";
 
-function PillarEmblem({ id, color }: { id: EcosystemPillar["id"]; color: string }) {
+function PillarEmblem({
+  id,
+  color,
+  theme,
+}: {
+  id: EcosystemPillar["id"];
+  color: string;
+  theme: "dark" | "light";
+}) {
   if (id === "hardware") {
     return (
       <div
@@ -35,41 +45,34 @@ function PillarEmblem({ id, color }: { id: EcosystemPillar["id"]; color: string 
   if (id === "savia") {
     return (
       <div
-        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-[#0B1117] p-1.5"
+        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-[#0B1117] p-1"
         style={{
           borderColor: `${color}60`,
           boxShadow: `0 0 26px ${color}30`,
         }}
         aria-hidden="true"
       >
-        <img
-          src="/brand/agents/Savia_Monocromo_Verde.png"
-          alt=""
-          className="h-13 w-13 object-contain"
-        />
+        <SaviaAvatar state="idle" halo={false} theme={theme} size={54} />
       </div>
     );
   }
 
   return (
     <div
-      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-[#0B1117] p-1.5"
+      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-[#0B1117] p-1"
       style={{
         borderColor: `${color}60`,
         boxShadow: `0 0 26px ${color}32`,
       }}
       aria-hidden="true"
     >
-      <img
-        src="/brand/agents/Mandarin_Monocromo_Naranja.png"
-        alt=""
-        className="h-13 w-13 object-contain"
-      />
+      <MandarinAvatar state="idle" halo={false} theme={theme} size={54} />
     </div>
   );
 }
 
 export function EcosystemOverview() {
+  const theme = useSiteTheme();
   return (
     <section id="ecosistema" className="scroll-reveal scroll-mt-24 py-12">
       <SectionHeader
@@ -103,7 +106,7 @@ export function EcosystemOverview() {
                   >
                     {pillar.code}
                   </span>
-                  <PillarEmblem id={pillar.id} color={pillar.accentBrightHex} />
+                  <PillarEmblem id={pillar.id} color={pillar.accentBrightHex} theme={theme} />
                 </div>
 
                 <h3 className="font-display text-xl font-bold text-[#F8FAFC]">

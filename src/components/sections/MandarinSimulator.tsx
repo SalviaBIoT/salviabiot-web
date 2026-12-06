@@ -34,7 +34,8 @@ import {
   type SensorReading,
   type SimulatorSeriesPoint,
 } from "../../lib/mandarinEngine";
-import { MandarinAvatar } from "../common/MandarinAvatar";
+import { useSiteTheme } from "../../hooks/useSiteTheme";
+import { MandarinAvatar, type CharacterState } from "../salviabiot";
 
 interface MandarinSimulatorProps {
   motionPaused: boolean;
@@ -54,6 +55,7 @@ const OVERALL_BADGE_STYLES = {
 } as const;
 
 export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
+  const theme = useSiteTheme();
   const [searchParams] = useSearchParams();
   const initialReplay = searchParams.get("modo") === "campo001";
 
@@ -178,10 +180,12 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
   });
 
   const [analyzing, setAnalyzing] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const [packetOpen, setPacketOpen] = useState(false);
   const [copiedJson, setCopiedJson] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const speakTimerRef = useRef<number | null>(null);
 
   const effectiveReading: SensorReading = useMemo(() => {
     const pt = activeSeries[safeBlockIndex] ?? activeSeries[0];
@@ -234,15 +238,28 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
       }
+      if (speakTimerRef.current !== null) {
+        window.clearTimeout(speakTimerRef.current);
+      }
     };
   }, []);
 
   function triggerPulse() {
     setAnalyzing(true);
+    setSpeaking(false);
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
     }
-    timerRef.current = window.setTimeout(() => setAnalyzing(false), 450);
+    if (speakTimerRef.current !== null) {
+      window.clearTimeout(speakTimerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => {
+      setAnalyzing(false);
+      setSpeaking(true);
+      speakTimerRef.current = window.setTimeout(() => {
+        setSpeaking(false);
+      }, 1800);
+    }, 650);
   }
 
   function handleSelectPreset(index: number) {
@@ -318,11 +335,13 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
     }
   }
 
-  const avatarState = analyzing
-    ? "thinking"
-    : diagnosis.overallSeverity === "optimal"
-      ? "happy"
-      : "idle";
+  const avatarState: CharacterState = analyzing
+    ? "listening"
+    : speaking || isPlaying
+      ? "speaking"
+      : diagnosis.overallSeverity === "optimal"
+        ? "happy"
+        : "idle";
 
   return (
     <div
@@ -333,9 +352,11 @@ export function MandarinSimulator({ motionPaused }: MandarinSimulatorProps) {
       <div className="flex flex-col items-start justify-between gap-6 border-b border-[#F97316]/20 pb-6 lg:flex-row lg:items-center">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
           <MandarinAvatar
-            size="md"
+            size={184}
             state={avatarState}
-            motionPaused={motionPaused}
+            halo={true}
+            theme={theme}
+            paused={motionPaused}
           />
 
           <div>

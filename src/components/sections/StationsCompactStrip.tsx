@@ -72,7 +72,7 @@ export function StationsCompactStrip() {
                   note={station.maturityNote}
                 />
               </div>
-              <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[#94A3B8]">
+              <p className="mt-2.5 text-xs leading-relaxed text-[#94A3B8]">
                 {station.summary}
               </p>
             </div>

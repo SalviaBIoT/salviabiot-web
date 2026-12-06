@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="512" height="512">
+  <polygon points="163.91,120.61 120.61,163.91 59.39,163.91 16.09,120.61 16.09,59.39 59.39,16.09 120.61,16.09 163.91,59.39" fill="none" stroke="#0284C7" stroke-width="5" stroke-linejoin="round"/>
+  
+  <path d="M58 138 C60 114, 78 104, 90 90" fill="none" stroke="#38BDF8" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M122 138 C120 114, 102 104, 90 90" fill="none" stroke="#38BDF8" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M36 114 Q52 110 66 98 T90 90" fill="none" stroke="#0369A1" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M144 114 Q128 110 114 98 T90 90" fill="none" stroke="#0369A1" stroke-width="4.4" stroke-linecap="round"/>
+  <line x1="90" y1="140" x2="90" y2="38" stroke="#0369A1" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M90 90 Q70 72 70 44" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M90 90 Q110 72 110 44" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="58" cy="138" r="4.4" fill="#38BDF8"/>
+  <circle cx="90" cy="140" r="4.6" fill="#0369A1"/>
+  <circle cx="122" cy="138" r="4.4" fill="#38BDF8"/>
+  <circle cx="36" cy="114" r="4.4" fill="#0369A1"/>
+  <circle cx="144" cy="114" r="4.4" fill="#0369A1"/>
+  <circle cx="70" cy="44" r="4.7" fill="#0369A1"/>
+  <circle cx="90" cy="38" r="5.0" fill="#0369A1"/>
+  <circle cx="110" cy="44" r="4.7" fill="#0369A1"/>
+  <circle cx="90" cy="90" r="7.5" fill="#FACC15"/>
+
+</svg>
