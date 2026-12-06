@@ -29,7 +29,7 @@ export function FieldEvidenceSection({
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/40 bg-[#10B981]/12 px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase">
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Reporte {FIELD_EVIDENCE.reportCode}</span>
+                  <span>CAMPO-001 a CAMPO-004 · May–Nov 2026</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#0B1117]/80 px-3 py-1 font-mono text-xs text-[#CBD5E1]">
                   <MapPin className="h-3.5 w-3.5 text-[#FACC15]" aria-hidden="true" />
@@ -53,41 +53,42 @@ export function FieldEvidenceSection({
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
                 <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
-                  OPERACIÓN CONTINUA
+                  DESPLIEGUE MÁS LARGO
                 </p>
                 <p className="tabular-nums mt-1 font-mono text-xl font-extrabold text-[#34D399] sm:text-2xl">
-                  97,14 h continuas
+                  207,66 h (8,65 d)
                 </p>
                 <p className="mt-1 text-xs text-[#CBD5E1]">
-                  ~99,6 % disponibilidad (1.144 / 1.147 ciclos)
+                  CAMPO-002 continuo · 532,33 h acumuladas
                 </p>
               </div>
               <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
                 <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
-                  INTEGRIDAD DE BUS
+                  CONTINUIDAD DE REGISTRO
                 </p>
                 <p className="tabular-nums mt-1 font-mono text-xl font-extrabold text-[#FACC15] sm:text-2xl">
-                  0 errores de bus
+                  0 datos perdidos
                 </p>
                 <p className="mt-1 text-xs text-[#CBD5E1]">
-                  I²C / 1-Wire sin bloqueos en 4 días
+                  ~99,6 % entrega (1.144 / 1.147 ciclos) + MicroSD
                 </p>
               </div>
               <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
                 <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
-                  EFICIENCIA EN BORDE
+                  EFICIENCIA ENERGÉTICA
                 </p>
                 <p className="tabular-nums mt-1 font-mono text-xl font-extrabold text-[#38BDF8] sm:text-2xl">
-                  2,02 % duty cycle
+                  97,9 % en reposo
                 </p>
                 <p className="mt-1 text-xs text-[#CBD5E1]">
-                  6,18 s activo · 300 s Deep Sleep
+                  6,2 s por lectura · muestreo cada 5 min
                 </p>
               </div>
             </div>
 
             <p className="text-sm leading-relaxed text-[#CBD5E1]">
-              CAMPO-004: estabilidad de firmware, energía y bus validada; humedad
+              Cuatro despliegues reales en campo (532,33 h y 3.273 muestras):
+              estabilidad de firmware, energía y registro validada; humedad
               volumétrica calibrada llega con CAMPO-005.
             </p>
           </div>
