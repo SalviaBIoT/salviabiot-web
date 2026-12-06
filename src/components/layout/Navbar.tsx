@@ -77,7 +77,14 @@ export function Navbar({
             alt="SalviaBIoT"
             width={136}
             height={56}
-            className="-my-1 h-11 w-auto object-contain sm:h-12"
+            className="dark-only-logo -my-1 h-11 w-auto object-contain sm:h-12"
+          />
+          <img
+            src="/brand/SalviaBIoT_Wordmark_Compacto_Claro.svg"
+            alt="SalviaBIoT"
+            width={136}
+            height={56}
+            className="light-only-logo -my-1 h-11 w-auto object-contain sm:h-12"
           />
         </Link>
 

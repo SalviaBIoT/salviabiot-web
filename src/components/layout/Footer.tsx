@@ -13,7 +13,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
   const isEn = isEnglishPath(pathname);
 
   return (
-    <footer className="mt-12 border-t border-white/[0.08] bg-[#0B1117]">
+    <footer className="relative z-10 mt-12 border-t border-white/[0.08] bg-[#0B1117]">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 md:grid-cols-3">
           {/* Marca Oficial + Contacto Oficial (Columna 1) */}
@@ -29,7 +29,15 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                 width={200}
                 height={82}
                 loading="lazy"
-                className="h-11 w-auto object-contain object-left sm:h-12"
+                className="dark-only-logo h-11 w-auto object-contain object-left sm:h-12"
+              />
+              <img
+                src="/brand/SalviaBIoT_Wordmark_Principal_Claro.svg"
+                alt="SalviaBIoT — De sensores a decisiones"
+                width={200}
+                height={82}
+                loading="lazy"
+                className="light-only-logo h-11 w-auto object-contain object-left sm:h-12"
               />
             </Link>
             <p className="mt-1.5 text-xs leading-snug text-[#94A3B8]">
@@ -234,14 +242,16 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               rel="noopener noreferrer"
               className="group flex items-center gap-3.5 rounded-xl border border-[#FACC15]/40 bg-[#111922]/85 px-3.5 py-3 text-xs text-[#CBD5E1] shadow-[0_8px_24px_rgba(250,204,21,0.08)] transition-colors hover:border-[#FACC15]/75 hover:bg-[#16202B]"
             >
-              <img
-                src="/brand/Noctua_Visual_Lab_Oscuro.png"
-                alt="Noctua Visual Lab"
-                width={116}
-                height={36}
-                loading="lazy"
-                className="h-8 w-auto shrink-0 object-contain"
-              />
+              <span className="noctua-logo-badge shrink-0 rounded-lg p-1">
+                <img
+                  src="/brand/Noctua_Visual_Lab_Oscuro.png"
+                  alt="Noctua Visual Lab"
+                  width={116}
+                  height={36}
+                  loading="lazy"
+                  className="h-8 w-auto object-contain"
+                />
+              </span>
               <div className="min-w-0 flex-1">
                 <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
                   Alianza · Noctua Visual Lab

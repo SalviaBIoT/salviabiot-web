@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom";
+import { GridPulseCanvas } from "../common/GridPulseCanvas";
 import { MobileFloatingCta } from "../common/MobileFloatingCta";
 import { PlatformDialog } from "../common/PlatformDialog";
 import { ScrollToTop } from "../common/ScrollToTop";
@@ -25,8 +26,9 @@ export function MainLayout({
   return (
     <div
       data-motion={motionPaused ? "paused" : "running"}
-      className="flex min-h-dvh flex-col"
+      className="relative flex min-h-dvh flex-col"
     >
+      <GridPulseCanvas theme={theme} motionPaused={motionPaused} />
       <ScrollToTop />
       <Navbar
         theme={theme}
@@ -34,7 +36,7 @@ export function MainLayout({
         onOpenPlatformGateway={onOpenPlatformGateway}
       />
 
-      <main id="contenido-principal" tabIndex={-1} className="flex-1 outline-none">
+      <main id="contenido-principal" tabIndex={-1} className="relative z-10 flex-1 outline-none">
         <Outlet />
       </main>
 

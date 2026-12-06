@@ -8,7 +8,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
   return (
-    <section id="top" className="keep-dark relative w-full overflow-hidden pb-10">
+    <section id="top" className="relative w-full overflow-hidden pb-10">
       {/* Portada Atmosférica Full-Bleed compactada para que el HUD respire cerca del pliegue */}
       <div className="relative flex min-h-[520px] flex-col justify-center overflow-hidden px-4 pt-10 pb-14 sm:min-h-[560px] sm:px-6 sm:pt-14 sm:pb-16">
         <div
@@ -33,24 +33,20 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
               width={1024}
               height={1024}
               fetchPriority="high"
-              className="h-full w-full scale-105 object-cover object-center opacity-48 blur-[3px]"
+              className="hero-ambient-photo h-full w-full scale-105 object-cover object-center opacity-48 blur-[3px]"
             />
           </picture>
         </div>
 
-        {/* Transición suave lateral y central hacia #0B1117 */}
+        {/* Transición suave lateral y central hacia el lienzo activo */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(90deg, #0B1117 0%, rgba(11,17,23,0.4) 16%, transparent 45%, transparent 55%, rgba(11,17,23,0.4) 84%, #0B1117 100%), radial-gradient(ellipse 64% 52% at 50% 48%, rgba(11,17,23,0.62) 0%, rgba(11,17,23,0.18) 72%, transparent 100%)",
-          }}
+          className="hero-ambient-veil pointer-events-none absolute inset-0"
         />
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           {/* Píldora superior de estado real (sin "EN VIVO" ambiguo) */}
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B1117]/80 px-3.5 py-1.5 font-mono text-xs font-medium tracking-[0.08em] text-[#F8FAFC] backdrop-blur-md sm:gap-2.5 sm:px-4">
+          <div className="hero-status-pill mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B1117]/80 px-3.5 py-1.5 font-mono text-xs font-medium tracking-[0.08em] text-[#F8FAFC] backdrop-blur-md sm:gap-2.5 sm:px-4">
             <span
               className="pulse-dot-live inline-block h-2.5 w-2.5 shrink-0 rounded-full"
               aria-hidden="true"
@@ -66,15 +62,23 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
             </span>
           </div>
 
-          {/* Wordmark Principal */}
-          <div className="mx-auto my-1 flex justify-center">
+          {/* Wordmark Principal (anclaje para pulso radial y futura intro del isotipo) */}
+          <div data-hero-logo className="hero-logo-anchor mx-auto my-1 flex justify-center">
             <img
               src="/brand/SalviaBIoT_Wordmark_Principal_Oscuro_Transparente.png"
               alt="SalviaBIoT"
               width={640}
               height={240}
               fetchPriority="high"
-              className="-my-6 h-auto w-[min(560px,92vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-8 sm:w-[640px] lg:w-[680px]"
+              className="dark-only-logo -my-6 h-auto w-[min(560px,92vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-8 sm:w-[640px] lg:w-[680px]"
+            />
+            <img
+              src="/brand/SalviaBIoT_Wordmark_Principal_Claro.svg"
+              alt="SalviaBIoT"
+              width={640}
+              height={240}
+              fetchPriority="high"
+              className="light-only-logo -my-6 h-auto w-[min(560px,92vw)] object-contain sm:-my-8 sm:w-[640px] lg:w-[680px]"
             />
           </div>
 
@@ -146,11 +150,11 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
 
       {/* Barra HUD Compacta */}
       <div className="relative z-10 mx-auto mt-2 max-w-6xl px-4 sm:mt-4 sm:px-6">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.48)] sm:grid-cols-4">
+        <div className="hero-hud-grid grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.48)] sm:grid-cols-4">
           {HUD_METRICS.map((metric) => (
             <div
               key={metric.id}
-              className="bg-[#111922]/94 px-4 py-3.5 text-left sm:px-5"
+              className="hero-hud-card bg-[#111922]/94 px-4 py-3.5 text-left sm:px-5"
             >
               <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
                 {metric.label}
