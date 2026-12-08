@@ -10,7 +10,7 @@
 
 ## 🧭 Visión del Ecosistema
 
-**SalviaBIoT** (*Biological Internet of Things*) integra hardware de bajo consumo en campo, procesamiento en el borde (*Edge AI*) e inteligencia artificial modular para escuchar, interpretar y proteger ecosistemas estratégicos como bosques altoandinos, páramos y cuencas hídricas.
+**SalviaBIoT** (*Biological Internet of Things*) integra hardware de bajo consumo en campo, procesamiento en el propio nodo (filtrado EMA y calibración de sensores) y una plataforma de análisis en desarrollo para escuchar, interpretar y proteger ecosistemas estratégicos como bosques altoandinos, páramos y cuencas hídricas.
 
 ---
 
@@ -19,7 +19,7 @@
 | Componente | Rol en el Ecosistema | Función Principal |
 | :--- | :--- | :--- |
 | **`TerraBit Station`** | **Percepción (Hardware)** | Nodos autónomos de monitoreo microclimático e hidrológico desplegados en campo con filtrado EMA y almacenamiento *Store-and-Forward*. |
-| **`Savia`** | **Cognición (Core AI)** | Motor central de inteligencia ambiental en **`SalviaBIoT_Platform`** que modela series de tiempo y detecta anomalías ecológicas tempranas. |
+| **`Savia`** | **Cognición (Core AI)** | Motor de diagnóstico determinista sobre la telemetría, parte de **`SalviaBIoT_Platform`** (en desarrollo). |
 | **`Mandarín`** | **Interfaz (Subagente)** | Orquestador modular que fragmenta flujos complejos de telemetría (JSON) en *gajos* claros y alertas accionables. |
 
 ---
