@@ -68,15 +68,15 @@ export function FieldEvidenceSection({
                   CONTINUIDAD DE REGISTRO
                 </p>
                 <p className="tabular-nums mt-1 font-mono text-xl font-extrabold text-[#FACC15] sm:text-2xl">
-                  0 datos perdidos
+                  99,6 % en CAMPO-004
                 </p>
                 <p className="mt-1 text-xs text-[#CBD5E1]">
-                  ~99,6 % entrega (1.144 / 1.147 ciclos) + MicroSD
+                  1.144 / 1.147 ciclos registrados + respaldo MicroSD
                 </p>
               </div>
               <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
                 <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
-                  EFICIENCIA ENERGÉTICA
+                  CICLO DE TRABAJO
                 </p>
                 <p className="tabular-nums mt-1 font-mono text-xl font-extrabold text-[#38BDF8] sm:text-2xl">
                   97,9 % en reposo
@@ -90,8 +90,8 @@ export function FieldEvidenceSection({
             <p className="text-sm leading-relaxed text-[#CBD5E1]">
               Cuatro despliegues reales en campo ({TERRABIT_DATASET_SUMMARY.fieldHoursTotal} y{" "}
               {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} muestras):
-              estabilidad de firmware, energía y registro validada; humedad
-              volumétrica calibrada llega con CAMPO-005.
+              estabilidad de firmware y registro validada; perfilado energético y humedad
+              volumétrica calibrada llegan con CAMPO-005.
             </p>
           </div>
         ) : (

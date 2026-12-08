@@ -214,9 +214,10 @@ export function TeamPage() {
                   Pereira (UTP)
                 </strong>
                 . Diseña la arquitectura completa de SalviaBIoT: firmware
-                modular en C++17 sobre ESP32/ESP32-S3 y FreeRTOS (estación{" "}
-                <strong className="text-[#F8FAFC]">TerraBit INTI</strong>),
-                filtrado estocástico de señales (Kalman, Z-Score y EMA),
+                modular en C++17 sobre ESP32 (migración a ESP32-S3 en
+                desarrollo) para la estación{" "}
+                <strong className="text-[#F8FAFC]">TerraBit INTI</strong>,
+                filtrado EMA y modelado VPD (Tetens) en el nodo,
                 arquitectura Local-First en Python (<strong className="text-[#F8FAFC]">Savia</strong>) e
                 interpretación agronómica (<strong className="text-[#F8FAFC]">Mandarín</strong>).
               </p>

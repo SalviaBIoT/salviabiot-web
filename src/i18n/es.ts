@@ -131,7 +131,7 @@ export const es: SiteDictionary = {
       phoneLabel: "WhatsApp / Teléfono (opcional)",
       phonePlaceholder: "Ej. 300 000 0000 o +57 300...",
       phoneInvalidMsg:
-        "Ingresa al menos 10 dígitos (ej. 318 441 7779) para habilitar contacto directo.",
+        "Ingresa al menos 10 dígitos (ej. 300 000 0000) para habilitar contacto directo.",
       phoneReadyPrefix: "WhatsApp listo:",
       phoneHintMsg:
         "Si es celular en Colombia (10 dígitos), agregamos +57 automáticamente.",

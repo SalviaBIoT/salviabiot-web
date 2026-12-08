@@ -145,9 +145,9 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     id: "hardware",
     code: "01 // PERCEPCIÓN EN CAMPO",
     title: "Estaciones Modulares",
-    subtitle: "Una sola placa base, cuatro estaciones especializadas",
+    subtitle: "Una sola placa base (en diseño) para cuatro estaciones especializadas",
     summary:
-      "Cuatro módulos ambientales intercambiables (TerraBit, Yaku, Wayra y Apu) sobre una misma base electrónica preparada para campo y montaña.",
+      "Cuatro módulos ambientales intercambiables (TerraBit operando; Yaku, Wayra y Apu en hoja de ruta) sobre una misma base electrónica en diseño para campo y montaña.",
     href: "/estaciones",
     ctaLabel: "Explorar 4 estaciones",
     accentHex: "#AD703B",
