@@ -53,12 +53,34 @@ for (const file of walkFiles(SRC, [".tsx", ".ts", ".css"])) {
 if (!fs.existsSync(DIST)) {
   errors.push("dist/ folder not found. Run `npm run build` before `npm run check:quality`.");
 } else {
-  // 3a. Verify every vercel.json rewrite destination exists in dist/
-  const vercelConfig = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf-8"));
-  for (const rw of vercelConfig.rewrites ?? []) {
-    const targetFile = path.join(DIST, rw.destination.replace(/^\//, ""));
-    if (!fs.existsSync(targetFile)) {
-      errors.push(`Missing prerendered file for vercel rewrite ${rw.source} -> ${rw.destination}`);
+  // 3a. Cloudflare Pages: parse public/_headers (global "/*" block) and public/_redirects
+  const headersText = fs.readFileSync(path.join(PUBLIC, "_headers"), "utf-8");
+  const globalHeaderKeys = new Set();
+  let inGlobalBlock = false;
+  for (const rawLine of headersText.split(/\r?\n/)) {
+    if (/^\S/.test(rawLine)) {
+      inGlobalBlock = rawLine.trim() === "/*";
+      continue;
+    }
+    const m = rawLine.match(/^\s+([A-Za-z-]+):/);
+    if (inGlobalBlock && m) globalHeaderKeys.add(m[1]);
+  }
+  const redirectRules = fs
+    .readFileSync(path.join(PUBLIC, "_redirects"), "utf-8")
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"))
+    .map((l) => {
+      const [source, destination, status] = l.split(/\s+/);
+      return { source, destination, status };
+    });
+  // Every redirect must land on a file or prerendered route that exists in dist/
+  for (const rule of redirectRules) {
+    const dest = rule.destination.replace(/^\//, "");
+    const asFile = path.join(DIST, dest);
+    const asRoute = path.join(DIST, dest, "index.html");
+    if (!fs.existsSync(asFile) && !fs.existsSync(asRoute)) {
+      errors.push(`_redirects destination missing in dist/: ${rule.source} -> ${rule.destination}`);
     }
   }
 
@@ -165,9 +187,7 @@ if (!fs.existsSync(DIST)) {
     }
   }
 
-  // 3g. Verify security headers and CSV 301 redirects in vercel.json
-  const globalHeaders = (vercelConfig.headers ?? []).find((h) => h.source === "/(.*)")?.headers ?? [];
-  const headerKeys = new Set(globalHeaders.map((h) => h.key));
+  // 3g. Verify security headers and CSV 301 redirects (Cloudflare Pages)
   for (const reqKey of [
     "Strict-Transport-Security",
     "Content-Security-Policy",
@@ -175,17 +195,17 @@ if (!fs.existsSync(DIST)) {
     "Permissions-Policy",
     "Cross-Origin-Opener-Policy",
   ]) {
-    if (!headerKeys.has(reqKey)) errors.push(`vercel.json missing security header: ${reqKey}`);
+    if (!globalHeaderKeys.has(reqKey)) errors.push(`public/_headers missing security header: ${reqKey}`);
   }
-  const redirectSources = new Set((vercelConfig.redirects ?? []).map((r) => r.source));
+  const redirectSources = new Map(redirectRules.map((r) => [r.source, r.status]));
   for (const legacyCsv of [
     "/data/CAMPO-001_TerraBit_INTI_Nov2026.csv",
     "/data/CAMPO-000C_TerraBit_Octubre_2026.csv",
     "/data/CAMPO-000B_TerraBit_Julio_2026.csv",
     "/data/CAMPO-000A_TerraBit_Mayo_2026.csv",
   ]) {
-    if (!redirectSources.has(legacyCsv)) {
-      errors.push(`vercel.json missing 301 redirect for legacy CSV: ${legacyCsv}`);
+    if (redirectSources.get(legacyCsv) !== "301") {
+      errors.push(`public/_redirects missing 301 redirect for legacy CSV: ${legacyCsv}`);
     }
   }
 }

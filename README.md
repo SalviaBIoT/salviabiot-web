@@ -30,7 +30,7 @@ Stack alineado 100% con el frontend de **`SalviaBIoT_Platform`**:
 - **Vite 8 + React 19 + TypeScript (modo estricto)**
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
 - **Fuentes locales empaquetadas** (`@fontsource/plus-jakarta-sans` y `@fontsource/jetbrains-mono`, cero dependencia de CDN externos)
-- **Despliegue continuo:** Vercel conectado a `main` -> `https://salviabiot.com` (DNS vía Cloudflare)
+- **Despliegue continuo:** Cloudflare Pages conectado a `main` -> `https://salviabiot.com` (DNS, Web Analytics y Pages Function `/api/brief` en Cloudflare)
 
 ### Estructura de Carpetas
 ```text
@@ -48,7 +48,7 @@ src/
 | Variable | Valor por defecto | Propósito |
 | :--- | :--- | :--- |
 | `VITE_PLATFORM_URL` | `https://app.salviabiot.com` | URL pública del software central `SalviaBIoT_Platform`. |
-| `VITE_PLATFORM_LIVE` | `false` | Cambiar a `true` en Vercel cuando el subdominio `app.salviabiot.com` esté en línea para habilitar el botón de ingreso directo. |
+| `VITE_PLATFORM_LIVE` | `false` | Cambiar a `true` en las variables del proyecto de Cloudflare Pages cuando el subdominio `app.salviabiot.com` esté en línea para habilitar el botón de ingreso directo. |
 
 ### Comandos Locales
 ```bash

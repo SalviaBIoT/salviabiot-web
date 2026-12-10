@@ -12,7 +12,7 @@ Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (16 
 | **ES Evidencia & Lab** | `/evidencia`, `/manifiesto`, `/pilotos`, `/docs`, `/equipo`, `/estado` | [src/App.tsx](src/App.tsx) → `src/pages/*` |
 | **ES Legal & Redirect** | `/privacidad`, `/terminos` (`/ia` redirige a `/inteligencia`) | [src/App.tsx](src/App.tsx) → `src/pages/*` |
 | **EN (Mirror SSG)** | `/en`, `/en/stations`, `/en/intelligence`, `/en/evidence`, `/en/pilots`, `/en/docs`, `/en/team`, `/en/privacy`, `/en/terms` | [src/lib/i18nRoutes.ts](src/lib/i18nRoutes.ts) · [src/i18n/useI18n.ts](src/i18n/useI18n.ts) → páginas unificadas `src/pages/*` |
-| **API Serverless** | `POST /api/brief` (radicación de pilotos con honeypot, `MIN_FILL_MS`, rate-limit y Resend/webhook) | [api/brief.js](api/brief.js) · [vercel.json](vercel.json) |
+| **API Serverless** | `POST /api/brief` (radicación de pilotos con honeypot, `MIN_FILL_MS`, rate-limit y Resend/webhook) | [api/brief.js](api/brief.js) · [functions/api/brief.js](functions/api/brief.js) · [public/_headers](public/_headers) · [public/_redirects](public/_redirects) |
 
 ## 2. Mapa de Carpetas y Límites de Responsabilidad
 
@@ -22,7 +22,9 @@ Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (16 
 - `src/i18n/` — Diccionarios tipados compartidos (`types.ts`, `es.ts`, `en.ts`) y hook síncrono `useI18n.ts` compatible con SSG.
 - `src/hooks/` & `src/lib/` — Lógica pura y hooks compartidos (`useSiteTheme`, `usePageMeta`, `mandarinEngine`, `i18nRoutes`, `analytics`).
 - `src/styles/` — Design system modularizado (`index.css` → `tokens.css`, `components.css`, `animations.css`, `light-mode.css`).
-- `api/` — Funciones Serverless Vercel (`brief.js`).
+- `api/` — Lógica de `brief.js` (handler compartido, probado con Vitest).
+- `functions/` — Pages Functions de Cloudflare (adaptador de `/api/brief`).
+- `public/_headers` y `public/_redirects` — Cabeceras de seguridad y redirecciones 301 (Cloudflare Pages).
 - `scripts/` — Pipeline SSG (`prerender.mjs`) y auditoría SEO/enlaces/calidad (`check-quality.mjs`).
 - `public/` — Activos estáticos (`assets/salviabiot/`, `brand/layers/`, `data/CAMPO-001..004.csv`, `data/README.md`).
 
@@ -46,6 +48,7 @@ Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (16 
 
 - **Seguridad y SEO post-auditoría (2026-12-10):** `api/brief.js` exige `Origin` permitido (`BRIEF_ALLOWED_ORIGINS` para extras) y `Content-Type: application/json`, `elapsedMs` obligatorio, consentimiento Ley 1581 validado en servidor (marca de tiempo del servidor), falla cerrado (503) si Upstash está configurado y no responde, y la autorrespuesta ya no incluye texto del visitante (tope 2/destinatario y 40 globales cada 24 h). `functions/api/brief.js` añade cabeceras de seguridad. `canonical`, `hreflang`, `og:url`, sitemap y `/ia` usan barra final (forma servida por Cloudflare Pages). 21 tests.
 
+- **Salida de Vercel (2026-12-10):** Eliminado `vercel.json`; `scripts/check-quality.mjs` ahora valida `public/_headers` y `public/_redirects` (antes validaba la configuración de Vercel, que ya no se servía). Hosting, analítica y API en Cloudflare.
 - **Infra (2026-12-10):** `.gitignore` con bloque Zero-Trust estándar y `.github/dependabot.yml` (npm semanal agrupando minor/patch, GitHub Actions mensual). Sin cambios de UI, rutas ni contenido.
 
 - **Sprint 4 (2026-12-06):** Suite Vitest (16 tests en `mandarinEngine`, `buildMandarinRecommendation`, `i18nRoutes` y `api/brief`), script `npm run gate` en `package.json`, CI en `.github/workflows/ci.yml` y rate-limit Upstash Redis REST + fallback `Map` en `api/brief.js` (documentado en `.env.example`).
