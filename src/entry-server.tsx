@@ -44,7 +44,7 @@ export function render(url: string): string {
             path="/inteligencia"
             element={<AIPage motionPaused={false} onToggleMotion={noop} />}
           />
-          <Route path="/ia" element={<Navigate to="/inteligencia" replace />} />
+          <Route path="/ia" element={<Navigate to="/inteligencia/" replace />} />
           <Route
             path="/simulador"
             element={<SimulatorPage motionPaused={false} onToggleMotion={noop} />}

@@ -1,5 +1,5 @@
 ﻿import { ArrowLeft, FileText } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useI18n } from "../i18n/useI18n";

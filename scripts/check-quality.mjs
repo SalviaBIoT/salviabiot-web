@@ -210,6 +210,25 @@ if (!fs.existsSync(DIST)) {
   }
 }
 
+// 3h. Enlaces internos con la URL final de Cloudflare Pages (barra al final):
+//     /ruta -> /ruta/ cuesta un 308 por clic. Se exceptúan archivos (con
+//     extensión), /cdn-cgi/ y la raíz.
+{
+  const htmlFiles = walkFiles(DIST, [".html"]);
+  const offenders = new Set();
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, "utf-8");
+    for (const [, href] of html.matchAll(/href="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
+      if (href === "/" || href.endsWith("/") || href.startsWith("/cdn-cgi/")) continue;
+      if (href.slice(href.lastIndexOf("/") + 1).includes(".")) continue;
+      offenders.add(`${path.relative(DIST, file)} -> ${href}`);
+    }
+  }
+  for (const o of [...offenders].slice(0, 20)) {
+    errors.push(`Internal link without trailing slash (308 hop): ${o}`);
+  }
+}
+
 if (errors.length > 0) {
   console.error("Quality check failed:\n" + errors.map((e) => `  - ${e}`).join("\n"));
   process.exit(1);

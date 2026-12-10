@@ -1,6 +1,6 @@
 import { ArrowRight, Compass, Table2 } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../common/AppLink";
 import { STATIONS, type StationId } from "../../data/ecosystem";
 import { MaturityBadge } from "../common/MaturityBadge";
 import { SectionHeader } from "../common/SectionHeader";

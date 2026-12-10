@@ -16,7 +16,7 @@ const ORG_JSONLD = {
   "@type": "Organization",
   name: "SalviaBIoT",
   alternateName: "Biological Internet of Things",
-  url: BASE_URL,
+  url: `${BASE_URL}/`,
   logo: `${BASE_URL}/brand/SalviaBIoT_Isotipo_Principal_Oscuro.svg`,
   email: "contacto@salviabiot.com",
   founder: {
@@ -43,7 +43,7 @@ const WEBSITE_JSONLD = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "SalviaBIoT",
-  url: BASE_URL,
+  url: `${BASE_URL}/`,
   inLanguage: "es-CO",
 };
 
@@ -53,7 +53,7 @@ function makeProductJsonLd(name, description, url) {
     "@type": "Product",
     name,
     description,
-    url,
+    url: absUrl(url.replace(BASE_URL, "")),
     brand: {
       "@type": "Brand",
       name: "SalviaBIoT",

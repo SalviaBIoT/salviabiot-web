@@ -94,7 +94,7 @@ export function App() {
               />
             }
           />
-          <Route path="/ia" element={<Navigate to="/inteligencia" replace />} />
+          <Route path="/ia" element={<Navigate to="/inteligencia/" replace />} />
           <Route
             path="/simulador"
             element={

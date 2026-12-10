@@ -7,7 +7,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../common/AppLink";
 import {
   ENERGY_PROFILES,
   MESSENGER_PROFILES,

@@ -1,5 +1,6 @@
 ﻿import { ArrowRight, Cpu, Layers } from "lucide-react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { StationConfiguratorModule } from "../components/sections/StationConfiguratorModule";
 import { StationSelectorAndTable } from "../components/sections/StationSelectorAndTable";
 import { StationsModule } from "../components/sections/StationsModule";

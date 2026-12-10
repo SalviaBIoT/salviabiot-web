@@ -1,5 +1,5 @@
 import { ArrowRight, Camera, CheckCircle2, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../common/AppLink";
 import { FIELD_EVIDENCE } from "../../data/ecosystem";
 import { TERRABIT_DATASET_SUMMARY } from "../../data/historicalCampaigns";
 import { SectionHeader } from "../common/SectionHeader";

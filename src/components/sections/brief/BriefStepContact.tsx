@@ -1,5 +1,5 @@
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../../common/AppLink";
 import { useI18n } from "../../../i18n/useI18n";
 
 interface BriefStepContactProps {

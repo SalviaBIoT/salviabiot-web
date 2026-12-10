@@ -1,5 +1,5 @@
 import { ArrowRight, Cpu, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../common/AppLink";
 import { HUD_METRICS } from "../../data/ecosystem";
 import { useSiteTheme } from "../../hooks/useSiteTheme";
 

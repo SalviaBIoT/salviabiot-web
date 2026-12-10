@@ -1,5 +1,5 @@
 ﻿import { ArrowRight, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { AIEcosystemModule } from "../components/sections/AIEcosystemModule";
 import { DataCycleSection } from "../components/sections/DataCycleSection";

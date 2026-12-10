@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { Link } from "../common/AppLink";
 import { SITE_CONFIG } from "../../data/ecosystem";
 import { useSiteTheme } from "../../hooks/useSiteTheme";
 import { isEnglishPath } from "../../lib/i18nRoutes";

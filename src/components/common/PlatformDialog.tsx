@@ -1,6 +1,6 @@
 import { ArrowUpRight, Mail, Send, ShieldCheck, X } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "./AppLink";
 import { SITE_CONFIG } from "../../data/ecosystem";
 
 interface PlatformDialogProps {

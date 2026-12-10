@@ -13,5 +13,10 @@
 /brand/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# Imágenes sin hash (personajes Savia/Mandarín): mismo trato que /brand.
+# /assets/* queda solo para archivos con hash de Vite (immutable).
+/media/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 /site.webmanifest
   Content-Type: application/manifest+json; charset=utf-8

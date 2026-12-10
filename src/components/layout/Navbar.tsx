@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { Link, NavLink } from "../common/AppLink";
 import { SITE_CONFIG } from "../../data/ecosystem";
 import { getAlternateLangPath, isEnglishPath } from "../../lib/i18nRoutes";
 import { SocialBrandIcon } from "../common/SocialBrandIcon";

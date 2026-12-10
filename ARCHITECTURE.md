@@ -46,6 +46,8 @@ Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (16 
 
 ## 5. Bitácora de Sprints
 
+- **Sprint 4 · Rutas y caché (2026-12-10):** `Link`/`NavLink` se importan de `src/components/common/AppLink.tsx`, que añade la barra final (`withTrailingSlash` en `src/lib/paths.ts`) y evita el 308 de Pages en cada enlace interno. `check-quality.mjs` falla si un `href` interno del `dist/` queda sin barra. JSON-LD con barra final. Imágenes sin hash movidas de `/assets/salviabiot/` a `/media/salviabiot/` (caché 7 días; `/assets/*` queda solo para archivos con hash). Corregido: el botón flotante de pilotos aparecía en `/pilotos/` en visitas directas.
+
 - **Correos de /api/brief (2026-12-10):** la autorrespuesta vuelve a incluir la copia de la ficha y el nombre, pasados por `defangText` (enlaces desactivados, se conservan `salviabiot.com` y el correo del visitante), con tope de 2500 caracteres y aviso "¿No enviaste esta solicitud?". Cabecera de marca compartida (`brandHeaderHtml`) con el wordmark recortado `SalviaBIoT_Wordmark_Principal_Tight.png` a 300 px en ambos correos.
 
 - **Seguridad y SEO post-auditoría (2026-12-10):** `api/brief.js` exige `Origin` permitido (`BRIEF_ALLOWED_ORIGINS` para extras) y `Content-Type: application/json`, `elapsedMs` obligatorio, consentimiento Ley 1581 validado en servidor (marca de tiempo del servidor), falla cerrado (503) si Upstash está configurado y no responde, y la autorrespuesta ya no incluye texto del visitante (tope 2/destinatario y 40 globales cada 24 h). `functions/api/brief.js` añade cabeceras de seguridad. `canonical`, `hreflang`, `og:url`, sitemap y `/ia` usan barra final (forma servida por Cloudflare Pages). 21 tests.

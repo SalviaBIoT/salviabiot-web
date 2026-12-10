@@ -17,8 +17,8 @@ export interface CharacterAvatarProps {
 }
 
 export const MandarinAvatar: React.FC<CharacterAvatarProps> = ({
-  baseSrc = '/assets/salviabiot/Mandarin_Personaje_Base_Alfa.png',
-  eyesSrc = '/assets/salviabiot/Mandarin_Ojos_Feliz_Overlay.png',
+  baseSrc = '/media/salviabiot/Mandarin_Personaje_Base_Alfa.png',
+  eyesSrc = '/media/salviabiot/Mandarin_Ojos_Feliz_Overlay.png',
   ...rest
 }) => (
   <SalviaBiOTCharacterCanvas

@@ -7,7 +7,7 @@
   FlaskConical,
   GraduationCap,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { SectionHeader } from "../components/common/SectionHeader";
 import { FieldGallerySection } from "../components/sections/FieldGallerySection";
@@ -441,7 +441,7 @@ export function EvidencePage() {
             className="inline-flex min-h-[54px] shrink-0 items-center gap-3 rounded-xl bg-[#F97316] px-4 py-2.5 text-[#0B1117] shadow-lg shadow-[#F97316]/20 transition-colors hover:bg-[#FB923C]"
           >
             <img
-              src="/assets/salviabiot/Mandarin_Personaje_Base_Alfa.png"
+              src="/media/salviabiot/Mandarin_Personaje_Base_Alfa.png"
               alt=""
               width={36}
               height={36}

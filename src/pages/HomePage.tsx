@@ -1,5 +1,5 @@
 import { ArrowRight, Database, Send } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { EcosystemOverview } from "../components/sections/EcosystemOverview";
 import { FieldEvidenceSection } from "../components/sections/FieldEvidenceSection";
 import { HeroSection } from "../components/sections/HeroSection";
@@ -124,7 +124,7 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
                   >
                     <span className="pointer-events-none absolute inset-1 rounded-full border border-dashed border-[#FACC15]/55" />
                     <img
-                      src="/assets/salviabiot/Mandarin_Personaje_Base_Alfa.png"
+                      src="/media/salviabiot/Mandarin_Personaje_Base_Alfa.png"
                       alt=""
                       width={40}
                       height={40}

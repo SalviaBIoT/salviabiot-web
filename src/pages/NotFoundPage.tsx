@@ -1,5 +1,5 @@
 ﻿import { ArrowLeft, Compass, Cpu, Send, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export function NotFoundPage() {

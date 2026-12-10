@@ -1,6 +1,6 @@
 import { ArrowRight, CheckCircle2, Cpu, MapPin, Shield } from "lucide-react";
 import { type KeyboardEvent, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../common/AppLink";
 import { STATIONS, type StationId } from "../../data/ecosystem";
 import { BrandMark } from "../common/BrandMark";
 import { MaturityBadge } from "../common/MaturityBadge";

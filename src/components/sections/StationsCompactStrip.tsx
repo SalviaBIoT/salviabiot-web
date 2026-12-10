@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../common/AppLink";
 import { STATIONS } from "../../data/ecosystem";
 import { BrandMark } from "../common/BrandMark";
 import { MaturityBadge } from "../common/MaturityBadge";

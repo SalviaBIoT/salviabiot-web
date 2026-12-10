@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../common/AppLink";
 import { ECOSYSTEM_PILLARS, type EcosystemPillar } from "../../data/ecosystem";
 import { useSiteTheme } from "../../hooks/useSiteTheme";
 import { MandarinAvatar, SaviaAvatar } from "../salviabiot";

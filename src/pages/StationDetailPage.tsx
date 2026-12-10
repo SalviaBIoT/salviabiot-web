@@ -8,7 +8,8 @@
   Printer,
   Shield,
 } from "lucide-react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { BrandMark } from "../components/common/BrandMark";
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { STATIONS, type StationId } from "../data/ecosystem";

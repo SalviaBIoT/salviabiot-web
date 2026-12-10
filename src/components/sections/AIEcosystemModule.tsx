@@ -1,5 +1,5 @@
 import { ArrowRight, Pause, Play, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../common/AppLink";
 import { AI_AGENTS } from "../../data/ecosystem";
 import { useSiteTheme } from "../../hooks/useSiteTheme";
 import { MandarinAvatar, SaviaAvatar } from "../salviabiot";

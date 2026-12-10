@@ -1,5 +1,6 @@
 ﻿import { Mail, Send, Sparkles } from "lucide-react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { BriefBuilderSection } from "../components/sections/BriefBuilderSection";
 import { CommercialOfferSection } from "../components/sections/CommercialOfferSection";
 import { PlatformGateway } from "../components/sections/PlatformGateway";

@@ -17,8 +17,8 @@ export interface CharacterAvatarProps {
 }
 
 export const SaviaAvatar: React.FC<CharacterAvatarProps> = ({
-  baseSrc = '/assets/salviabiot/Savia_Personaje_Base_Alfa.png',
-  eyesSrc = '/assets/salviabiot/Savia_Ojos_Feliz_Overlay.png',
+  baseSrc = '/media/salviabiot/Savia_Personaje_Base_Alfa.png',
+  eyesSrc = '/media/salviabiot/Savia_Ojos_Feliz_Overlay.png',
   ...rest
 }) => (
   <SalviaBiOTCharacterCanvas

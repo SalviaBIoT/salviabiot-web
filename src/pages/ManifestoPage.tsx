@@ -1,5 +1,5 @@
 ﻿import { ArrowRight, Database, Sprout } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { FieldGallerySection } from "../components/sections/FieldGallerySection";
 import { ManifestoSection } from "../components/sections/ManifestoSection";
 import { TERRABIT_DATASET_SUMMARY } from "../data/historicalCampaigns";

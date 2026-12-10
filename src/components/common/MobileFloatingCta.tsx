@@ -1,10 +1,14 @@
 import { MessageSquare, Send } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { Link } from "./AppLink";
 import { SITE_CONFIG } from "../../data/ecosystem";
+import { stripTrailingSlash } from "../../lib/paths";
 
 export function MobileFloatingCta() {
   const { pathname } = useLocation();
-  if (pathname === "/pilotos" || pathname === "/en/pilots") {
+  // Con o sin barra final: en una visita directa Pages sirve "/pilotos/".
+  const cleanPath = stripTrailingSlash(pathname);
+  if (cleanPath === "/pilotos" || cleanPath === "/en/pilots") {
     return null;
   }
 

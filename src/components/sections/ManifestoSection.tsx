@@ -1,5 +1,5 @@
 import { ArrowRight, Mail, ShieldCheck, Sprout } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../common/AppLink";
 import { ETYMOLOGY_ROOTS, SITE_CONFIG } from "../../data/ecosystem";
 import { SectionHeader } from "../common/SectionHeader";
 

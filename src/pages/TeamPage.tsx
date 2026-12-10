@@ -8,7 +8,7 @@
   ShieldCheck,
   User,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { SocialBrandIcon, type SocialId } from "../components/common/SocialBrandIcon";
 import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";

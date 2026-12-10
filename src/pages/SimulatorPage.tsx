@@ -1,5 +1,5 @@
 ﻿import { ArrowRight, FlaskConical, Pause, Play, Send } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/common/AppLink";
 import { MandarinSimulator } from "../components/sections/MandarinSimulator";
 import { usePageMeta } from "../hooks/usePageMeta";
 

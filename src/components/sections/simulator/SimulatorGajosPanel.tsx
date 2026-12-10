@@ -6,7 +6,7 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "../../common/AppLink";
 import type { MandarinDiagnosis } from "../../../lib/mandarinEngine";
 
 const SEVERITY_STYLES = {
