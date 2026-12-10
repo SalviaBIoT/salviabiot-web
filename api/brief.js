@@ -271,8 +271,14 @@ export default async function handler(req, res) {
     });
   }
 
+  let body;
   try {
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+    body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+  } catch {
+    return res.status(400).json({ ok: false, message: "Solicitud inválida." });
+  }
+
+  try {
     if (!body || typeof body !== "object") {
       return res.status(400).json({ ok: false, message: "Solicitud inválida." });
     }
@@ -490,17 +496,38 @@ export default async function handler(req, res) {
       </div>
     `;
 
-    // 5. Envío principal al equipo (fuente de verdad)
-    const teamResult = await sendResendEmail(apiKey, {
-      from: fromEmail,
-      to: [toEmail],
-      subject,
-      text: `${briefText}\n\nRadicado: ${referenceId}${
-        requesterWaUrl ? `\nWhatsApp 1-clic: ${requesterWaUrl}` : ""
-      }\n\nJSON:\n${JSON.stringify(structuredRecord, null, 2)}`,
-      html: internalHtml,
-      ...(isEmail ? { reply_to: email } : {}),
-    });
+    // 5. Registro en Notion y correo al equipo, independientes entre sí:
+    //    si uno de los dos falla, la solicitud no se pierde.
+    let notionSynced = false;
+    try {
+      notionSynced = await syncBriefToNotion(structuredRecord);
+    } catch {
+      notionSynced = false;
+    }
+
+    let teamResult = null;
+    try {
+      teamResult = await sendResendEmail(apiKey, {
+        from: fromEmail,
+        to: [toEmail],
+        subject,
+        text: `${briefText}\n\nRadicado: ${referenceId}${
+          requesterWaUrl ? `\nWhatsApp 1-clic: ${requesterWaUrl}` : ""
+        }\n\nJSON:\n${JSON.stringify(structuredRecord, null, 2)}`,
+        html: internalHtml,
+        ...(isEmail ? { reply_to: email } : {}),
+      });
+    } catch {
+      teamResult = null;
+    }
+
+    if (!teamResult && !notionSynced) {
+      return res.status(502).json({
+        ok: false,
+        fallback: true,
+        message: "No se pudo registrar la solicitud en este momento.",
+      });
+    }
 
     // 6. Auto-respuesta personalizada de Savia al solicitante
     //    Seguridad: la autorrespuesta va a una dirección que escribe el visitante,
@@ -625,18 +652,11 @@ export default async function handler(req, res) {
       }
     }
 
-    // 7. Sincronización aislada al Mini-CRM en Notion OS
-    let notionSynced = false;
-    try {
-      notionSynced = await syncBriefToNotion(structuredRecord);
-    } catch {
-      notionSynced = false;
-    }
-
     return res.status(200).json({
       ok: true,
       id: teamResult?.id ?? null,
       referenceId,
+      emailDelivered: Boolean(teamResult),
       autoReplySent,
       notionSynced,
     });
@@ -644,7 +664,7 @@ export default async function handler(req, res) {
     return res.status(502).json({
       ok: false,
       fallback: true,
-      message: "No se pudo entregar el correo vía Resend en este momento.",
+      message: "No se pudo procesar la solicitud en este momento.",
     });
   }
 }

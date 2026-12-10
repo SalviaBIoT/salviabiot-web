@@ -224,4 +224,30 @@ describe("/api/brief serverless handler", () => {
       expect(blob).not.toMatch(/PHISH|malo\.example/);
     }
   });
+
+  it("returns 400 for malformed JSON", async () => {
+    const res = createMockRes();
+    await handler({ method: "POST", headers: JSON_HEADERS, body: "{no es json" }, res);
+    expect(res.statusCode).toBe(400);
+  });
+
+  it("keeps the request in Notion when Resend fails, and 502 only if both fail", async () => {
+    process.env.NOTION_API_KEY = "ntn_test";
+    let notionOk = true;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
+      if (String(url).includes("api.resend.com")) return new Response("{}", { status: 500 });
+      return new Response("{}", { status: notionOk ? 200 : 500 });
+    });
+    const body = { elapsedMs: 5000, briefText: "Ficha", privacyConsent: true };
+
+    const res = createMockRes();
+    await handler({ method: "POST", headers: JSON_HEADERS, body }, res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toMatchObject({ ok: true, emailDelivered: false, notionSynced: true });
+
+    notionOk = false;
+    const resBoth = createMockRes();
+    await handler({ method: "POST", headers: { ...JSON_HEADERS, "x-forwarded-for": "203.0.113.99" }, body }, resBoth);
+    expect(resBoth.statusCode).toBe(502);
+  });
 });
