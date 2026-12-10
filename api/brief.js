@@ -10,10 +10,13 @@ const AUTOREPLY_MAX_PER_RECIPIENT = 2;
 const AUTOREPLY_MAX_GLOBAL = 40;
 const DEFAULT_ALLOWED_ORIGINS = ["https://salviabiot.com"];
 const DEFAULT_NOTION_DB_ID = "42cd7d63-ebff-8191-b1a3-c37aedb3ad1c";
+// Versión recortada (800x328, sin márgenes transparentes) con el lema
+// "De sensores a decisiones": se ve grande y legible sobre el fondo oscuro.
 const BRAND_WORDMARK_URL =
-  "https://salviabiot.com/brand/SalviaBIoT_Wordmark_Compacto_Oscuro_Transparente.png";
+  "https://salviabiot.com/brand/SalviaBIoT_Wordmark_Principal_Tight.png";
 const SAVIA_AVATAR_URL =
   "https://salviabiot.com/brand/agents/Savia_Personaje_Feliz_Alfa.png";
+const AUTOREPLY_COPY_MAX = 2500;
 const ipHits = new Map();
 
 export function escapeHtml(value) {
@@ -23,6 +26,58 @@ export function escapeHtml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+/**
+ * Desactiva enlaces en texto escrito por el visitante antes de devolvérselo
+ * por correo: "http://x.com" -> "hxxp://x[.]com". Así la copia de la ficha no
+ * puede usarse para enviar enlaces clicables firmados por salviabiot.com.
+ * Se respetan el dominio propio y el correo que el visitante escribió.
+ */
+export function defangText(value, keep = []) {
+  const protectedTokens = ["salviabiot.com", ...keep.filter(Boolean)];
+  let text = String(value ?? "");
+  protectedTokens.forEach((token, i) => {
+    text = text.split(token).join(`\u0000${i}\u0000`);
+  });
+  text = text
+    .replace(/\bhttp(s?):\/\//gi, "hxxp$1://")
+    .replace(/:\/\//g, "[:]//")
+    .replace(/\b(www)\./gi, "$1[.]")
+    .replace(/([a-z0-9-])\.([a-z]{2,})(?=$|[^a-z0-9-])/gi, "$1[.]$2");
+  protectedTokens.forEach((token, i) => {
+    text = text.split(`\u0000${i}\u0000`).join(token);
+  });
+  return text;
+}
+
+function brandHeaderHtml(title, sub, referenceId) {
+  return `
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:22px;">
+        <tr>
+          <td align="center" style="padding:6px 0 18px 0;">
+            <a href="https://salviabiot.com" style="text-decoration:none;">
+              <img src="${BRAND_WORDMARK_URL}" alt="SalviaBIoT · De sensores a decisiones" width="300" style="display:block;width:300px;max-width:85%;height:auto;margin:0 auto;border:0;" />
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-top:1px solid #10B98133;padding-top:14px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td valign="middle">
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#F8FAFC;line-height:1.3;">${escapeHtml(title)}</p>
+                  ${sub ? `<p style="margin:3px 0 0 0;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#94A3B8;line-height:1.3;">${escapeHtml(sub)}</p>` : ""}
+                </td>
+                <td align="right" valign="middle" style="white-space:nowrap;">
+                  <span style="display:inline-block;background:#10B9811A;border:1px solid #10B98155;color:#34D399;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap;">${escapeHtml(referenceId)}</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    `;
 }
 
 function clampText(value, maxLen) {
@@ -422,30 +477,7 @@ export default async function handler(req, res) {
     const escapedJson = escapeHtml(JSON.stringify(structuredRecord, null, 2));
     const displayName = escapeHtml(name || "el solicitante");
 
-    const headerTableHtml = `
-      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;border-bottom:1px solid #ffffff14;padding-bottom:16px;">
-        <tr>
-          <td width="130" valign="middle">
-            <img src="${BRAND_WORDMARK_URL}" alt="SalviaBIoT" height="36" style="display:block;height:36px;width:auto;" />
-          </td>
-          <td align="center" valign="middle" style="padding:0 12px;">
-            <p style="margin:0;font-size:13px;font-weight:700;color:#F8FAFC;line-height:1.3;">
-              ${escapeHtml(headerCenterTitle)}
-            </p>
-            ${
-              headerCenterSub
-                ? `<p style="margin:2px 0 0 0;font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#94A3B8;line-height:1.3;">${escapeHtml(headerCenterSub)}</p>`
-                : ""
-            }
-          </td>
-          <td width="145" align="right" valign="middle">
-            <span style="display:inline-block;background:#10B9811A;border:1px solid #10B98155;color:#34D399;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;">
-              ${escapeHtml(referenceId)}
-            </span>
-          </td>
-        </tr>
-      </table>
-    `;
+    const headerTableHtml = brandHeaderHtml(headerCenterTitle, headerCenterSub, referenceId);
 
     const actionButtonsHtml =
       requesterWaUrl || requesterMailtoUrl
@@ -554,25 +586,11 @@ export default async function handler(req, res) {
           `Re: [${referenceId}] SalviaBIoT`,
         )}`;
 
-        const autoReplyHeaderHtml = `
-          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;border-bottom:1px solid #ffffff14;padding-bottom:16px;">
-            <tr>
-              <td width="130" valign="middle">
-                <img src="${BRAND_WORDMARK_URL}" alt="SalviaBIoT" height="36" style="display:block;height:36px;width:auto;" />
-              </td>
-              <td align="center" valign="middle" style="padding:0 12px;">
-                <p style="margin:0;font-size:13px;font-weight:700;color:#F8FAFC;line-height:1.3;">
-                  Solicitud recibida
-                </p>
-              </td>
-              <td width="145" align="right" valign="middle">
-                <span style="display:inline-block;background:#10B9811A;border:1px solid #10B98155;color:#34D399;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;">
-                  ${escapeHtml(referenceId)}
-                </span>
-              </td>
-            </tr>
-          </table>
-        `;
+        const autoReplyHeaderHtml = brandHeaderHtml(
+          "Solicitud recibida",
+          "Savia · Inteligencia Ambiental",
+          referenceId,
+        );
 
         const requesterCtaHtml = `
           <div style="margin:0 0 18px 0;">
@@ -590,8 +608,19 @@ export default async function handler(req, res) {
           </div>
         `;
 
-        const greetingName = "¡Hola!";
+        // Texto del visitante devuelto con enlaces desactivados (defangText),
+        // longitud acotada y aviso para quien no hizo la solicitud.
+        const safeName = defangText(clampText(name, 60), [email]);
+        const greetingName = safeName ? `¡Hola, ${escapeHtml(safeName)}!` : "¡Hola!";
         const projectMention = "";
+        const briefCopy = defangText(
+          briefText.length > AUTOREPLY_COPY_MAX
+            ? `${briefText.slice(0, AUTOREPLY_COPY_MAX)}\n[…]`
+            : briefText,
+          [email],
+        );
+        const notMineNotice =
+          "¿No enviaste esta solicitud? Ignora este correo: no volverás a recibir mensajes nuestros.";
         const autoReplySubject = `🌱 Savia recibió tu solicitud · ${referenceId} | SalviaBIoT`;
         const autoReplyHtml = `
           <div style="background:#0B1117;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:28px;border-radius:16px;border:1px solid #10B98140;max-width:620px;">
@@ -631,6 +660,15 @@ export default async function handler(req, res) {
 
             ${requesterCtaHtml}
 
+            <div style="background:#111922;border:1px solid #ffffff14;border-radius:12px;padding:16px;margin-bottom:20px;">
+              <p style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#34D399;margin:0 0 8px 0;text-transform:uppercase;letter-spacing:0.1em;">
+                Copia de tu ficha territorial
+              </p>
+              <pre style="margin:0;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.6;color:#CBD5E1;white-space:pre-wrap;">${escapeHtml(briefCopy)}</pre>
+            </div>
+
+            <p style="margin:0 0 14px 0;font-size:12px;line-height:1.5;color:#64748B;">${notMineNotice}</p>
+
             <p style="margin:0;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#64748B;">
               SalviaBIoT · De Sensores a Decisiones · Pereira, Colombia ·
               <a href="https://salviabiot.com" style="color:#34D399;text-decoration:none;">salviabiot.com</a>
@@ -643,7 +681,7 @@ export default async function handler(req, res) {
           to: [email],
           reply_to: toEmail,
           subject: autoReplySubject,
-          text: `¡Hola! 🌱\n\nSoy Savia, la Inteligencia Ambiental de SalviaBIoT.\nYa recibí la ficha bajo el radicado ${referenceId} y la dejé registrada para nuestro equipo técnico.\n\nRevisaremos los detalles de tu territorio y nos pondremos en contacto contigo en menos de 48 horas hábiles (uno a dos días hábiles). Si deseas sumar fotos, coordenadas o cualquier detalle adicional, solo responde directamente a este correo.\n\nGracias por tu interés, tu tiempo y por confiar en SalviaBIoT para cuidar y potenciar tu territorio. Nos alegra mucho poder acompañarte en este camino. 🌿\n\nSalviaBIoT · https://salviabiot.com`,
+          text: `${safeName ? `¡Hola, ${safeName}!` : "¡Hola!"} 🌱\n\nSoy Savia, la Inteligencia Ambiental de SalviaBIoT.\nYa recibí la ficha bajo el radicado ${referenceId} y la dejé registrada para nuestro equipo técnico.\n\nRevisaremos los detalles de tu territorio y nos pondremos en contacto contigo en menos de 48 horas hábiles (uno a dos días hábiles). Si deseas sumar fotos, coordenadas o cualquier detalle adicional, solo responde directamente a este correo.\n\nGracias por tu interés, tu tiempo y por confiar en SalviaBIoT para cuidar y potenciar tu territorio. Nos alegra mucho poder acompañarte en este camino. 🌿\n\nCopia de tu ficha:\n${briefCopy}\n\n${notMineNotice}\n\nSalviaBIoT · https://salviabiot.com`,
           html: autoReplyHtml,
         });
         autoReplySent = true;

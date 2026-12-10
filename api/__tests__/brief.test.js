@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import handler, {
+  defangText,
   escapeHtml,
   isRateLimited,
   resetInMemoryRateLimit,
@@ -48,6 +49,16 @@ describe("/api/brief serverless handler", () => {
   it("escapes HTML special characters safely", () => {
     expect(escapeHtml(`<script>alert("x" & 'y')</script>`)).toBe(
       "&lt;script&gt;alert(&quot;x&quot; &amp; &#39;y&#39;)&lt;/script&gt;",
+    );
+  });
+
+  it("defangs links but keeps own domain and the visitor's email", () => {
+    const out = defangText(
+      "Mira http://malo.example y www.otro.co · salviabiot.com/pilotos · yo@correo.com · 1.000 msnm",
+      ["yo@correo.com"],
+    );
+    expect(out).toBe(
+      "Mira hxxp[:]//malo[.]example y www[.]otro[.]co · salviabiot.com/pilotos · yo@correo.com · 1.000 msnm",
     );
   });
 
@@ -188,7 +199,7 @@ describe("/api/brief serverless handler", () => {
     expect(fetchSpy.mock.calls.some(([url]) => String(url).includes("resend"))).toBe(false);
   });
 
-  it("auto-reply carries no visitor-supplied text and is capped per recipient", async () => {
+  it("auto-reply returns the brief with links defanged and is capped per recipient", async () => {
     const sent = [];
     vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
       if (String(url).includes("api.resend.com")) {
@@ -221,7 +232,10 @@ describe("/api/brief serverless handler", () => {
     expect(autoReplies).toHaveLength(2);
     for (const m of autoReplies) {
       const blob = `${m.subject}${m.html}${m.text}`;
-      expect(blob).not.toMatch(/PHISH|malo\.example/);
+      // La copia vuelve al visitante, pero sin enlaces clicables.
+      expect(blob).toContain("PHISH-BRIEF");
+      expect(blob).toContain("malo[.]example");
+      expect(blob).not.toMatch(/https?:\/\/malo|malo\.example/);
     }
   });
 
