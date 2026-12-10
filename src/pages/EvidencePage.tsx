@@ -514,7 +514,7 @@ export function EvidencePage() {
               • <strong className="text-[#F8FAFC]">Criterio de conteo:</strong> los 4 CSV suman{" "}
               <strong className="text-[#F8FAFC]">3.275 filas crudas</strong> (1.146 en CAMPO-004, ventana de 97,54 h). Excluimos{" "}
               <strong className="text-[#F8FAFC]">2 registros iniciales de arranque en frío</strong>, quedando{" "}
-              <strong className="text-[#F8FAFC]">3.273 muestras válidas</strong> (1.144 en CAMPO-004; 97,14 h netas; 1.144 / 1.147 ciclos esperados ≈ 99,6 %).
+              <strong className="text-[#F8FAFC]">3.273 muestras válidas</strong> (1.144 en CAMPO-004; 97,14 h netas; 1.144 / 1.148 ciclos esperados = 99,65 %, publicado como 99,6 %).
             </li>
             <li>
               • <strong className="text-[#F8FAFC]">Saturación del índice relativo (43,6 % / 32,9 %):</strong> en CAMPO-004,{" "}

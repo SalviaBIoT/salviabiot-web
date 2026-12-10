@@ -71,7 +71,7 @@ export function FieldEvidenceSection({
                   99,6 % en CAMPO-004
                 </p>
                 <p className="mt-1 text-xs text-[#CBD5E1]">
-                  1.144 / 1.147 ciclos registrados + respaldo MicroSD
+                  1.144 / 1.148 ciclos registrados + respaldo MicroSD
                 </p>
               </div>
               <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
