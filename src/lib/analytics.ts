@@ -7,37 +7,18 @@ declare global {
   }
 }
 
-let analyticsInitialized = false;
-
 /**
- * Carga el script de Vercel Web Analytics únicamente cuando el host no es local
- * y el endpoint devuelve JavaScript válido (evita error MIME text/html en consola).
+ * Analítica de página: Cloudflare Web Analytics se inyecta desde el panel de
+ * Cloudflare Pages (Metrics), sin cookies ni script propio en el código.
+ * Se conserva la función como no-op para no romper los puntos de llamada.
  */
 export function initAnalytics(): void {
-  if (analyticsInitialized || typeof window === "undefined") return;
-  const host = window.location.hostname;
-  if (host === "localhost" || host === "127.0.0.1" || host.endsWith(".local")) {
-    return;
-  }
-  analyticsInitialized = true;
-
-  void fetch("/_vercel/insights/script.js", { method: "HEAD" })
-    .then((res) => {
-      const contentType = res.headers.get("content-type") ?? "";
-      if (!res.ok || !contentType.includes("javascript")) return;
-      const script = document.createElement("script");
-      script.defer = true;
-      script.src = "/_vercel/insights/script.js";
-      document.body.appendChild(script);
-    })
-    .catch(() => {
-      // Silencioso si Vercel Analytics no está habilitado o es bloqueado
-    });
+  // Intencionalmente vacío (migración Vercel → Cloudflare, 2026-12-10).
 }
 
 /**
- * Emite eventos ligeros de embudo compatibles con Vercel Web Analytics
- * (cero cookies, sin rastreadores de terceros).
+ * Emite eventos de embudo solo si existe un colector compatible (`window.va`).
+ * Sin colector es un no-op (cero cookies, sin rastreadores de terceros).
  */
 export function trackEvent(
   name: string,
