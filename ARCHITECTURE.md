@@ -44,6 +44,8 @@ Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (16 
 
 ## 5. Bitácora de Sprints
 
+- **Infra (2026-12-10):** `.gitignore` con bloque Zero-Trust estándar y `.github/dependabot.yml` (npm semanal agrupando minor/patch, GitHub Actions mensual). Sin cambios de UI, rutas ni contenido.
+
 - **Sprint 4 (2026-12-06):** Suite Vitest (16 tests en `mandarinEngine`, `buildMandarinRecommendation`, `i18nRoutes` y `api/brief`), script `npm run gate` en `package.json`, CI en `.github/workflows/ci.yml` y rate-limit Upstash Redis REST + fallback `Map` en `api/brief.js` (documentado en `.env.example`).
 - **Sprint 3 (2026-12-06):** Migración a `src/i18n/` (`types.ts`, `es.ts`, `en.ts`, `useI18n.ts`) tipado compartido ES/EN sin librerías externas (`0 KB` extra), unificación de las 9 rutas `/en/*` y `BriefBuilderSection`, y eliminación de `EnglishPages.tsx` y `EnBriefBuilderSection.tsx` preservando 25 rutas SSG, `hreflang` y `canonical`.
 - **Sprint 2 (2026-12-06):** Modularización `< 400` líneas sin cambios de UI ni rutas: `BriefBuilderSection.tsx` → `src/components/sections/brief/` (6 módulos), `MandarinSimulator.tsx` → `src/components/sections/simulator/` (6 módulos) y `src/styles/index.css` → `tokens.css`, `components.css`, `animations.css` y `light-mode.css`.
