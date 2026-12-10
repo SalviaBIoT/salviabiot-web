@@ -53,11 +53,11 @@ export function defangText(value, keep = []) {
 
 function brandHeaderHtml(title, sub, referenceId) {
   return `
-      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:22px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:18px;">
         <tr>
-          <td align="center" style="padding:6px 0 18px 0;">
+          <td align="center" style="padding:0 0 12px 0;">
             <a href="https://salviabiot.com" style="text-decoration:none;">
-              <img src="${BRAND_WORDMARK_URL}" alt="SalviaBIoT · De sensores a decisiones" width="300" style="display:block;width:300px;max-width:85%;height:auto;margin:0 auto;border:0;" />
+              <img src="${BRAND_WORDMARK_URL}" alt="SalviaBIoT · De sensores a decisiones" width="200" style="display:block;width:200px;max-width:70%;height:auto;margin:0 auto;border:0;" />
             </a>
           </td>
         </tr>
@@ -498,7 +498,7 @@ export default async function handler(req, res) {
         : "";
 
     const internalHtml = `
-      <div style="background:#0B1117;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:24px;border-radius:16px;border:1px solid #10B98140;max-width:660px;">
+      <div style="background:#0B1117;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:16px 24px 24px 24px;border-radius:16px;border:1px solid #10B98140;max-width:660px;">
         ${headerTableHtml}
 
         <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:16px;">
@@ -623,7 +623,7 @@ export default async function handler(req, res) {
           "¿No enviaste esta solicitud? Ignora este correo: no volverás a recibir mensajes nuestros.";
         const autoReplySubject = `🌱 Savia recibió tu solicitud · ${referenceId} | SalviaBIoT`;
         const autoReplyHtml = `
-          <div style="background:#0B1117;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:28px;border-radius:16px;border:1px solid #10B98140;max-width:620px;">
+          <div style="background:#0B1117;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:18px 28px 28px 28px;border-radius:16px;border:1px solid #10B98140;max-width:620px;">
             ${autoReplyHeaderHtml}
 
             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;background:#111922;border:1px solid #10B98133;border-radius:14px;padding:16px;">
