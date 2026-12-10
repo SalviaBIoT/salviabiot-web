@@ -35,7 +35,8 @@ export function usePageMeta({ title, description, path }: PageMetaOptions) {
       ogDesc.content = description;
     }
 
-    const normalizedPath = path === "/" ? "/" : path.replace(/\/+$/, "");
+    // Forma final servida por Cloudflare Pages (con barra), igual que el prerender.
+    const normalizedPath = path === "/" ? "/" : `${path.replace(/\/+$/, "")}/`;
     const canonicalUrl = `${BASE_URL}${normalizedPath}`;
 
     const ogUrl = document.querySelector<HTMLMetaElement>(

@@ -7,6 +7,9 @@ const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const DIST_SSR = path.join(ROOT, "dist-ssr");
 const BASE_URL = "https://salviabiot.com";
+// Cloudflare Pages sirve /ruta/index.html en /ruta/ y redirige /ruta -> /ruta/ (308).
+// Las URL canónicas y hreflang usan la forma final para no apuntar a redirecciones.
+const absUrl = (p) => `${BASE_URL}${p === "/" ? "/" : `${p.replace(/\/+$/, "")}/`}`;
 
 const ORG_JSONLD = {
   "@context": "https://schema.org",
@@ -286,8 +289,7 @@ async function run() {
 
   for (const route of ROUTES) {
     const appHtml = render(route.path);
-    const canonicalUrl =
-      route.path === "/" ? `${BASE_URL}/` : `${BASE_URL}${route.path}`;
+    const canonicalUrl = absUrl(route.path);
 
     let html = template;
     if (route.lang === "en") {
@@ -345,8 +347,8 @@ async function run() {
     );
     if (pair) {
       const [esPath, enPath] = pair;
-      const esHref = esPath === "/" ? `${BASE_URL}/` : `${BASE_URL}${esPath}`;
-      const enHref = `${BASE_URL}${enPath}`;
+      const esHref = absUrl(esPath);
+      const enHref = absUrl(enPath);
       const altTags = [
         `<link rel="alternate" hreflang="es" href="${esHref}" />`,
         `<link rel="alternate" hreflang="en" href="${enHref}" />`,

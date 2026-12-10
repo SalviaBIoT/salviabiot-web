@@ -59,7 +59,7 @@
   "redirects": [
     {
       "source": "/ia",
-      "destination": "/inteligencia",
+      "destination": "/inteligencia/",
       "permanent": true
     },
     {

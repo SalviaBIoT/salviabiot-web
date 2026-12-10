@@ -28,7 +28,14 @@ export async function onRequest(context) {
     socket: {},
   };
 
-  const outHeaders = new Headers();
+  // `_headers` de Pages no se aplica a respuestas de Functions: se fijan aquí.
+  const outHeaders = new Headers({
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+    "Cross-Origin-Resource-Policy": "same-origin",
+  });
   let status = 200;
   let payload = "";
   const res = {

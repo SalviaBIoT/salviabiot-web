@@ -41,8 +41,9 @@ describe("i18nRoutes", () => {
     const sitemap = fs.readFileSync(sitemapPath, "utf8");
 
     for (const [esPath, enPath] of Object.entries(ES_TO_EN_MAP)) {
-      const esUrl = esPath === "/" ? "https://salviabiot.com/" : `https://salviabiot.com${esPath}`;
-      const enUrl = `https://salviabiot.com${enPath}`;
+      // Forma final servida por Cloudflare Pages: con barra al final.
+      const esUrl = esPath === "/" ? "https://salviabiot.com/" : `https://salviabiot.com${esPath}/`;
+      const enUrl = `https://salviabiot.com${enPath}/`;
       expect(sitemap).toContain(`<loc>${esUrl}</loc>`);
       expect(sitemap).toContain(`<loc>${enUrl}</loc>`);
     }

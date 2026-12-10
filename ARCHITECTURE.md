@@ -44,6 +44,8 @@ Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (16 
 
 ## 5. Bitácora de Sprints
 
+- **Seguridad y SEO post-auditoría (2026-12-10):** `api/brief.js` exige `Origin` permitido (`BRIEF_ALLOWED_ORIGINS` para extras) y `Content-Type: application/json`, `elapsedMs` obligatorio, consentimiento Ley 1581 validado en servidor (marca de tiempo del servidor), falla cerrado (503) si Upstash está configurado y no responde, y la autorrespuesta ya no incluye texto del visitante (tope 2/destinatario y 40 globales cada 24 h). `functions/api/brief.js` añade cabeceras de seguridad. `canonical`, `hreflang`, `og:url`, sitemap y `/ia` usan barra final (forma servida por Cloudflare Pages). 21 tests.
+
 - **Infra (2026-12-10):** `.gitignore` con bloque Zero-Trust estándar y `.github/dependabot.yml` (npm semanal agrupando minor/patch, GitHub Actions mensual). Sin cambios de UI, rutas ni contenido.
 
 - **Sprint 4 (2026-12-06):** Suite Vitest (16 tests en `mandarinEngine`, `buildMandarinRecommendation`, `i18nRoutes` y `api/brief`), script `npm run gate` en `package.json`, CI en `.github/workflows/ci.yml` y rate-limit Upstash Redis REST + fallback `Map` en `api/brief.js` (documentado en `.env.example`).

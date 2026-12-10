@@ -3,6 +3,12 @@ import crypto from "node:crypto";
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX_REQUESTS = 5;
 const MIN_FILL_MS = 2200;
+// Autorrespuestas: tope por destinatario y tope global diario. Evita usar el
+// formulario como relé de correo hacia direcciones de terceros.
+const AUTOREPLY_WINDOW_MS = 24 * 60 * 60 * 1000;
+const AUTOREPLY_MAX_PER_RECIPIENT = 2;
+const AUTOREPLY_MAX_GLOBAL = 40;
+const DEFAULT_ALLOWED_ORIGINS = ["https://salviabiot.com"];
 const DEFAULT_NOTION_DB_ID = "42cd7d63-ebff-8191-b1a3-c37aedb3ad1c";
 const BRAND_WORDMARK_URL =
   "https://salviabiot.com/brand/SalviaBIoT_Wordmark_Compacto_Oscuro_Transparente.png";
@@ -51,47 +57,86 @@ export function resetInMemoryRateLimit() {
   ipHits.clear();
 }
 
-function isRateLimitedInMemory(ip) {
+function incrementInMemory(key, windowMs) {
   const now = Date.now();
-  const entry = ipHits.get(ip);
-  if (!entry || now - entry.windowStart > RATE_WINDOW_MS) {
-    ipHits.set(ip, { windowStart: now, count: 1 });
-    return false;
+  const entry = ipHits.get(key);
+  if (!entry || now - entry.windowStart > windowMs) {
+    ipHits.set(key, { windowStart: now, count: 1 });
+    return 1;
   }
   entry.count += 1;
-  return entry.count > RATE_MAX_REQUESTS;
+  return entry.count;
+}
+
+/**
+ * Incrementa un contador con ventana fija y devuelve el conteo actual.
+ * - Con Upstash configurado: si Upstash falla devuelve null (falla cerrado),
+ *   porque un Map por isolate de Workers no limita nada en producción.
+ * - Sin Upstash (desarrollo/tests): usa el Map en memoria.
+ */
+export async function incrementWindowCounter(key, windowMs) {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!upstashUrl || !upstashToken) {
+    return incrementInMemory(key, windowMs);
+  }
+  try {
+    const ttlSec = Math.ceil(windowMs / 1000);
+    const resp = await fetch(`${upstashUrl.replace(/\/+$/, "")}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${upstashToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([
+        ["INCR", key],
+        ["EXPIRE", key, ttlSec, "NX"],
+      ]),
+    });
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    const count = Number(data?.[0]?.result ?? 0);
+    return Number.isFinite(count) && count > 0 ? count : null;
+  } catch {
+    return null;
+  }
+}
+
+/** "ok" | "limited" | "unavailable" (Upstash configurado pero sin respuesta). */
+export async function checkRateLimit(ip) {
+  const count = await incrementWindowCounter(`ratelimit:brief:${ip}`, RATE_WINDOW_MS);
+  if (count === null) return "unavailable";
+  return count > RATE_MAX_REQUESTS ? "limited" : "ok";
 }
 
 export async function isRateLimited(ip) {
-  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
-  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (upstashUrl && upstashToken) {
-    try {
-      const key = `ratelimit:brief:${ip}`;
-      const ttlSec = Math.ceil(RATE_WINDOW_MS / 1000);
-      const resp = await fetch(`${upstashUrl.replace(/\/+$/, "")}/pipeline`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${upstashToken}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify([
-          ["INCR", key],
-          ["EXPIRE", key, ttlSec, "NX"],
-        ]),
-      });
-      if (resp.ok) {
-        const data = await resp.json();
-        const count = Number(data?.[0]?.result ?? 0);
-        if (Number.isFinite(count) && count > 0) {
-          return count > RATE_MAX_REQUESTS;
-        }
-      }
-    } catch {
-      // Fallback automático a Map en memoria si Upstash no responde
-    }
-  }
-  return isRateLimitedInMemory(ip);
+  return (await checkRateLimit(ip)) !== "ok";
+}
+
+function hashForKey(value) {
+  return crypto.createHash("sha256").update(String(value).toLowerCase()).digest("hex").slice(0, 32);
+}
+
+/** true si se puede enviar autorrespuesta a este correo (tope por destinatario y global). */
+async function canSendAutoReply(email) {
+  const perRecipient = await incrementWindowCounter(
+    `ratelimit:brief:autoreply:${hashForKey(email)}`,
+    AUTOREPLY_WINDOW_MS,
+  );
+  if (perRecipient === null || perRecipient > AUTOREPLY_MAX_PER_RECIPIENT) return false;
+  const global = await incrementWindowCounter(
+    "ratelimit:brief:autoreply:global",
+    AUTOREPLY_WINDOW_MS,
+  );
+  return global !== null && global <= AUTOREPLY_MAX_GLOBAL;
+}
+
+function allowedOrigins() {
+  const extra = String(process.env.BRIEF_ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((o) => o.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+  return new Set([...DEFAULT_ALLOWED_ORIGINS, ...extra]);
 }
 
 async function sendResendEmail(apiKey, payload) {
@@ -205,12 +250,24 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, message: "Método no permitido" });
   }
 
+  // 0. Solo peticiones del propio sitio (bloquea envíos cruzados tipo CSRF
+  //    con text/plain desde otros dominios). Los navegadores siempre envían
+  //    Origin en un POST con fetch.
+  const origin = String(req.headers?.origin ?? "").replace(/\/+$/, "");
+  if (!origin || !allowedOrigins().has(origin)) {
+    return res.status(403).json({ ok: false, message: "Origen no permitido." });
+  }
+  const contentType = String(req.headers?.["content-type"] ?? "").toLowerCase();
+  if (!contentType.startsWith("application/json")) {
+    return res.status(415).json({ ok: false, message: "Tipo de contenido no soportado." });
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     return res.status(503).json({
       ok: false,
       fallback: true,
-      message: "Envío automático en espera de configuración (RESEND_API_KEY).",
+      message: "El envío automático no está disponible en este momento.",
     });
   }
 
@@ -220,13 +277,11 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, message: "Solicitud inválida." });
     }
 
-    // 1. Defensa anti-spam (honeypot invisible + tiempo mínimo de llenado)
+    // 1. Defensa anti-spam (honeypot invisible + tiempo mínimo de llenado).
+    //    elapsedMs es obligatorio: omitirlo ya no salta la verificación.
     const honeypot = clampText(body.companyWebsite, 120);
-    const elapsedMs = Number(body.elapsedMs ?? 0);
-    if (
-      honeypot ||
-      (Number.isFinite(elapsedMs) && elapsedMs > 0 && elapsedMs < MIN_FILL_MS)
-    ) {
+    const elapsedMs = Number(body.elapsedMs);
+    if (honeypot || !Number.isFinite(elapsedMs) || elapsedMs < MIN_FILL_MS) {
       return res.status(200).json({
         ok: true,
         id: null,
@@ -241,7 +296,15 @@ export default async function handler(req, res) {
       .split(",")[0]
       .trim();
     const clientIp = forwarded || req.socket?.remoteAddress || "unknown";
-    if (await isRateLimited(clientIp)) {
+    const rateStatus = await checkRateLimit(clientIp);
+    if (rateStatus === "unavailable") {
+      return res.status(503).json({
+        ok: false,
+        fallback: true,
+        message: "El envío automático no está disponible en este momento.",
+      });
+    }
+    if (rateStatus === "limited") {
       return res.status(429).json({
         ok: false,
         fallback: true,
@@ -256,6 +319,14 @@ export default async function handler(req, res) {
       return res.status(400).json({
         ok: false,
         message: "La ficha está vacía. Completa al menos un campo.",
+      });
+    }
+
+    // Ley 1581 de 2012: sin autorización previa no se trata ningún dato.
+    if (body.privacyConsent !== true) {
+      return res.status(400).json({
+        ok: false,
+        message: "Debes aceptar la Política de Privacidad para enviar la ficha.",
       });
     }
 
@@ -279,9 +350,10 @@ export default async function handler(req, res) {
     const connectivity = clampText(body.connectivity, 120);
     const scale = clampText(body.scale, 120);
     const notes = clampText(body.notes, 1500);
-    const privacyConsent = Boolean(body.privacyConsent);
+    const privacyConsent = true;
     const createdAt = new Date().toISOString();
-    const consentTimestamp = clampText(body.consentTimestamp, 40) || createdAt;
+    // La marca de tiempo del consentimiento la fija el servidor, no el cliente.
+    const consentTimestamp = createdAt;
 
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     const referenceId = generateReferenceId();
@@ -431,8 +503,12 @@ export default async function handler(req, res) {
     });
 
     // 6. Auto-respuesta personalizada de Savia al solicitante
+    //    Seguridad: la autorrespuesta va a una dirección que escribe el visitante,
+    //    así que NO incluye ningún texto enviado por él (nombre, organización,
+    //    lugar ni ficha). Así no sirve como relé de spam/phishing firmado por el
+    //    dominio. Además tiene tope por destinatario y tope global diario.
     let autoReplySent = false;
-    if (isEmail) {
+    if (isEmail && (await canSendAutoReply(email))) {
       try {
         const companyWaDigits = normalizeWhatsAppDigits(
           process.env.BRIEF_WHATSAPP_NUMBER || process.env.VITE_WHATSAPP_NUMBER,
@@ -448,8 +524,28 @@ export default async function handler(req, res) {
         );
 
         const replyTeamMailto = `mailto:${toEmail}?subject=${encodeURIComponent(
-          `Re: [${referenceId}] SalviaBIoT${organization ? ` · ${organization}` : ""}`,
+          `Re: [${referenceId}] SalviaBIoT`,
         )}`;
+
+        const autoReplyHeaderHtml = `
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;border-bottom:1px solid #ffffff14;padding-bottom:16px;">
+            <tr>
+              <td width="130" valign="middle">
+                <img src="${BRAND_WORDMARK_URL}" alt="SalviaBIoT" height="36" style="display:block;height:36px;width:auto;" />
+              </td>
+              <td align="center" valign="middle" style="padding:0 12px;">
+                <p style="margin:0;font-size:13px;font-weight:700;color:#F8FAFC;line-height:1.3;">
+                  Solicitud recibida
+                </p>
+              </td>
+              <td width="145" align="right" valign="middle">
+                <span style="display:inline-block;background:#10B9811A;border:1px solid #10B98155;color:#34D399;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;">
+                  ${escapeHtml(referenceId)}
+                </span>
+              </td>
+            </tr>
+          </table>
+        `;
 
         const requesterCtaHtml = `
           <div style="margin:0 0 18px 0;">
@@ -467,14 +563,12 @@ export default async function handler(req, res) {
           </div>
         `;
 
-        const greetingName = name ? `¡Hola, ${escapeHtml(name)}!` : "¡Hola!";
-        const projectMention = organization
-          ? ` de <strong style="color:#F8FAFC;">${escapeHtml(organization)}</strong>`
-          : "";
+        const greetingName = "¡Hola!";
+        const projectMention = "";
         const autoReplySubject = `🌱 Savia recibió tu solicitud · ${referenceId} | SalviaBIoT`;
         const autoReplyHtml = `
           <div style="background:#0B1117;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:28px;border-radius:16px;border:1px solid #10B98140;max-width:620px;">
-            ${headerTableHtml}
+            ${autoReplyHeaderHtml}
 
             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;background:#111922;border:1px solid #10B98133;border-radius:14px;padding:16px;">
               <tr>
@@ -510,13 +604,6 @@ export default async function handler(req, res) {
 
             ${requesterCtaHtml}
 
-            <div style="background:#111922;border:1px solid #ffffff14;border-radius:12px;padding:16px;margin-bottom:20px;">
-              <p style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#34D399;margin:0 0 8px 0;text-transform:uppercase;letter-spacing:0.1em;">
-                Copia de tu ficha territorial
-              </p>
-              <pre style="margin:0;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.6;color:#CBD5E1;white-space:pre-wrap;">${escapedBrief}</pre>
-            </div>
-
             <p style="margin:0;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#64748B;">
               SalviaBIoT · De Sensores a Decisiones · Pereira, Colombia ·
               <a href="https://salviabiot.com" style="color:#34D399;text-decoration:none;">salviabiot.com</a>
@@ -529,7 +616,7 @@ export default async function handler(req, res) {
           to: [email],
           reply_to: toEmail,
           subject: autoReplySubject,
-          text: `${name ? `¡Hola, ${name}!` : "¡Hola!"} 🌱\n\nSoy Savia, la Inteligencia Ambiental de SalviaBIoT.\nYa recibí la ficha${organization ? ` de ${organization}` : ""} bajo el radicado ${referenceId} y la dejé registrada para nuestro equipo técnico.\n\nRevisaremos los detalles de tu territorio y nos pondremos en contacto contigo en menos de 48 horas hábiles (uno a dos días hábiles). Si deseas sumar fotos, coordenadas o cualquier detalle adicional, solo responde directamente a este correo.\n\nGracias por tu interés, tu tiempo y por confiar en SalviaBIoT para cuidar y potenciar tu territorio. Nos alegra mucho poder acompañarte en este camino. 🌿\n\nCopia de tu ficha:\n${briefText}\n\nSalviaBIoT · https://salviabiot.com`,
+          text: `¡Hola! 🌱\n\nSoy Savia, la Inteligencia Ambiental de SalviaBIoT.\nYa recibí la ficha bajo el radicado ${referenceId} y la dejé registrada para nuestro equipo técnico.\n\nRevisaremos los detalles de tu territorio y nos pondremos en contacto contigo en menos de 48 horas hábiles (uno a dos días hábiles). Si deseas sumar fotos, coordenadas o cualquier detalle adicional, solo responde directamente a este correo.\n\nGracias por tu interés, tu tiempo y por confiar en SalviaBIoT para cuidar y potenciar tu territorio. Nos alegra mucho poder acompañarte en este camino. 🌿\n\nSalviaBIoT · https://salviabiot.com`,
           html: autoReplyHtml,
         });
         autoReplySent = true;

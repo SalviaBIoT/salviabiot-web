@@ -5,6 +5,11 @@ import handler, {
   resetInMemoryRateLimit,
 } from "../brief.js";
 
+const JSON_HEADERS = {
+  origin: "https://salviabiot.com",
+  "content-type": "application/json",
+};
+
 function createMockRes() {
   const headers = {};
   return {
@@ -58,7 +63,7 @@ describe("/api/brief serverless handler", () => {
     await handler(
       {
         method: "POST",
-        headers: {},
+        headers: JSON_HEADERS,
         body: { companyWebsite: "https://spam.example", briefText: "Spam" },
       },
       resHoneypot,
@@ -70,7 +75,7 @@ describe("/api/brief serverless handler", () => {
     await handler(
       {
         method: "POST",
-        headers: {},
+        headers: JSON_HEADERS,
         body: { elapsedMs: 500, briefText: "Bot too fast" },
       },
       resFast,
@@ -84,7 +89,7 @@ describe("/api/brief serverless handler", () => {
     await handler(
       {
         method: "POST",
-        headers: {},
+        headers: JSON_HEADERS,
         body: { elapsedMs: 5000, briefText: "   " },
       },
       res,
@@ -99,5 +104,124 @@ describe("/api/brief serverless handler", () => {
       expect(await isRateLimited(ip)).toBe(false);
     }
     expect(await isRateLimited(ip)).toBe(true);
+  });
+
+  it("rejects foreign origins and non-JSON content types", async () => {
+    const resOrigin = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: { ...JSON_HEADERS, origin: "https://evil.example" },
+        body: { elapsedMs: 5000, briefText: "x", privacyConsent: true },
+      },
+      resOrigin,
+    );
+    expect(resOrigin.statusCode).toBe(403);
+
+    const resNoOrigin = createMockRes();
+    await handler(
+      { method: "POST", headers: { "content-type": "application/json" }, body: {} },
+      resNoOrigin,
+    );
+    expect(resNoOrigin.statusCode).toBe(403);
+
+    const resText = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: { ...JSON_HEADERS, "content-type": "text/plain" },
+        body: '{"briefText":"x"}',
+      },
+      resText,
+    );
+    expect(resText.statusCode).toBe(415);
+  });
+
+  it("neutralizes submissions that omit elapsedMs", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const res = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: JSON_HEADERS,
+        body: { briefText: "Sin tiempo", privacyConsent: true, email: "a@b.co" },
+      },
+      res,
+    );
+    expect(res.statusCode).toBe(200);
+    expect(res.body?.id).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("rejects submissions without privacy consent (Ley 1581)", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const res = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: JSON_HEADERS,
+        body: { elapsedMs: 5000, briefText: "Ficha", privacyConsent: false },
+      },
+      res,
+    );
+    expect(res.statusCode).toBe(400);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("fails closed (503) when Upstash is configured but unreachable", async () => {
+    process.env.UPSTASH_REDIS_REST_URL = "https://upstash.invalid";
+    process.env.UPSTASH_REDIS_REST_TOKEN = "test";
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValue(new Error("network down"));
+    const res = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: JSON_HEADERS,
+        body: { elapsedMs: 5000, briefText: "Ficha", privacyConsent: true },
+      },
+      res,
+    );
+    expect(res.statusCode).toBe(503);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy.mock.calls.some(([url]) => String(url).includes("resend"))).toBe(false);
+  });
+
+  it("auto-reply carries no visitor-supplied text and is capped per recipient", async () => {
+    const sent = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
+      if (String(url).includes("api.resend.com")) {
+        sent.push(JSON.parse(init.body));
+        return new Response(JSON.stringify({ id: "email_1" }), { status: 200 });
+      }
+      return new Response("{}", { status: 200 });
+    });
+    const payload = {
+      elapsedMs: 5000,
+      privacyConsent: true,
+      email: "victima@example.com",
+      name: "PHISH-NAME",
+      organization: "PHISH-ORG",
+      place: "PHISH-PLACE",
+      briefText: "PHISH-BRIEF http://malo.example",
+    };
+
+    for (let i = 0; i < 3; i += 1) {
+      const res = createMockRes();
+      await handler(
+        { method: "POST", headers: { ...JSON_HEADERS, "x-forwarded-for": `203.0.113.${i}` }, body: payload },
+        res,
+      );
+      expect(res.statusCode).toBe(200);
+      expect(res.body?.autoReplySent).toBe(i < 2);
+    }
+
+    const autoReplies = sent.filter((m) => m.to[0] === "victima@example.com");
+    expect(autoReplies).toHaveLength(2);
+    for (const m of autoReplies) {
+      const blob = `${m.subject}${m.html}${m.text}`;
+      expect(blob).not.toMatch(/PHISH|malo\.example/);
+    }
   });
 });
