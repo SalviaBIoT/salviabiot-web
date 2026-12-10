@@ -131,8 +131,9 @@ export function PrivacyPage() {
             </h2>
             <p className="mt-2">
               Para procesar y responder tu ficha utilizamos infraestructura de
-              alojamiento web (Vercel), entrega de correo transaccional (Resend) y
-              registro interno de seguimiento (Notion). Dichos proveedores actúan
+              alojamiento web y analítica sin cookies (Cloudflare), entrega de
+              correo transaccional (Resend), limitación de envíos por red
+              (Upstash) y registro interno de seguimiento (Notion). Dichos proveedores actúan
               bajo sus respectivas políticas de seguridad y únicamente para las
               finalidades descritas.
             </p>
