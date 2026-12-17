@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   STATIC_FALLBACK_SUMMARY,
   STATIC_INBEERSA_FALLBACK,
+  anotarFrescura,
   handleGetTelemetrySummary,
   handlePostTelemetrySummary,
   validateTelemetryPayload,
@@ -11,14 +12,17 @@ describe("/api/telemetry-summary", () => {
   it("falls back to static summary for salviabiot and academico (InBeersa)", async () => {
     const resSalvia = await handleGetTelemetrySummary({ env: {} });
     expect(resSalvia.status).toBe(200);
-    expect(resSalvia.body).toEqual(STATIC_FALLBACK_SUMMARY);
+    expect(resSalvia.body).toMatchObject(STATIC_FALLBACK_SUMMARY);
+    expect(resSalvia.body.obsoleto).toBe(true);
+    expect(resSalvia.body.estado_verificacion).toBe("DECLARADO");
 
     const resInBeersa = await handleGetTelemetrySummary({
       env: {},
       requestUrl: "https://salviabiot.com/api/telemetry-summary?ambito=academico",
     });
     expect(resInBeersa.status).toBe(200);
-    expect(resInBeersa.body).toEqual(STATIC_INBEERSA_FALLBACK);
+    expect(resInBeersa.body).toMatchObject(STATIC_INBEERSA_FALLBACK);
+    expect(resInBeersa.body.estado_verificacion).toBe("DECLARADO");
   });
 
   it("reads live summary from Upstash KV when configured and valid", async () => {
@@ -42,7 +46,16 @@ describe("/api/telemetry-summary", () => {
       fetchImpl: fetchMock,
     });
     expect(res.status).toBe(200);
-    expect(res.body).toEqual(livePayload);
+    expect(res.body).toMatchObject(livePayload);
+    expect(res.body.obsoleto).toBe(typeof res.body.edad_s === "number" && res.body.edad_s > 86400);
+  });
+
+  it("anotarFrescura marca obsoleto pasadas 24 h y no antes", () => {
+    const base = { ultima_actualizacion_iso: "2026-12-17T10:00:00Z" };
+    const t0 = Date.parse(base.ultima_actualizacion_iso);
+    expect(anotarFrescura(base, t0 + 3600_000)).toMatchObject({ edad_s: 3600, obsoleto: false });
+    expect(anotarFrescura(base, t0 + 25 * 3600_000).obsoleto).toBe(true);
+    expect(anotarFrescura({ ultima_actualizacion_iso: "x" }).obsoleto).toBe(true);
   });
 
   it("rejects POST without valid Bearer token or invalid ambito", async () => {

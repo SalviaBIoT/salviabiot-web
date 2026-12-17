@@ -1,5 +1,6 @@
 ﻿import { Activity, ArrowRight, CheckCircle2, Clock, Cpu, Server } from "lucide-react";
 import { Link } from "../components/common/AppLink";
+import { HorasOperacion } from "../components/sections/HorasOperacion";
 import { MaturityBadge, type MaturityLevel } from "../components/common/MaturityBadge";
 import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -84,6 +85,8 @@ export function StatusPage() {
           Última actualización verificada: 5 de diciembre de 2026
         </p>
       </header>
+
+      <HorasOperacion />
 
       <div className="space-y-4">
         {SYSTEM_STATUS.map((item) => (

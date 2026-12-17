@@ -5,6 +5,6 @@
   "campanas_activas": 4,
   "ultima_actualizacion_iso": "2026-12-10T00:00:00-05:00",
   "fuente": "csv_campo_estatico",
-  "estado_verificacion": "VALIDADO",
+  "estado_verificacion": "DECLARADO",
   "max_gap_minutes": 30
 }

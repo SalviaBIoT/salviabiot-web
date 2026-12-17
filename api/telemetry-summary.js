@@ -12,7 +12,7 @@ export const STATIC_FALLBACK_SUMMARY = Object.freeze({
   campanas_activas: 4,
   ultima_actualizacion_iso: "2026-12-10T00:00:00-05:00",
   fuente: "csv_campo_estatico",
-  estado_verificacion: "VALIDADO",
+  estado_verificacion: "DECLARADO",
   max_gap_minutes: 30,
 });
 
@@ -24,9 +24,19 @@ export const STATIC_INBEERSA_FALLBACK = Object.freeze({
   campanas_activas: 1,
   ultima_actualizacion_iso: "2026-11-15T00:00:00-05:00",
   fuente: "kilby_utp_estatico",
-  estado_verificacion: "VALIDADO",
+  estado_verificacion: "DECLARADO",
   max_gap_minutes: 30,
 });
+
+// Un resumen con más de este tiempo sin actualizarse se marca `obsoleto`: la web debe decirlo en vez de mostrarlo como «en vivo».
+export const OBSOLETO_TRAS_S = 24 * 3600;
+
+// Añade la antigüedad real del dato (no se guarda: se calcula al responder) para que nadie confunda un respaldo viejo con una cifra vigente.
+export function anotarFrescura(resumen, ahoraMs = Date.now()) {
+  const t = Date.parse(resumen.ultima_actualizacion_iso);
+  const edad = Number.isFinite(t) ? Math.max(0, Math.round((ahoraMs - t) / 1000)) : null;
+  return { ...resumen, edad_s: edad, obsoleto: edad === null || edad > OBSOLETO_TRAS_S };
+}
 
 export function resolveAmbito(rawAmbito) {
   const norm = String(rawAmbito ?? "salviabiot").trim().toLowerCase();
@@ -161,6 +171,7 @@ export async function handleGetTelemetrySummary({
   env = {},
   requestUrl = "https://salviabiot.com/api/telemetry-summary",
   fetchImpl = fetch,
+  ahoraMs = Date.now(),
 } = {}) {
   const urlObj = new URL(requestUrl);
   const ambito = resolveAmbito(urlObj.searchParams.get("ambito"));
@@ -171,10 +182,10 @@ export async function handleGetTelemetrySummary({
   const kvKey = TELEMETRY_KV_KEYS[ambito];
   const live = await readFromUpstash(env, kvKey, ambito, fetchImpl);
   if (live) {
-    return { status: 200, body: live, cacheControl: "public, max-age=60" };
+    return { status: 200, body: anotarFrescura(live, ahoraMs), cacheControl: "public, max-age=60" };
   }
   const fallback = await readStaticAssetFallback(env, requestUrl, ambito);
-  return { status: 200, body: fallback, cacheControl: "public, max-age=300" };
+  return { status: 200, body: anotarFrescura(fallback, ahoraMs), cacheControl: "public, max-age=300" };
 }
 
 export async function handlePostTelemetrySummary({
