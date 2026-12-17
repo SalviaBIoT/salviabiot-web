@@ -1,0 +1,11 @@
+{
+  "ambito": "academico",
+  "estacion": "inbeersa",
+  "horas_netas": 81.13,
+  "muestras_validas": 993,
+  "campanas_activas": 1,
+  "ultima_actualizacion_iso": "2026-11-15T00:00:00-05:00",
+  "fuente": "kilby_utp_estatico",
+  "estado_verificacion": "VALIDADO",
+  "max_gap_minutes": 30
+}

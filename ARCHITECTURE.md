@@ -46,6 +46,8 @@ Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (16 
 
 ## 5. Bitácora de Sprints
 
+- **Puente de Telemetría Operativa (2026-12-17):** Añadido contrato único `public/data/telemetry-summary.json` (respaldo estático validado `532,33 h` / `3.273` muestras / `4` campañas) y Pages Function `GET`/`POST /api/telemetry-summary` ([api/telemetry-summary.js](api/telemetry-summary.js) · [functions/api/telemetry-summary.js](functions/api/telemetry-summary.js)) con autenticación Bearer (`TELEMETRY_SYNC_TOKEN`), aislamiento estricto de ámbito (`salviabiot`), almacenamiento en Upstash KV y fallback automático al JSON estático.
+
 - **Sprint 4 · Rutas y caché (2026-12-10):** `Link`/`NavLink` se importan de `src/components/common/AppLink.tsx`, que añade la barra final (`withTrailingSlash` en `src/lib/paths.ts`) y evita el 308 de Pages en cada enlace interno. `check-quality.mjs` falla si un `href` interno del `dist/` queda sin barra. JSON-LD con barra final. Imágenes sin hash movidas de `/assets/salviabiot/` a `/media/salviabiot/` (caché 7 días; `/assets/*` queda solo para archivos con hash). Corregido: el botón flotante de pilotos aparecía en `/pilotos/` en visitas directas.
 
 - **Correos de /api/brief (2026-12-10):** la autorrespuesta vuelve a incluir la copia de la ficha y el nombre, pasados por `defangText` (enlaces desactivados, se conservan `salviabiot.com` y el correo del visitante), con tope de 2500 caracteres y aviso "¿No enviaste esta solicitud?". Cabecera de marca compartida (`brandHeaderHtml`) con el wordmark recortado `SalviaBIoT_Wordmark_Principal_Tight.png` a 300 px en ambos correos.
