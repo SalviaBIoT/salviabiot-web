@@ -120,24 +120,6 @@
     opacity 0.22s ease;
 }
 
-@keyframes intro-shockwave {
-  0% {
-    opacity: 0.85;
-    transform: translate(-50%, -50%) scale(0.25);
-  }
-  65% {
-    opacity: 0.35;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(12);
-  }
-}
-
-.intro-pulse-ring {
-  animation: intro-shockwave 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
 /* Control explícito de pausa accesible (WCAG 2.2.2) */
 [data-motion="paused"] .agent-ring-outer,
 [data-motion="paused"] .agent-ring-inner,
@@ -200,13 +182,12 @@ html.intro-pending {
 .intro-overlay-bg {
   position: absolute;
   inset: 0;
-  background: rgba(11, 17, 23, 0.62);
-  backdrop-filter: blur(1.5px);
+  background: transparent;
   transition: opacity 0.9s ease;
 }
 
 html[data-theme="light"] .intro-overlay-bg {
-  background: rgba(228, 233, 240, 0.62);
+  background: transparent;
 }
 
 .intro-overlay[data-phase="travelling"] {
@@ -244,12 +225,18 @@ html.intro-pending #intro-crown-dot {
   opacity: 0;
 }
 
-/* El logo de la portada espera a que el isotipo llegue a la «o». */
+/* Durante la intro solo se ven el grid de fondo y el isotipo; header, main, footer y logo esperan a la revelación. */
+html.intro-pending header,
+html.intro-pending main,
+html.intro-pending footer,
 html.intro-pending [data-hero-logo] {
   opacity: 0;
   animation: intro-logo-failsafe 0s linear 8s forwards !important;
 }
 
+html.intro-pending.intro-reveal header,
+html.intro-pending.intro-reveal main,
+html.intro-pending.intro-reveal footer,
 html.intro-pending.intro-reveal [data-hero-logo] {
   opacity: 1;
   transition: opacity 0.8s ease;

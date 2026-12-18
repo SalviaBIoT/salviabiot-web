@@ -144,14 +144,16 @@ export function GridPulseCanvas({ theme, motionPaused }: GridPulseCanvasProps) {
     };
 
     const handleIntroPulse = () => {
+      const logoImg = document.querySelector<HTMLElement>("[data-hero-logo] img");
+      const rect = logoImg?.getBoundingClientRect();
       pulses.push({
         startTime: performance.now(),
-        speed: 0.72,
-        amp: 1.65,
-        sigma: 96,
-        maxRadius: Math.hypot(width, height) * 0.85,
-        originX: width / 2,
-        originY: height / 2,
+        speed: 0.45,
+        amp: 0.9,
+        sigma: RING_SIGMA,
+        maxRadius: Math.hypot(width, height) * 0.9,
+        originX: rect ? rect.left + rect.width / 2 : width / 2,
+        originY: rect ? rect.top + rect.height / 2 : height / 2,
         scrollAtStart: window.scrollY,
       });
       if (pulses.length > 5) pulses.shift();

@@ -48,7 +48,6 @@ export function IsotipoIntroOverlay({ motionPaused }: IsotipoIntroOverlayProps) 
   const { pathname } = useLocation();
   const isHome = isHomePath(pathname);
   const [phase, setPhase] = useState<Phase>("idle");
-  const [pulseActive, setPulseActive] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -189,7 +188,6 @@ export function IsotipoIntroOverlay({ motionPaused }: IsotipoIntroOverlayProps) 
 
     schedule(after(INTRO_TIMELINE.logoReveal), () => {
       document.documentElement.classList.add(ROOT_REVEAL);
-      setPulseActive(true);
       window.dispatchEvent(new CustomEvent("salviabiot:intro-pulse"));
     });
     schedule(after(INTRO_TIMELINE.isotipoFade), () => {
@@ -216,12 +214,6 @@ export function IsotipoIntroOverlay({ motionPaused }: IsotipoIntroOverlayProps) 
       className="intro-overlay"
     >
       <div className="intro-overlay-bg" />
-      {pulseActive && (
-        <span
-          aria-hidden="true"
-          className="intro-pulse-ring pointer-events-none fixed top-1/2 left-1/2 h-36 w-36 rounded-full border-2 border-[#10B981]/80 shadow-[0_0_48px_rgba(16,185,129,0.55),inset_0_0_24px_rgba(250,204,21,0.35)]"
-        />
-      )}
       <div ref={wrapRef} className="intro-overlay-isotipo">
         <IsotipoSvg ref={svgRef} className="h-full w-full" />
       </div>
