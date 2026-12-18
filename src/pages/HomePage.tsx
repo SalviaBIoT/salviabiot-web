@@ -24,8 +24,17 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
         className="mx-auto max-w-6xl space-y-10 px-4 py-10 outline-none sm:px-6"
       >
         <section className="rounded-3xl border border-[#10B981]/35 bg-[#111922]/95 p-8 sm:p-12">
-          <p className="font-mono text-xs font-bold tracking-[0.16em] text-[#34D399] uppercase">
-            {h.eyebrow}
+          <p className="font-mono text-sm font-bold tracking-[0.16em] uppercase sm:text-base">
+            <span className="text-[#FACC15]">Environmental Intelligence</span>{" "}
+            <span className="text-[#64748B]" aria-hidden="true">
+              &middot;
+            </span>{" "}
+            <span className="text-[#F8FAFC]">
+              Made in{" "}
+              <span style={{ color: "#FACC15" }}>Col</span>
+              <span style={{ color: "#38BDF8" }}>omb</span>
+              <span style={{ color: "#F87171" }}>ia</span>
+            </span>
           </p>
           <h1 className="font-display mt-3 text-4xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-5xl">
             {h.titleLead}{" "}

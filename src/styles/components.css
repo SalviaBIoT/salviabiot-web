@@ -157,3 +157,29 @@ dialog.cyber-dialog::backdrop {
     text-decoration: underline !important;
   }
 }
+
+/* Resumen de una página: se imprime a A4 sin navegación ni fondo. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  header,
+  footer,
+  canvas,
+  .intro-overlay,
+  [data-motion] > a.fixed {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  .summary-sheet {
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

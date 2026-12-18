@@ -89,7 +89,7 @@ export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#10B981]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
           <Send className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Módulo 05 · Pilotos, Alianzas &amp; Plataforma</span>
+          <span>Pilotos, Alianzas &amp; Plataforma</span>
         </span>
         <h1 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">
           Diseña tu Piloto Territorial o Alianza
@@ -135,8 +135,6 @@ export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
         </div>
       </div>
 
-      <CommercialOfferSection />
-
       <div id="brief-builder" className="scroll-mt-24">
         <BriefBuilderSection
           key={`${tipoParam}-${estacionParam}-${nodoParam}`}
@@ -145,6 +143,8 @@ export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
           initialNotes={initialNotes}
         />
       </div>
+
+      <CommercialOfferSection />
 
       <PlatformGateway onOpenPlatformGateway={onOpenPlatformGateway} />
     </div>

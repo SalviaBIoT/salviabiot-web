@@ -15,8 +15,8 @@ describe("i18nRoutes", () => {
     const esRoutes = Object.keys(ES_TO_EN_MAP);
     const enRoutes = Object.keys(EN_TO_ES_MAP);
 
-    expect(esRoutes.length).toBe(9);
-    expect(enRoutes.length).toBe(9);
+    expect(esRoutes.length).toBe(11);
+    expect(enRoutes.length).toBe(11);
 
     for (const esPath of esRoutes) {
       const enPath = ES_TO_EN_MAP[esPath];

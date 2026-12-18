@@ -190,7 +190,7 @@ export function SimulatorSensorPanel({
                   className="h-3.5 w-3.5 text-[#FACC15]"
                   aria-hidden="true"
                 />
-                Batería simulada (perfil INTI)
+                Batería simulada (valor ilustrativo, no medido)
               </label>
               <span className="tabular-nums font-mono font-bold text-[#FACC15]">
                 {effectiveReading.batteryV.toLocaleString("es-CO", {

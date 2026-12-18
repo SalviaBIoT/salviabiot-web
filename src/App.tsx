@@ -14,6 +14,8 @@ const TeamPage = lazy(() => import("./pages/TeamPage"));
 const StatusPage = lazy(() => import("./pages/StatusPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const TermsPage = lazy(() => import("./pages/TermsPage"));
+const UseCasesPage = lazy(() => import("./pages/UseCasesPage"));
+const SummaryPage = lazy(() => import("./pages/SummaryPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 function ModuleFallback() {
@@ -112,6 +114,8 @@ export function App() {
           <Route path="/docs" element={<DocsPage />} />
           <Route path="/equipo" element={<TeamPage />} />
           <Route path="/estado" element={<StatusPage />} />
+          <Route path="/casos-de-uso" element={<UseCasesPage />} />
+          <Route path="/resumen" element={<SummaryPage />} />
           <Route path="/privacidad" element={<PrivacyPage />} />
           <Route path="/terminos" element={<TermsPage />} />
           <Route
@@ -135,6 +139,8 @@ export function App() {
           />
           <Route path="/en/docs" element={<DocsPage />} />
           <Route path="/en/team" element={<TeamPage />} />
+          <Route path="/en/use-cases" element={<UseCasesPage />} />
+          <Route path="/en/summary" element={<SummaryPage />} />
           <Route path="/en/privacy" element={<PrivacyPage />} />
           <Route path="/en/terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />

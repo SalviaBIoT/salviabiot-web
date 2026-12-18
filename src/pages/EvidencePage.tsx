@@ -1,4 +1,5 @@
-﻿import {
+﻿import { SAMPLING } from "../data/sampling";
+import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
@@ -208,7 +209,7 @@ export function EvidencePage() {
         <p className="mt-1.5 text-sm text-[#CBD5E1]">
           Nuestros {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues reales en campo acumulan{" "}
           {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} muestras y{" "}
-          {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} ({TERRABIT_DATASET_SUMMARY.fieldDaysTotal}) entre mayo y noviembre de 2026. Publicamos cada serie con su ventana, cadencia y brechas reales sin maquillar.
+          {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} ({TERRABIT_DATASET_SUMMARY.fieldDaysTotal}) entre mayo y noviembre de 2026. Publicamos cada serie con su ventana, cadencia y brechas reales sin maquillar. Hoy la estación toma una lectura cada {SAMPLING.currentMinutes} minutos; CAMPO-002 y CAMPO-003 se corrieron con una lectura cada ~15 minutos (un intervalo estándar) y así quedó registrado; con 5 minutos se audita mejor el comportamiento del clima.
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">

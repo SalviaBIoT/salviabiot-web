@@ -153,3 +153,107 @@
     }
   }
 }
+
+/* ==========================================================================
+   Intro de marca: el isotipo nace del logo (ver IsotipoIntroOverlay.tsx).
+   `html.intro-pending` lo pone public/theme-init.js antes del primer pintado.
+   ========================================================================== */
+.intro-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+}
+
+html.intro-pending .intro-overlay {
+  display: flex;
+  /* Red de seguridad: si el JS no hidrata, la intro se retira sola. */
+  animation: intro-failsafe 0s linear 8s forwards;
+}
+
+html.intro-pending {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  animation: intro-scroll-failsafe 0s linear 8s forwards;
+}
+
+.intro-overlay-bg {
+  position: absolute;
+  inset: 0;
+  background: #0b1117;
+  transition: opacity 0.9s ease;
+}
+
+html[data-theme="light"] .intro-overlay-bg {
+  background: #e4e9f0;
+}
+
+.intro-overlay[data-phase="travelling"] {
+  pointer-events: none;
+}
+
+.intro-overlay[data-phase="travelling"] .intro-overlay-bg {
+  opacity: 0;
+}
+
+.intro-overlay-isotipo {
+  position: relative;
+  width: min(62vmin, 380px);
+  height: min(62vmin, 380px);
+  will-change: transform;
+}
+
+@media (max-width: 640px) {
+  .intro-overlay-isotipo {
+    width: min(72vw, 320px);
+    height: min(72vw, 320px);
+  }
+}
+
+/* El HTML estático muestra el isotipo ya dibujado: se oculta hasta que la
+   línea de tiempo lo dibuja. */
+html.intro-pending .intro-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+html.intro-pending #intro-leaves,
+html.intro-pending #intro-seed-core,
+html.intro-pending #intro-crown-dot {
+  opacity: 0;
+}
+
+/* El logo de la portada espera a que el isotipo llegue a la «o». */
+html.intro-pending [data-hero-logo] {
+  opacity: 0;
+  animation: intro-logo-failsafe 0s linear 8s forwards !important;
+}
+
+html.intro-pending.intro-reveal [data-hero-logo] {
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+html.intro-played [data-hero-logo] {
+  animation: none !important;
+}
+
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-scroll-failsafe {
+  to {
+    overflow: visible;
+  }
+}
+
+@keyframes intro-logo-failsafe {
+  to {
+    opacity: 1;
+  }
+}

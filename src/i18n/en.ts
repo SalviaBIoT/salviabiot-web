@@ -21,7 +21,7 @@ export const en: SiteDictionary = {
     intelligence: {
       title: "Environmental Intelligence · Savia & Mandarín | SalviaBIoT",
       description:
-        "Two-layer Environmental Intelligence architecture: Savia (Local-First SQLite platform with Safety Interlock) and Mandarín (actionable gajos copilot).",
+        "Two-layer Environmental Intelligence architecture: Savia (a platform that works without the cloud, with safety interlocks) and Mandarín (actionable gajos copilot).",
       path: "/en/intelligence",
     },
     evidence: {
@@ -211,7 +211,7 @@ export const en: SiteDictionary = {
       titleLead: "From Sensors to",
       titleAccent: "Decisions",
       subtitle:
-        "Soil, watershed, and microclimate telemetry for coffee growers, watershed stewards, and researchers. Open field evidence, Local-First analytics, and honest maturity labels.",
+        "Soil and air readings for farmers, conservation teams, and researchers in Colombia: coffee, gardens, reserves, or páramo. Open field evidence, analytics that work without the cloud, and honest maturity labels.",
       ctaPilot: "Request a Pilot",
       ctaEvidence: "Explore CAMPO-004 Evidence",
       cards: [

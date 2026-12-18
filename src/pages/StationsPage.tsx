@@ -73,7 +73,7 @@ export function StationsPage() {
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-[#AD703B]/45 bg-[#AD703B]/15 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#D4955E] uppercase">
           <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Módulo 01 · Percepción en Campo</span>
+          <span>Percepción en Campo</span>
         </span>
         <h1 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">
           Hardware Modular para Territorios Vivos

@@ -288,24 +288,24 @@ export const AI_AGENTS = {
     role: "Sabiduría de la Tierra",
     maturity: "banco" as MaturityLevel,
     maturityNote:
-      "Plataforma Local-First funcional en taller (FastAPI + SQLite); nube pública en desarrollo",
+      "Plataforma funcional en taller, sin depender de la nube; nube pública en desarrollo",
     tagline:
-      "Motor analítico Local-First que convierte mediciones continuas en memoria histórica, detección de anomalías y respaldo ambiental del territorio.",
+      "Motor analítico que funciona sin depender de la nube y convierte mediciones continuas en memoria histórica, detección de anomalías y respaldo ambiental del territorio.",
     specs: [
       {
         label: "Ingesta y Respaldo",
         value:
-          "Hoy recibe datos vía Wi-Fi/MQTT (puente Ubidots) y CSV de MicroSD; broker propio salviabiot/v1 en desarrollo.",
+          "Hoy recibe datos por Wi-Fi (a través de un servicio intermedio) y desde el archivo de la tarjeta MicroSD; el canal propio de SalviaBIoT está en desarrollo.",
       },
       {
         label: "Memoria Ambiental",
         value:
-          "Organiza series históricas de suelo, aire y microclima en SQLite WAL para entender la evolución de cada predio.",
+          "Organiza series históricas de suelo, aire y microclima en una base de datos local para entender la evolución de cada predio.",
       },
       {
         label: "Alertas y Seguridad",
         value:
-          "Detecta anomalías hídricas y térmicas con motor de enclavamientos (Safety Interlock) en plataforma Local-First.",
+          "Detecta anomalías hídricas y térmicas con candados de seguridad, sin depender de la nube.",
       },
       {
         label: "Respaldo Territorial",
@@ -319,7 +319,7 @@ export const AI_AGENTS = {
     role: "Copiloto de Campo",
     maturity: "banco" as MaturityLevel,
     maturityNote:
-      "Simulador determinista operativo en web; copiloto IA híbrido (Gemini/Ollama) en plataforma Local-First",
+      "Simulador determinista operativo en web; copiloto de IA en la plataforma, que funciona sin depender de la nube",
     tagline:
       "Intérprete cercano que traduce la complejidad analítica de Savia en gajos claros, alertas prácticas y decisiones accionables para el campo.",
     specs: [
@@ -341,7 +341,7 @@ export const AI_AGENTS = {
       {
         label: "Canales de Entrega",
         value:
-          "Operativo hoy en Simulador Web y Plataforma Local-First; alertas automáticas por WhatsApp y App móvil en hoja de ruta.",
+          "Operativo hoy en Simulador Web y en la plataforma; alertas automáticas por WhatsApp y App móvil en hoja de ruta.",
       },
     ],
   },
@@ -353,7 +353,7 @@ export const DATA_CYCLE_STEPS: DataCycleStep[] = [
     title: "Percepción en Tierra",
     layer: "TRB · YKU · WYR · APU",
     description:
-      "Las estaciones leen variables de suelo, agua o aire, aplican filtro EMA en el borde y respaldan cada muestra en MicroSD antes de transmitir por MQTT.",
+      "Las estaciones leen variables de suelo, agua o aire, suavizan cada lectura y la respaldan en MicroSD antes de enviarla por Wi-Fi.",
     tone: "earth",
   },
   {
@@ -361,7 +361,7 @@ export const DATA_CYCLE_STEPS: DataCycleStep[] = [
     title: "Memoria en Savia",
     layer: "Savia · Sabiduría de la Tierra",
     description:
-      "Savia organiza el historial ambiental del predio en la plataforma Local-First para detectar anomalías hídricas o climáticas a tiempo.",
+      "Savia organiza el historial ambiental del predio en la plataforma, sin depender de la nube, para detectar anomalías hídricas o climáticas a tiempo.",
     tone: "emerald",
   },
   {

@@ -1,4 +1,5 @@
 import { MessageSquare, Send } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Link } from "./AppLink";
 import { SITE_CONFIG } from "../../data/ecosystem";
@@ -6,9 +7,19 @@ import { stripTrailingSlash } from "../../lib/paths";
 
 export function MobileFloatingCta() {
   const { pathname } = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+
+  // Aparece tras bajar un poco: no tapa las cifras de la portada.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 480);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // Con o sin barra final: en una visita directa Pages sirve "/pilotos/".
   const cleanPath = stripTrailingSlash(pathname);
-  if (cleanPath === "/pilotos" || cleanPath === "/en/pilots") {
+  if (!scrolled || cleanPath === "/pilotos" || cleanPath === "/en/pilots") {
     return null;
   }
 

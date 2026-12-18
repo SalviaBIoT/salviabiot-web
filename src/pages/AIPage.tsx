@@ -83,14 +83,14 @@ export function AIPage({ motionPaused, onToggleMotion }: AIPageProps) {
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#10B981]/12 px-3.5 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Módulo 02 · Inteligencia Ambiental</span>
+          <span>Inteligencia Ambiental</span>
         </span>
         <h1 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">
           Inteligencia Ambiental en Dos Capas
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-          Separamos la memoria analítica, psicrometría y seguridad física en
-          plataforma Local-First (<strong className="text-[#34D399]">Savia</strong>)
+          Separamos la memoria analítica, el cálculo del aire y la seguridad física en
+          una plataforma que funciona sin nube (<strong className="text-[#34D399]">Savia</strong>)
           de la traducción clara en gajos para quien trabaja la tierra (
           <strong className="text-[#FB923C]">Mandarín</strong>).
         </p>
@@ -112,10 +112,10 @@ export function AIPage({ motionPaused, onToggleMotion }: AIPageProps) {
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {[
             { step: "01", title: "Sensor TerraBit", detail: "Suelo, raíz, clima y MicroSD", level: "validado" as const },
-            { step: "02", title: "Wi-Fi / MQTT · Apu", detail: "Wi-Fi hoy · LoRa en ruta", level: "diseno" as const },
-            { step: "03", title: "Savia Local-First", detail: "SQLite WAL + Safety Interlock", level: "banco" as const },
+            { step: "02", title: "Envío · Apu", detail: "Wi-Fi hoy · LoRa en ruta", level: "diseno" as const },
+            { step: "03", title: "Savia (memoria)", detail: "Guarda el historial y aplica candados de seguridad", level: "banco" as const },
             { step: "04", title: "Mandarín (Gajos)", detail: "Simulador operativo + copiloto", level: "banco" as const },
-            { step: "05", title: "Decisión & Acción", detail: "Riego y cuidado en campo", level: "validado" as const },
+            { step: "05", title: "Decisión & Acción", detail: "Recomendación hoy en el simulador; actuación automática en hoja de ruta", level: "hoja_ruta" as const },
           ].map((node, idx, arr) => (
             <div key={node.step} className="relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B1117]/85 p-4">
               <div>

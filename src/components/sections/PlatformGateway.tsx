@@ -12,7 +12,7 @@ export function PlatformGateway({
   return (
     <section id="plataforma" className="scroll-reveal scroll-mt-24 py-12">
       <SectionHeader
-        code="// 06"
+        code="// PLATAFORMA PILOTO"
         title={`Acceso a Plataforma · ${SITE_CONFIG.platformName}`}
         subtitle="El portal público presenta la arquitectura; la operación en vivo ocurre en nuestra nube territorial."
       />

@@ -30,7 +30,7 @@ export function MainLayout({
       className="relative flex min-h-dvh flex-col"
     >
       <GridPulseCanvas theme={theme} motionPaused={motionPaused} />
-      <IsotipoIntroOverlay theme={theme} motionPaused={motionPaused} />
+      <IsotipoIntroOverlay motionPaused={motionPaused} />
       <ScrollToTop />
       <Navbar
         theme={theme}

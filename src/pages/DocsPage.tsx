@@ -298,7 +298,7 @@ export function DocsPage() {
             <text x="855" y="60" textAnchor="middle" fill={svgColors.inti} fontSize="12" fontWeight="700" fontFamily="monospace">5. DECISIÓN</text>
             <text x="855" y="84" textAnchor="middle" fill={svgColors.title} fontSize="16" fontWeight="700">Campo &amp; Acción</text>
             <text x="855" y="106" textAnchor="middle" fill={svgColors.sub} fontSize="12">Riego · Cuidado · Territorio</text>
-            <text x="855" y="134" textAnchor="middle" fill={svgColors.savia} fontSize="12" fontWeight="700" fontFamily="monospace">[Propósito del sistema]</text>
+            <text x="855" y="134" textAnchor="middle" fill={svgColors.savia} fontSize="12" fontWeight="700" fontFamily="monospace">[Simulador / Ruta]</text>
 
             {/* Conectores inferiores hacia Alianza Noctua Visual Lab */}
             <line x1="475" y1="154" x2="475" y2="188" stroke={svgColors.inti} strokeWidth="1.5" strokeDasharray="4 4" />

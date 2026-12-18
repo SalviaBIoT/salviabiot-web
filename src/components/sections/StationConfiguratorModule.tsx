@@ -46,7 +46,7 @@ export function StationConfiguratorModule({
   return (
     <section id="arquitectura-modular" className="py-10">
       <SectionHeader
-        code="// ESTÁNDAR ADR-EMP-002 · SAVIA LINK"
+        code="// ARQUITECTURA DE ESTACIONES"
         title="Perfiles de Energía y Transmisión Modular"
         subtitle="Combina el dominio activo con su perfil energético y su canal de comunicación bajo el estándar oficial [DOMINIO]-[ENERGÍA]-[MENSAJERO]-[ID]."
         accent="yaku"
@@ -241,7 +241,7 @@ export function StationConfiguratorModule({
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
               <span className="rounded-lg border border-[#10B981]/45 bg-[#10B981]/14 px-2.5 py-1 font-semibold text-[#34D399]">
-                Wi-Fi + MQTT + MicroSD: Validado hoy
+                Envío por Wi-Fi + respaldo MicroSD: validado hoy
               </span>
               <span className="rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[#CBD5E1]">
                 LTE-M / Satelital: Hoja de ruta

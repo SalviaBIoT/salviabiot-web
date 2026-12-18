@@ -10,6 +10,8 @@ interface SystemStatusItem {
   name: string;
   version: string;
   maturity: MaturityLevel;
+  /** Etiqueta propia cuando la escala de madurez de hardware no aplica (p. ej. el portal web). */
+  customLabel?: string;
   summary: string;
   nextStep: string;
 }
@@ -20,6 +22,7 @@ const SYSTEM_STATUS: SystemStatusItem[] = [
     name: "Portal Web Oficial (salviabiot.com)",
     version: SITE_CONFIG.version,
     maturity: "validado",
+    customLabel: "Operativo",
     summary:
       "Operativo con pre-renderizado estático (SSG), CSP activa, Modo Campo claro, datasets descargables CC BY 4.0 y versión bilingüe ES/EN.",
     nextStep: "Integración de galería fotográfica real en campo.",
@@ -111,7 +114,13 @@ export function StatusPage() {
                 <span className="font-mono text-xs text-[#94A3B8]">
                   {item.version}
                 </span>
-                <MaturityBadge level={item.maturity} />
+                {item.customLabel ? (
+                  <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#10B981]/45 bg-[#10B981]/14 px-2.5 py-0.5 font-mono text-xs font-semibold tracking-wide text-[#34D399]">
+                    {item.customLabel}
+                  </span>
+                ) : (
+                  <MaturityBadge level={item.maturity} />
+                )}
               </div>
             </div>
 

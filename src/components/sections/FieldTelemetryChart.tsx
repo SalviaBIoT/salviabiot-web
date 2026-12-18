@@ -31,7 +31,7 @@ const METRICS: MetricConfig[] = [
     unit: "%",
     color: "#D4955E",
     insight:
-      "Sonda capacitiva superficial (GPIO 34, índice relativo 0–100 %). En v4.5 mostró 23 saltos bimodales por condensación en conector JST; resuelto con epóxico en v4.6.",
+      "Sonda capacitiva superficial (índice relativo 0–100 %). En v4.5 mostró 23 saltos bimodales por condensación en conector JST; resuelto con epóxico en v4.6.",
   },
   {
     key: "sueloB",
@@ -40,7 +40,7 @@ const METRICS: MetricConfig[] = [
     unit: "%",
     color: "#AD703B",
     insight:
-      "Sonda capacitiva profunda (GPIO 35). Registró la infiltración real del 14/11 11:50 subiendo a 100 %; en v4.6 se recalibra para ampliar rango dinámico.",
+      "Sonda capacitiva profunda. Registró la infiltración real del 14/11 11:50 subiendo a 100 %; en v4.6 se recalibra para ampliar rango dinámico.",
   },
   {
     key: "tempRaiz",

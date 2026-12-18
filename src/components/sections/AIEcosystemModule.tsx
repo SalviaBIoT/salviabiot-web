@@ -24,7 +24,7 @@ export function AIEcosystemModule({
           <SectionHeader
             code="// INTELIGENCIA AMBIENTAL"
             title="Savia & Mandarín · De Datos a Criterio"
-            subtitle="Separación clara de capacidades: memoria ambiental Local-First y copiloto traductor en gajos."
+            subtitle="Separación clara de capacidades: memoria ambiental que funciona sin depender de la nube y copiloto traductor en gajos."
             accent="mandarin"
           />
         </div>
@@ -65,7 +65,7 @@ export function AIEcosystemModule({
             <div className="min-w-0 flex-1 text-center sm:text-left">
               <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                 <MaturityBadge
-                  level="diseno"
+                  level={AI_AGENTS.savia.maturity}
                   note={AI_AGENTS.savia.maturityNote}
                 />
               </div>
@@ -112,8 +112,8 @@ export function AIEcosystemModule({
             <div className="min-w-0 flex-1 text-center sm:text-left">
               <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                 <MaturityBadge
-                  level="validado"
-                  note="Copiloto determinista operativo en web y campo"
+                  level={AI_AGENTS.mandarin.maturity}
+                  note={AI_AGENTS.mandarin.maturityNote}
                 />
               </div>
               <h3 className="mt-3 font-display text-3xl font-extrabold text-[#F8FAFC] sm:text-4xl">

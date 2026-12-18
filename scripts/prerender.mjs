@@ -164,6 +164,18 @@ const ROUTES = [
       "Fundador de SalviaBIoT en Pereira, Colombia, formación en Ingeniería Electrónica UTP y separación transparente frente a semilleros académicos.",
   },
   {
+    path: "/casos-de-uso",
+    title: "Casos de uso: fincas, huertas, reservas e investigación | SalviaBIoT",
+    description:
+      "Dónde ayuda SalviaBIoT: cultivos de altura, huertas, reservas y cuencas, e investigación. Cada caso dice qué está probado hoy y qué falta validar.",
+  },
+  {
+    path: "/resumen",
+    title: "Resumen de una página | SalviaBIoT",
+    description:
+      "SalviaBIoT en una página: qué es, qué mide, evidencia en campo, qué viene y cómo postular a un piloto. Listo para imprimir o guardar como PDF.",
+  },
+  {
     path: "/estado",
     title: "Estado del Ecosistema y Plataforma | SalviaBIoT",
     description:
@@ -231,6 +243,20 @@ const ROUTES = [
       "SalviaBIoT founder Daniel Felipe Duque Lizarralde (Electronic Engineering UTP, Pereira), visual alliance with Noctua Visual Lab, and academic IP boundary.",
   },
   {
+    path: "/en/use-cases",
+    lang: "en",
+    title: "Use cases: farms, gardens, reserves and research | SalviaBIoT",
+    description:
+      "Where SalviaBIoT helps: highland crops, gardens, reserves and watersheds, and research. Each case shows what is tested today and what is still to be validated.",
+  },
+  {
+    path: "/en/summary",
+    lang: "en",
+    title: "One-page summary | SalviaBIoT",
+    description:
+      "SalviaBIoT in one page: what it is, what it measures, field evidence, what comes next and how to apply for a pilot. Ready to print or save as PDF.",
+  },
+  {
     path: "/en/privacy",
     lang: "en",
     title: "Privacy Policy & Data Sovereignty | SalviaBIoT",
@@ -254,6 +280,8 @@ const HREFLANG_PAIRS = [
   ["/pilotos", "/en/pilots"],
   ["/docs", "/en/docs"],
   ["/equipo", "/en/team"],
+  ["/casos-de-uso", "/en/use-cases"],
+  ["/resumen", "/en/summary"],
   ["/privacidad", "/en/privacy"],
   ["/terminos", "/en/terms"],
 ];

@@ -42,7 +42,7 @@ export function DataCycleSection() {
   return (
     <section id="ciclo-dato" className="scroll-reveal scroll-mt-24 py-12">
       <SectionHeader
-        code="// 04"
+        code="// CICLO DE DATOS"
         title="Ciclo del Dato · De la Raíz al Fruto"
         subtitle="Flujo continuo desde el sensor en suelo hasta la decisión regenerativa."
       />

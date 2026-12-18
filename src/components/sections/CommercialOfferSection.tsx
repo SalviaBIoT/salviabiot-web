@@ -26,7 +26,7 @@ const OFFER_MODALITIES = [
       "Para fincas cafeteras o reservas que desean validar 1–2 nodos dedicados con esquema comercial a medida (anualidad o mensualidad según alcance).",
     includes: [
       "Configuración, calibración inicial seco/agua y soporte",
-      "Acceso a plataforma Local-First (Savia & Mandarín)",
+      "Acceso a la plataforma Savia & Mandarín (funciona sin depender de la nube)",
       "Acuerdo escrito de Soberanía del Dato",
     ],
   },

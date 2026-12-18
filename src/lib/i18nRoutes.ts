@@ -8,6 +8,8 @@ export const ES_TO_EN_MAP: Record<string, string> = {
   "/pilotos": "/en/pilots",
   "/docs": "/en/docs",
   "/equipo": "/en/team",
+  "/casos-de-uso": "/en/use-cases",
+  "/resumen": "/en/summary",
   "/privacidad": "/en/privacy",
   "/terminos": "/en/terms",
 };

@@ -2,6 +2,7 @@ import { ArrowRight, Camera, CheckCircle2, MapPin } from "lucide-react";
 import { Link } from "../common/AppLink";
 import { FIELD_EVIDENCE } from "../../data/ecosystem";
 import { TERRABIT_DATASET_SUMMARY } from "../../data/historicalCampaigns";
+import { SAMPLING } from "../../data/sampling";
 import { SectionHeader } from "../common/SectionHeader";
 import { FieldTelemetryChart } from "./FieldTelemetryChart";
 
@@ -90,7 +91,7 @@ export function FieldEvidenceSection({
                   97,9 % en reposo
                 </p>
                 <p className="mt-1 text-xs text-[#CBD5E1]">
-                  6,2 s por lectura · muestreo cada 5 min
+                  6,2 s por lectura · una lectura cada {SAMPLING.currentMinutes} min
                 </p>
               </div>
             </div>

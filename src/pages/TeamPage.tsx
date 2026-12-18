@@ -120,15 +120,15 @@ export function TeamPage() {
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
           SalviaBIoT une electrónica de campo, cognición ambiental y narrativa
-          territorial. Hoy lidera su arquitectura fundacional Daniel Felipe
-          Duque Lizarralde y abrimos camino hacia un equipo multidisciplinario de
+          territorial. Hoy lo lidera su fundador, Daniel Felipe
+          Duque Lizarralde, y abrimos camino hacia un equipo multidisciplinario de
           hardware embebido, ecología aplicada y diseño de campo en Colombia.
         </p>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-[#AD703B]/35 bg-[#0B1117]/80 px-4 py-3">
             <span className="block font-mono text-xs font-bold text-[#D4955E] uppercase">
-              01 · Hardware de Campo
+              Hardware de Campo
             </span>
             <span className="mt-0.5 block text-xs text-[#CBD5E1]">
               Nodos autónomos, sensórica de suelo y telemetría resiliente.
@@ -136,15 +136,15 @@ export function TeamPage() {
           </div>
           <div className="rounded-2xl border border-[#10B981]/35 bg-[#0B1117]/80 px-4 py-3">
             <span className="block font-mono text-xs font-bold text-[#34D399] uppercase">
-              02 · Datos &amp; Criterio
+              Datos &amp; Criterio
             </span>
             <span className="mt-0.5 block text-xs text-[#CBD5E1]">
-              Series auditables Local-First e interpretación agronómica clara.
+              Series auditables, que funcionan sin nube, e interpretación agronómica clara.
             </span>
           </div>
           <div className="rounded-2xl border border-[#FACC15]/35 bg-[#0B1117]/80 px-4 py-3">
             <span className="block font-mono text-xs font-bold text-[#FACC15] uppercase">
-              03 · Territorio &amp; Cultura
+              Territorio &amp; Cultura
             </span>
             <span className="mt-0.5 block text-xs text-[#CBD5E1]">
               Documentación visual, conservación altoandina y tejido regional.
@@ -218,8 +218,8 @@ export function TeamPage() {
                 modular en C++17 sobre ESP32 (migración a ESP32-S3 en
                 desarrollo) para la estación{" "}
                 <strong className="text-[#F8FAFC]">TerraBit INTI</strong>,
-                filtrado EMA y modelado VPD (Tetens) en el nodo,
-                arquitectura Local-First en Python (<strong className="text-[#F8FAFC]">Savia</strong>) e
+                suavizado de lecturas y cálculo del déficit de humedad del aire en la propia estación,
+                una plataforma en Python que funciona sin nube (<strong className="text-[#F8FAFC]">Savia</strong>) e
                 interpretación agronómica (<strong className="text-[#F8FAFC]">Mandarín</strong>).
               </p>
               <p>

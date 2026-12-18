@@ -1,6 +1,7 @@
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { Link } from "../common/AppLink";
 import { HUD_METRICS } from "../../data/ecosystem";
+import { SAMPLING } from "../../data/sampling";
 import { useSiteTheme } from "../../hooks/useSiteTheme";
 
 interface HeroSectionProps {
@@ -78,7 +79,7 @@ export function HeroSection(_props: HeroSectionProps) {
                 width={640}
                 height={240}
                 fetchPriority="high"
-                className="-my-6 h-auto w-[min(480px,90vw)] object-contain sm:-my-8 sm:w-[540px]"
+                className="-my-6 h-auto w-[min(560px,94vw)] object-contain sm:-my-9 sm:w-[680px] lg:w-[720px]"
               />
             ) : (
               <img
@@ -87,24 +88,39 @@ export function HeroSection(_props: HeroSectionProps) {
                 width={640}
                 height={240}
                 fetchPriority="high"
-                className="-my-6 h-auto w-[min(480px,90vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-8 sm:w-[540px]"
+                className="-my-6 h-auto w-[min(560px,94vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-9 sm:w-[680px] lg:w-[720px]"
               />
             )}
           </div>
 
-          {/* H1 claro de propuesta de valor (sin fragmentar texto) */}
-          <h1 className="font-display mx-auto mt-3 max-w-3xl text-2xl font-extrabold tracking-tight text-[#F8FAFC] sm:mt-4 sm:text-4xl">
-            Un sensor en tu finca que mide humedad del suelo y clima, y te avisa
-            cuándo actuar
+          {/* H1: lema insignia de la marca (con «Colombia» en los colores del país) */}
+          <h1 className="font-mono mt-3 text-sm font-bold tracking-[0.16em] uppercase sm:mt-4 sm:text-lg">
+            <span className="text-[#FACC15]">Inteligencia Ambiental</span>{" "}
+            <span className="text-[#64748B]" aria-hidden="true">
+              &middot;
+            </span>{" "}
+            <span className="text-[#F8FAFC]">
+              Monitoreo Hecho en{" "}
+              <span className="text-[#FACC15]">Col</span>
+              <span className="text-[#38BDF8]">omb</span>
+              <span className="text-[#F87171]">ia</span>
+            </span>
           </h1>
 
+          {/* Propuesta de valor en lenguaje llano */}
+          <h2 className="font-display mx-auto mt-4 max-w-3xl text-xl font-extrabold tracking-tight text-[#F8FAFC] sm:mt-5 sm:text-3xl">
+            Mide el suelo, la raíz y el aire de tu terreno, y te avisa cuándo
+            actuar
+          </h2>
+
           <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-            Hoy funciona en <strong className="text-[#F8FAFC]">suelo (TerraBit)</strong>;
-            agua y aire vienen después. Diseñado en Colombia para{" "}
+            Hoy funciona <strong className="text-[#F8FAFC]">TerraBit</strong>{" "}
+            (suelo y aire), con una lectura cada {SAMPLING.currentMinutes}{" "}
+            minutos. Yaku (agua) y Wayra (atmósfera) están en diseño. Pensado para{" "}
             <strong className="text-[#F8FAFC]">
-              fincas cafeteras, reservas y proyectos de conservación e investigación
-            </strong>
-            .
+              agricultura, conservación e investigación
+            </strong>{" "}
+            en Colombia: café, huerta, reservas o páramo.
           </p>
 
           {/* 1 CTA Principal + 1 CTA Secundario */}
@@ -122,7 +138,7 @@ export function HeroSection(_props: HeroSectionProps) {
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/20 bg-[#111922]/85 px-6 py-3 font-display text-sm font-semibold tracking-tight text-[#F8FAFC] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-[#FB923C]/70 hover:text-[#FB923C]"
             >
               <PlayCircle className="h-4 w-4 text-[#FB923C]" aria-hidden="true" />
-              <span>Ver cómo funciona</span>
+              <span>Probar el simulador</span>
             </Link>
           </div>
         </div>

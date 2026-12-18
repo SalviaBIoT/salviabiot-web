@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import { Link, NavLink } from "../common/AppLink";
 import { SITE_CONFIG } from "../../data/ecosystem";
 import { getAlternateLangPath, isEnglishPath } from "../../lib/i18nRoutes";
+import { BrandMark } from "../common/BrandMark";
 import { SocialBrandIcon } from "../common/SocialBrandIcon";
 
 interface NavbarProps {
@@ -50,7 +51,7 @@ export function Navbar({
   }, []);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium transition-colors hover:bg-white/[0.05] hover:text-[#F8FAFC] ${
+    `inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-2.5 text-sm font-medium transition-colors hover:bg-white/[0.05] hover:text-[#F8FAFC] ${
       isActive
         ? "bg-[#10B981]/12 font-semibold text-[#34D399]"
         : "text-[#CBD5E1]"
@@ -70,8 +71,16 @@ export function Navbar({
       label: isEn ? "Evidence" : "Evidencia",
     },
     {
+      to: isEn ? "/en/use-cases" : "/casos-de-uso",
+      label: isEn ? "Use cases" : "Casos de uso",
+    },
+    {
       to: isEn ? "/en/pilots" : "/pilotos",
       label: isEn ? "Pilots" : "Pilotos",
+    },
+    {
+      to: "/simulador",
+      label: isEn ? "Simulator (ES)" : "Simulador",
     },
     {
       to: isEn ? "/en/team" : "/equipo",
@@ -80,8 +89,8 @@ export function Navbar({
   ];
 
   const moreLinks = [
-    { to: "/simulador", label: isEn ? "Mandarín Simulator (ES)" : "Simulador Mandarín" },
     { to: isEn ? "/en/docs" : "/docs", label: isEn ? "Docs & Architecture" : "Documentación técnica" },
+    { to: isEn ? "/en/summary" : "/resumen", label: isEn ? "One-page summary (PDF)" : "Resumen de una página (PDF)" },
     { to: "/estado", label: isEn ? "System Status (ES)" : "Estado del sistema" },
   ];
 
@@ -91,32 +100,25 @@ export function Navbar({
         {isEn ? "Skip to main content" : "Saltar al contenido principal"}
       </a>
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
         {/* Marca nítida en Modo Oscuro y Modo Claro */}
         <Link
           to={isEn ? "/en" : "/"}
           className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-md py-0.5 transition-transform duration-200 hover:scale-[1.02]"
           aria-label={isEn ? "SalviaBIoT — Home" : "SalviaBIoT — Inicio"}
         >
-          <img
-            src="/brand/SalviaBIoT_Isotipo_Principal_Oscuro.svg"
-            alt=""
-            width={34}
-            height={34}
-            className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
-            aria-hidden="true"
+          <BrandMark
+            name="wordmark-compact"
+            mode="informative"
+            alt="SalviaBIoT"
+            width={800}
+            height={328}
+            className="h-11 w-auto object-contain sm:h-12"
           />
-          <span
-            className={`font-display text-lg font-extrabold tracking-tight sm:text-xl ${
-              theme === "light" ? "text-[#0F172A]" : "text-[#F8FAFC]"
-            }`}
-          >
-            Salvia<span className="text-[#10B981]">BIoT</span>
-          </span>
         </Link>
 
         {/* Navegación Desktop limpia (5 enlaces + Más) */}
-        <nav aria-label={isEn ? "Primary" : "Principal"} className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={isEn ? "Primary" : "Principal"} className="hidden items-center gap-0.5 xl:flex">
           <ul className="flex items-center gap-1">
             {primaryLinks.map((item) => (
               <li key={item.to}>
@@ -201,10 +203,19 @@ export function Navbar({
 
         {/* Acciones Derecha: Idioma + Tema + CTA Principal */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenPlatformGateway}
+            className="hidden min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-[#111922] px-3.5 font-display text-xs font-semibold tracking-tight text-[#F8FAFC] transition-colors hover:border-[#34D399]/60 hover:text-[#34D399] 2xl:inline-flex"
+          >
+            <span>{isEn ? "Platform" : "Plataforma"}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+
           <Link
             to={altLangPath}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/15 bg-[#111922] px-2.5 font-mono text-xs font-bold text-[#CBD5E1] transition-colors hover:border-[#34D399]/60 hover:text-[#34D399]"
-            aria-label={isEn ? "Cambiar a Español" : "Switch to English"}
+            aria-label={isEn ? "Cambiar a español" : "Cambiar a inglés (English)"}
           >
             {isEn ? "ES" : "EN"}
           </Link>
@@ -245,7 +256,7 @@ export function Navbar({
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-[#111922] text-[#F8FAFC] transition-colors hover:border-[#10B981]/60 lg:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-[#111922] text-[#F8FAFC] transition-colors hover:border-[#10B981]/60 xl:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -261,7 +272,7 @@ export function Navbar({
         <nav
           id="mobile-nav"
           aria-label={isEn ? "Mobile" : "Móvil"}
-          className="border-t border-white/[0.08] bg-[#111922] px-4 py-4 lg:hidden"
+          className="border-t border-white/[0.08] bg-[#111922] px-4 py-4 xl:hidden"
         >
           <ul className="flex flex-col gap-1 text-sm font-medium text-[#CBD5E1]">
             <li>
@@ -305,6 +316,25 @@ export function Navbar({
               <span>{isEn ? "Pilot Platform" : "Plataforma Piloto"}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </button>
+
+            <p className="mt-4 px-1 font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
+              {isEn ? "Channels" : "Redes oficiales"}
+            </p>
+            <div className="mt-2 grid grid-cols-6 gap-1.5">
+              {SITE_CONFIG.socials.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                  className="flex min-h-[44px] items-center justify-center rounded-lg border border-white/[0.1] text-[#94A3B8] transition-colors hover:border-white/25 hover:text-[#F8FAFC]"
+                >
+                  <SocialBrandIcon id={social.id} className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
           </div>
         </nav>
       )}
