@@ -50,41 +50,56 @@ export function Navbar({
     };
   }, []);
 
-  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-2.5 text-sm font-medium transition-colors hover:bg-white/[0.05] hover:text-[#F8FAFC] ${
-      isActive
-        ? "bg-[#10B981]/12 font-semibold text-[#34D399]"
-        : "text-[#CBD5E1]"
-    }`;
+  const navLinkClass = (activeColor: string, restingClass: string) =>
+    ({ isActive }: { isActive: boolean }) =>
+      `inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-2.5 text-sm font-medium transition-colors hover:bg-white/[0.05] ${
+        isActive
+          ? `bg-white/[0.07] font-semibold ${activeColor}`
+          : restingClass
+      }`;
 
   const primaryLinks = [
     {
       to: isEn ? "/en/intelligence" : "/inteligencia",
       label: isEn ? "How it works" : "Cómo funciona",
+      activeColor: "text-[#34D399]",
+      restingClass: "nav-tint-savia text-[#6EE7B7]/85 hover:text-[#34D399]",
     },
     {
       to: isEn ? "/en/stations" : "/estaciones",
       label: isEn ? "Stations" : "Estaciones",
+      activeColor: "text-[#D4955E]",
+      restingClass: "nav-tint-earth text-[#E5B88E]/85 hover:text-[#D4955E]",
     },
     {
       to: isEn ? "/en/evidence" : "/evidencia",
       label: isEn ? "Evidence" : "Evidencia",
+      activeColor: "text-[#38BDF8]",
+      restingClass: "nav-tint-yaku text-[#7DD3FC]/85 hover:text-[#38BDF8]",
     },
     {
       to: isEn ? "/en/use-cases" : "/casos-de-uso",
       label: isEn ? "Use cases" : "Casos de uso",
+      activeColor: "text-[#FACC15]",
+      restingClass: "nav-tint-docs text-[#FDE68A]/85 hover:text-[#FACC15]",
     },
     {
       to: isEn ? "/en/pilots" : "/pilotos",
       label: isEn ? "Pilots" : "Pilotos",
+      activeColor: "text-[#4ADE80]",
+      restingClass: "nav-tint-pilots text-[#86EFAC]/85 hover:text-[#4ADE80]",
     },
     {
       to: "/simulador",
       label: isEn ? "Simulator (ES)" : "Simulador",
+      activeColor: "text-[#FB923C]",
+      restingClass: "nav-tint-mandarin text-[#FDBA74]/85 hover:text-[#FB923C]",
     },
     {
       to: isEn ? "/en/team" : "/equipo",
       label: isEn ? "Team" : "Equipo",
+      activeColor: "text-[#34D399]",
+      restingClass: "nav-tint-savia text-[#CBD5E1] hover:text-[#34D399]",
     },
   ];
 
@@ -122,7 +137,10 @@ export function Navbar({
           <ul className="flex items-center gap-1">
             {primaryLinks.map((item) => (
               <li key={item.to}>
-                <NavLink to={item.to} className={navLinkClass}>
+                <NavLink
+                  to={item.to}
+                  className={navLinkClass(item.activeColor, item.restingClass)}
+                >
                   {item.label}
                 </NavLink>
               </li>
@@ -134,8 +152,8 @@ export function Navbar({
                 aria-expanded={moreOpen}
                 aria-haspopup="true"
                 onClick={() => setMoreOpen((prev) => !prev)}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-white/[0.05] ${
-                  moreOpen ? "bg-white/[0.06] text-[#34D399]" : "text-[#CBD5E1] hover:text-[#F8FAFC]"
+                className={`nav-tint-mandarin inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-white/[0.05] ${
+                  moreOpen ? "bg-white/[0.07] text-[#FB923C]" : "text-[#FDBA74]/85 hover:text-[#FB923C]"
                 }`}
               >
                 <span>{isEn ? "More" : "Más"}</span>
@@ -175,10 +193,10 @@ export function Navbar({
                   </ul>
 
                   <div className="mt-2 border-t border-white/[0.08] pt-2">
-                    <p className="px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
-                      {isEn ? "Channels" : "Redes oficiales"}
+                    <p className="px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#10B981] uppercase">
+                      {isEn ? "// Official Channels" : "// Redes Oficiales"}
                     </p>
-                    <div className="grid grid-cols-3 gap-1 px-1 pb-1">
+                    <div className="grid grid-cols-2 gap-1.5 px-1 pb-1">
                       {SITE_CONFIG.socials.map((social) => (
                         <a
                           key={social.id}
@@ -186,11 +204,30 @@ export function Navbar({
                           target="_blank"
                           rel="noreferrer"
                           onClick={() => setMoreOpen(false)}
-                          aria-label={social.label}
-                          title={social.label}
-                          className="flex min-h-[40px] items-center justify-center rounded-lg border border-white/[0.08] text-[#94A3B8] transition-colors hover:border-white/25 hover:text-[#F8FAFC]"
+                          aria-label={`${social.label} (${social.handle})`}
+                          className="group flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-xs transition-all hover:bg-white/[0.06]"
+                          style={{ borderColor: `${social.brandHex}40` }}
                         >
-                          <SocialBrandIcon id={social.id} className="h-4 w-4" />
+                          <span className="flex min-w-0 items-center gap-2">
+                            <span
+                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border"
+                              style={{
+                                backgroundColor: `${social.brandHex}22`,
+                                borderColor: `${social.brandHex}55`,
+                                color: social.brandBrightHex,
+                              }}
+                            >
+                              <SocialBrandIcon id={social.id} className="h-3.5 w-3.5" />
+                            </span>
+                            <span className="truncate font-semibold text-[#F8FAFC]">
+                              {social.label}
+                            </span>
+                          </span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 shrink-0"
+                            style={{ color: social.brandBrightHex }}
+                            aria-hidden="true"
+                          />
                         </a>
                       ))}
                     </div>

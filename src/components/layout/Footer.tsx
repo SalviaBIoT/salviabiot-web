@@ -296,14 +296,26 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${social.label} oficial de SalviaBIoT (${social.handle})`}
-                className="group relative flex min-h-[82px] flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111922]/80 p-3.5 transition-all hover:-translate-y-1 hover:border-white/25"
+                className="group relative flex min-h-[82px] flex-col justify-between overflow-hidden rounded-2xl border bg-[#111922]/80 p-3.5 transition-all hover:-translate-y-1"
+                style={{
+                  borderColor: `${social.brandHex}45`,
+                  boxShadow: `inset 0 2px 0 ${social.brandHex}, 0 8px 20px rgba(0,0,0,0.28)`,
+                }}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="social-icon-box flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#CBD5E1] transition-colors group-hover:text-[#F8FAFC]">
+                  <span
+                    className="social-icon-box flex h-8 w-8 items-center justify-center rounded-lg border"
+                    style={{
+                      backgroundColor: `${social.brandHex}24`,
+                      borderColor: `${social.brandHex}60`,
+                      color: social.brandBrightHex,
+                    }}
+                  >
                     <SocialBrandIcon id={social.id} className="h-4 w-4" />
                   </span>
                   <ArrowUpRight
-                    className="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#34D399]"
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    style={{ color: social.brandBrightHex }}
                     aria-hidden="true"
                   />
                 </div>

@@ -120,6 +120,24 @@
     opacity 0.22s ease;
 }
 
+@keyframes intro-shockwave {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  65% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(12);
+  }
+}
+
+.intro-pulse-ring {
+  animation: intro-shockwave 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 /* Control explícito de pausa accesible (WCAG 2.2.2) */
 [data-motion="paused"] .agent-ring-outer,
 [data-motion="paused"] .agent-ring-inner,
@@ -182,12 +200,13 @@ html.intro-pending {
 .intro-overlay-bg {
   position: absolute;
   inset: 0;
-  background: #0b1117;
+  background: rgba(11, 17, 23, 0.62);
+  backdrop-filter: blur(1.5px);
   transition: opacity 0.9s ease;
 }
 
 html[data-theme="light"] .intro-overlay-bg {
-  background: #e4e9f0;
+  background: rgba(228, 233, 240, 0.62);
 }
 
 .intro-overlay[data-phase="travelling"] {

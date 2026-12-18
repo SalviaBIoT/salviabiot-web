@@ -143,8 +143,23 @@ export function GridPulseCanvas({ theme, motionPaused }: GridPulseCanvasProps) {
       }
     };
 
+    const handleIntroPulse = () => {
+      pulses.push({
+        startTime: performance.now(),
+        speed: 0.72,
+        amp: 1.65,
+        sigma: 96,
+        maxRadius: Math.hypot(width, height) * 0.85,
+        originX: width / 2,
+        originY: height / 2,
+        scrollAtStart: window.scrollY,
+      });
+      if (pulses.length > 5) pulses.shift();
+    };
+
     resize();
     window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("salviabiot:intro-pulse", handleIntroPulse);
     document.addEventListener("pointerover", handlePointerOver, { passive: true });
     document.addEventListener("focusin", handleFocusIn, { passive: true });
 
@@ -219,6 +234,7 @@ export function GridPulseCanvas({ theme, motionPaused }: GridPulseCanvasProps) {
       window.clearInterval(intervalId);
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("salviabiot:intro-pulse", handleIntroPulse);
       document.removeEventListener("pointerover", handlePointerOver);
       document.removeEventListener("focusin", handleFocusIn);
     };
