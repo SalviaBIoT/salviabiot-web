@@ -96,19 +96,55 @@ export function PilotsPage({ onOpenPlatformGateway }: PilotsPageProps) {
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#94A3B8] sm:text-base">
           Completa solo los datos que apliquen a tu predio, reserva o
-          institución. Savia arma tu ficha de proyecto y la envía directo a
-          nuestro equipo sin salir de la web.
+          institución. Arma tu ficha de proyecto y envíala directo a nuestro
+          equipo sin salir de la web.
         </p>
+
+        {/* 3 respuestas rápidas visibles sin abrir FAQ + acceso directo al formulario */}
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/80 p-3.5 text-xs">
+            <p className="font-mono font-bold text-[#34D399]">¿Cuánto cuesta?</p>
+            <p className="mt-1 text-[#CBD5E1]">
+              Finca Zero es sin costo (préstamo del equipo). Otros proyectos se
+              cotizan tras un diagnóstico.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/80 p-3.5 text-xs">
+            <p className="font-mono font-bold text-[#FACC15]">¿Qué necesito?</p>
+            <p className="mt-1 text-[#CBD5E1]">
+              Estar cerca de Pereira (para Finca Zero) y contar con punto de 5 V
+              (Wi-Fi o tarjeta SD).
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/80 p-3.5 text-xs">
+            <p className="font-mono font-bold text-[#38BDF8]">¿Qué pasa después?</p>
+            <p className="mt-1 text-[#CBD5E1]">
+              Recibes un radicado inmediato y nuestro equipo te contacta para
+              agendar visita técnica.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5">
+          <a
+            href="#brief-builder"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#10B981] px-5 py-2.5 font-display text-xs font-bold text-[#04130D] transition-colors hover:bg-[#34D399]"
+          >
+            <span>Ir directo al formulario</span>
+          </a>
+        </div>
       </div>
 
       <CommercialOfferSection />
 
-      <BriefBuilderSection
-        key={`${tipoParam}-${estacionParam}-${nodoParam}`}
-        initialProjectType={tipoParam}
-        initialDomains={initialDomains}
-        initialNotes={initialNotes}
-      />
+      <div id="brief-builder" className="scroll-mt-24">
+        <BriefBuilderSection
+          key={`${tipoParam}-${estacionParam}-${nodoParam}`}
+          initialProjectType={tipoParam}
+          initialDomains={initialDomains}
+          initialNotes={initialNotes}
+        />
+      </div>
 
       <PlatformGateway onOpenPlatformGateway={onOpenPlatformGateway} />
     </div>

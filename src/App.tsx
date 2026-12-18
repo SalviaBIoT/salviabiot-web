@@ -8,7 +8,6 @@ const StationDetailPage = lazy(() => import("./pages/StationDetailPage"));
 const AIPage = lazy(() => import("./pages/AIPage"));
 const SimulatorPage = lazy(() => import("./pages/SimulatorPage"));
 const EvidencePage = lazy(() => import("./pages/EvidencePage"));
-const ManifestoPage = lazy(() => import("./pages/ManifestoPage"));
 const PilotsPage = lazy(() => import("./pages/PilotsPage"));
 const DocsPage = lazy(() => import("./pages/DocsPage"));
 const TeamPage = lazy(() => import("./pages/TeamPage"));
@@ -105,7 +104,7 @@ export function App() {
             }
           />
           <Route path="/evidencia" element={<EvidencePage />} />
-          <Route path="/manifiesto" element={<ManifestoPage />} />
+          <Route path="/manifiesto" element={<Navigate to="/equipo/" replace />} />
           <Route
             path="/pilotos"
             element={<PilotsPage onOpenPlatformGateway={openPlatform} />}

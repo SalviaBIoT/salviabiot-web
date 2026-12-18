@@ -10,6 +10,7 @@
 } from "lucide-react";
 import { Link } from "../components/common/AppLink";
 import { SocialBrandIcon, type SocialId } from "../components/common/SocialBrandIcon";
+import { ManifestoSection } from "../components/sections/ManifestoSection";
 import { SITE_CONFIG } from "../data/ecosystem";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useSiteTheme } from "../hooks/useSiteTheme";
@@ -445,6 +446,8 @@ export function TeamPage() {
           </Link>
         </div>
       </section>
+
+      <ManifestoSection />
     </div>
   );
 }

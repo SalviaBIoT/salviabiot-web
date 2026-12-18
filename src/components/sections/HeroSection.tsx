@@ -1,18 +1,19 @@
-import { ArrowRight, Cpu, Sparkles } from "lucide-react";
+import { ArrowRight, PlayCircle } from "lucide-react";
 import { Link } from "../common/AppLink";
 import { HUD_METRICS } from "../../data/ecosystem";
 import { useSiteTheme } from "../../hooks/useSiteTheme";
 
 interface HeroSectionProps {
-  onOpenPlatformGateway: () => void;
+  onOpenPlatformGateway?: () => void;
 }
 
-export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
+export function HeroSection(_props: HeroSectionProps) {
   const theme = useSiteTheme();
+
   return (
     <section id="top" className="relative w-full overflow-hidden pb-10">
-      {/* Portada Atmosférica Full-Bleed compactada para que el HUD respire cerca del pliegue */}
-      <div className="relative flex min-h-[460px] flex-col justify-center overflow-hidden px-4 pt-5 pb-10 sm:min-h-[500px] sm:px-6 sm:pt-6 sm:pb-12">
+      {/* Portada Atmosférica Full-Bleed limpia para comprensión en 5 segundos */}
+      <div className="relative flex min-h-[440px] flex-col justify-center overflow-hidden px-4 pt-6 pb-8 sm:min-h-[480px] sm:px-6 sm:pt-8 sm:pb-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -31,126 +32,103 @@ export function HeroSection({ onOpenPlatformGateway }: HeroSectionProps) {
             />
             <img
               src="/brand/SalviaBIoT_Login_Hero_1024x1024.jpg"
-              alt="Representación visual de estación ambiental SalviaBIoT en ecosistema andino"
+              alt="Estación ambiental SalviaBIoT en ecosistema andino"
               width={1024}
               height={1024}
               fetchPriority="high"
-              className="hero-ambient-photo h-full w-full scale-105 object-cover object-center opacity-48 blur-[3px]"
+              className="hero-ambient-photo h-full w-full scale-105 object-cover object-center opacity-40 blur-[3px]"
             />
           </picture>
         </div>
 
-        {/* Transición suave lateral y central hacia el lienzo activo */}
         <div
           aria-hidden="true"
           className="hero-ambient-veil pointer-events-none absolute inset-0"
         />
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          {/* Píldora superior de estado real (elevada y con jerarquía cromática clara) */}
-          <div className="hero-status-pill mb-3 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0B1117]/80 px-4 py-1.5 font-mono text-xs font-medium tracking-[0.08em] text-[#F8FAFC] backdrop-blur-md sm:mb-4 sm:gap-2.5 sm:px-5">
+          {/* Píldora superior de estado humano y atemporal */}
+          <div className="hero-status-pill mb-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0B1117]/80 px-4 py-1.5 font-mono text-xs font-medium tracking-[0.06em] text-[#F8FAFC] backdrop-blur-md sm:px-5">
             <span
               className="pulse-dot-live inline-block h-2.5 w-2.5 shrink-0 rounded-full"
               aria-hidden="true"
             />
-            <span className="hero-status-label whitespace-nowrap font-bold tracking-[0.12em] text-[#34D399] uppercase">
-              Piloto en preparación
+            <span className="hero-status-label font-bold text-[#34D399]">
+              Probado en campo (4 campañas)
             </span>
-            <span className="whitespace-nowrap text-[#64748B]" aria-hidden="true">
+            <span className="text-[#64748B]" aria-hidden="true">
               ·
             </span>
-            <span className="whitespace-nowrap text-[#CBD5E1]">
-              Último dataset:{" "}
-              <strong className="hero-status-date font-bold text-[#FACC15]">
-                15 Nov 2026
-              </strong>
+            <span className="text-[#CBD5E1]">Plataforma en prototipo</span>
+            <span className="text-[#64748B]" aria-hidden="true">
+              ·
             </span>
+            <span className="text-[#FACC15]">Cupos Finca Zero abiertos</span>
           </div>
 
-          {/* Wordmark Principal (protagonista, cercano a la píldora superior) */}
-          <div data-hero-logo className="hero-logo-anchor mx-auto my-1 flex justify-center sm:my-2">
+          {/* Wordmark Principal */}
+          <div
+            data-hero-logo
+            className="hero-logo-anchor mx-auto my-1 flex justify-center sm:my-2"
+          >
             {theme === "light" ? (
               <img
                 src="/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
                 alt="SalviaBIoT"
-                width={720}
-                height={270}
+                width={640}
+                height={240}
                 fetchPriority="high"
-                className="-my-7 h-auto w-[min(600px,94vw)] object-contain sm:-my-9 sm:w-[680px] lg:w-[740px]"
+                className="-my-6 h-auto w-[min(480px,90vw)] object-contain sm:-my-8 sm:w-[540px]"
               />
             ) : (
               <img
                 src="/brand/SalviaBIoT_Wordmark_Principal_Oscuro_Transparente.png"
                 alt="SalviaBIoT"
-                width={720}
-                height={270}
+                width={640}
+                height={240}
                 fetchPriority="high"
-                className="-my-7 h-auto w-[min(600px,94vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-9 sm:w-[680px] lg:w-[740px]"
+                className="-my-6 h-auto w-[min(480px,90vw)] object-contain drop-shadow-[0_8px_28px_rgba(11,17,23,0.8)] sm:-my-8 sm:w-[540px]"
               />
             )}
           </div>
 
-          {/* Único H1 de la Home: Identidad Ambiental (sin repetir el lema del wordmark) */}
-          <h1 className="font-mono mt-3 text-sm font-bold tracking-[0.16em] uppercase sm:mt-4 sm:text-base">
-            <span className="text-[#FACC15]">Inteligencia Ambiental</span>{" "}
-            <span className="text-[#64748B]" aria-hidden="true">
-              &middot;
-            </span>{" "}
-            <span className="text-[#F8FAFC]">
-              Monitoreo Hecho en{" "}
-              <span className="text-[#FACC15]">Col</span>
-              <span className="text-[#38BDF8]">omb</span>
-              <span className="text-[#F87171]">ia</span>
-            </span>
+          {/* H1 claro de propuesta de valor (sin fragmentar texto) */}
+          <h1 className="font-display mx-auto mt-3 max-w-3xl text-2xl font-extrabold tracking-tight text-[#F8FAFC] sm:mt-4 sm:text-4xl">
+            Un sensor en tu finca que mide humedad del suelo y clima, y te avisa
+            cuándo actuar
           </h1>
 
-          <p className="mx-auto mt-3.5 max-w-3xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
-            Monitoreo ambiental de precisión en suelo, agua y microclima.
-            <br className="hidden sm:inline" /> Datos en tus manos y alertas
-            claras en campo.
+          <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+            Hoy funciona en <strong className="text-[#F8FAFC]">suelo (TerraBit)</strong>;
+            agua y aire vienen después. Diseñado en Colombia para{" "}
+            <strong className="text-[#F8FAFC]">
+              fincas cafeteras, reservas y proyectos de conservación e investigación
+            </strong>
+            .
           </p>
 
-          {/* CTA Primario: Simulador Mandarín + Secundario: Pilotos */}
+          {/* 1 CTA Principal + 1 CTA Secundario */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              to="/simulador"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#F97316]/60 bg-[#111922]/85 px-7 py-3 font-display text-sm font-bold tracking-tight text-[#F8FAFC] shadow-[0_12px_32px_rgba(249,115,22,0.18)] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-[#FB923C] hover:bg-[#F97316]/15"
-            >
-              <Sparkles className="h-4 w-4 text-[#FB923C]" aria-hidden="true" />
-              <span>
-                Probar asistente <span className="text-[#FB923C]">Mandarín</span>
-              </span>
-            </Link>
-
             <Link
               to="/pilotos"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#10B981] px-7 py-3 font-display text-sm font-bold tracking-tight text-[#04130D] shadow-[0_12px_32px_rgba(16,185,129,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#34D399]"
             >
-              <span>Solicitar piloto Finca Zero</span>
+              <span>Quiero un piloto en mi finca</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5">
             <Link
-              to="/estaciones"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#FACC15]/25 bg-[#111922]/60 px-4 py-1.5 font-mono text-xs text-[#FACC15] transition-colors hover:border-[#34D399]/60 hover:bg-[#10B981]/10 hover:text-[#34D399]"
+              to="/simulador"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/20 bg-[#111922]/85 px-6 py-3 font-display text-sm font-semibold tracking-tight text-[#F8FAFC] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-[#FB923C]/70 hover:text-[#FB923C]"
             >
-              <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Explorar estaciones (TRB &middot; YKU &middot; WYR &middot; APU)</span>
+              <PlayCircle className="h-4 w-4 text-[#FB923C]" aria-hidden="true" />
+              <span>Ver cómo funciona</span>
             </Link>
-            <button
-              type="button"
-              onClick={onOpenPlatformGateway}
-              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-white/15 bg-[#111922]/60 px-4 py-1.5 font-mono text-xs text-[#CBD5E1] drop-shadow-[0_1px_6px_rgba(11,17,23,0.9)] transition-colors hover:border-[#34D399]/60 hover:bg-[#10B981]/10 hover:text-[#34D399]"
-            >
-              Acceso a Plataforma Piloto &rarr;
-            </button>
           </div>
         </div>
       </div>
 
-      {/* Barra HUD Compacta */}
+      {/* Barra HUD Compacta en lenguaje llano */}
       <div className="relative z-10 mx-auto mt-2 max-w-6xl px-4 sm:mt-4 sm:px-6">
         <div className="hero-hud-grid grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.48)] sm:grid-cols-4">
           {HUD_METRICS.map((metric) => (

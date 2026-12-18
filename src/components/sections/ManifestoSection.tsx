@@ -13,7 +13,7 @@ export function ManifestoSection() {
   return (
     <section id="manifiesto" className="scroll-reveal scroll-mt-24 py-12">
       <SectionHeader
-        code="// 05"
+        code="// PROPÓSITO Y DATOS"
         title="Soberanía del Dato & Manifiesto"
         subtitle="Reciprocidad tecnológica: datos ambientales libres de opacidad y al servicio del territorio."
         accent="earth"

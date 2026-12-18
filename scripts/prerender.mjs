@@ -146,12 +146,6 @@ const ROUTES = [
       "4 despliegues reales en campo (3.273 muestras y 532,33 h acumuladas, incluyendo CAMPO-004 de 97,14 h), transparencia forense y CSV bajo CC BY 4.0.",
   },
   {
-    path: "/manifiesto",
-    title: "Evidencia CAMPO-004, Territorio & Manifiesto | SalviaBIoT",
-    description:
-      "Serie real CAMPO-004 (97,14 h, 1.144 muestras, 0 errores), convocatoria Finca Zero y principios de Soberanía del Dato.",
-  },
-  {
     path: "/pilotos",
     title: "Solicitar Piloto, Finca Zero & Alianzas | SalviaBIoT",
     description:

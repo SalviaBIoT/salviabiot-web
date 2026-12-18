@@ -73,9 +73,9 @@ export function EcosystemOverview() {
   return (
     <section id="ecosistema" className="scroll-reveal scroll-mt-24 py-12">
       <SectionHeader
-        code="// 01"
-        title="Arquitectura del Ecosistema"
-        subtitle="Tres capas integradas: percepción en campo, memoria ambiental y decisiones claras."
+        code="// CÓMO FUNCIONA"
+        title="Del suelo a una decisión clara, en 3 pasos"
+        subtitle="TerraBit mide en campo, Savia guarda y ordena tus datos, y Mandarín divide cada diagnóstico en gajos (como una mandarina): agua, clima, energía y qué hacer."
       />
 
       <div className="grid gap-5 md:grid-cols-3">

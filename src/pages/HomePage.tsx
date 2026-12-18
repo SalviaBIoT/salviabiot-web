@@ -86,6 +86,21 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
       <HeroSection onOpenPlatformGateway={onOpenPlatformGateway} />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* El problema (1 párrafo claro antes de la solución) */}
+        <section className="scroll-reveal pt-6 pb-4">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#111922]/75 px-6 py-5 sm:px-8">
+            <p className="font-mono text-xs font-bold tracking-[0.14em] text-[#34D399] uppercase">
+              El problema
+            </p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+              Hoy muchas decisiones en finca o reserva —cuándo regar, si hubo estrés
+              hídrico o cómo cambió el microclima— se toman a ojo o cuando el daño ya
+              se ve en la planta. SalviaBIoT convierte lecturas reales del suelo y el
+              aire en avisos simples antes de que sea tarde.
+            </p>
+          </div>
+        </section>
+
         <EcosystemOverview />
         <StationsCompactStrip />
         <FieldEvidenceSection compact />

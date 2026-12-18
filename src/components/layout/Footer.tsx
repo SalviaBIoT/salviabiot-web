@@ -62,8 +62,9 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                     href={`mailto:${SITE_CONFIG.emails.founder}`}
                     className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
                   >
-                    <Mail className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#10B981]" aria-hidden="true" />
                     <span>{SITE_CONFIG.emails.founder}</span>
+                    <span className="text-[#64748B]">({isEn ? "Founder" : "Fundador"})</span>
                   </a>
                 </li>
                 <li>
@@ -71,8 +72,9 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                     href={`mailto:${SITE_CONFIG.emails.partnerships}`}
                     className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
                   >
-                    <Mail className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
                     <span>{SITE_CONFIG.emails.partnerships}</span>
+                    <span className="text-[#64748B]">({isEn ? "Pilots" : "Pilotos"})</span>
                   </a>
                 </li>
                 <li>
@@ -80,8 +82,9 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                     href={`mailto:${SITE_CONFIG.emails.system}`}
                     className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F8FAFC]"
                   >
-                    <Mail className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#F97316]" aria-hidden="true" />
                     <span>{SITE_CONFIG.emails.system}</span>
+                    <span className="text-[#64748B]">({isEn ? "System" : "Sistema"})</span>
                   </a>
                 </li>
               </ul>
@@ -132,10 +135,10 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
               </li>
               <li>
                 <Link
-                  to="/manifiesto"
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#38BDF8]"
+                  to={isEn ? "/en/team" : "/equipo"}
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F8FAFC]"
                 >
-                  {isEn ? "Manifesto & Data · ES" : "Manifiesto & Datos"}
+                  {isEn ? "Team, Manifesto & UTP" : "Equipo, Manifiesto & UTP"}
                 </Link>
               </li>
               <li>
@@ -152,14 +155,6 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                   className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#FACC15]"
                 >
                   {isEn ? "Docs & Architecture" : "Docs & Arquitectura"}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to={isEn ? "/en/team" : "/equipo"}
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F8FAFC]"
-                >
-                  {isEn ? "Team & UTP Boundary" : "Equipo & Frontera UTP"}
                 </Link>
               </li>
               <li>
@@ -301,26 +296,14 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${social.label} oficial de SalviaBIoT (${social.handle})`}
-                className="group relative flex min-h-[82px] flex-col justify-between overflow-hidden rounded-2xl border bg-[#111922]/80 p-3.5 transition-all hover:-translate-y-1"
-                style={{
-                  borderColor: `${social.brandHex}45`,
-                  boxShadow: `inset 0 2px 0 ${social.brandHex}, 0 8px 20px rgba(0,0,0,0.28)`,
-                }}
+                className="group relative flex min-h-[82px] flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111922]/80 p-3.5 transition-all hover:-translate-y-1 hover:border-white/25"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="social-icon-box flex h-8 w-8 items-center justify-center rounded-lg border"
-                    style={{
-                      backgroundColor: `${social.brandHex}24`,
-                      borderColor: `${social.brandHex}60`,
-                      color: social.brandBrightHex,
-                    }}
-                  >
+                  <span className="social-icon-box flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#CBD5E1] transition-colors group-hover:text-[#F8FAFC]">
                     <SocialBrandIcon id={social.id} className="h-4 w-4" />
                   </span>
                   <ArrowUpRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    style={{ color: social.brandBrightHex }}
+                    className="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#34D399]"
                     aria-hidden="true"
                   />
                 </div>

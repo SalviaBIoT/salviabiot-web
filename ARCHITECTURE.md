@@ -2,9 +2,9 @@
 
 > **Alcance exclusivo Web:** Mapa vivo de 1 página del portal `https://salviabiot.com`. **Obligatorio actualizar la Bitácora al cerrar cada sprint web.** Las arquitecturas de Estaciones (`SalviaBIoT_Core/ARCHITECTURE.md`) y Plataforma (`SalviaBIoT_Platform/ARCHITECTURE.md`) viven separadas en sus propios repositorios.
 
-## 1. Mapa de Rutas (25 SSG + 1 Serverless API)
+## 1. Mapa de Rutas (24 SSG + 1 Serverless API)
 
-Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (16 ES + 9 EN) y verificadas por [scripts/check-quality.mjs](scripts/check-quality.mjs):
+Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (15 ES + 9 EN) y verificadas por [scripts/check-quality.mjs](scripts/check-quality.mjs):
 
 | Grupo | Rutas | Controlador Principal |
 | :--- | :--- | :--- |
@@ -45,6 +45,8 @@ Prerenderizadas en build por [scripts/prerender.mjs](scripts/prerender.mjs) (16 
 - **Bloque F (Capas Hardware/Software):** Variantes `_Claro.svg` y `_Oscuro.svg` para `INTI`, `CHASKI`, `MAYU` y `KUNTUR` en `public/brand/layers/`.
 
 ## 5. Bitácora de Sprints
+
+- **Reforma Narrativa, Intro Isotipo & Claridad (2026-12-18):** Implementada animación de apertura del isotipo (`IsotipoIntroOverlay.tsx`, basada en `SalviaBIoT_Suite_Animada_v5.html` comprimida a ~2.2 s, 1x por sesión vía `sessionStorage`, con soporte `prefers-reduced-motion` y botón Saltar). Corregido contraste del logo en `Navbar` para Modo Campo (claro) usando el isotipo SVG + wordmark tipográfico; simplificado `Navbar` a 5 enlaces + `Más` + CTA `Solicitar piloto`; depurados los bordes sociales del `Footer` conservando los 3 correos oficiales. Reescrito `HeroSection`, `HUD_METRICS`, `HomePage` (añadido bloque *El problema*), `EcosystemOverview` (explicación de *gajos*), `StationsCompactStrip` (protagonismo de TerraBit frente a módulos en diseño) y `FieldEvidenceSection` (enlace a `/estado`). Ocultadas tarjetas vacías de galería e InBeersa en `/evidencia`; añadidas respuestas rápidas y ancla directa al formulario en `/pilotos`; integrado `/manifiesto` en `/equipo` con redirección `301` (`public/_redirects`). `npm run gate` en verde (38/38 tests, 24 rutas SSG).
 
 - **Puente de Telemetría Operativa (2026-12-17):** Añadido contrato único `public/data/telemetry-summary.json` (respaldo estático validado `532,33 h` / `3.273` muestras / `4` campañas) y Pages Function `GET`/`POST /api/telemetry-summary` ([api/telemetry-summary.js](api/telemetry-summary.js) · [functions/api/telemetry-summary.js](functions/api/telemetry-summary.js)) con autenticación Bearer (`TELEMETRY_SYNC_TOKEN`), aislamiento estricto de ámbito (`salviabiot`), almacenamiento en Upstash KV y fallback automático al JSON estático.
 

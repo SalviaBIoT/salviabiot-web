@@ -17,7 +17,7 @@ export function FieldEvidenceSection({
   return (
     <section id="evidencia-campo" className="scroll-reveal py-10">
       <SectionHeader
-        code={compact ? "// 03" : "// VALIDACIÓN EN TERRITORIO"}
+        code={compact ? "// EVIDENCIA EN CAMPO" : "// VALIDACIÓN EN TERRITORIO"}
         title="Evidencia Real en Campo"
         subtitle="Ingeniería probada fuera del escritorio: registros continuos, calibración física y despliegue en Eje Cafetero."
         accent="emerald"
@@ -38,13 +38,21 @@ export function FieldEvidenceSection({
                 </span>
               </div>
 
-              <Link
-                to="/evidencia"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#10B981]/40 bg-[#10B981]/12 px-4 py-2 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/20"
-              >
-                <span>Ver datos y fallos</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  to="/estado"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 bg-[#0B1117]/80 px-4 py-2 font-mono text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#34D399]/60 hover:text-[#34D399]"
+                >
+                  <span>Estado del sistema</span>
+                </Link>
+                <Link
+                  to="/evidencia"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#10B981]/40 bg-[#10B981]/12 px-4 py-2 font-mono text-xs font-bold text-[#34D399] transition-colors hover:bg-[#10B981]/20"
+                >
+                  <span>Ver datos y fallos</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
             <h3 className="font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
@@ -68,7 +76,7 @@ export function FieldEvidenceSection({
                   CONTINUIDAD DE REGISTRO
                 </p>
                 <p className="tabular-nums mt-1 font-mono text-xl font-extrabold text-[#FACC15] sm:text-2xl">
-                  99,6 % en CAMPO-004
+                  99,6 % <span className="whitespace-nowrap">en CAMPO-004</span>
                 </p>
                 <p className="mt-1 text-xs text-[#CBD5E1]">
                   1.144 / 1.148 ciclos registrados + respaldo MicroSD

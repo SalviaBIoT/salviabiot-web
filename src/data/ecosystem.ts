@@ -112,30 +112,30 @@ export const SITE_CONFIG = {
 export const HUD_METRICS = [
   {
     id: "campo",
-    label: "EVIDENCIA EN CAMPO",
-    value: "532,33 h · 3.273",
-    unit: "Muestras reales · 4 despliegues validados",
+    label: "PRUEBAS EN CAMPO",
+    value: "22 días · 4 pruebas",
+    unit: "532,33 h de lecturas reales en Pereira",
     accent: "text-[#34D399]",
   },
   {
     id: "base",
-    label: "ARQUITECTURA MODULAR",
-    value: "1 Base · 4 Modos",
-    unit: "TerraBit validado · Yaku, Wayra y Apu en diseño",
+    label: "QUÉ FUNCIONA HOY",
+    value: "1 estación probada",
+    unit: "TerraBit operando · Yaku, Wayra y Apu en diseño",
     accent: "text-[#FACC15]",
   },
   {
     id: "local",
-    label: "SOBERANÍA DEL DATO",
-    value: "Local-First + CSV",
-    unit: "VPD en borde y datos exportables bajo acuerdo",
+    label: "TUS DATOS SON TUYOS",
+    value: "Sin depender de la nube",
+    unit: "Guarda en finca y descarga en CSV cuando quieras",
     accent: "text-[#38BDF8]",
   },
   {
     id: "territory",
     label: "TERRITORIO ACTIVO",
-    value: "Eje Cafetero",
-    unit: "Pereira · Risaralda (~1.395 m s. n. m.)",
+    value: "Pereira, Risaralda",
+    unit: "Eje Cafetero · ~1.395 m s. n. m.",
     accent: "text-[#F8FAFC]",
   },
 ] as const;
@@ -159,7 +159,7 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     title: "Savia",
     subtitle: "Memoria ambiental e inteligencia territorial",
     summary:
-      "Recibe los datos por MQTT / SD hacia nuestra plataforma Local-First, organiza series históricas del predio y detecta anomalías a tiempo.",
+      "Guarda tus lecturas aunque no haya internet (en el equipo y en la finca), ordena el historial del predio y detecta anomalías a tiempo.",
     href: "/inteligencia",
     ctaLabel: "Ver arquitectura Savia",
     accentHex: "#10B981",
@@ -191,7 +191,7 @@ export const STATIONS: StationModuleSpec[] = [
     accentHex: "#AD703B",
     accentBrightHex: "var(--accent-earth)",
     summary:
-      "Nodo edafoclimático diseñado para medir humedad relativa del suelo a dos profundidades, temperatura radicular y microclima con VPD calculado en el borde.",
+      "Sensor que se entierra en tu finca para medir humedad del suelo a dos profundidades, temperatura de la raíz y qué tan seco está el aire para la planta.",
     variables: [
       "Humedad relativa de suelo a 2 profundidades (Sonda A y B)",
       "Temperatura radicular (DS18B20) + aire, HR, presión y VPD",

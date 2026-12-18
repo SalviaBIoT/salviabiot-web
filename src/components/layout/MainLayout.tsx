@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom";
+import { IsotipoIntroOverlay } from "../brand/IsotipoIntroOverlay";
 import { GridPulseCanvas } from "../common/GridPulseCanvas";
 import { MobileFloatingCta } from "../common/MobileFloatingCta";
 import { PlatformDialog } from "../common/PlatformDialog";
@@ -29,6 +30,7 @@ export function MainLayout({
       className="relative flex min-h-dvh flex-col"
     >
       <GridPulseCanvas theme={theme} motionPaused={motionPaused} />
+      <IsotipoIntroOverlay theme={theme} motionPaused={motionPaused} />
       <ScrollToTop />
       <Navbar
         theme={theme}

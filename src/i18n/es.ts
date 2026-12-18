@@ -101,12 +101,12 @@ export const es: SiteDictionary = {
     step1: {
       projectTypeLabel: "Tipo de proyecto",
       orgLabel: "Finca / Organización / Entidad",
-      orgPlaceholder: "Finca, reserva, universidad o empresa",
+      orgPlaceholder: "Ej. Finca La Palma / Reserva",
       placeLabel: "Municipio / Vereda / Departamento",
       placePlaceholder: "Municipio, vereda y departamento",
-      altitudeTitle: "Piso térmico / Altitud estimada",
+      altitudeTitle: "¿A qué altura queda tu finca?",
       altitudeHint: "Elige un rango si no sabes el dato exacto",
-      exactAltitudeLabel: "Altitud exacta en metros · msnm (opcional)",
+      exactAltitudeLabel: "Altitud aproximada (si la sabes, m s. n. m.)",
       exactAltitudePlaceholder: "Ej. 1650",
     },
     step2: {

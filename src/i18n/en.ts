@@ -218,7 +218,7 @@ export const en: SiteDictionary = {
         {
           code: "01 · HARDWARE",
           title: "Modular Stations",
-          body: `TerraBit (soil & root microclimate) is Field-Validated (97.14 h, ${CAMPO004_SAMPLES_EN} samples). Yaku (water), Wayra (air), and Apu (LoRa hub) are in design.`,
+          body: `TerraBit (soil & root microclimate) is Field-Validated (532.33 h, ${FIELD_SAMPLES_EN} samples across 4 deployments). Yaku (water), Wayra (air), and Apu (LoRa hub) are in design.`,
           linkLabel: "Compare stations →",
           to: "/en/stations",
           accentClass: "text-[#34D399]",
