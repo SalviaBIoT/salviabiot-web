@@ -108,12 +108,12 @@ export function HeroSection(_props: HeroSectionProps) {
           </h1>
 
           {/* Propuesta de valor en lenguaje llano */}
-          <h2 className="font-display mx-auto mt-4 max-w-3xl text-xl font-extrabold tracking-tight text-[#F8FAFC] sm:mt-5 sm:text-3xl">
+          <h2 className="font-display mx-auto mt-3.5 max-w-4xl text-lg font-bold tracking-tight text-[#F8FAFC] sm:mt-4 sm:text-2xl">
             Estación de campo que mide suelo, raíz y aire para avisarte cuándo
             actuar
           </h2>
 
-          <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+          <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
             Hoy funciona <strong className="text-[#F8FAFC]">TerraBit</strong>{" "}
             (suelo y aire), con una lectura cada {SAMPLING.currentMinutes}{" "}
             minutos. Yaku (agua) y Wayra (atmósfera) están en diseño. Pensado para{" "}
