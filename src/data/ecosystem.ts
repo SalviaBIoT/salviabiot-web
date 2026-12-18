@@ -127,7 +127,7 @@ export const HUD_METRICS = [
   {
     id: "local",
     label: "TUS DATOS SON TUYOS",
-    value: "Sin depender de la nube",
+    value: "Autonomía de datos",
     unit: "Guarda en finca y descarga en CSV cuando quieras",
     accent: "text-[#38BDF8]",
   },
@@ -408,7 +408,7 @@ export const ETYMOLOGY_ROOTS = [
 
 export const FIELD_EVIDENCE = {
   reportCode: "CAMPO-004",
-  nodeLabel: "Nodo TerraBit INTI v4.5",
+  nodeLabel: "TRB-MYU-KTR-001",
   windowDates: "11–15 nov 2026 · Alimentación 5 V",
   territory: "Pereira · Eje Cafetero, Colombia (~1.395 m s. n. m.)",
   summary:

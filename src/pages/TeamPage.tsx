@@ -342,7 +342,7 @@ export function TeamPage() {
             conservación y alianzas institucionales.
           </p>
           <a
-            href="https://noctua-visual-lab.lovable.app"
+            href="https://noctua-visual-lab.pages.dev/"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 flex min-h-[48px] items-center justify-between gap-2 rounded-xl border border-[#FACC15]/45 bg-[#FACC15]/12 px-4 py-2.5 font-mono text-xs font-bold text-[#FACC15] transition-colors hover:bg-[#FACC15]/20 sm:mt-auto"

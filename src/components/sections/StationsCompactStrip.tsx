@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import { Link } from "../common/AppLink";
 import { STATIONS } from "../../data/ecosystem";
 import { BrandMark } from "../common/BrandMark";
@@ -46,10 +46,6 @@ export function StationsCompactStrip() {
             />
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/40 bg-[#10B981]/12 px-2.5 py-0.5 font-mono text-xs font-bold text-[#34D399] uppercase">
-                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Lo que funciona hoy</span>
-                </span>
                 <MaturityBadge level={terrabit.maturity} note={terrabit.maturityNote} />
               </div>
 

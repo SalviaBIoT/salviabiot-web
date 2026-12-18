@@ -74,7 +74,7 @@ export function EcosystemOverview() {
     <section id="ecosistema" className="scroll-reveal scroll-mt-24 py-12">
       <SectionHeader
         code="// CÓMO FUNCIONA"
-        title="Del suelo a una decisión clara, en 3 pasos"
+        title="De sensores a decisiones, en 3 pasos"
         subtitle="TerraBit mide en campo, Savia guarda y ordena tus datos, y Mandarín divide cada diagnóstico en gajos (como una mandarina): agua, clima, energía y qué hacer."
       />
 

@@ -102,10 +102,10 @@ export function HomePage({ onOpenPlatformGateway }: HomePageProps) {
               El problema
             </p>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-              Hoy muchas decisiones en finca o reserva —cuándo regar, si hubo estrés
-              hídrico o cómo cambió el microclima— se toman a ojo o cuando el daño ya
-              se ve en la planta. SalviaBIoT convierte lecturas reales del suelo y el
-              aire en avisos simples antes de que sea tarde.
+              Hoy muchas decisiones en una finca o reserva —como cuándo regar,
+              si hay estrés en la raíz o cómo cambia el microclima— se toman a
+              ojo o demasiado tarde. SalviaBIoT convierte lecturas reales en
+              campo en avisos claros antes de perder tiempo o cosecha.
             </p>
           </div>
         </section>

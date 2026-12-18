@@ -243,7 +243,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
             </div>
 
             <a
-              href="https://noctua-visual-lab.lovable.app"
+              href="https://noctua-visual-lab.pages.dev/"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-3.5 rounded-xl border border-[#FACC15]/40 bg-[#111922]/85 px-3.5 py-3 text-xs text-[#CBD5E1] shadow-[0_8px_24px_rgba(250,204,21,0.08)] transition-colors hover:border-[#FACC15]/75 hover:bg-[#16202B]"

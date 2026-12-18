@@ -109,7 +109,7 @@ export function HeroSection(_props: HeroSectionProps) {
 
           {/* Propuesta de valor en lenguaje llano */}
           <h2 className="font-display mx-auto mt-4 max-w-3xl text-xl font-extrabold tracking-tight text-[#F8FAFC] sm:mt-5 sm:text-3xl">
-            Mide el suelo, la raíz y el aire de tu terreno, y te avisa cuándo
+            Estación de campo que mide suelo, raíz y aire para avisarte cuándo
             actuar
           </h2>
 
