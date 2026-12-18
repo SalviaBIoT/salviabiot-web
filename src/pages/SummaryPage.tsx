@@ -35,7 +35,12 @@ export function SummaryPage() {
         measures: "What it measures today",
         measuresBody: `TerraBit records soil moisture at two depths, root temperature and air (temperature, humidity, pressure), one reading every ${SAMPLING.currentMinutes} minutes, with a backup on an SD card.`,
         evidence: "Field evidence",
-        evidenceBody: `4 field campaigns in Pereira, Risaralda (~1,395 m a.s.l.): ${samples} valid samples and ${hours} of continuous readings, published as open data (CC BY 4.0), including the failures found.`,
+        evidenceBody: `4 field campaigns in Pereira, Risaralda (~1,395 m a.s.l.), published as open data (CC BY 4.0) with the failures found. Parallel academic work (UTP research group): InBeersa, a station for native bees, ran 81.13 continuous hours outside the hive.`,
+        stats: [
+          ["4", "field campaigns"],
+          [samples, "valid samples"],
+          [hours, "of readings"],
+        ],
         next: "What comes next",
         nextBody:
           "Yaku (water) and Wayra (atmosphere) are in design. Next field test: CAMPO-005, 1,000 hours with a reference sensor.",
@@ -58,7 +63,12 @@ export function SummaryPage() {
         measures: "Qué mide hoy",
         measuresBody: `TerraBit registra la humedad del suelo a dos profundidades, la temperatura de la raíz y el aire (temperatura, humedad, presión), una lectura cada ${SAMPLING.currentMinutes} minutos, con respaldo en tarjeta SD.`,
         evidence: "Evidencia en campo",
-        evidenceBody: `4 campañas de campo en Pereira, Risaralda (~1.395 m s. n. m.): ${samples} muestras válidas y ${hours} de lecturas continuas, publicadas como datos abiertos (CC BY 4.0), con los fallos encontrados.`,
+        evidenceBody: `4 campañas de campo en Pereira, Risaralda (~1.395 m s. n. m.), publicadas como datos abiertos (CC BY 4.0) con los fallos encontrados. Trabajo académico paralelo (semillero UTP): InBeersa, una estación para abejas nativas, operó 81,13 h continuas fuera de colmena.`,
+        stats: [
+          ["4", "campañas de campo"],
+          [samples, "muestras válidas"],
+          [hours, "de lecturas"],
+        ],
         next: "Qué viene",
         nextBody:
           "Yaku (agua) y Wayra (atmósfera) están en diseño. Próxima prueba de campo: CAMPO-005, 1.000 horas con un sensor de referencia.",
@@ -88,7 +98,14 @@ export function SummaryPage() {
       tabIndex={-1}
       className="mx-auto max-w-4xl px-4 py-8 outline-none sm:px-6 print:max-w-none print:p-0"
     >
-      <div className="mb-4 flex justify-end print:hidden">
+      <div className="mb-4 flex flex-wrap justify-end gap-3 print:hidden">
+        <a
+          href={isEn ? "/descargas/SalviaBIoT_Resumen_EN.pdf" : "/descargas/SalviaBIoT_Resumen_ES.pdf"}
+          download
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 px-5 py-2 font-display text-sm font-bold text-[#F8FAFC] hover:border-[#34D399]"
+        >
+          <span>{isEn ? "Download PDF" : "Descargar PDF"}</span>
+        </a>
         <button
           type="button"
           onClick={() => window.print()}
@@ -100,13 +117,27 @@ export function SummaryPage() {
       </div>
 
       <article className="summary-sheet rounded-2xl bg-white p-8 text-[#0F172A] shadow-xl sm:p-10">
-        <p className="font-mono text-xs font-bold tracking-wider text-[#047857] uppercase">
+        <img
+          src="/brand/SalviaBIoT_Wordmark_Compacto_Claro_Transparente.png"
+          alt="SalviaBIoT"
+          width={800}
+          height={328}
+          className="h-16 w-auto"
+        />
+        <h1 className="sr-only">SalviaBIoT</h1>
+        <p className="mt-2 font-mono text-xs font-bold tracking-wider text-[#047857] uppercase">
           {L.kicker}
         </p>
-        <h1 className="font-display mt-2 text-3xl font-extrabold tracking-tight">
-          SalviaBIoT
-        </h1>
         <p className="font-display mt-1 text-xl font-bold text-[#334155]">{L.title}</p>
+
+        <div className="mt-5 grid grid-cols-3 gap-3">
+          {L.stats.map(([v, l]) => (
+            <div key={l} className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-2 text-center">
+              <p className="font-display text-2xl font-extrabold text-[#047857]">{v}</p>
+              <p className="text-xs font-semibold text-[#334155]">{l}</p>
+            </div>
+          ))}
+        </div>
 
         <div className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
           {blocks.map(([h, body]) => (

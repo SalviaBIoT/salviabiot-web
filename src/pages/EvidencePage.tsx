@@ -10,6 +10,7 @@ import {
 import { Link } from "../components/common/AppLink";
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { SectionHeader } from "../components/common/SectionHeader";
+import { InBeersaEvidence } from "../components/sections/InBeersaEvidence";
 import { FieldTelemetryChart } from "../components/sections/FieldTelemetryChart";
 import { CAMPO_001_META } from "../data/campo001Telemetry";
 import {
@@ -187,6 +188,8 @@ export function EvidencePage() {
           </div>
         </div>
       </header>
+
+      <InBeersaEvidence isLight={isLight} />
 
       {/* Gráfica Interactiva Real (4 despliegues CAMPO-001..004) */}
       <section id="evidencia-campo" className="scroll-reveal py-4">
