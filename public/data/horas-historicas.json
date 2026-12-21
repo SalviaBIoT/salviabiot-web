@@ -60,7 +60,7 @@
     {
       "codigo": "CAMPO-005",
       "firmware": "TerraBit INTI 5.4.3 → 5.5.0 → 5.6.0-rc.1",
-      "csv": "CAMPO-005_TerraBit_INTI_Patio_Dic2026.csv",
+      "csv": "TRB-MYU-KTR-001_historial_2026-12-19_S1.csv",
       "sha256": "eece21447eb04a60c30fbcddd6768f21a40f2b9f6068c99be2929ee213f280dc",
       "filas": 2348,
       "muestras_validas": 2348,
@@ -84,6 +84,18 @@
     "hasta": "2026-12-19T08:14:33-05:00",
     "horas_previas_a_la_corrida": 16.98,
     "supera_el_record_tras_h": 26.08
+  },
+  "despliegue_mas_largo_auditado": {
+    "campana": "CAMPO-002",
+    "horas": 207.66
+  },
+  "despliegue_en_curso": {
+    "campana": "CAMPO-005",
+    "horas_al_ultimo_csv": 198.56,
+    "desde": "2026-12-10T19:07:36-05:00",
+    "hasta": "2026-12-19T08:14:33-05:00",
+    "interrupciones": 2,
+    "supera_el_record_tras_h": 9.1
   },
   "siguiente_campana": "CAMPO-006"
 }

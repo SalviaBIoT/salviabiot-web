@@ -73,15 +73,20 @@ export function calcularHistorico(hh, vivo, ahoraMs = Date.now()) {
     }
   }
   const corridaActual = Math.round((horas - enCurso.horas_previas_a_la_corrida) * 100) / 100;
-  const record = hh.corrida_mas_larga_auditada;
-  const supera = corridaActual > record.horas;
+  const record = hh.despliegue_mas_largo_auditado;
+  const dep = hh.despliegue_en_curso;
+  const redondeo = Math.round(horas * 100) / 100;
+  const supera = redondeo > record.horas;
   return {
     total_h: Math.round((cerradas + horas) * 100) / 100,
     campanas: hh.historico_total_campanas,
-    corrida_mas_larga: supera
-      ? { campana: enCurso.campana, horas: corridaActual, en_curso: true }
+    // Despliegue más largo = horas netas de una campaña (la regla de 2 h ya descarta las interrupciones; puede ser fraccionado).
+    despliegue_mas_largo: supera
+      ? { campana: dep.campana, horas: redondeo, en_curso: true, desde: dep.desde }
       : { campana: record.campana, horas: record.horas, en_curso: false },
-    corrida_en_curso: { campana: enCurso.campana, horas: corridaActual, supera_el_record: supera },
+    despliegue_en_curso: { campana: dep.campana, horas: redondeo, desde: dep.desde, interrupciones: dep.interrupciones, supera_el_record: supera },
+    // Detalle estricto: tramo sin ninguna interrupción > 2 h.
+    corrida_continua: { campana: enCurso.campana, horas: corridaActual },
     fuente_en_curso: fuente,
     estado_verificacion: fuente === "contador_estacion" ? "DECLARADO" : "VALIDADO",
     regla: hh.regla,

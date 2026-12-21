@@ -2,6 +2,7 @@ import { N_CAMPANAS } from "../../data/horasHistoricas";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { Link } from "../common/AppLink";
 import { HUD_METRICS } from "../../data/ecosystem";
+import { UltimoDespliegue } from "./UltimoDespliegue";
 import { SAMPLING } from "../../data/sampling";
 import { useSiteTheme } from "../../hooks/useSiteTheme";
 
@@ -144,6 +145,8 @@ export function HeroSection(_props: HeroSectionProps) {
           </div>
         </div>
       </div>
+
+      <UltimoDespliegue />
 
       {/* Barra HUD Compacta en lenguaje llano */}
       <div className="relative z-10 mx-auto mt-2 max-w-6xl px-4 sm:mt-4 sm:px-6">

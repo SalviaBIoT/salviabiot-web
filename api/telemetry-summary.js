@@ -17,16 +17,24 @@ export const STATIC_FALLBACK_SUMMARY = Object.freeze({
   max_gap_minutes: 120,
 });
 
+// Cifras del libro de Estacion_InBeersa (docs/libro_horas.json, regla: hueco <= 2 h cuenta) al 2026-12-21 16:05: 243,34 h con dato medido
+// en SD hasta el 2026-12-19 08:13 + 55,86 h de continuidad DECLARADA por el responsable (sin registro). Fuente: public/data/inbeersa-summary.json.
 export const STATIC_INBEERSA_FALLBACK = Object.freeze({
   ambito: "academico",
   estacion: "inbeersa",
-  horas_netas: 81.13,
-  muestras_validas: 993,
+  horas_netas: 299.2,
+  muestras_validas: 2925,
   campanas_activas: 1,
-  ultima_actualizacion_iso: "2026-11-15T00:00:00-05:00",
-  fuente: "kilby_utp_estatico",
+  ultima_actualizacion_iso: "2026-12-21T16:05:12-05:00",
+  fuente: "libro_horas_kilby_utp (SD + continuidad declarada)",
   estado_verificacion: "DECLARADO",
-  max_gap_minutes: 30,
+  max_gap_minutes: 120,
+  racha_continua_h: 217.01,
+  racha_inicio_iso: "2026-12-12T15:04:43-05:00",
+  horas_con_dato: 243.34,
+  horas_declaradas: 55.86,
+  continuidad_declarada: true,
+  ultimo_dato_medido_iso: "2026-12-19T08:13:42-05:00",
 });
 
 // Un resumen con más de este tiempo sin actualizarse se marca `obsoleto`: la web debe decirlo en vez de mostrarlo como «en vivo».
@@ -100,6 +108,24 @@ export function validateTelemetryPayload(raw) {
   };
   if (raw.ambito === "academico") {
     data.estacion = typeof raw.estacion === "string" && raw.estacion.trim() ? raw.estacion.trim() : "inbeersa";
+    // Campos opcionales de InBeersa (racha continua y desglose medido/declarado). Si vienen mal formados se rechaza el cuerpo.
+    for (const k of ["racha_continua_h", "horas_con_dato", "horas_declaradas"]) {
+      if (raw[k] === undefined) continue;
+      if (typeof raw[k] !== "number" || !Number.isFinite(raw[k]) || raw[k] < 0) return { ok: false, error: `${k} inválido` };
+      data[k] = Math.round(raw[k] * 100) / 100;
+    }
+    if (data.racha_continua_h !== undefined && data.racha_continua_h > data.horas_netas + 0.01) {
+      return { ok: false, error: "racha_continua_h no puede superar horas_netas" };
+    }
+    for (const k of ["racha_inicio_iso", "ultimo_dato_medido_iso"]) {
+      if (raw[k] === undefined) continue;
+      if (typeof raw[k] !== "string" || !Number.isFinite(Date.parse(raw[k]))) return { ok: false, error: `${k} inválido` };
+      data[k] = raw[k].trim();
+    }
+    if (raw.continuidad_declarada !== undefined) {
+      if (typeof raw.continuidad_declarada !== "boolean") return { ok: false, error: "continuidad_declarada inválido" };
+      data.continuidad_declarada = raw.continuidad_declarada;
+    }
   }
 
   return { ok: true, data };

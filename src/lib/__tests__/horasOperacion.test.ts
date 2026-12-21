@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatearEdad, formatearHoras } from "../horasOperacion";
+import { formatearEdad, formatearHoras, notaHorasDeclaradas, rotuloEstadoInbeersa } from "../horasOperacion";
 
 describe("horasOperacion", () => {
   it("formatea la antigüedad", () => {
@@ -12,5 +12,16 @@ describe("horasOperacion", () => {
   it("formatea las horas con un decimal", () => {
     expect(formatearHoras(158.1)).toContain("158");
     expect(formatearHoras(158.1)).toMatch(/h$/);
+  });
+  it("rotula el estado de InBeersa sin afirmar de más", () => {
+    expect(rotuloEstadoInbeersa("en_marcha")).toBe("en marcha");
+    expect(rotuloEstadoInbeersa("sin_confirmar")).toBe("última confirmación");
+    expect(rotuloEstadoInbeersa("revisar")).toBe("cifra en verificación");
+    expect(rotuloEstadoInbeersa(undefined)).toBe("última confirmación");
+  });
+  it("avisa de las horas declaradas solo si las hay", () => {
+    expect(notaHorasDeclaradas(55.86)).toContain("declaradas");
+    expect(notaHorasDeclaradas(0)).toBeNull();
+    expect(notaHorasDeclaradas(undefined)).toBeNull();
   });
 });

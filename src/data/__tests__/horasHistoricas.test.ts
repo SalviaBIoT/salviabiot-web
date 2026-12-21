@@ -22,6 +22,6 @@ describe("horas históricas (fuente única)", () => {
 
   it("el récord auditado nunca es menor que la corrida más larga de ninguna campaña cerrada", () => {
     const cerradas = HORAS_HISTORICAS.campanas.filter((c) => !c.en_curso);
-    expect(RECORD_AUDITADO.horas).toBe(Math.max(...cerradas.map((c) => c.corrida_mas_larga_h)));
+    expect(RECORD_AUDITADO.horas).toBe(Math.max(...cerradas.map((c) => c.horas)));
   });
 });

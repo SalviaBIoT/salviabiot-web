@@ -1,11 +1,17 @@
 {
   "ambito": "academico",
   "estacion": "inbeersa",
-  "horas_netas": 81.13,
-  "muestras_validas": 993,
+  "horas_netas": 299.2,
+  "muestras_validas": 2925,
   "campanas_activas": 1,
-  "ultima_actualizacion_iso": "2026-11-15T00:00:00-05:00",
-  "fuente": "kilby_utp_estatico",
+  "ultima_actualizacion_iso": "2026-12-21T16:05:12-05:00",
+  "fuente": "libro_horas_kilby_utp (SD + continuidad declarada)",
   "estado_verificacion": "DECLARADO",
-  "max_gap_minutes": 30
+  "max_gap_minutes": 120,
+  "racha_continua_h": 217.01,
+  "racha_inicio_iso": "2026-12-12T15:04:43-05:00",
+  "horas_con_dato": 243.34,
+  "horas_declaradas": 55.86,
+  "continuidad_declarada": true,
+  "ultimo_dato_medido_iso": "2026-12-19T08:13:42-05:00"
 }

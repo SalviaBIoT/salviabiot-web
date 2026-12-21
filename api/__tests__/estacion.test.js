@@ -56,6 +56,8 @@ describe("/api/estacion", () => {
     regla: "r",
     historico_total_campanas: 5,
     corrida_mas_larga_auditada: { campana: "CAMPO-002", horas: 207.66 },
+    despliegue_mas_largo_auditado: { campana: "CAMPO-002", horas: 207.66 },
+    despliegue_en_curso: { campana: "CAMPO-005", desde: "2026-12-10T19:07:36-05:00", interrupciones: 2 },
     corrida_en_curso: { campana: "CAMPO-005", horas_al_ultimo_csv: 181.58, hasta: "2026-12-19T08:14:33-05:00", horas_previas_a_la_corrida: 16.98 },
     campanas: [
       { codigo: "CAMPO-001", horas: 50.5, en_curso: false },
@@ -70,12 +72,13 @@ describe("/api/estacion", () => {
     const hasta = Date.parse("2026-12-19T08:14:33-05:00");
     const csv = calcularHistorico(HH, null, hasta + 3600_000);
     expect(csv.total_h).toBeCloseTo(725.86, 2);
-    expect(csv.corrida_mas_larga).toMatchObject({ campana: "CAMPO-002", en_curso: false });
+    expect(csv.despliegue_mas_largo).toMatchObject({ campana: "CAMPO-002", en_curso: false });
     expect(csv.fuente_en_curso).toBe("csv");
     const vivo = calcularHistorico(HH, { horas: 198.56 + 55.3 }, hasta + 55.3 * 3600_000);
     expect(vivo.total_h).toBeCloseTo(527.3 + 253.86, 2);
-    expect(vivo.corrida_en_curso.horas).toBeCloseTo(236.88, 2);
-    expect(vivo.corrida_mas_larga).toMatchObject({ campana: "CAMPO-005", en_curso: true });
+    expect(vivo.corrida_continua.horas).toBeCloseTo(236.88, 2);
+    expect(vivo.despliegue_en_curso.horas).toBeCloseTo(253.86, 2);
+    expect(vivo.despliegue_mas_largo).toMatchObject({ campana: "CAMPO-005", en_curso: true });
     expect(vivo.fuente_en_curso).toBe("contador_estacion");
   });
 

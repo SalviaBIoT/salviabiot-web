@@ -1,6 +1,6 @@
 import { Clock, Cpu, Leaf } from "lucide-react";
 import { useEffect, useState } from "react";
-import { formatearEdad, formatearHoras } from "../../lib/horasOperacion";
+import { formatearEdad, formatearHoras, notaHorasDeclaradas, rotuloEstadoInbeersa } from "../../lib/horasOperacion";
 
 interface Estacion {
   horas: number;
@@ -13,8 +13,9 @@ interface Estacion {
   historico?: {
     total_h: number;
     campanas: number;
-    corrida_mas_larga: { campana: string; horas: number; en_curso: boolean };
-    corrida_en_curso: { campana: string; horas: number; supera_el_record: boolean };
+    despliegue_mas_largo: { campana: string; horas: number; en_curso: boolean };
+    despliegue_en_curso: { campana: string; horas: number; supera_el_record: boolean };
+    corrida_continua: { campana: string; horas: number };
     fuente_en_curso: string;
     estado_verificacion: string;
   };
@@ -30,6 +31,18 @@ interface Resumen {
   muestras_validas: number;
   edad_s: number | null;
   obsoleto: boolean;
+  estado_verificacion: string;
+  fuente: string;
+  racha_continua_h?: number;
+  horas_declaradas?: number;
+}
+// Lectura en vivo de InBeersa (/api/inbeersa): con Ubidots si está configurado; si no, el libro publicado congelado.
+interface InbeersaVivo {
+  horas_netas: number;
+  racha_continua_h: number | null;
+  horas_declaradas: number;
+  estado: string;
+  edad_s: number | null;
   estado_verificacion: string;
   fuente: string;
 }
@@ -57,13 +70,15 @@ function Sello({ obsoleto, estado }: { obsoleto: boolean; estado: string }) {
 export function HorasOperacion() {
   const [est, setEst] = useState<Estacion | null | undefined>(undefined);
   const [inb, setInb] = useState<Resumen | null | undefined>(undefined);
+  const [vivo, setVivo] = useState<InbeersaVivo | null | undefined>(undefined);
 
   useEffect(() => {
-    let vivo = true;
-    void pedir<Estacion>("/api/estacion").then((d) => vivo && setEst(d));
-    void pedir<Resumen>("/api/telemetry-summary?ambito=academico").then((d) => vivo && setInb(d));
+    let activo = true;
+    void pedir<Estacion>("/api/estacion").then((d) => activo && setEst(d));
+    void pedir<Resumen>("/api/telemetry-summary?ambito=academico").then((d) => activo && setInb(d));
+    void pedir<InbeersaVivo>("/api/inbeersa").then((d) => activo && setVivo(d));
     return () => {
-      vivo = false;
+      activo = false;
     };
   }, []);
 
@@ -83,16 +98,17 @@ export function HorasOperacion() {
           </article>
           <article className="rounded-2xl border border-[#10B981]/35 bg-[#111922]/90 p-6">
             <h3 className="text-sm font-bold text-[#F8FAFC]">
-              Corrida continua más larga{est.historico.corrida_mas_larga.en_curso ? " · y contando" : ""}
+              Despliegue más largo{est.historico.despliegue_mas_largo.en_curso ? " · y contando" : ""}
             </h3>
             <p className="font-display mt-3 text-4xl font-extrabold text-[#34D399]">
-              {formatearHoras(est.historico.corrida_mas_larga.horas)}
+              {formatearHoras(est.historico.despliegue_mas_largo.horas)}
             </p>
             <p className="mt-1 text-xs text-[#CBD5E1]">
-              {est.historico.corrida_mas_larga.campana}
-              {est.historico.corrida_mas_larga.en_curso
+              {est.historico.despliegue_mas_largo.campana}
+              {est.historico.despliegue_mas_largo.en_curso
                 ? " sigue en marcha y ya superó el récord anterior."
-                : ` · récord auditado. ${est.historico.corrida_en_curso.campana} lleva ${formatearHoras(est.historico.corrida_en_curso.horas)} seguidas.`}
+                : ` · récord auditado. ${est.historico.despliegue_en_curso.campana} lleva ${formatearHoras(est.historico.despliegue_en_curso.horas)}.`}
+              {` Horas netas: no cuenta las interrupciones de más de 2 h. Tramo seguido más largo: ${formatearHoras(est.historico.corrida_continua.horas)}.`}
             </p>
           </article>
         </div>
@@ -138,19 +154,37 @@ export function HorasOperacion() {
             <Leaf className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
             <h3 className="text-sm font-bold text-[#F8FAFC]">InBeersa · proyecto académico UTP</h3>
           </div>
-          {inb ? (
+          {inb || vivo ? (
             <>
-              <p className="font-display mt-3 text-4xl font-extrabold text-[#34D399]">{formatearHoras(inb.horas_netas)}</p>
-              <p className="mt-1 text-xs text-[#CBD5E1]">{inb.muestras_validas.toLocaleString("es-CO")} muestras válidas</p>
+              <p className="font-display mt-3 text-4xl font-extrabold text-[#34D399]">
+                {formatearHoras(vivo?.horas_netas ?? inb?.horas_netas ?? 0)}
+              </p>
+              {(vivo?.racha_continua_h ?? inb?.racha_continua_h) != null ? (
+                <p className="mt-1 text-sm font-semibold text-[#F8FAFC]">
+                  {formatearHoras((vivo?.racha_continua_h ?? inb?.racha_continua_h) as number)} en marcha continua
+                  {vivo?.estado === "en_marcha" ? " · y contando" : ""}
+                </p>
+              ) : null}
+              <p className="mt-1 text-xs text-[#CBD5E1]">
+                {inb ? `${inb.muestras_validas.toLocaleString("es-CO")} muestras válidas · ` : ""}sin interrupciones mayores a 2 h
+              </p>
+              {notaHorasDeclaradas(vivo?.horas_declaradas ?? inb?.horas_declaradas) ? (
+                <p className="mt-2 text-xs text-[#FACC15]">{notaHorasDeclaradas(vivo?.horas_declaradas ?? inb?.horas_declaradas)}</p>
+              ) : null}
               <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Semillero Kilby · {formatearEdad(inb.edad_s)}</span>
-                <Sello obsoleto={inb.obsoleto} estado={inb.estado_verificacion} />
+                <span>
+                  Semillero Kilby · {vivo ? `${rotuloEstadoInbeersa(vivo.estado)} ${formatearEdad(vivo.edad_s)}` : formatearEdad(inb?.edad_s)}
+                </span>
+                <Sello
+                  obsoleto={vivo ? vivo.estado === "sin_confirmar" && (vivo.edad_s ?? 0) > 24 * 3600 : (inb?.obsoleto ?? true)}
+                  estado={vivo?.estado_verificacion ?? inb?.estado_verificacion ?? "DECLARADO"}
+                />
               </p>
             </>
           ) : (
             <p className="mt-3 text-sm text-[#94A3B8]">
-              {inb === undefined ? "Cargando…" : "Sin datos por ahora."}
+              {inb === undefined && vivo === undefined ? "Cargando…" : "Sin datos por ahora."}
             </p>
           )}
         </article>

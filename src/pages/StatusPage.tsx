@@ -85,7 +85,7 @@ export function StatusPage() {
           siguen en desarrollo.
         </p>
         <p className="mt-3 font-mono text-xs text-[#94A3B8]">
-          Última actualización verificada: 5 de diciembre de 2026
+          Horas de operación: en vivo desde la estación · estado de componentes verificado el 5 de diciembre de 2026
         </p>
       </header>
 
