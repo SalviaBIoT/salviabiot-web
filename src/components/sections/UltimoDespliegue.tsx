@@ -30,7 +30,8 @@ export function UltimoDespliegue() {
     };
   }, []);
 
-  const enVivo = vivo?.historico != null;
+  // La API puede responder desde caché con la forma anterior: solo se usa en vivo si trae el bloque completo.
+  const enVivo = typeof vivo?.historico?.despliegue_en_curso?.horas === "number" && typeof vivo.historico.total_h === "number";
   const horas = enVivo ? vivo.historico!.despliegue_en_curso.horas : NETAS_DE(EN_CURSO.campana);
   const total = enVivo ? vivo.historico!.total_h : HISTORICO_TOTAL_H;
   const pie = enVivo

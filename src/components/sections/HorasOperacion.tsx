@@ -87,7 +87,7 @@ export function HorasOperacion() {
       <h2 id="horas-titulo" className="font-display text-xl font-bold text-[#F8FAFC]">
         Horas de operación
       </h2>
-      {est?.historico ? (
+      {est?.historico?.despliegue_mas_largo && est.historico.despliegue_en_curso && est.historico.corrida_continua ? (
         <div className="grid gap-4 sm:grid-cols-2">
           <article className="rounded-2xl border border-[#10B981]/35 bg-[#111922]/90 p-6">
             <h3 className="text-sm font-bold text-[#F8FAFC]">Histórico total de funcionamiento</h3>
