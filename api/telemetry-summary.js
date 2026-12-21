@@ -5,15 +5,16 @@ export const TELEMETRY_KV_KEYS = Object.freeze({
   academico: "salviabiot:inbeersa_summary:v1",
 });
 
+// Cifras de CSV (regla: hueco <= 2 h cuenta) hasta el 2026-12-19; la fuente es public/data/horas-historicas.json.
 export const STATIC_FALLBACK_SUMMARY = Object.freeze({
   ambito: "salviabiot",
-  horas_netas: 532.33,
-  muestras_validas: 3273,
-  campanas_activas: 4,
-  ultima_actualizacion_iso: "2026-12-10T00:00:00-05:00",
+  horas_netas: 725.86,
+  muestras_validas: 5621,
+  campanas_activas: 5,
+  ultima_actualizacion_iso: "2026-12-19T08:14:33-05:00",
   fuente: "csv_campo_estatico",
   estado_verificacion: "DECLARADO",
-  max_gap_minutes: 30,
+  max_gap_minutes: 120,
 });
 
 export const STATIC_INBEERSA_FALLBACK = Object.freeze({

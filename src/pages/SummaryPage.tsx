@@ -1,3 +1,4 @@
+import { N_CAMPANAS } from "../data/horasHistoricas";
 import { Printer } from "lucide-react";
 import { SITE_CONFIG } from "../data/ecosystem";
 import { TERRABIT_DATASET_SUMMARY } from "../data/historicalCampaigns";
@@ -43,7 +44,7 @@ export function SummaryPage() {
         ],
         next: "What comes next",
         nextBody:
-          "Yaku (water) and Wayra (atmosphere) are in design. Next field test: CAMPO-005, 1,000 hours with a reference sensor.",
+          "Yaku (water) and Wayra (atmosphere) are in design. Next field test: CAMPO-006, 1,000 hours with a reference sensor.",
         who: "Who it is for",
         whoBody:
           "Agriculture, conservation and research in Colombia: coffee, gardens, reserves and páramo.",
@@ -63,7 +64,7 @@ export function SummaryPage() {
         measures: "Qué mide hoy",
         measuresBody: `TerraBit registra la humedad del suelo a dos profundidades, la temperatura de la raíz y el aire (temperatura, humedad, presión), una lectura cada ${SAMPLING.currentMinutes} minutos, con respaldo en tarjeta SD.`,
         evidence: "Evidencia en campo",
-        evidenceBody: `4 campañas de campo en Pereira, Risaralda (~1.395 m s. n. m.), publicadas como datos abiertos (CC BY 4.0) con los fallos encontrados. Trabajo académico paralelo (semillero UTP): InBeersa, una estación para abejas nativas, operó 81,13 h continuas fuera de colmena.`,
+        evidenceBody: `${N_CAMPANAS} campañas de campo en Pereira, Risaralda (~1.395 m s. n. m.), publicadas como datos abiertos (CC BY 4.0) con los fallos encontrados. Trabajo académico paralelo (semillero UTP): InBeersa, una estación para abejas nativas, operó 81,13 h continuas fuera de colmena.`,
         stats: [
           ["4", "campañas de campo"],
           [samples, "muestras válidas"],
@@ -71,7 +72,7 @@ export function SummaryPage() {
         ],
         next: "Qué viene",
         nextBody:
-          "Yaku (agua) y Wayra (atmósfera) están en diseño. Próxima prueba de campo: CAMPO-005, 1.000 horas con un sensor de referencia.",
+          "Yaku (agua) y Wayra (atmósfera) están en diseño. Próxima prueba de campo: CAMPO-006, 1.000 horas con un sensor de referencia.",
         who: "Para quién",
         whoBody:
           "Agricultura, conservación e investigación en Colombia: café, huerta, reservas y páramo.",

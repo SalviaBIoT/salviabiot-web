@@ -39,8 +39,8 @@ export const USE_CASES: UseCase[] = [
       en: "Mandarín turns those readings into a plain alert: when to irrigate, whether the air is too dry for the plant and how the node is doing.",
     },
     status: {
-      es: "El sensor ya midió en campo en Pereira (4 pruebas). Con fincas cafeteras se validará en el programa Finca Zero.",
-      en: "The sensor has already measured in the field in Pereira (4 tests). It will be validated with coffee farms in the Finca Zero program.",
+      es: "El sensor ya midió en campo en Pereira (5 pruebas). Con fincas cafeteras se validará en el programa Finca Zero.",
+      en: "The sensor has already measured in the field in Pereira (5 tests). It will be validated with coffee farms in the Finca Zero program.",
     },
   },
   {
@@ -83,8 +83,8 @@ export const USE_CASES: UseCase[] = [
       en: "Downloadable historical series for management plans and conservation reports.",
     },
     status: {
-      es: "Hoja de ruta. El suelo y el aire se podrían pilotear con TerraBit; agua y enlace sin señal llegan después de CAMPO-005.",
-      en: "Roadmap. Soil and air could be piloted with TerraBit; water and the no-coverage link come after CAMPO-005.",
+      es: "Hoja de ruta. El suelo y el aire se podrían pilotear con TerraBit; agua y enlace sin señal llegan después de CAMPO-006.",
+      en: "Roadmap. Soil and air could be piloted with TerraBit; water and the no-coverage link come after CAMPO-006.",
     },
   },
   {
@@ -105,8 +105,8 @@ export const USE_CASES: UseCase[] = [
       en: "Download the data, replay it in the simulator and propose a joint partnership or campaign.",
     },
     status: {
-      es: "Disponible hoy: datos abiertos de CAMPO-001 a CAMPO-004.",
-      en: "Available today: open data from CAMPO-001 to CAMPO-004.",
+      es: "Disponible hoy: datos abiertos de CAMPO-001 a CAMPO-005.",
+      en: "Available today: open data from CAMPO-001 to CAMPO-005.",
     },
   },
 ];

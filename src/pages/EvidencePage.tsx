@@ -1,4 +1,5 @@
-﻿import { SAMPLING } from "../data/sampling";
+﻿import { FILAS_CRUDAS_TOTAL } from "../data/horasHistoricas";
+import { SAMPLING } from "../data/sampling";
 import {
   AlertTriangle,
   ArrowRight,
@@ -111,7 +112,7 @@ export function EvidencePage() {
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
           Probamos el sensor TerraBit 4 veces en Pereira (22 días en total). La
           estabilidad del equipo y del registro funcionó; aún no medimos humedad
-          calibrada del suelo (eso llega con CAMPO-005). Publicamos los CSV
+          calibrada del suelo (eso llega con CAMPO-006). Publicamos los CSV
           originales y los fallos reales sin maquillar.
         </p>
 
@@ -135,7 +136,7 @@ export function EvidencePage() {
               {TERRABIT_DATASET_SUMMARY.fieldHoursTotal}
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues continuos · {TERRABIT_DATASET_SUMMARY.fieldDaysTotal} (may–nov 2026)
+              {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues continuos · {TERRABIT_DATASET_SUMMARY.fieldDaysTotal} (may–dic 2026)
             </p>
           </div>
           <div
@@ -207,12 +208,12 @@ export function EvidencePage() {
       {/* 4 Despliegues Reales en Campo TerraBit (May-Nov 2026) */}
       <section className="rounded-3xl border border-[#10B981]/25 bg-[#111922]/90 p-6 sm:p-8">
         <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
-          4 Despliegues Reales en Campo · TerraBit (2026)
+          {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} Despliegues Reales en Campo · TerraBit (2026)
         </h2>
         <p className="mt-1.5 text-sm text-[#CBD5E1]">
           Nuestros {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues reales en campo acumulan{" "}
           {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} muestras y{" "}
-          {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} ({TERRABIT_DATASET_SUMMARY.fieldDaysTotal}) entre mayo y noviembre de 2026. Publicamos cada serie con su ventana, cadencia y brechas reales sin maquillar. Hoy la estación toma una lectura cada {SAMPLING.currentMinutes} minutos; CAMPO-002 y CAMPO-003 se corrieron con una lectura cada ~15 minutos (un intervalo estándar) y así quedó registrado; con 5 minutos se audita mejor el comportamiento del clima.
+          {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} ({TERRABIT_DATASET_SUMMARY.fieldDaysTotal}) entre mayo y diciembre de 2026 (la campaña CAMPO-005 sigue en curso). Publicamos cada serie con su ventana, cadencia y brechas reales sin maquillar. Hoy la estación toma una lectura cada {SAMPLING.currentMinutes} minutos; CAMPO-002 y CAMPO-003 se corrieron con una lectura cada ~15 minutos (un intervalo estándar) y así quedó registrado; con 5 minutos se audita mejor el comportamiento del clima.
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -381,10 +382,10 @@ export function EvidencePage() {
           </p>
           <ul className="mt-2 space-y-1.5">
             <li>
-              • <strong className="text-[#F8FAFC]">Criterio de conteo:</strong> los 4 CSV suman{" "}
-              <strong className="text-[#F8FAFC]">3.275 filas crudas</strong> (1.146 en CAMPO-004, ventana de 97,54 h). Excluimos{" "}
+              • <strong className="text-[#F8FAFC]">Criterio de conteo:</strong> los {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} CSV suman{" "}
+              <strong className="text-[#F8FAFC]">{FILAS_CRUDAS_TOTAL.toLocaleString("es-CO")} filas crudas</strong> (1.146 en CAMPO-004, ventana de 97,54 h). Excluimos{" "}
               <strong className="text-[#F8FAFC]">2 registros iniciales de arranque en frío</strong>, quedando{" "}
-              <strong className="text-[#F8FAFC]">3.273 muestras válidas</strong> (1.144 en CAMPO-004; 97,14 h netas; 1.144 / 1.148 ciclos esperados = 99,65 %, publicado como 99,6 %).
+              <strong className="text-[#F8FAFC]">{TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} muestras válidas</strong> (1.144 en CAMPO-004; 97,14 h netas; 1.144 / 1.148 ciclos esperados = 99,65 %, publicado como 99,6 %).
             </li>
             <li>
               • <strong className="text-[#F8FAFC]">Saturación del índice relativo (43,6 % / 32,9 %):</strong> en CAMPO-004,{" "}
@@ -400,7 +401,7 @@ export function EvidencePage() {
         </div>
       </section>
 
-      {/* Protocolo CAMPO-005 (Meta 1.000 h al final) */}
+      {/* Protocolo CAMPO-006 (Meta 1.000 h al final) */}
       <section
         className="rounded-3xl border p-6 sm:p-8"
         style={{
@@ -415,7 +416,7 @@ export function EvidencePage() {
         <div className="flex flex-wrap items-center gap-2">
           <FlaskConical className="h-4 w-4 text-[#7DD3FC]" aria-hidden="true" />
           <span className="font-mono text-xs font-bold tracking-wider text-[#7DD3FC] uppercase">
-            Próximo Hito · Protocolo CAMPO-005
+            Próximo Hito · Protocolo CAMPO-006
           </span>
           <MaturityBadge level="diseno" note="Meta: 1.000 h continuas" />
         </div>

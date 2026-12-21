@@ -1,3 +1,5 @@
+import { FILAS_CRUDAS_TOTAL, HISTORICO_TOTAL_H, MUESTRAS_VALIDAS_TOTAL, N_CAMPANAS, NETAS_DE, SIGUIENTE_CAMPANA } from "./horasHistoricas";
+
 export interface CampaignCatalogEntry {
   publicCode: string;
   fileCode: string;
@@ -38,7 +40,7 @@ export const CAMPAIGNS_CATALOG: CampaignCatalogEntry[] = [
     hwFwVersion: "TerraBit v4.4",
     rawCsvRows: 687,
     validSamples: 687,
-    netHours: 177.03,
+    netHours: NETAS_DE("CAMPO-003"),
   },
   {
     publicCode: "CAMPO-004",
@@ -50,14 +52,24 @@ export const CAMPAIGNS_CATALOG: CampaignCatalogEntry[] = [
     validSamples: 1144,
     netHours: 97.14,
   },
+  {
+    publicCode: "CAMPO-005",
+    fileCode: "CAMPO-005",
+    csvFile: "/data/CAMPO-005_TerraBit_INTI_Patio_Dic2026.csv",
+    windowDates: "10–19 dic 2026 (en curso)",
+    hwFwVersion: "TerraBit INTI 5.4.3 → 5.6.0",
+    rawCsvRows: 2348,
+    validSamples: 2348,
+    netHours: NETAS_DE("CAMPO-005"),
+  },
 ];
 
 export const CAMPAIGNS_SUMMARY = {
-  totalDeployments: 4,
-  rawCsvRowsTotal: 3275,
-  validSamplesTotal: 3273,
+  totalDeployments: N_CAMPANAS,
+  rawCsvRowsTotal: FILAS_CRUDAS_TOTAL,
+  validSamplesTotal: MUESTRAS_VALIDAS_TOTAL,
   excludedColdStartRows: 2,
-  netHoursTotal: 532.33,
+  netHoursTotal: HISTORICO_TOTAL_H,
   campo004RawRows: 1146,
   campo004ValidSamples: 1144,
   campo004WindowHours: 97.54,
@@ -68,6 +80,6 @@ export const CAMPAIGNS_SUMMARY = {
   campo004SueloASatPct: 43.6,
   campo004SueloBSatCount: 377,
   campo004SueloBSatPct: 32.9,
-  nextMilestoneCode: "CAMPO-005",
+  nextMilestoneCode: SIGUIENTE_CAMPANA,
   nextMilestoneHours: 1000,
 } as const;

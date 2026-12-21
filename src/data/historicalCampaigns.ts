@@ -1,3 +1,12 @@
+import {
+  EN_CURSO_ES,
+  HISTORICO_DIAS_ES,
+  HISTORICO_TOTAL_ES,
+  MUESTRAS_VALIDAS_TOTAL,
+  N_CAMPANAS,
+  NETAS_DE,
+} from "./horasHistoricas";
+
 export interface HistoricalCampaign {
   id: string;
   code: string;
@@ -22,10 +31,10 @@ export const TERRABIT_DATASET_SUMMARY = {
   longBenchRawSamples: 17435,
   totalRecordedIncludingLongBench: 22933,
   campo001Samples: 1144,
-  fieldDeploymentsCount: 4,
-  fieldSamplesTotal: 3273,
-  fieldHoursTotal: "532,33 h",
-  fieldDaysTotal: "22,2 días",
+  fieldDeploymentsCount: N_CAMPANAS,
+  fieldSamplesTotal: MUESTRAS_VALIDAS_TOTAL,
+  fieldHoursTotal: `${HISTORICO_TOTAL_ES} h`,
+  fieldDaysTotal: `${HISTORICO_DIAS_ES} días`,
   campaignsCount: 5,
   longestContinuousSession: {
     code: "CAMPO-002",
@@ -37,6 +46,19 @@ export const TERRABIT_DATASET_SUMMARY = {
 } as const;
 
 export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
+  {
+    id: "campo-005-dic",
+    code: "CAMPO-005",
+    title: "Corrida de Patio TerraBit INTI · 5.4.3 → 5.6.0 (Diciembre 2026, en curso)",
+    stageLabel: "Validado en campo · v5 (en curso)",
+    window: "10–19 dic 2026 (y contando)",
+    durationLabel: `${NETAS_DE("CAMPO-005").toLocaleString("es-CO")} h acumuladas · corrida continua de ${EN_CURSO_ES} h`,
+    samples: 2348,
+    continuityNote:
+      "Pasó por tres firmwares (dos actualizaciones OTA) con 0 reinicios por falla; 99,8 % de disponibilidad desde la OTA de la 5.5.0. El contador de horas de la propia estación coincidió con el CSV al 0,01 %. Aire dentro de la caja hasta 62,5 °C: el montaje con sombra está pendiente.",
+    variables: "Suelo A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
+    csvUrl: "/data/CAMPO-005_TerraBit_INTI_Patio_Dic2026.csv",
+  },
   {
     id: "campo-003-oct",
     code: "CAMPO-003",

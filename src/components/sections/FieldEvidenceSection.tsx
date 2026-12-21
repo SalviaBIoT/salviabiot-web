@@ -1,3 +1,4 @@
+import { SIGUIENTE_CAMPANA } from "../../data/horasHistoricas";
 import { ArrowRight, Camera, CheckCircle2, MapPin } from "lucide-react";
 import { Link } from "../common/AppLink";
 import { FIELD_EVIDENCE } from "../../data/ecosystem";
@@ -97,10 +98,10 @@ export function FieldEvidenceSection({
             </div>
 
             <p className="text-sm leading-relaxed text-[#CBD5E1]">
-              Cuatro despliegues reales en campo ({TERRABIT_DATASET_SUMMARY.fieldHoursTotal} y{" "}
+              {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues reales en campo ({TERRABIT_DATASET_SUMMARY.fieldHoursTotal} y{" "}
               {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} muestras):
               estabilidad de firmware y registro validada; perfilado energético y humedad
-              volumétrica calibrada llegan con CAMPO-005.
+              volumétrica calibrada llegan con {SIGUIENTE_CAMPANA}.
             </p>
           </div>
         ) : (
@@ -159,7 +160,7 @@ export function FieldEvidenceSection({
                 <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
                   En SalviaBIoT no usamos fotografías de banco ni métricas
                   inventadas. Explora los{" "}
-                  <strong className="text-[#F8FAFC]">4 despliegues en campo</strong>{" "}
+                  <strong className="text-[#F8FAFC]">{TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues en campo</strong>{" "}
                   (destacando <strong className="text-[#F8FAFC]">CAMPO-003</strong>{" "}
                   de octubre y <strong className="text-[#F8FAFC]">CAMPO-004</strong>{" "}
                   forense de noviembre) junto a la bitácora visual con{" "}

@@ -55,7 +55,7 @@ const SYSTEM_STATUS: SystemStatusItem[] = [
     summary:
       "Arquitectura modular definida sobre placa base común. Aún sin prototipos de campo publicados.",
     nextStep:
-      "Validación de CAMPO-005 (1.000 h) con TerraBit v4.6 antes de pasar a fabricación de lote piloto.",
+      "Validación de CAMPO-006 (1.000 h) con TerraBit v4.6 antes de pasar a fabricación de lote piloto.",
   },
 ];
 

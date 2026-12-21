@@ -54,7 +54,7 @@ const OFFER_MODALITIES = [
       "Despliegues de múltiples nodos satélite (suelo, agua y atmósfera) enlazados por concentradores Apu hacia SalviaBIoT_Platform.",
     includes: [
       "Pre-registro y diagnóstico de cobertura en parcela",
-      "Prioridad en pruebas de campo CAMPO-005+",
+      "Prioridad en pruebas de campo CAMPO-006+",
       "Cotización sujeta a validación de alcance LoRa/LTE-M",
     ],
   },

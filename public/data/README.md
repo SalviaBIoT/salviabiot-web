@@ -1,7 +1,7 @@
-# SalviaBIoT — Datasets Abiertos de Campo (`CAMPO-001` a `CAMPO-004`)
+# SalviaBIoT — Datasets Abiertos de Campo (`CAMPO-001` a `CAMPO-005`)
 
 - **Licencia:** Creative Commons Atribución 4.0 Internacional (**CC BY 4.0**)
-- **Cita sugerida:** `SalviaBIoT (2026). Series de telemetría ambiental TerraBit CAMPO-001..004. https://salviabiot.com/evidencia (CC BY 4.0).`
+- **Cita sugerida:** `SalviaBIoT (2026). Series de telemetría ambiental TerraBit CAMPO-001..005. https://salviabiot.com/evidencia (CC BY 4.0).`
 - **Territorio:** Pereira / Eje Cafetero, Risaralda, Colombia (~1.395 m s. n. m.)
 - **Zona horaria:** Todos los timestamps están estandarizados a **ISO 8601** con desplazamiento `UTC-5` (`-05:00`).
 
@@ -13,9 +13,10 @@
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: |
 | `CAMPO-001` | `CAMPO-001_TerraBit_Mayo_2026.csv` | 09–11 may 2026 | TerraBit v4.1 | 608 | 608 | 50,50 h |
 | `CAMPO-002` | `CAMPO-002_TerraBit_Julio_2026.csv` | 20–28 jul 2026 | TerraBit v4.2 | 834 | 834 | 207,66 h |
-| `CAMPO-003` | `CAMPO-003_TerraBit_Octubre_2026.csv` | 18–25 oct 2026 | TerraBit v4.4 | 687 | 687 | 177,03 h |
+| `CAMPO-003` | `CAMPO-003_TerraBit_Octubre_2026.csv` | 18–25 oct 2026 | TerraBit v4.4 | 687 | 687 | 172,00 h |
 | `CAMPO-004` | `CAMPO-004_TerraBit_INTI_Nov2026.csv` | 11–15 nov 2026 | TerraBit INTI v4.5 | 1.146 | 1.144 | 97,14 h |
-| **Total** | **4 despliegues** | **May–Nov 2026** | **TerraBit v4.1 → v4.5** | **3.275** | **3.273** | **532,33 h** |
+| `CAMPO-005` | `CAMPO-005_TerraBit_INTI_Patio_Dic2026.csv` | 10–19 dic 2026 (en curso) | TerraBit INTI 5.4.3 → 5.6.0 | 2.348 | 2.348 | 198,56 h |
+| **Total** | **5 despliegues** | **May–Dic 2026** | **TerraBit v4.1 → 5.6.0** | **5.623** | **5.621** | **725,86 h** |
 
 ---
 
@@ -60,3 +61,12 @@
 ## 4. Historial de Versiones de Datos
 - **2026-12-05:** Renombrado unificado de archivos a `CAMPO-001..004`, estandarización de timestamps a ISO 8601 (`-05:00`) y actualización de `SHA256SUMS.txt` y `campo.json`.
 - **2026-11-15:** Publicación inicial de `CAMPO-004` (`CAMPO-001_TerraBit_INTI_Nov2026.csv`) e históricos `CAMPO-000A/B/C`.
+
+---
+
+## 3. Regla única de horas, histórico total y corrida más larga
+
+- **Regla (la misma de la estación, su auditor y la Platform):** un hueco entre ciclos consecutivos de **2 h o menos cuenta como funcionamiento**; uno mayor es una interrupción y no cuenta. Las tablas anteriores se recalcularon con esta regla desde los CSV: `CAMPO-003` pasa de `177,03 h` (ventana completa, con una pausa de 5,03 h) a `172,00 h` netas; el total de las cuatro campañas anteriores es `527,30 h`, no `532,33 h`.
+- **Histórico total de funcionamiento:** `725,86 h` en 5 campañas (`horas-historicas.json`, generado por `scripts/horas_historicas.py` del repositorio de la estación; cada CSV con su SHA-256).
+- **Corrida continua más larga auditada:** `207,66 h` (`CAMPO-002`). `CAMPO-005` sigue en curso: su corrida continua llevaba `181,58 h` al último CSV (19 dic 2026 08:14) y supera ese récord 26,08 h después de ese dato.
+- `CAMPO-005` se publica tal como la estación la guardó: la columna de fecha usa `AAAA/MM/DD HH:MM:SS` en hora local (UTC-5) y no ISO 8601; `Voltaje = -1.00` indica canal de batería no medido.

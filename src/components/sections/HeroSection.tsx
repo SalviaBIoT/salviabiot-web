@@ -1,3 +1,4 @@
+import { N_CAMPANAS } from "../../data/horasHistoricas";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { Link } from "../common/AppLink";
 import { HUD_METRICS } from "../../data/ecosystem";
@@ -55,7 +56,7 @@ export function HeroSection(_props: HeroSectionProps) {
               aria-hidden="true"
             />
             <span className="hero-status-label font-bold text-[#34D399]">
-              Probado en campo (4 campañas)
+              Probado en campo ({N_CAMPANAS} campañas)
             </span>
             <span className="text-[#64748B]" aria-hidden="true">
               ·

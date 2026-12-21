@@ -21,6 +21,73 @@ async function ultimoValor(dispositivo, variable, token, fetchImpl) {
   return { valor, ts };
 }
 
+// Último valor verificado contra los CSV de la SD (public/data/estacion-snapshot.json). Acompaña siempre a la cifra en vivo y la reemplaza,
+// marcada como respaldo, si Ubidots no responde: la web nunca queda en blanco ni presenta como «en vivo» un número viejo.
+export function aplicarSnapshot(cuerpo, snapshot, ahoraMs = Date.now()) {
+  if (!snapshot || typeof snapshot.horas_csv !== "number") return cuerpo;
+  const verificado = {
+    horas: snapshot.horas_csv,
+    hasta_iso: snapshot.hasta_iso,
+    contador_estacion_horas: snapshot.contador_estacion?.horas ?? null,
+    diferencia_pct: snapshot.contador_estacion?.diferencia_pct ?? null,
+    estado_verificacion: snapshot.estado_verificacion,
+    regla: snapshot.regla,
+  };
+  if (cuerpo && !cuerpo.error) return { ...cuerpo, verificado };
+  const t = Date.parse(snapshot.hasta_iso);
+  const edad = Number.isFinite(t) ? Math.max(0, Math.round((ahoraMs - t) / 1000)) : null;
+  return {
+    estacion: snapshot.estacion,
+    horas: snapshot.horas_csv,
+    ciclos: snapshot.ciclos_csv,
+    reinicios_falla: null,
+    ultimo_dato_iso: snapshot.hasta_iso,
+    edad_s: edad,
+    obsoleto: true,
+    fuente: "respaldo: CSV de la SD (la lectura en vivo no está disponible)",
+    estado_verificacion: snapshot.estado_verificacion,
+    verificado,
+  };
+}
+
+// Histórico total de funcionamiento y corrida continua más larga, transversales a todas las fuentes (JSON generado desde los CSV:
+// public/data/horas-historicas.json). Las campañas cerradas salen del CSV; la campaña en curso usa el contador vivo de la estación
+// si es coherente con el CSV (nunca baja, y no crece más que el tiempo real transcurrido); si no, usa el último CSV.
+export function calcularHistorico(hh, vivo, ahoraMs = Date.now()) {
+  if (!hh || !Array.isArray(hh.campanas)) return null;
+  const cerradas = hh.campanas.filter((c) => !c.en_curso).reduce((a, c) => a + c.horas, 0);
+  const curso = hh.campanas.find((c) => c.en_curso);
+  const enCurso = hh.corrida_en_curso;
+  if (!curso || !enCurso) return null;
+  const tCsv = Date.parse(enCurso.hasta);
+  const transcurridas = Number.isFinite(tCsv) ? Math.max(0, (ahoraMs - tCsv) / 3600000) : 0;
+  let horas = curso.horas;
+  let fuente = "csv";
+  if (vivo && typeof vivo.horas === "number" && !vivo.error) {
+    const coherente = vivo.horas >= curso.horas - 0.5 && vivo.horas <= curso.horas + transcurridas + 1;
+    if (coherente) {
+      horas = Math.max(vivo.horas, curso.horas);
+      fuente = "contador_estacion";
+    } else {
+      fuente = "en_revision";
+    }
+  }
+  const corridaActual = Math.round((horas - enCurso.horas_previas_a_la_corrida) * 100) / 100;
+  const record = hh.corrida_mas_larga_auditada;
+  const supera = corridaActual > record.horas;
+  return {
+    total_h: Math.round((cerradas + horas) * 100) / 100,
+    campanas: hh.historico_total_campanas,
+    corrida_mas_larga: supera
+      ? { campana: enCurso.campana, horas: corridaActual, en_curso: true }
+      : { campana: record.campana, horas: record.horas, en_curso: false },
+    corrida_en_curso: { campana: enCurso.campana, horas: corridaActual, supera_el_record: supera },
+    fuente_en_curso: fuente,
+    estado_verificacion: fuente === "contador_estacion" ? "DECLARADO" : "VALIDADO",
+    regla: hh.regla,
+  };
+}
+
 export async function leerEstacion(env, fetchImpl = fetch, ahoraMs = Date.now()) {
   if (!env?.UBIDOTS_TOKEN || !env?.UBIDOTS_DEVICE) return { status: 503, cuerpo: { error: "no configurado" } };
   try {

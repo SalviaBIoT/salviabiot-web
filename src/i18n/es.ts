@@ -1,3 +1,4 @@
+import { HISTORICO_TOTAL_ES, MUESTRAS_VALIDAS_TOTAL, N_CAMPANAS } from "../data/horasHistoricas";
 import type { SiteDictionary } from "./types";
 
 export const es: SiteDictionary = {
@@ -21,9 +22,9 @@ export const es: SiteDictionary = {
       path: "/inteligencia",
     },
     evidence: {
-      title: "Evidencia Abierta en Campo (CAMPO-001..004) | SalviaBIoT",
+      title: "Evidencia Abierta en Campo (CAMPO-001..005) | SalviaBIoT",
       description:
-        "Series reales en Pereira (~1.395 m s. n. m.), 4 despliegues continuos (532,33 h · 3.273 muestras), hallazgos forenses y descarga CSV CC BY 4.0.",
+        `Series reales en Pereira (~1.395 m s. n. m.), ${N_CAMPANAS} despliegues continuos (${HISTORICO_TOTAL_ES} h · ${MUESTRAS_VALIDAS_TOTAL.toLocaleString("es-CO")} muestras), hallazgos forenses y descarga CSV CC BY 4.0.`,
       path: "/evidencia",
     },
     pilots: {

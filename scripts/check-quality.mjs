@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +11,7 @@ const SCRIPTS = path.join(ROOT, "scripts");
 const DIST = path.join(ROOT, "dist");
 
 const errors = [];
+const HORAS_HISTORICAS_JSON = JSON.parse(fs.readFileSync(path.join(PUBLIC, "data", "horas-historicas.json"), "utf-8"));
 
 function walkFiles(dir, exts) {
   if (!fs.existsSync(dir)) return [];
@@ -156,7 +158,16 @@ if (!fs.existsSync(DIST)) {
     ["CAMPO-002_TerraBit_Julio_2026.csv", 834],
     ["CAMPO-003_TerraBit_Octubre_2026.csv", 687],
     ["CAMPO-004_TerraBit_INTI_Nov2026.csv", 1146],
+    // La corrida en curso crece con cada CSV nuevo: su cuenta sale del módulo generado (scripts/horas_historicas.py).
+    ["CAMPO-005_TerraBit_INTI_Patio_Dic2026.csv", HORAS_HISTORICAS_JSON.campanas.find((c) => c.codigo === "CAMPO-005").filas],
   ];
+  // El JSON de horas históricas debe corresponder a los CSV publicados (misma huella SHA-256): evita cifras desfasadas.
+  for (const c of HORAS_HISTORICAS_JSON.campanas) {
+    const f = path.join(PUBLIC, "data", c.csv);
+    if (!fs.existsSync(f)) continue;
+    const hash = crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+    if (hash !== c.sha256) errors.push(`horas-historicas.json desfasado: ${c.csv} cambió; regenerar con horas_historicas.py`);
+  }
   for (const [csvName, expectedRows] of expectedCsvs) {
     const pubCsv = path.join(PUBLIC, "data", csvName);
     const distCsv = path.join(DIST, "data", csvName);

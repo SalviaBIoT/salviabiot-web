@@ -1,0 +1,13 @@
+{
+  "estacion": "TRB-MYU-KTR-001",
+  "horas_csv": 198.56,
+  "ciclos_csv": 2348,
+  "hasta_iso": "2026-12-19T08:14:33-05:00",
+  "desde_iso": "2026-12-10T19:07:36-05:00",
+  "regla": "hueco entre ciclos <= 2 h cuenta como operacion; mayor es interrupcion",
+  "interrupciones": 2,
+  "contador_estacion": { "horas": 190.4, "momento_iso": "2026-12-19T00:03:26-05:00", "diferencia_pct": 0.01 },
+  "firmware": ["5.4.3-rc.1", "5.5.0-rc.1", "5.6.0-rc.1"],
+  "fuente": "CSV de la tarjeta SD de la estacion (SHA-256 en el libro mayor del repositorio de la estacion)",
+  "estado_verificacion": "VALIDADO"
+}

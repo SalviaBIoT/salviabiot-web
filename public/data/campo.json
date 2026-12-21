@@ -1,15 +1,22 @@
 {
   "license": "CC BY 4.0",
-  "citation": "SalviaBIoT (2026). Series de telemetría ambiental TerraBit CAMPO-001..004. https://salviabiot.com/evidencia (CC BY 4.0).",
+  "citation": "SalviaBIoT (2026). Series de telemetría ambiental TerraBit CAMPO-001..005. https://salviabiot.com/evidencia (CC BY 4.0).",
   "timezone": "-05:00",
   "summary": {
-    "totalDeployments": 4,
-    "rawCsvRowsTotal": 3275,
-    "validSamplesTotal": 3273,
+    "totalDeployments": 5,
+    "rawCsvRowsTotal": 5623,
+    "validSamplesTotal": 5621,
     "excludedColdStartRows": 2,
-    "netHoursTotal": 532.33,
-    "nextMilestoneCode": "CAMPO-005",
-    "nextMilestoneHours": 1000
+    "netHoursTotal": 725.86,
+    "nextMilestoneCode": "CAMPO-006",
+    "nextMilestoneHours": 1000,
+    "longestContinuousRunHours": 207.66,
+    "longestContinuousRunCode": "CAMPO-002",
+    "runInProgress": {
+      "code": "CAMPO-005",
+      "hoursAtLastCsv": 181.58,
+      "until": "2026-12-19T08:14:33-05:00"
+    }
   },
   "deployments": [
     {
@@ -43,7 +50,7 @@
       "columns": 10,
       "rawCsvRows": 687,
       "validSamples": 687,
-      "netHours": 177.03
+      "netHours": 172.0
     },
     {
       "publicCode": "CAMPO-004",
@@ -55,6 +62,15 @@
       "rawCsvRows": 1146,
       "validSamples": 1144,
       "netHours": 97.14
+    },
+    {
+      "publicCode": "CAMPO-005",
+      "csvFile": "/data/CAMPO-005_TerraBit_INTI_Patio_Dic2026.csv",
+      "windowDates": "10–19 dic 2026 (en curso)",
+      "hwFwVersion": "TerraBit INTI 5.4.3 → 5.6.0",
+      "rawCsvRows": 2348,
+      "validSamples": 2348,
+      "netHours": 198.56
     }
   ]
 }

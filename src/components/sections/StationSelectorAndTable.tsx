@@ -53,7 +53,7 @@ export function StationSelectorAndTable() {
       projectType: "Agricultura Regenerativa",
       note:
         power === "solar"
-          ? "La lectura de suelo/microclima de TerraBit está validada; el perfil solar autónomo INTI está en diseño para CAMPO-005."
+          ? "La lectura de suelo/microclima de TerraBit está validada; el perfil solar autónomo INTI está en diseño para CAMPO-006."
           : "Configuración lista para piloto inmediato: TerraBit v4.5 a 5 V por Wi-Fi + MQTT y respaldo MicroSD.",
     };
   };

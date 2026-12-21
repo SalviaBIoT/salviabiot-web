@@ -1,3 +1,4 @@
+import { N_CAMPANAS } from "../../data/horasHistoricas";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { Link } from "../common/AppLink";
@@ -130,7 +131,7 @@ export function Footer({ onOpenPlatformGateway }: FooterProps) {
                   to={isEn ? "/en/evidence" : "/evidencia"}
                   className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#38BDF8]"
                 >
-                  {isEn ? "Evidence (4 deployments)" : "Evidencia (4 despliegues)"}
+                  {isEn ? `Evidence (${N_CAMPANAS} deployments)` : `Evidencia (${N_CAMPANAS} despliegues)`}
                 </Link>
               </li>
               <li>

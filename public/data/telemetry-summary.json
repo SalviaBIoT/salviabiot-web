@@ -1,10 +1,10 @@
 {
   "ambito": "salviabiot",
-  "horas_netas": 532.33,
-  "muestras_validas": 3273,
-  "campanas_activas": 4,
-  "ultima_actualizacion_iso": "2026-12-10T00:00:00-05:00",
+  "horas_netas": 725.86,
+  "muestras_validas": 5621,
+  "campanas_activas": 5,
+  "ultima_actualizacion_iso": "2026-12-19T08:14:33-05:00",
   "fuente": "csv_campo_estatico",
   "estado_verificacion": "DECLARADO",
-  "max_gap_minutes": 30
+  "max_gap_minutes": 120
 }

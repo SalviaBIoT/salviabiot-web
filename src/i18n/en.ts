@@ -1,3 +1,4 @@
+import { FILAS_CRUDAS_TOTAL, HISTORICO_TOTAL_EN } from "../data/horasHistoricas";
 import { TERRABIT_DATASET_SUMMARY } from "../data/historicalCampaigns";
 import type { SiteDictionary } from "./types";
 
@@ -218,7 +219,7 @@ export const en: SiteDictionary = {
         {
           code: "01 · HARDWARE",
           title: "Modular Stations",
-          body: `TerraBit (soil & root microclimate) is Field-Validated (532.33 h, ${FIELD_SAMPLES_EN} samples across 4 deployments). Yaku (water), Wayra (air), and Apu (LoRa hub) are in design.`,
+          body: `TerraBit (soil & root microclimate) is Field-Validated (${HISTORICO_TOTAL_EN} h, ${FIELD_SAMPLES_EN} samples across ${TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} deployments). Yaku (water), Wayra (air), and Apu (LoRa hub) are in design.`,
           linkLabel: "Compare stations →",
           to: "/en/stations",
           accentClass: "text-[#34D399]",
@@ -280,7 +281,7 @@ export const en: SiteDictionary = {
     evidence: {
       eyebrow: "Open Data · CC BY 4.0",
       title: "4 Field Deployments · CAMPO-001..004",
-      summary: `TerraBit accumulated ${FIELD_SAMPLES_EN} valid field samples (3,275 raw CSV rows, excluding 2 cold-start bench rows) across ${TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} deployments (532.33 net hours from May to Nov 2026). In its flagship forensic run (CAMPO-004, Nov 2026), TerraBit INTI v4.5 ran for 97.14 net hours (97.54 h total window) in Pereira, Colombia (~1,395 m a.s.l.) on 5 V supply with a ~306.18 s cycle (300 s deep sleep + 6.18 s active), achieving ${CAMPO004_SAMPLES_EN} valid samples (1,146 CSV rows; 1,144/1,148 expected cycles = 99.65%, published as 99.6%), 0 bus errors. Note: 43.6% of Soil A (500/1,146) and 32.9% of Soil B (377/1,146) hit 100% saturation—so CAMPO-004 validates firmware, power, and I2C/1-Wire stability rather than calibrated soil moisture.`,
+      summary: `TerraBit accumulated ${FIELD_SAMPLES_EN} valid field samples (${FILAS_CRUDAS_TOTAL.toLocaleString("en-US")} raw CSV rows, excluding 2 cold-start bench rows) across ${TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} deployments (${HISTORICO_TOTAL_EN} net hours from May to Dec 2026; CAMPO-005 is still running). In its flagship forensic run (CAMPO-004, Nov 2026), TerraBit INTI v4.5 ran for 97.14 net hours (97.54 h total window) in Pereira, Colombia (~1,395 m a.s.l.) on 5 V supply with a ~306.18 s cycle (300 s deep sleep + 6.18 s active), achieving ${CAMPO004_SAMPLES_EN} valid samples (1,146 CSV rows; 1,144/1,148 expected cycles = 99.65%, published as 99.6%), 0 bus errors. Note: 43.6% of Soil A (500/1,146) and 32.9% of Soil B (377/1,146) hit 100% saturation—so CAMPO-004 validates firmware, power, and I2C/1-Wire stability rather than calibrated soil moisture.`,
       downloadCta: "Download Raw CSV (CC BY 4.0)",
       interactiveCta: "Interactive Chart & Forensic Notes (ES)",
       forensicTitle: "Forensic Transparency (v4.5 → v4.6)",
@@ -296,7 +297,7 @@ export const en: SiteDictionary = {
             "Daily 10:35 AM radiation spike identified; Stevenson radiation shield added for v4.6.",
         },
         {
-          label: "Next Milestone (CAMPO-005):",
+          label: "Next Milestone (CAMPO-006):",
           detail:
             "1,000-hour run with commercial reference sensor, gravimetric soil calibration, and measured power budget.",
         },

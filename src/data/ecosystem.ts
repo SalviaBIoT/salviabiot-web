@@ -1,3 +1,4 @@
+import { HISTORICO_DIAS_ES, HISTORICO_TOTAL_ES, N_CAMPANAS } from "./horasHistoricas";
 import type { MaturityLevel } from "../components/common/MaturityBadge";
 
 export type StationId = "trb" | "yku" | "wyr" | "apu";
@@ -113,8 +114,8 @@ export const HUD_METRICS = [
   {
     id: "campo",
     label: "PRUEBAS EN CAMPO",
-    value: "22 días · 4 pruebas",
-    unit: "532,33 h de lecturas reales en Pereira",
+    value: `${HISTORICO_DIAS_ES} días · ${N_CAMPANAS} pruebas`,
+    unit: `${HISTORICO_TOTAL_ES} h de lecturas reales en Pereira`,
     accent: "text-[#34D399]",
   },
   {
@@ -186,7 +187,7 @@ export const STATIONS: StationModuleSpec[] = [
     name: "TerraBit",
     domain: "Tierra y Suelo",
     maturity: "validado",
-    maturityNote: "Validado en campo (4 despliegues; CAMPO-004 nov 2026) a 5 V con Wi-Fi + MQTT",
+    maturityNote: "Validado en campo (5 despliegues; CAMPO-005 dic 2026, en curso) a 5 V con Wi-Fi + MQTT",
     svgPath: "/brand/stations/TRB_TerraBit_Oscuro.svg",
     accentHex: "#AD703B",
     accentBrightHex: "var(--accent-earth)",
@@ -439,7 +440,7 @@ export const FIELD_EVIDENCE = {
       id: "next-milestone",
       label: "META EN CURSO",
       value: "1.000 h",
-      detail: "CAMPO-005 con sensor de referencia y perfil energético",
+      detail: "CAMPO-006 con sensor de referencia y perfil energético",
       accent: "text-[#FB923C]",
     },
   ],

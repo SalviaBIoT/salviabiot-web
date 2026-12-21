@@ -7,6 +7,12 @@ const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const DIST_SSR = path.join(ROOT, "dist-ssr");
 const BASE_URL = "https://salviabiot.com";
+// Cifras de funcionamiento: salen del JSON generado desde los CSV (scripts/horas_historicas.py), no se escriben a mano.
+const HH = JSON.parse(fs.readFileSync(path.join(ROOT, "public", "data", "horas-historicas.json"), "utf-8"));
+const HH_HORAS_ES = HH.historico_total_h.toLocaleString("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const HH_HORAS_EN = HH.historico_total_h.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const HH_MUESTRAS = HH.campanas.reduce((a, c) => a + c.muestras_validas, 0);
+const HH_N = HH.historico_total_campanas;
 // Cloudflare Pages sirve /ruta/index.html en /ruta/ y redirige /ruta -> /ruta/ (308).
 // Las URL canónicas y hreflang usan la forma final para no apuntar a redirecciones.
 const absUrl = (p) => `${BASE_URL}${p === "/" ? "/" : `${p.replace(/\/+$/, "")}/`}`;
@@ -141,9 +147,9 @@ const ROUTES = [
   },
   {
     path: "/evidencia",
-    title: "Centro de Evidencia Abierta · 4 Despliegues en Campo | SalviaBIoT",
+    title: `Centro de Evidencia Abierta · ${HH_N} Despliegues en Campo | SalviaBIoT`,
     description:
-      "4 despliegues reales en campo (3.273 muestras y 532,33 h acumuladas, incluyendo CAMPO-004 de 97,14 h), transparencia forense y CSV bajo CC BY 4.0.",
+      `${HH_N} despliegues reales en campo (${HH_MUESTRAS.toLocaleString("es-CO")} muestras y ${HH_HORAS_ES} h acumuladas, incluyendo CAMPO-004 de 97,14 h), transparencia forense y CSV bajo CC BY 4.0.`,
   },
   {
     path: "/pilotos",
@@ -210,9 +216,9 @@ const ROUTES = [
   {
     path: "/en/evidence",
     lang: "en",
-    title: "Open Field Evidence (4 Deployments · CAMPO-004) | SalviaBIoT",
+    title: `Open Field Evidence (${HH_N} Deployments · CAMPO-005) | SalviaBIoT`,
     description:
-      "4 real field deployments (3,273 samples, 532.33 h accumulated) including CAMPO-004 (97.14 h, 1,144 samples, 0 bus errors) with CC BY 4.0 CSV download.",
+      `${HH_N} real field deployments (${HH_MUESTRAS.toLocaleString("en-US")} samples, ${HH_HORAS_EN} h accumulated) including CAMPO-004 (97.14 h, 1,144 samples, 0 bus errors) with CC BY 4.0 CSV download.`,
   },
   {
     path: "/en/pilots",

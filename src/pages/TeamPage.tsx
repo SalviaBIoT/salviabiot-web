@@ -422,7 +422,7 @@ export function TeamPage() {
               Firmware &amp; Energía Solar
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1]">
-              Presupuesto energético MPPT, pruebas de 1.000 h (CAMPO-005) y
+              Presupuesto energético MPPT, pruebas de 1.000 h (CAMPO-006) y
               maduración del enlace sub-GHz LoRa / Savia Link.
             </p>
           </article>
