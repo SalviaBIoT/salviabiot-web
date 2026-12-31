@@ -21,6 +21,7 @@ import {
   TERRABIT_DATASET_SUMMARY,
 } from "../data/historicalCampaigns";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useLiveTelemetry } from "../hooks/useLiveTelemetry";
 import { useSiteTheme } from "../hooks/useSiteTheme";
 import { useI18n } from "../i18n/useI18n";
 
@@ -28,7 +29,25 @@ export function EvidencePage() {
   const theme = useSiteTheme();
   const isLight = theme === "light";
   const { isEn, t } = useI18n();
+  const { terrabit } = useLiveTelemetry();
   usePageMeta(t.meta.evidence);
+
+  const liveTotalHours = terrabit.totalHours.toLocaleString("es-CO", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  const liveTotalDays = terrabit.totalDays.toLocaleString("es-CO", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  const liveLongestHours = terrabit.longestHours.toLocaleString("es-CO", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  const liveLongestDays = terrabit.longestDays.toLocaleString("es-CO", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
 
   if (isEn) {
     const ev = t.enViews.evidence;
@@ -134,10 +153,10 @@ export function EvidencePage() {
               HORAS CONTINUAS EN CAMPO
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#34D399] sm:text-3xl">
-              {TERRABIT_DATASET_SUMMARY.fieldHoursTotal}
+              {liveTotalHours} h
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues continuos · {TERRABIT_DATASET_SUMMARY.fieldDaysTotal} (may–dic 2026)
+              {terrabit.campaignsCount} despliegues continuos · {liveTotalDays} días (may–dic 2026)
             </p>
           </div>
           <div
@@ -152,15 +171,13 @@ export function EvidencePage() {
             }}
           >
             <p className="font-mono text-xs font-semibold text-[#94A3B8] uppercase">
-              SESIÓN CONTINUA MÁS LARGA
+              DESPLIEGUE MÁS LARGO{terrabit.longestIsLive ? " · EN CURSO" : ""}
             </p>
             <p className="mt-1 font-mono text-2xl font-extrabold text-[#FACC15] sm:text-3xl">
-              {TERRABIT_DATASET_SUMMARY.longestContinuousSession.hours}
+              {liveLongestHours} h
             </p>
             <p className="text-xs text-[#CBD5E1]">
-              {TERRABIT_DATASET_SUMMARY.longestContinuousSession.days} ininterrumpidos ·{" "}
-              {TERRABIT_DATASET_SUMMARY.longestContinuousSession.code} (
-              {TERRABIT_DATASET_SUMMARY.longestContinuousSession.window})
+              {liveLongestDays} días · {terrabit.longestCode}{terrabit.longestIsLive ? " (en curso)" : ""}
             </p>
           </div>
           <div

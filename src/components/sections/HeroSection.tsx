@@ -2,6 +2,7 @@ import { N_CAMPANAS } from "../../data/horasHistoricas";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { Link } from "../common/AppLink";
 import { HUD_METRICS } from "../../data/ecosystem";
+import { useLiveTelemetry } from "../../hooks/useLiveTelemetry";
 import { UltimoDespliegue } from "./UltimoDespliegue";
 import { SAMPLING } from "../../data/sampling";
 import { useSiteTheme } from "../../hooks/useSiteTheme";
@@ -12,6 +13,16 @@ interface HeroSectionProps {
 
 export function HeroSection(_props: HeroSectionProps) {
   const theme = useSiteTheme();
+  const { terrabit } = useLiveTelemetry();
+
+  const liveDays = terrabit.totalDays.toLocaleString("es-CO", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  const liveTotalHours = terrabit.totalHours.toLocaleString("es-CO", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 
   return (
     <section id="top" className="relative w-full overflow-hidden pb-10">
@@ -151,22 +162,32 @@ export function HeroSection(_props: HeroSectionProps) {
       {/* Barra HUD Compacta en lenguaje llano */}
       <div className="relative z-10 mx-auto mt-2 max-w-6xl px-4 sm:mt-4 sm:px-6">
         <div className="hero-hud-grid grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.48)] sm:grid-cols-4">
-          {HUD_METRICS.map((metric) => (
-            <div
-              key={metric.id}
-              className="hero-hud-card bg-[#111922]/94 px-4 py-3.5 text-left sm:px-5"
-            >
-              <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
-                {metric.label}
-              </p>
-              <p
-                className={`tabular-nums mt-1 font-mono text-base font-bold sm:text-lg ${metric.accent}`}
+          {HUD_METRICS.map((metric) => {
+            const value =
+              metric.id === "campo"
+                ? `${liveDays} días · ${terrabit.campaignsCount} pruebas`
+                : metric.value;
+            const unit =
+              metric.id === "campo"
+                ? `${liveTotalHours} h de lecturas reales en Pereira`
+                : metric.unit;
+            return (
+              <div
+                key={metric.id}
+                className="hero-hud-card bg-[#111922]/94 px-4 py-3.5 text-left sm:px-5"
               >
-                {metric.value}
-              </p>
-              <p className="mt-0.5 text-xs text-[#CBD5E1]">{metric.unit}</p>
-            </div>
-          ))}
+                <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
+                  {metric.label}
+                </p>
+                <p
+                  className={`tabular-nums mt-1 font-mono text-base font-bold sm:text-lg ${metric.accent}`}
+                >
+                  {value}
+                </p>
+                <p className="mt-0.5 text-xs text-[#CBD5E1]">{unit}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

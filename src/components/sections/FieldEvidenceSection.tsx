@@ -4,6 +4,7 @@ import { Link } from "../common/AppLink";
 import { FIELD_EVIDENCE } from "../../data/ecosystem";
 import { TERRABIT_DATASET_SUMMARY } from "../../data/historicalCampaigns";
 import { SAMPLING } from "../../data/sampling";
+import { useLiveTelemetry } from "../../hooks/useLiveTelemetry";
 import { SectionHeader } from "../common/SectionHeader";
 import { FieldTelemetryChart } from "./FieldTelemetryChart";
 
@@ -16,6 +17,20 @@ export function FieldEvidenceSection({
   compact = false,
   showChart = false,
 }: FieldEvidenceSectionProps) {
+  const { terrabit } = useLiveTelemetry();
+  const longestHours = terrabit.longestHours.toLocaleString("es-CO", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  const longestDays = terrabit.longestDays.toLocaleString("es-CO", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  const totalHours = terrabit.totalHours.toLocaleString("es-CO", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
   return (
     <section id="evidencia-campo" className="scroll-reveal py-10">
       <SectionHeader
@@ -32,7 +47,7 @@ export function FieldEvidenceSection({
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10B981]/40 bg-[#10B981]/12 px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase">
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>CAMPO-001 a CAMPO-004 · May–Nov 2026</span>
+                  <span>CAMPO-001 a CAMPO-005 · May–Dic 2026</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#0B1117]/80 px-3 py-1 font-mono text-xs text-[#CBD5E1]">
                   <MapPin className="h-3.5 w-3.5 text-[#FACC15]" aria-hidden="true" />
@@ -64,13 +79,13 @@ export function FieldEvidenceSection({
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">
                 <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
-                  DESPLIEGUE MÁS LARGO
+                  DESPLIEGUE MÁS LARGO{terrabit.longestIsLive ? " · EN CURSO" : ""}
                 </p>
                 <p className="tabular-nums mt-1 font-mono text-xl font-extrabold text-[#34D399] sm:text-2xl">
-                  {TERRABIT_DATASET_SUMMARY.longestContinuousSession.hours} ({TERRABIT_DATASET_SUMMARY.longestContinuousSession.shortDays})
+                  {longestHours} h ({longestDays} d)
                 </p>
                 <p className="mt-1 text-xs text-[#CBD5E1]">
-                  {TERRABIT_DATASET_SUMMARY.longestContinuousSession.code} continuo · {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} acumuladas
+                  {terrabit.longestCode} · {totalHours} h acumuladas
                 </p>
               </div>
               <div className="rounded-2xl border border-white/[0.08] bg-[#0B1117]/90 p-4">

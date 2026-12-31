@@ -1,5 +1,6 @@
 import { GraduationCap } from "lucide-react";
 import { INBEERSA_ACADEMIC_EVIDENCE } from "../../data/historicalCampaigns";
+import { useLiveTelemetry } from "../../hooks/useLiveTelemetry";
 
 function BeeIcon({ className = "h-14 w-14" }: { className?: string }) {
   return (
@@ -72,6 +73,31 @@ function UtpMark({ isLight }: { isLight: boolean }) {
 }
 
 export function InBeersaEvidence({ isLight }: { isLight: boolean }) {
+  const { inbeersa } = useLiveTelemetry();
+  const totalH = inbeersa.totalHours.toLocaleString("es-CO", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  const contH = inbeersa.continuousHours.toLocaleString("es-CO", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  const liveMetrics = [
+    {
+      label: "HORAS ACUMULADAS",
+      value: `${totalH} h`,
+      detail: `${inbeersa.samples.toLocaleString("es-CO")} muestras · ${inbeersa.stateLabel}`,
+    },
+    {
+      label: "RACHA CONTINUA",
+      value: `${contH} h`,
+      detail: "Sin cortes mayores a 2 h (SD + Ubidots)",
+    },
+    INBEERSA_ACADEMIC_EVIDENCE.metrics[2],
+    INBEERSA_ACADEMIC_EVIDENCE.metrics[3],
+  ];
+
   return (
       <section className="rounded-3xl border border-[#FACC15]/35 bg-[#0B1117]/95 p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -86,7 +112,7 @@ export function InBeersaEvidence({ isLight }: { isLight: boolean }) {
               {INBEERSA_ACADEMIC_EVIDENCE.title}
             </h2>
             <p className="mt-1 font-mono text-xs text-[#94A3B8]">
-              Reporte {INBEERSA_ACADEMIC_EVIDENCE.code} · {INBEERSA_ACADEMIC_EVIDENCE.window}
+              Reporte {INBEERSA_ACADEMIC_EVIDENCE.code} · Serie base nov 2026 + seguimiento continuo dic 2026
             </p>
             <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#CBD5E1]">
               {INBEERSA_ACADEMIC_EVIDENCE.disclaimer}
@@ -106,7 +132,7 @@ export function InBeersaEvidence({ isLight }: { isLight: boolean }) {
         </div>
 
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {INBEERSA_ACADEMIC_EVIDENCE.metrics.map((m) => (
+          {liveMetrics.map((m) => (
             <div
               key={m.label}
               className="rounded-2xl border p-4"
