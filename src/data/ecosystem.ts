@@ -44,6 +44,8 @@ export const SITE_CONFIG = {
   version: "v3.0",
   domain: "salviabiot.com",
   platformName: "SalviaBIoT_Platform",
+  /** Demostración pública con datos grabados de TRB-MYU-KTR-001; `app.` queda para la plataforma real. */
+  demoUrl: "https://demo.salviabiot.com",
   platformTargetUrl:
     import.meta.env.VITE_PLATFORM_URL ?? "https://app.salviabiot.com",
   platformLive: import.meta.env.VITE_PLATFORM_LIVE === "true",

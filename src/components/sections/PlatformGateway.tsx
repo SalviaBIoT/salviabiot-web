@@ -46,6 +46,15 @@ export function PlatformGateway({
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={SITE_CONFIG.demoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#10B981]/50 bg-[#10B981]/15 px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-[#34D399] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#10B981]/25"
+              >
+                <span>Ver demo con datos grabados</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
               <button
                 type="button"
                 onClick={onOpenPlatformGateway}

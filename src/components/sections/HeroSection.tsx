@@ -1,7 +1,7 @@
 import { N_CAMPANAS } from "../../data/horasHistoricas";
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, PlayCircle } from "lucide-react";
 import { Link } from "../common/AppLink";
-import { HUD_METRICS } from "../../data/ecosystem";
+import { HUD_METRICS, SITE_CONFIG } from "../../data/ecosystem";
 import { useLiveTelemetry } from "../../hooks/useLiveTelemetry";
 import { UltimoDespliegue } from "./UltimoDespliegue";
 import { SAMPLING } from "../../data/sampling";
@@ -136,7 +136,7 @@ export function HeroSection(_props: HeroSectionProps) {
             en Colombia: café, huerta, reservas o páramo.
           </p>
 
-          {/* 1 CTA Principal + 1 CTA Secundario */}
+          {/* CTA principal, demostración de la plataforma y simulador */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               to="/pilotos"
@@ -145,6 +145,16 @@ export function HeroSection(_props: HeroSectionProps) {
               <span>Quiero un piloto en mi finca</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+
+            <a
+              href={SITE_CONFIG.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#10B981]/50 bg-[#111922]/85 px-6 py-3 font-display text-sm font-semibold tracking-tight text-[#F8FAFC] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-[#34D399] hover:text-[#34D399]"
+            >
+              <span>Ver la demo</span>
+              <ArrowUpRight className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
+            </a>
 
             <Link
               to="/simulador"

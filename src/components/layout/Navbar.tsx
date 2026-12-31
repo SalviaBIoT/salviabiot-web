@@ -10,13 +10,11 @@ import { SocialBrandIcon } from "../common/SocialBrandIcon";
 interface NavbarProps {
   theme: "dark" | "light";
   onToggleTheme: () => void;
-  onOpenPlatformGateway: () => void;
 }
 
 export function Navbar({
   theme,
   onToggleTheme,
-  onOpenPlatformGateway,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -178,17 +176,16 @@ export function Navbar({
                       </li>
                     ))}
                     <li>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMoreOpen(false);
-                          onOpenPlatformGateway();
-                        }}
+                      <a
+                        href={SITE_CONFIG.demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => setMoreOpen(false)}
                         className="flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-xl px-3 text-left text-sm text-[#CBD5E1] transition-colors hover:bg-white/[0.06] hover:text-[#34D399]"
                       >
-                        <span>{isEn ? "Pilot Platform" : "Plataforma Piloto"}</span>
+                        <span>{isEn ? "See the demo · ES" : "Ver la demo"}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </button>
+                      </a>
                     </li>
                   </ul>
 
@@ -240,14 +237,15 @@ export function Navbar({
 
         {/* Acciones Derecha: Idioma + Tema + CTA Principal */}
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenPlatformGateway}
+          <a
+            href={SITE_CONFIG.demoUrl}
+            target="_blank"
+            rel="noreferrer"
             className="hidden min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-[#111922] px-3.5 font-display text-xs font-semibold tracking-tight text-[#F8FAFC] transition-colors hover:border-[#34D399]/60 hover:text-[#34D399] 2xl:inline-flex"
           >
-            <span>{isEn ? "Platform" : "Plataforma"}</span>
+            <span>{isEn ? "Demo · ES" : "Ver demo"}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          </a>
 
           <Link
             to={altLangPath}
@@ -342,17 +340,16 @@ export function Navbar({
           </ul>
 
           <div className="mt-3 border-t border-white/[0.08] pt-3">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenPlatformGateway();
-              }}
+            <a
+              href={SITE_CONFIG.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMobileOpen(false)}
               className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2 font-display text-sm font-semibold text-[#F8FAFC] transition-colors hover:bg-white/[0.1]"
             >
-              <span>{isEn ? "Pilot Platform" : "Plataforma Piloto"}</span>
+              <span>{isEn ? "See the demo · ES" : "Ver la demo"}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            </a>
 
             <p className="mt-4 px-1 font-mono text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
               {isEn ? "Channels" : "Redes oficiales"}

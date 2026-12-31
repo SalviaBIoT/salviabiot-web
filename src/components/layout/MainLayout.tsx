@@ -35,7 +35,6 @@ export function MainLayout({
       <Navbar
         theme={theme}
         onToggleTheme={onToggleTheme}
-        onOpenPlatformGateway={onOpenPlatformGateway}
       />
 
       <main id="contenido-principal" tabIndex={-1} className="relative z-10 flex-1 outline-none">
