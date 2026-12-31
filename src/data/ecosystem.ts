@@ -569,7 +569,7 @@ export const FIELD_GALLERY_ITEMS: FieldGalleryItem[] = [
     stage: "Firmware 5.1.0-rc.1",
     imageUrl: "/media/salviabiot/campo-005-circuito.webp",
     description:
-      "Distribución modular dentro de caja estanca: microcontrolador ESP32, reloj en tiempo real (RTC), almacenamiento MicroSD, sensor ambiental y pantalla OLED.",
+      "Los módulos, dentro de una caja con ranuras de ventilación y tapa transparente: microcontrolador ESP32, reloj en tiempo real (RTC), almacenamiento MicroSD, sensor ambiental y pantalla OLED.",
     accentHex: "#AD703B",
   },
   {
@@ -581,7 +581,7 @@ export const FIELD_GALLERY_ITEMS: FieldGalleryItem[] = [
     stage: "Protección en intemperie",
     imageUrl: "/media/salviabiot/campo-005-sonda-ip.webp",
     description:
-      "Detalle de la sonda instalada en zona radicular junto al encerramiento sellado para operación prolongada bajo condiciones reales.",
+      "Detalle de la sonda instalada en zona radicular junto a la caja de la electrónica, con la tapa cerrada, durante la prueba en el patio.",
     accentHex: "#F97316",
   },
 ];
