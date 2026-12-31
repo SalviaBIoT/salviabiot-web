@@ -11,6 +11,7 @@ import {
 import { Link } from "../components/common/AppLink";
 import { MaturityBadge } from "../components/common/MaturityBadge";
 import { SectionHeader } from "../components/common/SectionHeader";
+import { FieldGallerySection } from "../components/sections/FieldGallerySection";
 import { InBeersaEvidence } from "../components/sections/InBeersaEvidence";
 import { FieldTelemetryChart } from "../components/sections/FieldTelemetryChart";
 import { CAMPO_001_META } from "../data/campo001Telemetry";
@@ -204,6 +205,9 @@ export function EvidencePage() {
           <FieldTelemetryChart />
         </div>
       </section>
+
+      {/* Galería Real en Campo */}
+      <FieldGallerySection />
 
       {/* 4 Despliegues Reales en Campo TerraBit (May-Nov 2026) */}
       <section className="rounded-3xl border border-[#10B981]/25 bg-[#111922]/90 p-6 sm:p-8">
