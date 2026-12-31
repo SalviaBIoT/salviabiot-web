@@ -1,6 +1,6 @@
 // Datos reales agregados (bloques de 2 h) del despliegue CAMPO-001
 // Fuente: TerraBit_Noviembre_2026_11_15.csv (1.144 muestras en campo, 97,14 h continuas)
-// Nodo: TerraBit INTI v4.5 · Pereira / Eje Cafetero (~1.395 m s. n. m.) · Alimentación 5 V
+// Nodo: TRB-MYU-KTR-001 v4.5 · Pereira / Eje Cafetero (~1.395 m s. n. m.) · Alimentación 5 V
 
 export interface CampoTelemetryPoint {
   t: string;
@@ -16,7 +16,7 @@ export interface CampoTelemetryPoint {
 
 export const CAMPO_001_META = {
   code: "CAMPO-004",
-  node: "TerraBit INTI v4.5",
+  node: "TRB-MYU-KTR-001 v4.5",
   windowLabel: "11–15 nov 2026 · 97,14 h continuas",
   fieldSamples: 1144,
   totalSamples: 1146,

@@ -57,7 +57,7 @@
       "legacyFile": "CAMPO-001_TerraBit_INTI_Nov2026.csv",
       "csvFile": "/data/CAMPO-004_TerraBit_INTI_Nov2026.csv",
       "windowDates": "11–15 nov 2026",
-      "hwFwVersion": "TerraBit INTI v4.5",
+      "hwFwVersion": "TRB-MYU-KTR-001 v4.5",
       "columns": 10,
       "rawCsvRows": 1146,
       "validSamples": 1144,
@@ -67,7 +67,7 @@
       "publicCode": "CAMPO-005",
       "csvFile": "/data/CAMPO-005_TerraBit_INTI_Patio_Dic2026.csv",
       "windowDates": "10–19 dic 2026 (en curso)",
-      "hwFwVersion": "TerraBit INTI 5.4.3 → 5.6.0",
+      "hwFwVersion": "TRB-MYU-KTR-001 · 5.4.3 → 5.6.0",
       "rawCsvRows": 2348,
       "validSamples": 2348,
       "netHours": 198.56

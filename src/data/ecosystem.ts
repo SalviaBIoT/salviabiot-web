@@ -540,7 +540,7 @@ export const FIELD_GALLERY_ITEMS: FieldGalleryItem[] = [
     id: "campo-001-inti",
     category: "campo",
     categoryLabel: "Despliegues en Campo",
-    title: "Corrida Forense TerraBit INTI v4.5 (CAMPO-004)",
+    title: "Corrida Forense TRB-MYU-KTR-001 v4.5 (CAMPO-004)",
     location: "Pereira · Eje Cafetero (~1.395 m s. n. m.)",
     stage: "Validado · 1.144 muestras",
     description:

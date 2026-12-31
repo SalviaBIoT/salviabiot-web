@@ -1,0 +1,2 @@
+# Los CSV publicados se guardan byte a byte: su SHA-256 está en public/data/SHA256SUMS.txt.
+public/data/*.csv -text

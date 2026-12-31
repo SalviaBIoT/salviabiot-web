@@ -14,8 +14,8 @@
 | `CAMPO-001` | `CAMPO-001_TerraBit_Mayo_2026.csv` | 09–11 may 2026 | TerraBit v4.1 | 608 | 608 | 50,50 h |
 | `CAMPO-002` | `CAMPO-002_TerraBit_Julio_2026.csv` | 20–28 jul 2026 | TerraBit v4.2 | 834 | 834 | 207,66 h |
 | `CAMPO-003` | `CAMPO-003_TerraBit_Octubre_2026.csv` | 18–25 oct 2026 | TerraBit v4.4 | 687 | 687 | 172,00 h |
-| `CAMPO-004` | `CAMPO-004_TerraBit_INTI_Nov2026.csv` | 11–15 nov 2026 | TerraBit INTI v4.5 | 1.146 | 1.144 | 97,14 h |
-| `CAMPO-005` | `CAMPO-005_TerraBit_INTI_Patio_Dic2026.csv` | 10–19 dic 2026 (en curso) | TerraBit INTI 5.4.3 → 5.6.0 | 2.348 | 2.348 | 198,56 h |
+| `CAMPO-004` | `CAMPO-004_TerraBit_INTI_Nov2026.csv` | 11–15 nov 2026 | TRB-MYU-KTR-001 v4.5 | 1.146 | 1.144 | 97,14 h |
+| `CAMPO-005` | `CAMPO-005_TerraBit_INTI_Patio_Dic2026.csv` | 10–19 dic 2026 (en curso) | TRB-MYU-KTR-001 · 5.4.3 → 5.6.0 | 2.348 | 2.348 | 198,56 h |
 | **Total** | **5 despliegues** | **May–Dic 2026** | **TerraBit v4.1 → 5.6.0** | **5.623** | **5.621** | **725,86 h** |
 
 ---

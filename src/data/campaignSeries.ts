@@ -2444,7 +2444,7 @@ export const CAMPAIGN_DATASETS: CampaignChartDataset[] = [
     id: "campo-003-oct",
     code: "CAMPO-003",
     label: "CAMPO-003 · Oct 2026 (7,37 días)",
-    windowLabel: "18–25 oct 2026 · 177,03 h",
+    windowLabel: "18–25 oct 2026 · 172,00 h netas",
     samples: 687,
     cadenceNote: "Cadencia ~15,2 min · 1 única pausa de 5,03 h el 22 oct (resto continuo)",
     csvUrl: "/data/CAMPO-003_TerraBit_Octubre_2026.csv",

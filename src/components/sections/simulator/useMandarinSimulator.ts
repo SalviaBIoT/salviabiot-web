@@ -163,7 +163,7 @@ export function useMandarinSimulator() {
     if (mode === "campo" && pt) {
       return {
         biomeType: "cafe",
-        stationId: `TRB-MYU-KTR-01 · ${activeCampaign.code} Real`,
+        stationId: `TRB-MYU-KTR-001 · ${activeCampaign.code} Real`,
         biomeLabel: "Pereira · Eje Cafetero (~1.395 m s. n. m.)",
         soilMoisturePct: Math.round(pt.sueloA),
         airTempC: pt.tempAire,

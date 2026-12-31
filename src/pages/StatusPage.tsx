@@ -29,7 +29,7 @@ const SYSTEM_STATUS: SystemStatusItem[] = [
   },
   {
     id: "terrabit",
-    name: "Firmware TerraBit Nodo INTI (ESP32)",
+    name: "Firmware de la estación TRB-MYU-KTR-001 (ESP32)",
     version: "v4.5.2 (Apache-2.0)",
     maturity: "validado",
     summary:

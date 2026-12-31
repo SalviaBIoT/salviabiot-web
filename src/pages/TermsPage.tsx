@@ -119,7 +119,7 @@ export function TermsPage() {
                 <tbody className="divide-y divide-white/[0.08]">
                   <tr>
                     <td className="px-4 py-3 font-semibold text-[#F8FAFC]">
-                      Firmware TerraBit Nodo INTI y SalviaBIoT_Core
+                      Firmware de la estación TRB-MYU-KTR-001 y SalviaBIoT_Core
                     </td>
                     <td className="px-4 py-3">
                       <strong>Apache License 2.0</strong> (ver <code>LICENSE</code> y{" "}

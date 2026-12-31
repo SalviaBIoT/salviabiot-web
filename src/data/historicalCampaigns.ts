@@ -49,13 +49,13 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
   {
     id: "campo-005-dic",
     code: "CAMPO-005",
-    title: "Corrida de Patio TerraBit INTI · 5.4.3 → 5.6.0 (Diciembre 2026, en curso)",
+    title: "Corrida de Patio TRB-MYU-KTR-001 · 5.4.3 → 5.6.0 (Diciembre 2026, en curso)",
     stageLabel: "Validado en campo · v5 (en curso)",
     window: "10–19 dic 2026 (y contando)",
     durationLabel: `${NETAS_DE("CAMPO-005").toLocaleString("es-CO")} h acumuladas · corrida continua de ${EN_CURSO_ES} h`,
     samples: 2348,
     continuityNote:
-      "Pasó por tres firmwares (dos actualizaciones OTA) con 0 reinicios por falla; 99,8 % de disponibilidad desde la OTA de la 5.5.0. El contador de horas de la propia estación coincidió con el CSV al 0,01 %. Aire dentro de la caja hasta 62,5 °C: el montaje con sombra está pendiente.",
+      "Pasó por tres firmwares (dos actualizaciones OTA) con 0 reinicios por falla; 99,8 % de disponibilidad desde la OTA de la 5.5.0. El contador de horas de la propia estación coincidió con el CSV al 0,01 %. Aire dentro de la caja hasta 62,5 °C al sol. El 18 de diciembre la estación pasó a la sombra y con más ventilación; del 19 al 30, el pico más alto recibido en la nube fue de 33,95 °C, con lecturas faltantes por contrastar con la MicroSD.",
     variables: "Suelo A/B, Temp. Aire, HR, Presión, Temp. Raíz, VPD",
     csvUrl: "/data/CAMPO-005_TerraBit_INTI_Patio_Dic2026.csv",
   },
@@ -65,7 +65,7 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
     title: "Despliegue Estable en Campo · Amplitud Térmica (Octubre 2026)",
     stageLabel: "Validado en campo · v4 (Destacado)",
     window: "18–25 oct 2026",
-    durationLabel: "177,03 h (7,37 días)",
+    durationLabel: "172,00 h netas (ventana de 7,37 días)",
     samples: 687,
     continuityNote:
       "Serie estable de referencia con cadencia mediana ~15,2 min (909 s). Solo 1 pausa de 5,03 h el 22 oct (01:22–06:24); resto de la semana continuo.",
@@ -75,7 +75,7 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
   {
     id: "campo-004-nov",
     code: "CAMPO-004",
-    title: "Despliegue Forense TerraBit INTI v4.5 (Noviembre 2026)",
+    title: "Despliegue Forense TRB-MYU-KTR-001 v4.5 (Noviembre 2026)",
     stageLabel: "Validado en campo · 5 V",
     window: "11–15 nov 2026",
     durationLabel: "97,14 h continuas",
@@ -88,7 +88,7 @@ export const HISTORICAL_CAMPAIGNS: HistoricalCampaign[] = [
   {
     id: "campo-002-jul",
     code: "CAMPO-002",
-    title: "Despliegue Continuo en Campo TerraBit INTI (Julio 2026)",
+    title: "Despliegue Continuo en Campo TRB-MYU-KTR-001 (Julio 2026)",
     stageLabel: "Validado en campo · v4",
     window: "20–28 jul 2026",
     durationLabel: "207,66 h (8,65 días)",

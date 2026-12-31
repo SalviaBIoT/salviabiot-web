@@ -138,7 +138,7 @@ if (!fs.existsSync(DIST)) {
   }
 
   // 3d. Verify evidence block deduplication across prerendered routes
-  const evidenceHeading = "Nodo TerraBit INTI v4.5 validado";
+  const evidenceHeading = "Estación TRB-MYU-KTR-001 v4.5 validado";
   const routesWithHeading = [];
   for (const routePath of locs) {
     const relHtml =
@@ -167,6 +167,14 @@ if (!fs.existsSync(DIST)) {
     if (!fs.existsSync(f)) continue;
     const hash = crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
     if (hash !== c.sha256) errors.push(`horas-historicas.json desfasado: ${c.csv} cambió; regenerar con horas_historicas.py`);
+  }
+  // Cada CSV publicado debe coincidir byte a byte con SHA256SUMS.txt (si Git convierte los saltos de línea, el hash falla).
+  const sums = fs.readFileSync(path.join(PUBLIC, "data", "SHA256SUMS.txt"), "utf-8");
+  for (const [csvName] of expectedCsvs) {
+    const f = path.join(DIST, "data", csvName);
+    if (!fs.existsSync(f)) continue;
+    const hash = crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+    if (!sums.includes(`${hash}  ${csvName}`)) errors.push(`SHA256SUMS.txt no coincide con ${csvName}`);
   }
   for (const [csvName, expectedRows] of expectedCsvs) {
     const pubCsv = path.join(PUBLIC, "data", csvName);

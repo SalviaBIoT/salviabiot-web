@@ -45,7 +45,7 @@
     },
     {
       "codigo": "CAMPO-004",
-      "firmware": "TerraBit INTI v4.5",
+      "firmware": "TRB-MYU-KTR-001 v4.5",
       "csv": "CAMPO-004_TerraBit_INTI_Nov2026.csv",
       "sha256": "c70afe6ffa565eba4e367ce27860f752602c3d70f9e391b7541f897c633e2871",
       "filas": 1146,
@@ -59,7 +59,7 @@
     },
     {
       "codigo": "CAMPO-005",
-      "firmware": "TerraBit INTI 5.4.3 → 5.5.0 → 5.6.0-rc.1",
+      "firmware": "TRB-MYU-KTR-001 · 5.4.3 → 5.5.0 → 5.6.0-rc.1",
       "csv": "TRB-MYU-KTR-001_historial_2026-12-19_S1.csv",
       "sha256": "eece21447eb04a60c30fbcddd6768f21a40f2b9f6068c99be2929ee213f280dc",
       "filas": 2348,

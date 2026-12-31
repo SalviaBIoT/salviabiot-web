@@ -281,7 +281,7 @@ export const en: SiteDictionary = {
     evidence: {
       eyebrow: "Open Data · CC BY 4.0",
       title: "4 Field Deployments · CAMPO-001..004",
-      summary: `TerraBit accumulated ${FIELD_SAMPLES_EN} valid field samples (${FILAS_CRUDAS_TOTAL.toLocaleString("en-US")} raw CSV rows, excluding 2 cold-start bench rows) across ${TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} deployments (${HISTORICO_TOTAL_EN} net hours from May to Dec 2026; CAMPO-005 is still running). In its flagship forensic run (CAMPO-004, Nov 2026), TerraBit INTI v4.5 ran for 97.14 net hours (97.54 h total window) in Pereira, Colombia (~1,395 m a.s.l.) on 5 V supply with a ~306.18 s cycle (300 s deep sleep + 6.18 s active), achieving ${CAMPO004_SAMPLES_EN} valid samples (1,146 CSV rows; 1,144/1,148 expected cycles = 99.65%, published as 99.6%), 0 bus errors. Note: 43.6% of Soil A (500/1,146) and 32.9% of Soil B (377/1,146) hit 100% saturation—so CAMPO-004 validates firmware, power, and I2C/1-Wire stability rather than calibrated soil moisture.`,
+      summary: `TerraBit accumulated ${FIELD_SAMPLES_EN} valid field samples (${FILAS_CRUDAS_TOTAL.toLocaleString("en-US")} raw CSV rows, excluding 2 cold-start bench rows) across ${TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} deployments (${HISTORICO_TOTAL_EN} net hours from May to Dec 2026; CAMPO-005 is still running). In its flagship forensic run (CAMPO-004, Nov 2026), TRB-MYU-KTR-001 v4.5 ran for 97.14 net hours (97.54 h total window) in Pereira, Colombia (~1,395 m a.s.l.) on 5 V supply with a ~306.18 s cycle (300 s deep sleep + 6.18 s active), achieving ${CAMPO004_SAMPLES_EN} valid samples (1,146 CSV rows; 1,144/1,148 expected cycles = 99.65%, published as 99.6%), 0 bus errors. Note: 43.6% of Soil A (500/1,146) and 32.9% of Soil B (377/1,146) hit 100% saturation—so CAMPO-004 validates firmware, power, and I2C/1-Wire stability rather than calibrated soil moisture.`,
       downloadCta: "Download Raw CSV (CC BY 4.0)",
       interactiveCta: "Interactive Chart & Forensic Notes (ES)",
       forensicTitle: "Forensic Transparency (v4.5 → v4.6)",
@@ -423,7 +423,7 @@ export const en: SiteDictionary = {
         "Telemetry metrics, VPD calculations, and simulator outputs are decision-support tools and do not replace certified agronomic or laboratory testing.",
       licensesLabel: "Open Licenses:",
       licensesBody:
-        "TerraBit Nodo INTI & SalviaBIoT_Core firmware are licensed under Apache-2.0; web portal source code (salviabiot-web) under MIT; open field datasets (CAMPO-001..004) under CC BY 4.0; and SalviaBIoT_Platform remains proprietary with all rights reserved.",
+        "TRB-MYU-KTR-001 station firmware & SalviaBIoT_Core are licensed under Apache-2.0; web portal source code (salviabiot-web) under MIT; open field datasets (CAMPO-001..004) under CC BY 4.0; and SalviaBIoT_Platform remains proprietary with all rights reserved.",
       trademarksLabel: "Trademarks:",
       trademarksBody:
         "The SalviaBIoT name, wordmarks, station badges, and Savia / Mandarín characters remain proprietary brand assets.",

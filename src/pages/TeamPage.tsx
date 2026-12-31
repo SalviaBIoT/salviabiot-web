@@ -217,7 +217,7 @@ export function TeamPage() {
                 . Diseña la arquitectura completa de SalviaBIoT: firmware
                 modular en C++17 sobre ESP32 (migración a ESP32-S3 en
                 desarrollo) para la estación{" "}
-                <strong className="text-[#F8FAFC]">TerraBit INTI</strong>,
+                <strong className="text-[#F8FAFC]">TRB-MYU-KTR-001</strong>,
                 suavizado de lecturas y cálculo del déficit de humedad del aire en la propia estación,
                 una plataforma en Python que funciona sin nube (<strong className="text-[#F8FAFC]">Savia</strong>) e
                 interpretación agronómica (<strong className="text-[#F8FAFC]">Mandarín</strong>).
