@@ -88,6 +88,20 @@ describe("calcularHoras (InBeersa)", () => {
 describe("leerInbeersa", () => {
   const env = { UBIDOTS_INBEERSA_TOKEN: "tok-secreto", UBIDOTS_INBEERSA_DEVICE: "inbeersa-nodo01" };
 
+  it("sin variables propias reutiliza UBIDOTS_TOKEN y lee el dispositivo de InBeersa, no el de TerraBit", async () => {
+    const fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({ results: [{ value: 24, timestamp: corte }], next: null }) }));
+    const r = await leerInbeersa({
+      env: { UBIDOTS_TOKEN: env.UBIDOTS_INBEERSA_TOKEN, UBIDOTS_DEVICE: "otro-dispositivo" },
+      libro,
+      fetchImpl: fetchMock,
+      ahoraMs: corte + 10 * MIN,
+    });
+    expect(r.status).toBe(200);
+    expect(fetchMock.mock.calls.every(([url]) => url.includes("/inbeersa-nodo01/"))).toBe(true);
+    expect(fetchMock.mock.calls[0][1].headers["X-Auth-Token"]).toBe(env.UBIDOTS_INBEERSA_TOKEN);
+    expect(JSON.stringify(r.cuerpo)).not.toContain(env.UBIDOTS_INBEERSA_TOKEN);
+  });
+
   it("503 si no está configurado", async () => {
     const r = await leerInbeersa({ env: {}, libro });
     expect(r.status).toBe(503);

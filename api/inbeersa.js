@@ -4,6 +4,7 @@
 // Regla común del ecosistema: hueco entre ciclos <= 2 h = funcionamiento; > 2 h = interrupción (no cuenta). Racha = tiempo desde la última interrupción.
 //
 // Secretos SOLO en el servidor (ideal: token de solo lectura): UBIDOTS_INBEERSA_TOKEN y UBIDOTS_INBEERSA_DEVICE (label `inbeersa-nodo01`).
+// Si no están, se reutiliza UBIDOTS_TOKEN (misma cuenta) con el dispositivo `inbeersa-nodo01`; si ese token no puede leerlo, se sirve el libro.
 // Rutas (misma forma que /api/estacion): GET /api/v1.6/devices/{dispositivo}/{variable}/values/?page_size=1 -> results[0].{value,timestamp ms}.
 // Los parámetros `start` y `page_size=1000` + `next` del recorrido de continuidad están por VERIFICAR contra una respuesta real de Ubidots.
 //
@@ -16,6 +17,7 @@ export const VARIABLES_INBEERSA = Object.freeze({
   racha: "racha_continua_h",
 });
 // 40 páginas de 1000 puntos = unos 138 días a un dato cada 5 min; queda bajo el límite de 50 subpeticiones de Cloudflare (plan gratuito).
+export const DISPOSITIVO_INBEERSA = "inbeersa-nodo01";
 export const MAX_PAGINAS = 40;
 const H = 3600000;
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -99,10 +101,9 @@ async function ultimoOpcional(dispositivo, variable, token, fetchImpl) {
 }
 
 export async function leerInbeersa({ env, libro, fetchImpl = fetch, ahoraMs = Date.now() }) {
-  if (!env?.UBIDOTS_INBEERSA_TOKEN || !env?.UBIDOTS_INBEERSA_DEVICE) {
-    return { status: 503, cuerpo: { error: "no configurado" } };
-  }
-  const { UBIDOTS_INBEERSA_TOKEN: token, UBIDOTS_INBEERSA_DEVICE: dev } = env;
+  const token = env?.UBIDOTS_INBEERSA_TOKEN || env?.UBIDOTS_TOKEN;
+  const dev = env?.UBIDOTS_INBEERSA_DEVICE || DISPOSITIVO_INBEERSA;
+  if (!token) return { status: 503, cuerpo: { error: "no configurado" } };
   try {
     const [horas, racha, t1] = await Promise.all([
       ultimoOpcional(dev, VARIABLES_INBEERSA.horas, token, fetchImpl),
