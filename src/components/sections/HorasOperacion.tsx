@@ -168,6 +168,10 @@ export function HorasOperacion() {
               <p className="mt-1 text-xs text-[#CBD5E1]">
                 {inb ? `${inb.muestras_validas.toLocaleString("es-CO")} muestras válidas · ` : ""}sin interrupciones mayores a 2 h
               </p>
+              <p className="mt-2 text-xs text-[#94A3B8]">
+                Prueba de estabilidad en interior, fuera de colmena. Desde el 19 de diciembre de 2026 el sensor de temperatura y
+                humedad no entrega lecturas válidas.
+              </p>
               {notaHorasDeclaradas(vivo?.horas_declaradas ?? inb?.horas_declaradas) ? (
                 <p className="mt-2 text-xs text-[#FACC15]">{notaHorasDeclaradas(vivo?.horas_declaradas ?? inb?.horas_declaradas)}</p>
               ) : null}

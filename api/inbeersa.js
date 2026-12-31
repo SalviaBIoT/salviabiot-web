@@ -15,7 +15,8 @@ export const VARIABLES_INBEERSA = Object.freeze({
   horas: "horas_func",
   racha: "racha_continua_h",
 });
-export const MAX_PAGINAS = 3;
+// 40 páginas de 1000 puntos = unos 138 días a un dato cada 5 min; queda bajo el límite de 50 subpeticiones de Cloudflare (plan gratuito).
+export const MAX_PAGINAS = 40;
 const H = 3600000;
 const r2 = (x) => Math.round(x * 100) / 100;
 

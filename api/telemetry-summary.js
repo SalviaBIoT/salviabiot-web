@@ -17,24 +17,25 @@ export const STATIC_FALLBACK_SUMMARY = Object.freeze({
   max_gap_minutes: 120,
 });
 
-// Cifras del libro de Estacion_InBeersa (docs/libro_horas.json, regla: hueco <= 2 h cuenta) al 2026-12-21 16:05: 243,34 h con dato medido
-// en SD hasta el 2026-12-19 08:13 + 55,86 h de continuidad DECLARADA por el responsable (sin registro). Fuente: public/data/inbeersa-summary.json.
+// Cifras del libro de Estacion_InBeersa (docs/libro_horas.json, regla: hueco <= 2 h cuenta) al 2026-12-31 11:55, todas con dato medido
+// (SD hasta el 2026-12-19 08:13 y Ubidots después). Prueba en interior, fuera de colmena; desde el 2026-12-19 el DHT22 no entrega lecturas válidas.
+// Fuente: public/data/inbeersa-summary.json.
 export const STATIC_INBEERSA_FALLBACK = Object.freeze({
   ambito: "academico",
   estacion: "inbeersa",
-  horas_netas: 299.2,
+  horas_netas: 535.03,
   muestras_validas: 2925,
   campanas_activas: 1,
-  ultima_actualizacion_iso: "2026-12-21T16:05:12-05:00",
-  fuente: "libro_horas_kilby_utp (SD + continuidad declarada)",
+  ultima_actualizacion_iso: "2026-12-31T11:55:04-05:00",
+  fuente: "libro_horas_kilby_utp (SD + Ubidots)",
   estado_verificacion: "DECLARADO",
   max_gap_minutes: 120,
-  racha_continua_h: 217.01,
+  racha_continua_h: 452.84,
   racha_inicio_iso: "2026-12-12T15:04:43-05:00",
-  horas_con_dato: 243.34,
-  horas_declaradas: 55.86,
-  continuidad_declarada: true,
-  ultimo_dato_medido_iso: "2026-12-19T08:13:42-05:00",
+  horas_con_dato: 535.03,
+  horas_declaradas: 0,
+  continuidad_declarada: false,
+  ultimo_dato_medido_iso: "2026-12-31T11:55:04-05:00",
 });
 
 // Un resumen con más de este tiempo sin actualizarse se marca `obsoleto`: la web debe decirlo en vez de mostrarlo como «en vivo».

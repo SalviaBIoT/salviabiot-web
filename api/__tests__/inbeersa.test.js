@@ -4,7 +4,16 @@ import { STATIC_INBEERSA_FALLBACK, validateTelemetryPayload } from "../telemetry
 
 const H = 3600000;
 const MIN = 60000;
-const libro = { ...STATIC_INBEERSA_FALLBACK };
+// Libro fijo con un tramo declarado, para probar la lógica sin depender de las cifras publicadas.
+const libro = {
+  ...STATIC_INBEERSA_FALLBACK,
+  horas_netas: 299.2,
+  racha_continua_h: 217.01,
+  horas_declaradas: 55.86,
+  continuidad_declarada: true,
+  ultima_actualizacion_iso: "2026-12-21T16:05:12-05:00",
+  ultimo_dato_medido_iso: "2026-12-19T08:13:42-05:00",
+};
 const ref = Date.parse(libro.ultimo_dato_medido_iso);
 const corte = Date.parse(libro.ultima_actualizacion_iso);
 const serie = (desde, hasta, paso = 5 * MIN) => {
@@ -124,7 +133,7 @@ describe("esquema del resumen académico", () => {
   it("acepta los campos de racha y desglose, y el respaldo estático es válido", () => {
     const ok = validateTelemetryPayload(STATIC_INBEERSA_FALLBACK);
     expect(ok.ok).toBe(true);
-    expect(ok.data).toMatchObject({ racha_continua_h: 217.01, horas_declaradas: 55.86, continuidad_declarada: true });
+    expect(ok.data).toMatchObject({ racha_continua_h: 452.84, horas_declaradas: 0, continuidad_declarada: false });
   });
   it("rechaza racha mayor que el total, campos negativos o mal tipados", () => {
     expect(validateTelemetryPayload({ ...STATIC_INBEERSA_FALLBACK, racha_continua_h: 999 }).ok).toBe(false);
