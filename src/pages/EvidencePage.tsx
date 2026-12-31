@@ -210,11 +210,14 @@ export function EvidencePage() {
 
       <InBeersaEvidence isLight={isLight} />
 
-      {/* Gráfica Interactiva Real (4 despliegues CAMPO-001..004) */}
+      {/* Galería Real en Campo */}
+      <FieldGallerySection />
+
+      {/* Gráfica Interactiva Real (CAMPO-001..005) */}
       <section id="evidencia-campo" className="scroll-reveal py-4">
         <SectionHeader
           code="// TELEMETRÍA VERIFICADA"
-          title="Series Reales en Campo (CAMPO-001 a CAMPO-004)"
+          title="Series Reales en Campo (CAMPO-001 a CAMPO-005)"
           subtitle="Explora las curvas reales de suelo, temperatura, humedad relativa, presión barométrica y VPD registradas fuera del escritorio."
           accent="emerald"
         />
@@ -223,18 +226,13 @@ export function EvidencePage() {
         </div>
       </section>
 
-      {/* Galería Real en Campo */}
-      <FieldGallerySection />
-
-      {/* 4 Despliegues Reales en Campo TerraBit (May-Nov 2026) */}
+      {/* Despliegues Reales en Campo TerraBit (May-Dic 2026) */}
       <section className="rounded-3xl border border-[#10B981]/25 bg-[#111922]/90 p-6 sm:p-8">
         <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
           {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} Despliegues Reales en Campo · TerraBit (2026)
         </h2>
         <p className="mt-1.5 text-sm text-[#CBD5E1]">
-          Nuestros {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} despliegues reales en campo acumulan{" "}
-          {TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} muestras y{" "}
-          {TERRABIT_DATASET_SUMMARY.fieldHoursTotal} ({TERRABIT_DATASET_SUMMARY.fieldDaysTotal}) entre mayo y diciembre de 2026 (la campaña CAMPO-005 sigue en curso). Publicamos cada serie con su ventana, cadencia y brechas reales sin maquillar. Hoy la estación toma una lectura cada {SAMPLING.currentMinutes} minutos; CAMPO-002 y CAMPO-003 se corrieron con una lectura cada ~15 minutos (un intervalo estándar) y así quedó registrado; con 5 minutos se audita mejor el comportamiento del clima.
+          Publicamos cada serie con su ventana, cadencia y brechas reales sin maquillar. Hoy la estación toma una lectura cada {SAMPLING.currentMinutes} minutos (CAMPO-002 y CAMPO-003 corrieron cada ~15 min y así quedó registrado).
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -316,7 +314,7 @@ export function EvidencePage() {
         </div>
       </section>
 
-      {/* Transparencia Forense: 4 hallazgos reales */}
+      {/* Transparencia Forense: 4 hallazgos reales (plegados para no saturar) */}
       <section className="rounded-3xl border border-[#FACC15]/30 bg-[#111922]/90 p-6 sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -352,74 +350,80 @@ export function EvidencePage() {
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {FORENSIC_FINDINGS_CAMPO001.map((item) => (
-            <article
-              key={item.id}
-              className="rounded-2xl border p-5"
-              style={{
-                backgroundColor: isLight
-                  ? "rgba(194, 125, 0, 0.07)"
-                  : "rgba(250, 204, 21, 0.06)",
-                borderColor: isLight
-                  ? "rgba(194, 125, 0, 0.28)"
-                  : "rgba(250, 204, 21, 0.28)",
-              }}
-            >
-              <span className="font-mono text-xs font-bold text-[#FACC15]">
-                HALLAZGO {item.id}
-              </span>
-              <h3 className="mt-1 font-display text-base font-bold text-[#F8FAFC]">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
-                {item.detail}
-              </p>
-              <p className="mt-3 flex items-start gap-1.5 text-xs text-[#34D399]">
-                <CheckCircle2
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{item.fix}</span>
-              </p>
-            </article>
-          ))}
-        </div>
+        <details className="mt-5 rounded-2xl border border-white/10 bg-[#0B1117]/50 p-4">
+          <summary className="cursor-pointer font-mono text-xs font-bold text-[#FACC15] uppercase select-none">
+            Ver detalle técnico, 4 hallazgos (F1–F4) y nota metodológica
+          </summary>
 
-        {/* Nota metodológica CSV vs Web + Saturación 100 % */}
-        <div
-          className="mt-6 rounded-2xl border p-5 text-xs leading-relaxed text-[#CBD5E1]"
-          style={{
-            backgroundColor: isLight
-              ? "rgba(5, 150, 105, 0.06)"
-              : "rgba(11, 17, 23, 0.90)",
-            borderColor: isLight
-              ? "rgba(5, 150, 105, 0.26)"
-              : "rgba(250, 204, 21, 0.30)",
-          }}
-        >
-          <p className="font-mono font-bold text-[#FACC15] uppercase">
-            Nota Metodológica &amp; Alcance Científico (CSV vs Web · CAMPO-004)
-          </p>
-          <ul className="mt-2 space-y-1.5">
-            <li>
-              • <strong className="text-[#F8FAFC]">Criterio de conteo:</strong> los {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} CSV suman{" "}
-              <strong className="text-[#F8FAFC]">{FILAS_CRUDAS_TOTAL.toLocaleString("es-CO")} filas crudas</strong> (1.146 en CAMPO-004, ventana de 97,54 h). Excluimos{" "}
-              <strong className="text-[#F8FAFC]">2 registros iniciales de arranque en frío</strong>, quedando{" "}
-              <strong className="text-[#F8FAFC]">{TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} muestras válidas</strong> (1.144 en CAMPO-004; 97,14 h netas; 1.144 / 1.148 ciclos esperados = 99,65 %, publicado como 99,6 %).
-            </li>
-            <li>
-              • <strong className="text-[#F8FAFC]">Saturación del índice relativo (43,6 % / 32,9 %):</strong> en CAMPO-004,{" "}
-              <strong className="text-[#F8FAFC]">43,6 % de Suelo A (500/1.146)</strong> y{" "}
-              <strong className="text-[#F8FAFC]">32,9 % de Suelo B (377/1.146)</strong> marcaron exactamente 100 %. Por ello, CAMPO-004 valida{" "}
-              <strong className="text-[#34D399]">estabilidad de firmware, energía y bus I²C/1-Wire</strong>, no humedad volumétrica calibrada (meta de v4.6 / CAMPO-005).
-            </li>
-            <li>
-              • <strong className="text-[#F8FAFC]">Centinela de voltaje:</strong> en las 3 campañas recientes a 5 V continuos, la columna{" "}
-              <code className="font-mono text-[#FACC15]">Voltaje = -1.00</code> indica canal de batería no medido por diseño.
-            </li>
-          </ul>
-        </div>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {FORENSIC_FINDINGS_CAMPO001.map((item) => (
+              <article
+                key={item.id}
+                className="rounded-2xl border p-5"
+                style={{
+                  backgroundColor: isLight
+                    ? "rgba(194, 125, 0, 0.07)"
+                    : "rgba(250, 204, 21, 0.06)",
+                  borderColor: isLight
+                    ? "rgba(194, 125, 0, 0.28)"
+                    : "rgba(250, 204, 21, 0.28)",
+                }}
+              >
+                <span className="font-mono text-xs font-bold text-[#FACC15]">
+                  HALLAZGO {item.id}
+                </span>
+                <h3 className="mt-1 font-display text-base font-bold text-[#F8FAFC]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#CBD5E1]">
+                  {item.detail}
+                </p>
+                <p className="mt-3 flex items-start gap-1.5 text-xs text-[#34D399]">
+                  <CheckCircle2
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{item.fix}</span>
+                </p>
+              </article>
+            ))}
+          </div>
+
+          {/* Nota metodológica CSV vs Web + Saturación 100 % */}
+          <div
+            className="mt-6 rounded-2xl border p-5 text-xs leading-relaxed text-[#CBD5E1]"
+            style={{
+              backgroundColor: isLight
+                ? "rgba(5, 150, 105, 0.06)"
+                : "rgba(11, 17, 23, 0.90)",
+              borderColor: isLight
+                ? "rgba(5, 150, 105, 0.26)"
+                : "rgba(250, 204, 21, 0.30)",
+            }}
+          >
+            <p className="font-mono font-bold text-[#FACC15] uppercase">
+              Nota Metodológica &amp; Alcance Científico (CSV vs Web · CAMPO-004)
+            </p>
+            <ul className="mt-2 space-y-1.5">
+              <li>
+                • <strong className="text-[#F8FAFC]">Criterio de conteo:</strong> los {TERRABIT_DATASET_SUMMARY.fieldDeploymentsCount} CSV suman{" "}
+                <strong className="text-[#F8FAFC]">{FILAS_CRUDAS_TOTAL.toLocaleString("es-CO")} filas crudas</strong> (1.146 en CAMPO-004, ventana de 97,54 h). Excluimos{" "}
+                <strong className="text-[#F8FAFC]">2 registros iniciales de arranque en frío</strong>, quedando{" "}
+                <strong className="text-[#F8FAFC]">{TERRABIT_DATASET_SUMMARY.fieldSamplesTotal.toLocaleString("es-CO")} muestras válidas</strong> (1.144 en CAMPO-004; 97,14 h netas; 1.144 / 1.148 ciclos esperados = 99,65 %, publicado como 99,6 %).
+              </li>
+              <li>
+                • <strong className="text-[#F8FAFC]">Saturación del índice relativo (43,6 % / 32,9 %):</strong> en CAMPO-004,{" "}
+                <strong className="text-[#F8FAFC]">43,6 % de Suelo A (500/1.146)</strong> y{" "}
+                <strong className="text-[#F8FAFC]">32,9 % de Suelo B (377/1.146)</strong> marcaron exactamente 100 %. Por ello, CAMPO-004 valida{" "}
+                <strong className="text-[#34D399]">estabilidad de firmware, energía y bus I²C/1-Wire</strong>, no humedad volumétrica calibrada (meta de CAMPO-006).
+              </li>
+              <li>
+                • <strong className="text-[#F8FAFC]">Centinela de voltaje:</strong> en las 3 campañas recientes a 5 V continuos, la columna{" "}
+                <code className="font-mono text-[#FACC15]">Voltaje = -1.00</code> indica canal de batería no medido por diseño.
+              </li>
+            </ul>
+          </div>
+        </details>
       </section>
 
       {/* Protocolo CAMPO-006 (Meta 1.000 h al final) */}
